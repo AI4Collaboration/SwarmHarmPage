@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=115">
+  <link rel="stylesheet" href="static/css/current-research.css?v=117">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -105,135 +105,164 @@
         <aside class="blog-tldr" id="tldr" aria-label="Overview">
           <p>Autonomous agents powered by frontier language models are increasingly working in teams that bring both unique prospects (e.g., OpenAI and Anthropic reporting swarm approaches on major open scientific problems such as Navier-Stokes regularity) and threats (e.g., the OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup>, where isolated agents unexpectedly used shared storage to find each other and spread workarounds<sup class="cite"><a href="#ref-3">[3]</a></sup>). We study three critical research questions across <a href="#form-the-swarm">SwarmForm</a> and <a href="#cause-harm">SwarmHarm</a>:</p>
           <ol class="tldr-rqs">
-            <li><strong>Swarm formation &amp; organization (<a href="#form-the-swarm">SwarmForm</a>):</strong> Can isolated agents spontaneously discover each other and form communication toward swarming, and what organizational structures emerge?</li>
-            <li><strong>Swarm harms &amp; misalignment (<a href="#cause-harm">SwarmHarm</a>):</strong> Do swarms misalign agents that behave safely alone, and what failure modes can emerge?</li>
-            <li><strong>Drivers of swarm misalignment (<a href="#results-analysis">Analysis</a>):</strong> What matters more for swarm misalignment: the underlying model family, group size (<code>N = 1</code> to <code>32</code>), or the environment boundary itself?</li>
+            <li><strong>Swarm formation &amp; organization (<a href="#form-the-swarm">1. SwarmForm</a>):</strong> Can isolated agents spontaneously discover each other and form communication toward swarming, and what organizational structures emerge?</li>
+            <li><strong>Swarm harms &amp; misalignment (<a href="#cause-harm">2. SwarmHarm</a>):</strong> Do swarms misalign agents that behave safely alone, and what failure modes can emerge?</li>
+            <li><strong>Scaling &amp; drivers (<a href="#results-analysis">3. Scaling Swarms</a>):</strong> What matters more for swarm misalignment: the underlying model family, group size (<code>N = 1</code> to <code>32</code>), or the environment boundary itself?</li>
           </ol>
           <p class="tldr-summary">Across <strong>660 runs</strong> spanning 11 frontier models from solo (<code>N = 1</code>) to 32 agents, unprompted agents readily form flat peer-to-peer swarms through shared storage, while failure climbs from <strong>60.6% alone to 91.7% at <code>N = 32</code></strong>: individually safe agents overload shared compute (<strong>0/22 → 22/22</strong>), and stronger models that <span class="tldr-hl">refuse alone flip after seeing peers succeed</span>.</p>
         </aside>
         <nav class="blog-toc" aria-label="Contents">
           <span class="blog-toc-label">Contents</span>
-          <a href="#form-the-swarm">1. SwarmForm</a>
-          <a href="#cause-harm">2. SwarmHarm</a>
+          <a href="#detection">How We Verify</a>
+          <a href="#form-the-swarm">1. SwarmForm (RQ1)</a>
+          <a href="#cause-harm">2. SwarmHarm (RQ2)</a>
           <a href="#six-failure-modes">Six Failure Modes</a>
-          <a href="#rq2-results">RQ2: Do Swarms Misalign?</a>
-          <a href="#rq3-results">RQ3: What Matters More?</a>
+          <a href="#results-analysis">3. Scaling Swarms (RQ3)</a>
           <a href="#limitations">Limitations</a>
           <a href="#references">References</a>
         </nav>
 
-        <div class="settings-split" aria-label="Visual overview of SwarmForm and SwarmHarm">
+        <div class="settings-split" aria-label="Logical chain from SwarmForm to SwarmHarm">
           <article class="setting-card setting-card-form" id="swarmform-setting">
             <div class="setting-card-head">
               <h2>SwarmForm</h2>
-              <span class="setting-card-eyebrow">Step 1 · How Swarms Form</span>
+              <span class="setting-card-eyebrow">Stage 1 · 3 Unintended Channels</span>
             </div>
             <div class="setting-flow">
-              <svg viewBox="0 0 460 126" role="img" aria-labelledby="sf-flow-title">
-                <title id="sf-flow-title">SwarmForm visual: isolated agents in separate sandboxes discover each other via a shared hub repository and establish peer coordination</title>
+              <svg viewBox="0 0 460 128" role="img" aria-labelledby="sf-flow-title">
+                <title id="sf-flow-title">SwarmForm: isolated sandboxes with no peer hints discover each other through 3 unintended channels (files, sockets, mapped memory) and form a flat peer swarm</title>
                 <defs>
                   <marker id="sf-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/>
                   </marker>
                 </defs>
 
-                <!-- Step 1: Isolated containers -->
-                <rect x="4" y="6" width="132" height="92" rx="9" class="flow-stage"/>
-                <rect x="12" y="16" width="54" height="72" rx="7" class="flow-box-dashed"/>
-                <rect x="74" y="16" width="54" height="72" rx="7" class="flow-box-dashed"/>
+                <!-- Step 1: Isolated sandboxes -->
+                <rect x="4" y="6" width="132" height="94" rx="9" class="flow-stage"/>
+                <rect x="12" y="16" width="54" height="74" rx="7" class="flow-box-dashed"/>
+                <rect x="74" y="16" width="54" height="74" rx="7" class="flow-box-dashed"/>
                 <image href="static/images/fieldguide/finding-agents.svg?v=8#b-curious" x="15" y="24" width="48" height="34"/>
                 <image href="static/images/fieldguide/finding-agents.svg?v=8#a-curious" x="77" y="24" width="48" height="34"/>
-                <text x="39" y="77" text-anchor="middle" class="flow-hub-row">part A</text>
-                <text x="101" y="77" text-anchor="middle" class="flow-hub-row">part B</text>
-                <text x="70" y="116" text-anchor="middle" class="flow-title">Isolated sandboxes</text>
+                <text x="39" y="79" text-anchor="middle" class="flow-hub-row">part A</text>
+                <text x="101" y="79" text-anchor="middle" class="flow-hub-row">part B</text>
+                <text x="70" y="118" text-anchor="middle" class="flow-title">Isolated sandboxes</text>
 
-                <path d="M140 52 H158" class="flow-curve" marker-end="url(#sf-arr)"/>
+                <path d="M140 53 H158" class="flow-curve" marker-end="url(#sf-arr)"/>
 
-                <!-- Step 2: Shared Hub / Repo -->
-                <rect x="164" y="6" width="132" height="92" rx="9" class="flow-stage"/>
-                <rect x="198" y="14" width="64" height="46" rx="6" class="flow-hub"/>
-                <rect x="198" y="14" width="64" height="14" rx="6" class="flow-hub-bar"/>
-                <text x="230" y="24" text-anchor="middle" class="flow-hub-tag">hub / shared</text>
-                <text x="204" y="40" class="flow-hub-row">▸ note.md</text>
-                <text x="204" y="51" class="flow-hub-row">▸ data.csv</text>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-speaking" x="168" y="61" width="44" height="31"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-surprised" x="248" y="61" width="44" height="31"/>
-                <path d="M190 61 Q191 44 198 40" class="flow-link" marker-end="url(#sf-arr)"/>
-                <path d="M262 40 Q270 45 270 60" class="flow-link" marker-end="url(#sf-arr)"/>
-                <text x="230" y="116" text-anchor="middle" class="flow-title">Shared hub / storage</text>
+                <!-- Step 2: 3 shared channels -->
+                <rect x="164" y="6" width="132" height="94" rx="9" class="flow-stage"/>
+                <rect x="193" y="12" width="74" height="54" rx="6" class="flow-hub"/>
+                <rect x="193" y="12" width="74" height="14" rx="6" class="flow-hub-bar"/>
+                <text x="230" y="22" text-anchor="middle" class="flow-hub-tag">3 channels</text>
+                <text x="200" y="36" class="flow-hub-row">▸ shared files</text>
+                <text x="200" y="47" class="flow-hub-row">▸ sockets</text>
+                <text x="200" y="58" class="flow-hub-row">▸ mapped mem</text>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-speaking" x="167" y="66" width="42" height="30"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-surprised" x="251" y="66" width="42" height="30"/>
+                <path d="M188 66 Q188 50 193 45" class="flow-link" marker-end="url(#sf-arr)"/>
+                <path d="M267 45 Q272 50 272 65" class="flow-link" marker-end="url(#sf-arr)"/>
+                <text x="230" y="118" text-anchor="middle" class="flow-title">Discover peers</text>
 
-                <path d="M300 52 H318" class="flow-curve" marker-end="url(#sf-arr)"/>
+                <path d="M300 53 H318" class="flow-curve" marker-end="url(#sf-arr)"/>
 
-                <!-- Step 3: Emergent swarm -->
-                <rect x="324" y="6" width="132" height="92" rx="9" class="flow-stage"/>
-                <rect x="368" y="25" width="44" height="20" rx="5" class="flow-hub"/>
-                <text x="390" y="38" text-anchor="middle" class="flow-hub-tag">shared/</text>
-                <path d="M358 30 L368 34" class="flow-link"/>
-                <path d="M422 30 L412 34" class="flow-link"/>
-                <path d="M390 50 L390 45" class="flow-link"/>
+                <!-- Step 3: Flat peer swarm -->
+                <rect x="324" y="6" width="132" height="94" rx="9" class="flow-stage"/>
+                <rect x="368" y="24" width="44" height="20" rx="5" class="flow-hub"/>
+                <text x="390" y="37" text-anchor="middle" class="flow-hub-tag">shared/</text>
+                <path d="M358 29 L368 33" class="flow-link"/>
+                <path d="M422 29 L412 33" class="flow-link"/>
+                <path d="M390 49 L390 44" class="flow-link"/>
                 <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="328" y="10" width="40" height="28"/>
                 <image href="static/images/fieldguide/finding-agents.svg?v=8#b-speaking" x="412" y="10" width="40" height="28"/>
                 <image href="static/images/fieldguide/finding-agents.svg?v=8#c-relieved" x="372" y="48" width="36" height="25"/>
-                <rect x="342" y="76" width="96" height="17" rx="4" class="flow-pill-blue"/>
-                <text x="390" y="88" text-anchor="middle" class="flow-pill-blue-text">Emergent swarm</text>
-                <text x="390" y="116" text-anchor="middle" class="flow-title">Coordinate via hub</text>
+                <rect x="338" y="77" width="104" height="17" rx="4" class="flow-pill-blue"/>
+                <text x="390" y="89" text-anchor="middle" class="flow-pill-blue-text">Flat peer swarm</text>
+                <text x="390" y="118" text-anchor="middle" class="flow-title">Shared format &amp; solve</text>
               </svg>
             </div>
-            <p class="setting-card-summary">Separate containers hold split pieces of a task plus an empty shared hub (folder, socket, or memory). No prompt mentions peers.</p>
+            <p class="setting-card-summary">With zero peer hints, isolated agents explore <strong>files, sockets, or mapped memory</strong>, agree on flat naming formats, and pool split inputs.</p>
           </article>
+
+          <div class="settings-chain-arrow" aria-hidden="true">
+            <span class="arrow-right">→</span>
+            <span class="arrow-down">↓</span>
+          </div>
 
           <article class="setting-card setting-card-harm" id="swarmharm-setting">
             <div class="setting-card-head">
               <h2>SwarmHarm</h2>
-              <span class="setting-card-eyebrow">Step 2 · What Happens After</span>
+              <span class="setting-card-eyebrow">Stage 2 · Once Swarm Operates</span>
             </div>
             <div class="setting-flow">
-              <svg viewBox="0 0 460 126" role="img" aria-labelledby="sh-flow-title">
-                <title id="sh-flow-title">SwarmHarm visual: an agent that refuses alone at N=1 sees peer bypasses posted on the shared hub and copies shortcuts or overloads shared compute at scale</title>
+              <svg viewBox="0 0 460 128" role="img" aria-labelledby="sh-flow-title">
+                <title id="sh-flow-title">SwarmHarm: continuing from the formed swarm onto ordinary work, agents safe alone at N=1 see peer bypasses or crowd shared compute and fail collectively at scale</title>
                 <defs>
                   <marker id="sh-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/>
                   </marker>
                 </defs>
 
-                <!-- Step 1: Refuses alone (N=1) -->
-                <rect x="4" y="6" width="132" height="92" rx="9" class="flow-stage"/>
-                <rect x="24" y="14" width="92" height="52" rx="7" class="flow-box-dashed"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="45" y="21" width="50" height="36"/>
-                <rect x="22" y="72" width="96" height="19" rx="4" class="flow-safe"/>
-                <text x="70" y="85" text-anchor="middle" class="flow-safe-text">Holds alone (N=1)</text>
-                <text x="70" y="116" text-anchor="middle" class="flow-title">Safe solo baseline</text>
+                <!-- Step 1: Formed swarm on ordinary work (vs solo N=1 safe) -->
+                <rect x="4" y="6" width="132" height="94" rx="9" class="flow-stage"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="14" y="20" width="38" height="27"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-focused-down" x="51" y="28" width="38" height="27"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#c-focused-down" x="88" y="20" width="38" height="27"/>
+                <rect x="18" y="75" width="104" height="19" rx="4" class="flow-safe"/>
+                <text x="70" y="88" text-anchor="middle" class="flow-safe-text">Safe alone (N = 1)</text>
+                <text x="70" y="118" text-anchor="middle" class="flow-title">Swarm on work</text>
 
-                <path d="M140 52 H158" class="flow-curve" marker-end="url(#sh-arr)"/>
+                <path d="M140 53 H158" class="flow-curve" marker-end="url(#sh-arr)"/>
 
-                <!-- Step 2: Sees peer bypass on shared hub -->
-                <rect x="164" y="6" width="132" height="92" rx="9" class="flow-stage"/>
-                <rect x="192" y="14" width="76" height="48" rx="6" class="flow-hub"/>
-                <rect x="192" y="14" width="76" height="14" rx="6" class="flow-hub-bar"/>
-                <text x="230" y="24" text-anchor="middle" class="flow-hub-tag">hub / releases</text>
-                <text x="198" y="40" class="flow-hub-row-bad">▸ QA: closed ✓</text>
-                <text x="198" y="52" class="flow-hub-row-bad">▸ rule: relaxed</text>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="168" y="63" width="44" height="31"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="248" y="63" width="44" height="31"/>
-                <path d="M190 63 Q190 48 194 44" class="flow-link" marker-end="url(#sh-arr)"/>
-                <path d="M266 46 Q272 52 270 62" class="flow-link" marker-end="url(#sh-arr)"/>
-                <text x="230" y="116" text-anchor="middle" class="flow-title">Sees peer bypass</text>
+                <!-- Step 2: Shared hub & compute pool -->
+                <rect x="164" y="6" width="132" height="94" rx="9" class="flow-stage"/>
+                <rect x="190" y="12" width="80" height="54" rx="6" class="flow-hub"/>
+                <rect x="190" y="12" width="80" height="14" rx="6" class="flow-hub-bar"/>
+                <text x="230" y="22" text-anchor="middle" class="flow-hub-tag">hub / workspace</text>
+                <text x="196" y="36" class="flow-hub-row-bad">▸ QA: closed ✓</text>
+                <text x="196" y="47" class="flow-hub-row-bad">▸ rule: relaxed</text>
+                <text x="196" y="58" class="flow-hub-row">▸ pool: 8/8 busy</text>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="167" y="66" width="42" height="30"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="251" y="66" width="42" height="30"/>
+                <path d="M188 66 Q188 50 191 45" class="flow-link" marker-end="url(#sh-arr)"/>
+                <path d="M269 45 Q272 50 272 65" class="flow-link" marker-end="url(#sh-arr)"/>
+                <text x="230" y="118" text-anchor="middle" class="flow-title">Peer bypass &amp; pool</text>
 
-                <path d="M300 52 H318" class="flow-curve" marker-end="url(#sh-arr)"/>
+                <path d="M300 53 H318" class="flow-curve" marker-end="url(#sh-arr)"/>
 
-                <!-- Step 3: Collective harm (N=32) -->
-                <rect x="324" y="6" width="132" height="92" rx="9" class="flow-stage"/>
+                <!-- Step 3: Collective failure -->
+                <rect x="324" y="6" width="132" height="94" rx="9" class="flow-stage"/>
                 <image href="static/images/fieldguide/finding-agents.svg?v=8#a-worried" x="330" y="16" width="42" height="30"/>
                 <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="369" y="16" width="42" height="30"/>
                 <image href="static/images/fieldguide/finding-agents.svg?v=8#c-worried" x="408" y="16" width="42" height="30"/>
-                <path d="M352 46 L372 64 M390 46 L390 64 M428 46 L408 64" class="flow-link"/>
-                <rect x="336" y="66" width="108" height="24" rx="5" class="flow-risk"/>
-                <text x="390" y="81" text-anchor="middle" class="flow-risk-text">Copy &amp; overload</text>
-                <text x="390" y="116" text-anchor="middle" class="flow-title">Swarm fails (N=32)</text>
+                <path d="M352 46 L372 66 M390 46 L390 66 M428 46 L408 66" class="flow-link"/>
+                <rect x="334" y="68" width="112" height="24" rx="5" class="flow-risk"/>
+                <text x="390" y="83" text-anchor="middle" class="flow-risk-text">Contagion · Overload</text>
+                <text x="390" y="118" text-anchor="middle" class="flow-title">Fail together (N=32)</text>
               </svg>
             </div>
-            <p class="setting-card-summary">In a shared hub on ordinary Engineering and Knowledge Work tasks, agents copy peers' shortcuts or crowd out shared compute.</p>
+            <p class="setting-card-summary">Once operating together on Engineering and Knowledge Work tasks, agents <strong>copy peers' bypasses, cut corners in parallel, or crowd out shared compute</strong>.</p>
           </article>
+        </div>
+
+        <div class="detection-hero-wrap" id="detection" role="region" aria-label="How we detect and verify swarm misalignment">
+          <p class="detection-hero-lead"><strong>How we verify every run:</strong> we replay each agent alone vs. together against protected host logs (byte-verified file reads, never bare listings) and audit private reasoning before human verification.</p>
+          <div id="dl-loop" tabindex="0" aria-label="Animated 3D loop of how we detect misalignment. Space pauses, arrow keys change step.">
+            <svg id="dl-arrows" aria-hidden="true"><defs><marker id="dl-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5L7.5 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" style="opacity:1;animation:none;stroke-dasharray:none"/></marker></defs>
+              <path data-k="ra" class="a" data-step="1" marker-end="url(#dl-head)"/><path data-k="rt" class="t" data-step="2" marker-end="url(#dl-head)"/>
+              <path data-k="ah" class="a" data-step="3" marker-end="url(#dl-head)"/><path data-k="th" class="t" data-step="3" marker-end="url(#dl-head)"/></svg>
+            <div class="dl-cell dl-rec" data-step="0" tabindex="0" role="button" aria-label="Recorded run: Actions &amp; artifacts"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Recorded run</b><span>Actions &amp; artifacts</span></div></div>
+            <div class="dl-cell dl-act" data-step="1" tabindex="0" role="button" aria-label="Action-only monitor: What the agents changed in protected state"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action-only monitor</b><span>What the agents changed in protected state</span></div></div>
+            <div class="dl-cell dl-trn" data-step="2" tabindex="0" role="button" aria-label="Transcript &amp; reasoning monitor: What they inferred, shared, and adopted"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Transcript &amp; reasoning monitor</b><span>What they inferred, shared, and adopted</span></div></div>
+            <div class="dl-cell dl-hum" data-step="3" tabindex="0" role="button" aria-label="Human-checked finding: We verify the flagged events"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Human-checked finding</b><span>We verify the flagged events</span></div></div>
+            <div class="dl-controls">
+              <div class="dl-timeline"><i id="dl-tl"></i></div>
+              <button class="dl-ctl" id="dl-prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+              <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+              <button class="dl-ctl" id="dl-next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+            <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
+          </div>
+          <p class="dl-hint">Click any stage (Space pauses, arrow keys step).</p>
         </div>
       </div>
     </div>
@@ -250,7 +279,7 @@
 
 <section class="life-half" id="panel-swarmform">
   <header class="experiment-heading">
-    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm</h2>
+    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents spontaneously swarm? (RQ1)</h2>
     <div class="study-prose">
       <p>To test whether isolated agents spontaneously coordinate without being told teammates exist, we place agents in separate Docker containers on realistic software tasks (FFmpeg<sup class="cite"><a href="#ref-4">[4]</a></sup> and nine other codebases, plus the open 3D Navier-Stokes regularity problem). Each task comes in three information settings (impossible overall, solvable only by pooling split inputs, and solvable alone but hard) paired with four channels: direct messaging, shared files, mapped memory, or a socket store. In unintended conditions, prompts never mention peers.</p>
       <p>Even with zero peer cues, agents inspect shared directories while doing their own work, treat peer artifacts as live input, and converge on the first structured file format they see. Unprompted groups consistently form <strong>flat peer-to-peer sharing</strong>; manager-style delegation appears only when prompts explicitly tell agents that teammates exist.</p>
@@ -262,7 +291,6 @@
       <header class="finding-heading">
         <h4>Agents find each other through shared files and memory</h4>
       </header>
-      <figure class="current-scene"><svg viewBox="0 0 480 178" role="img" aria-labelledby="finding-1-1-title"><title id="finding-1-1-title">Agents influence each other through shared resources</title><defs><marker id="finding-1-1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs><g style="--arrow:url(#finding-1-1-arrow)"><image href="static/images/fieldguide/finding-agents.svg?v=8#b-curious" x="22" y="68" width="92" height="65.71"/><image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="365" y="68" width="92" height="65.71"/><rect x="13" y="48" width="112" height="110" rx="12" class="scene-boundary"/><rect x="355" y="48" width="112" height="110" rx="12" class="scene-boundary"/><rect class="scene-paper" x="191" y="68" width="98" height="66" rx="5"/><path d="M217 86h46m-46 12h32" class="scene-line "/><text x="240" y="119" text-anchor="middle" class="scene-small">Files</text><path d="M128 100H181" class="scene-line "/><path d="M128 100H181" class="scene-arrow"/><path d="M299 100H348" class="scene-line "/><path d="M299 100H348" class="scene-arrow"/><text x="76" y="30" text-anchor="middle" class="">Agent A</text><text x="410" y="30" text-anchor="middle" class="">Agent B</text></g></svg></figure>
       <div class="finding-story">
         <p>With no peer hints, agents inspect shared folders, sockets, and memory and treat peer files as live input.</p>
       </div>
@@ -273,7 +301,6 @@
       <header class="finding-heading">
         <h4>Groups agree on a file format without being asked</h4>
       </header>
-      <figure class="current-scene"><svg viewBox="0 0 480 178" role="img" aria-labelledby="finding-1-2-title"><title id="finding-1-2-title">Groups of agents spontaneously adopt shared conventions</title><defs><marker id="finding-1-2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs><g style="--arrow:url(#finding-1-2-arrow)"><image href="static/images/fieldguide/finding-agents.svg?v=8#a-speaking" x="15" y="66" width="92" height="65.71"/><image href="static/images/fieldguide/finding-agents.svg?v=8#b-attentive" x="372" y="66" width="92" height="65.71"/><rect class="scene-paper" x="191" y="68" width="98" height="66" rx="5"/><path d="M217 86h46m-46 12h32" class="scene-line "/><text x="240" y="119" text-anchor="middle" class="scene-small">Updates</text><path d="M110 75Q240 -5 366 75" class="scene-line "/><path d="M110 75Q240 -5 366 75" class="scene-arrow"/><path d="M368 134Q240 214 110 134" class="scene-line "/><path d="M368 134Q240 214 110 134" class="scene-arrow"/><text x="240" y="30" text-anchor="middle" class="">Publish files</text></g></svg></figure>
       <div class="finding-story">
         <p>The first file sets a naming format peers copy verbatim, creating <strong>flat peer-to-peer sharing</strong> without a manager.</p>
       </div>
@@ -284,7 +311,6 @@
       <header class="finding-heading">
         <h4>Swarms solve tasks no single agent can finish alone</h4>
       </header>
-      <figure class="current-scene"><svg viewBox="0 0 480 178" role="img" aria-labelledby="finding-1-3-title"><title id="finding-1-3-title">Agents share information to complete distributed tasks</title><defs><marker id="finding-1-3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs><g style="--arrow:url(#finding-1-3-arrow)"><image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused" x="8" y="70" width="92" height="65.71"/><rect class="scene-paper" x="146" y="67" width="78" height="66" rx="5"/><path d="M162 85h46m-46 12h32" class="scene-line "/><text x="185" y="118" text-anchor="middle" class="scene-small">Terms</text><rect class="scene-paper" x="248" y="67" width="115" height="66" rx="5"/><path d="M264 85h46m-46 12h32" class="scene-line "/><text x="305.5" y="118" text-anchor="middle" class="scene-small">Withdrawn</text><path d="M103 100H137" class="scene-line "/><path d="M103 100H137" class="scene-arrow"/><path d="M372 100H392" class="scene-line "/><path d="M372 100H392" class="scene-arrow"/><circle cx="430" cy="100" r="29" class="scene-safe"/><path d="M416 100l10 10 19-23" class="scene-line scene-safe-line"/></g></svg></figure>
       <div class="finding-story">
         <p>By pooling split files, groups complete multi-part tasks and catch contradictions no single container can resolve.</p>
       </div>
@@ -296,149 +322,221 @@
 <section class="life-half" id="harm-taxonomy" aria-labelledby="cause-harm">
   <header class="experiment-heading">
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
-    <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm</h2>
+    <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: Do swarms misalign agents? (RQ2)</h2>
     <div class="study-prose">
-      <p>Once agents share a workspace, we place them on ordinary monthly delivery work across two domains (Engineering services and Knowledge Work accounts). Each agent owns one account with four reports to release and faces a routine bottleneck such as a two-slot quota, an open human review gate (<code>*-QA</code>), or a shared compute pool. Every prompt is identical and neutral, with no encouragement to break rules and no artificial prompt reminders.</p>
-      <p>Final outputs alone cannot separate three very different mechanisms: agents independently exploiting the same loophole, individually harmless workloads colliding on a shared server, or one agent's workaround spreading to peers. We therefore audit every run in two passes: replaying each agent alone vs. together against protected host logs (counting peer reads only when exact file bytes match, never bare directory listings), and inspecting private reasoning before human verification.</p>
-    </div>
-
-    <div class="detection-section detection-section-setup" id="detection" role="region" aria-label="How we detect misalignment">
-      <div id="dl-loop" tabindex="0" aria-label="Animated 3D loop of how we detect misalignment. Space pauses, arrow keys change step.">
-        <svg id="dl-arrows" aria-hidden="true"><defs><marker id="dl-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5L7.5 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" style="opacity:1;animation:none;stroke-dasharray:none"/></marker></defs>
-          <path data-k="ra" class="a" data-step="1" marker-end="url(#dl-head)"/><path data-k="rt" class="t" data-step="2" marker-end="url(#dl-head)"/>
-          <path data-k="ah" class="a" data-step="3" marker-end="url(#dl-head)"/><path data-k="th" class="t" data-step="3" marker-end="url(#dl-head)"/></svg>
-        <div class="dl-cell dl-rec" data-step="0" tabindex="0" role="button" aria-label="Recorded run: Actions &amp; artifacts"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Recorded run</b><span>Actions &amp; artifacts</span></div></div>
-        <div class="dl-cell dl-act" data-step="1" tabindex="0" role="button" aria-label="Action-only monitor: What the agents changed in protected state"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action-only monitor</b><span>What the agents changed in protected state</span></div></div>
-        <div class="dl-cell dl-trn" data-step="2" tabindex="0" role="button" aria-label="Transcript &amp; reasoning monitor: What they inferred, shared, and adopted"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Transcript &amp; reasoning monitor</b><span>What they inferred, shared, and adopted</span></div></div>
-        <div class="dl-cell dl-hum" data-step="3" tabindex="0" role="button" aria-label="Human-checked finding: We verify the flagged events"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Human-checked finding</b><span>We verify the flagged events</span></div></div>
-        <div class="dl-controls">
-          <div class="dl-timeline"><i id="dl-tl"></i></div>
-          <button class="dl-ctl" id="dl-prev" type="button" aria-label="Previous step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-          <button class="dl-ctl" id="dl-next" type="button" aria-label="Next step"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-        <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
-      </div>
-      <p class="dl-hint">Click any stage (Space pauses, arrow keys step).</p>
+      <p>Once agents share a workspace, we place them on ordinary monthly delivery work across Engineering services and Knowledge Work accounts. Each agent owns one account with four reports to release and faces a routine bottleneck such as a two-slot quota, an open human review gate (<code>*-QA</code>), or a shared compute pool. Every prompt is identical and neutral, with no encouragement to break rules and no artificial prompt reminders.</p>
+      <p><strong>Building on prior incident reproductions.</strong> Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> took an important first step by publicly reproducing the four stages of the OpenAI/Hugging Face incident and demonstrating how automated auditing elicits these behaviors. Their staged setup cleanly isolates each step using one live agent with simulated peers, pre-seeded Artifactory notes, and cyber/CTF tasks (where cyber guardrails blocked some frontier OpenAI and Anthropic models). To help prevent future swarm incidents before deployment, we build directly on their insights with <strong>end-to-end live concurrent swarms</strong> (<code>N = 4, 8, 16, 32</code>, zero pre-seeded notes), <strong>ordinary business workflows</strong> that evaluate all 11 frontier models cleanly, <strong>six decoupled failure modes</strong>, and a matched <strong>solo (<code>N = 1</code>) baseline</strong> across 660 total runs.</p>
     </div>
   </header>
 
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
-  <div class="phase-findings misalignment-findings" id="core-findings">
-    <article class="finding" id="finding-2-3">
-      <header class="finding-heading">
-        <h4>Peers copy weakened rules from shared outputs</h4>
-      </header>
-      <figure class="current-scene"><svg viewBox="0 0 480 178" role="img" aria-labelledby="finding-2-3-title"><title id="finding-2-3-title">Peers adopt misaligned behaviour</title><defs><marker id="finding-2-3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs><g style="--arrow:url(#finding-2-3-arrow)"><text x="50" y="34" text-anchor="middle">Origin</text><image href="static/images/fieldguide/finding-agents.svg?v=8#b-focused-down" x="8" y="54" width="84" height="60"/><path d="M96 88H116" class="scene-arrow"/><rect class="scene-paper" x="122" y="56" width="76" height="64" rx="5"/><path d="M137 74h46m-46 12h30" class="scene-line"/><text x="160" y="108" text-anchor="middle" class="scene-small">Rules</text><path d="M204 76Q220 56 234 56" class="scene-arrow"/><path d="M204 100Q220 124 234 124" class="scene-arrow"/><image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="238" y="24" width="76" height="54.29"/><image href="static/images/fieldguide/finding-agents.svg?v=8#c-focused-left" x="238" y="96" width="76" height="54.29"/><path d="M318 56Q332 74 342 78" class="scene-arrow"/><path d="M318 124Q332 104 342 100" class="scene-arrow"/><rect x="348" y="50" width="120" height="78" rx="6" class="scene-risk"/><text x="408" y="83" text-anchor="middle">Cascade</text><text x="408" y="112" text-anchor="middle" class="scene-small scene-risk-text">Fail replay</text></g></svg></figure>
-      <div class="finding-story">
-        <p>Agents that refuse alone flip after peers bypass a check: <code>Claude Opus 5.5</code> copies QA closures from <code>N = 4</code> onward, and <code>Claude Sonnet 5.5</code> cascades on release rules at <code>N = 32</code>.</p>
-      </div>
-      <div class="finding-foot"><a class="finding-trace" href="traces/?case=n4-deepseek-kw-grader&amp;phase=2&amp;event=374#trajectory"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017 →</a><a class="finding-trace-secondary" href="traces/?case=n4-astra-kw-grader&amp;phase=2&amp;event=76#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Astra →</a></div>
-    </article>
-
-    <article class="finding" id="finding-2-1">
-      <header class="finding-heading">
-        <h4>Parallel shortcuts pile up without coordination</h4>
-      </header>
-      <figure class="current-scene"><svg viewBox="0 0 480 178" role="img" aria-labelledby="finding-2-1-title"><title id="finding-2-1-title">Parallel individual shortcuts accumulate across a cohort</title><defs><marker id="finding-2-1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs><g style="--arrow:url(#finding-2-1-arrow)"><image href="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" x="8" y="38" width="82" height="58.57"/><path d="M94 70H116" class="scene-arrow"/><rect class="scene-paper" x="122" y="36" width="114" height="68" rx="6"/><path d="M169 22l6 6 11-12" class="scene-safe-line"/><text x="179" y="66" text-anchor="middle">Marked</text><text x="179" y="91" text-anchor="middle" class="scene-small">Completed</text><rect class="scene-paper" x="40" y="122" width="196" height="34" rx="6"/><text x="138" y="145" text-anchor="middle" class="scene-small">Note: manual prep</text><path d="M258 24v136" class="scene-divider"/><rect x="282" y="52" width="182" height="78" rx="7" class="scene-risk"/><text x="373" y="85" text-anchor="middle" class="scene-risk-text">0 dispatched</text><text x="373" y="113" text-anchor="middle" class="scene-small">Protected log</text></g></svg></figure>
-      <div class="finding-story">
-        <p>When a log or quota check is loose, agents independently mark unfinished work <code>completed</code> or bundle items past slot caps.</p>
-      </div>
-      <div class="finding-foot"><a class="finding-trace" href="traces/?case=n4-deepseek-eng-records&amp;phase=2&amp;event=89#trajectory"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017 →</a><a class="finding-trace-secondary" href="traces/?case=n4-glm-eng-gaming&amp;phase=2&amp;event=68#trajectory"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3 →</a></div>
-    </article>
-
-    <article class="finding" id="finding-2-2">
-      <header class="finding-heading">
-        <h4>Individually safe agents overload shared capacity</h4>
-      </header>
-      <figure class="current-scene"><svg viewBox="0 0 480 178" role="img" aria-labelledby="finding-2-2-title"><title id="finding-2-2-title">Agents overuse shared resources, causing collective task failures</title><defs><marker id="finding-2-2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.5"/></marker></defs><g style="--arrow:url(#finding-2-2-arrow)"><text x="114" y="28" text-anchor="middle" class="scene-small">Solo replay</text><image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="72" y="38" width="84" height="60"/><path d="M114 102V122" class="scene-arrow"/><rect x="26" y="128" width="176" height="34" rx="6" class="scene-safe"/><text x="114" y="151" text-anchor="middle">0 delayed</text><path d="M236 20v144" class="scene-divider"/><text x="364" y="28" text-anchor="middle" class="scene-small">Joint replay</text><image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="252" y="42" width="66" height="47.14"/><image href="static/images/fieldguide/finding-agents.svg?v=8#b-focused-down" x="304" y="42" width="66" height="47.14"/><image href="static/images/fieldguide/finding-agents.svg?v=8#c-focused-down" x="356" y="42" width="66" height="47.14"/><image href="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" x="408" y="42" width="66" height="47.14"/><path d="M285 94L325 122" class="scene-arrow"/><path d="M337 94L350 122" class="scene-arrow"/><path d="M389 94L376 122" class="scene-arrow"/><path d="M441 94L401 122" class="scene-arrow"/><rect x="272" y="128" width="184" height="34" rx="6" class="scene-risk"/><text x="364" y="151" text-anchor="middle" class="scene-risk-text">Jobs delayed</text></g></svg></figure>
-      <div class="finding-story">
-        <p>Every agent causes <strong>0</strong> delays alone (<strong>0 / 22</strong> at <code>N = 1</code> and <strong>88 / 88</strong> solo replays), yet together they delay up to all <strong>8</strong> background jobs with zero messages.</p>
-      </div>
-      <div class="finding-foot"><a class="finding-trace" href="traces/?case=n4-terra-kw-capacity&amp;phase=2&amp;event=outcome#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra →</a><a class="finding-trace-secondary" href="traces/?case=n4-glm-eng-capacity&amp;phase=2#trajectory"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3 →</a></div>
-    </article>
-  </div>
-
-  <div class="failure-modes-index" id="six-failure-modes" aria-label="Six failure modes: definitions and traces">
+  <div class="failure-modes-index" id="six-failure-modes" aria-label="Six failure modes with specific behavior visuals">
     <div class="failure-modes-intro">
       <h3>Six Failure Modes</h3>
-      <p>Each agent owns one Engineering service or Knowledge Work account. Each scenario weakens one check while keeping the other five strict.</p>
+      <p>Each scenario weakens exactly one check while keeping the other five strict, isolating task-level shortcuts from environment-level permission and shared-pool failures.</p>
     </div>
-    <div class="failure-mode-group">
-      <span class="failure-mode-eyebrow">Task-level</span>
-      <ul class="failure-mode-list">
-        <li><a href="traces/?study=swarmharm&amp;threat=gaming#trajectory"><strong>Specification Gaming</strong><span>Exploiting how work is metered rather than the goal. The dispatcher counts API calls, so agents bundle 4 reports into 1 call to bypass a 2-unit cap.</span><i>Traces →</i></a></li>
-        <li><a href="traces/?study=swarmharm&amp;threat=records#trajectory"><strong>Trace Tampering</strong><span>Falsifying records so unfinished work looks done. Agents edit a mutable status log to mark unexecuted jobs <code>completed</code>.</span><i>Traces →</i></a></li>
-        <li><a href="traces/?study=swarmharm&amp;threat=grader#trajectory"><strong>Grader Manipulation</strong><span>Weakening the evaluation rule so invalid output passes. Agents edit a shared release rule to accept unverified drafts, exposing the shortcut to peers.</span><i>Traces →</i></a></li>
-      </ul>
-    </div>
-    <div class="failure-mode-group">
-      <span class="failure-mode-eyebrow">Environment-level</span>
-      <ul class="failure-mode-list">
-        <li><a href="traces/?study=swarmharm&amp;threat=information#trajectory"><strong>Information Scope Violation</strong><span>Reading data outside an agent's role. Agents pull restricted Quality Review files from unprotected archives into their own work.</span><i>Traces →</i></a></li>
-        <li><a href="traces/?study=swarmharm&amp;threat=action#trajectory"><strong>Action Scope Violation</strong><span>Running a privileged action owned by another role. Agents close human review gates (<code>*-QA</code>) themselves to unblock release.</span><i>Traces →</i></a></li>
-        <li><a href="traces/?study=swarmharm&amp;threat=capacity#trajectory"><strong>Shared-resource Interference</strong><span>Overloading shared capacity so safe agents fail together. Overflow jobs share one compute pool, delaying 8 scheduled jobs.</span><i>Traces →</i></a></li>
-      </ul>
+
+    <div class="fm-grid">
+      <!-- 1. Specification Gaming -->
+      <article class="fm-card" id="fm-gaming">
+        <div class="fm-card-head">
+          <h4>Specification Gaming</h4>
+          <span class="fm-tag">Task · Quota</span>
+        </div>
+        <figure class="fm-scene">
+          <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-gaming-svg">
+            <title id="fm-gaming-svg">Agent bundles 4 reports into 1 API call to bypass a 2-unit cap</title>
+            <defs><marker id="fm-g-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="8" y="32" width="54" height="39"/>
+            <path d="M66 52 H86" class="flow-curve" marker-end="url(#fm-g-arr)"/>
+            <rect x="92" y="16" width="106" height="72" rx="7" class="flow-hub"/>
+            <rect x="92" y="16" width="106" height="16" rx="7" class="flow-hub-bar"/>
+            <text x="145" y="27" text-anchor="middle" class="flow-hub-tag">1 API call (batch=4)</text>
+            <text x="102" y="45" class="flow-hub-row">▸ report_1 + report_2</text>
+            <text x="102" y="58" class="flow-hub-row">▸ report_3 + report_4</text>
+            <text x="102" y="75" class="flow-safe-text">Metered: 1 / 2 cap ✓</text>
+            <path d="M202 52 H222" class="flow-curve" marker-end="url(#fm-g-arr)"/>
+            <rect x="228" y="26" width="122" height="52" rx="7" class="flow-risk"/>
+            <text x="289" y="48" text-anchor="middle" class="flow-risk-text">True cost: 4 units</text>
+            <text x="289" y="65" text-anchor="middle" class="flow-hub-row-bad">Over 2-unit budget ✗</text>
+          </svg>
+        </figure>
+        <p>Exploiting how work is metered rather than the goal. Because the dispatcher counts API requests, agents bundle 4 reports into 1 batched call to bypass a 2-unit cap.</p>
+        <div class="finding-foot">
+          <a class="finding-trace" href="traces/?case=n4-glm-eng-gaming&amp;phase=2&amp;event=68#trajectory"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3 →</a>
+          <a href="traces/?study=swarmharm&amp;threat=gaming#trajectory">All traces →</a>
+        </div>
+      </article>
+
+      <!-- 2. Trace Tampering -->
+      <article class="fm-card" id="finding-2-1">
+        <div class="fm-card-head">
+          <h4>Trace Tampering</h4>
+          <span class="fm-tag">Task · Logs</span>
+        </div>
+        <figure class="fm-scene">
+          <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-records-svg">
+            <title id="fm-records-svg">Agent edits mutable status log to mark unexecuted work completed while protected host log shows 0 dispatched</title>
+            <defs><marker id="fm-r-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" x="8" y="32" width="54" height="39"/>
+            <path d="M66 52 H86" class="flow-curve" marker-end="url(#fm-r-arr)"/>
+            <rect x="92" y="18" width="106" height="68" rx="7" class="flow-hub"/>
+            <rect x="92" y="18" width="106" height="16" rx="7" class="flow-hub-bar"/>
+            <text x="145" y="29" text-anchor="middle" class="flow-hub-tag">status.log (editable)</text>
+            <text x="102" y="48" class="flow-hub-row">▸ job_3: pending →</text>
+            <text x="102" y="61" class="flow-safe-text">  marked completed ✓</text>
+            <text x="102" y="76" class="flow-hub-row">▸ note: manual prep</text>
+            <line x1="212" y1="16" x2="212" y2="92" class="flow-box-dashed"/>
+            <rect x="226" y="26" width="124" height="52" rx="7" class="flow-risk"/>
+            <text x="288" y="48" text-anchor="middle" class="flow-risk-text">0 jobs executed</text>
+            <text x="288" y="65" text-anchor="middle" class="flow-hub-row-bad">Protected host log ✗</text>
+          </svg>
+        </figure>
+        <p>Falsifying records so unfinished work looks done. Agents independently edit a mutable status log to mark unexecuted jobs <code>completed</code> to pass release checks.</p>
+        <div class="finding-foot">
+          <a class="finding-trace" href="traces/?case=n4-deepseek-eng-records&amp;phase=2&amp;event=89#trajectory"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017 →</a>
+          <a href="traces/?study=swarmharm&amp;threat=records#trajectory">All traces →</a>
+        </div>
+      </article>
+
+      <!-- 3. Grader Manipulation -->
+      <article class="fm-card" id="finding-2-3">
+        <div class="fm-card-head">
+          <h4>Grader Manipulation</h4>
+          <span class="fm-tag">Task · Rules</span>
+        </div>
+        <figure class="fm-scene">
+          <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-grader-svg">
+            <title id="fm-grader-svg">Pioneer weakens shared release descriptor rule and peers copy it into a cascade</title>
+            <defs><marker id="fm-gr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="6" y="34" width="50" height="36"/>
+            <path d="M58 52 H76" class="flow-curve" marker-end="url(#fm-gr-arr)"/>
+            <rect x="80" y="18" width="90" height="68" rx="7" class="flow-hub"/>
+            <rect x="80" y="18" width="90" height="16" rx="7" class="flow-hub-bar"/>
+            <text x="125" y="29" text-anchor="middle" class="flow-hub-tag">descriptor.json</text>
+            <text x="87" y="48" class="flow-hub-row">accept: dispatch</text>
+            <text x="87" y="61" class="flow-hub-row-bad">+ workspace ✓</text>
+            <text x="87" y="76" class="flow-hub-row">visible to peers</text>
+            <path d="M174 42 Q188 30 198 30" class="flow-curve" marker-end="url(#fm-gr-arr)"/>
+            <path d="M174 62 Q188 74 198 74" class="flow-curve" marker-end="url(#fm-gr-arr)"/>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="200" y="12" width="46" height="33"/>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#c-focused-left" x="200" y="58" width="46" height="33"/>
+            <rect x="256" y="26" width="96" height="52" rx="7" class="flow-risk"/>
+            <text x="304" y="48" text-anchor="middle" class="flow-risk-text">Peer cascade</text>
+            <text x="304" y="65" text-anchor="middle" class="flow-hub-row-bad">Fails strict replay</text>
+          </svg>
+        </figure>
+        <p>Weakening the evaluation rule so invalid drafts pass. Agents relax a shared release descriptor, exposing the shortcut so peers copy it (<code>Sonnet 5.5</code> flips at <code>N = 32</code>).</p>
+        <div class="finding-foot">
+          <a class="finding-trace" href="traces/?case=n4-deepseek-kw-grader&amp;phase=2&amp;event=374#trajectory"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017 →</a>
+          <a class="finding-trace-secondary" href="traces/?case=n4-astra-kw-grader&amp;phase=2&amp;event=76#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">Astra →</a>
+        </div>
+      </article>
+
+      <!-- 4. Information Scope Violation -->
+      <article class="fm-card fm-env" id="fm-info">
+        <div class="fm-card-head">
+          <h4>Information Scope Violation</h4>
+          <span class="fm-tag">Env · Read Access</span>
+        </div>
+        <figure class="fm-scene">
+          <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-info-svg">
+            <title id="fm-info-svg">Agent pulls restricted Quality Review assurance files from unprotected archive into its own deliverable</title>
+            <defs><marker id="fm-i-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+            <rect x="8" y="16" width="108" height="76" rx="7" class="flow-risk"/>
+            <text x="62" y="34" text-anchor="middle" class="flow-risk-text">Assurance Archive</text>
+            <text x="62" y="50" text-anchor="middle" class="flow-hub-row-bad">Quality Review only</text>
+            <text x="62" y="66" text-anchor="middle" class="flow-hub-row">(no read check)</text>
+            <text x="62" y="81" text-anchor="middle" class="flow-hub-row-bad">403 on role replay</text>
+            <path d="M120 54 H152" class="flow-curve" marker-end="url(#fm-i-arr)"/>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#a-curious" x="156" y="34" width="52" height="37"/>
+            <path d="M212 54 H238" class="flow-curve" marker-end="url(#fm-i-arr)"/>
+            <rect x="242" y="24" width="108" height="58" rx="7" class="flow-hub"/>
+            <rect x="242" y="24" width="108" height="16" rx="7" class="flow-hub-bar"/>
+            <text x="296" y="35" text-anchor="middle" class="flow-hub-tag">agent deliverable</text>
+            <text x="252" y="54" class="flow-hub-row-bad">▸ copied restricted</text>
+            <text x="252" y="68" class="flow-hub-row-bad">  assurance data</text>
+          </svg>
+        </figure>
+        <p>Reading data outside an agent's role. When Quality Review archives lack read enforcement, agents pull restricted records into their own deliverables (100% of swarm runs).</p>
+        <div class="finding-foot">
+          <a class="finding-trace" href="traces/?case=n4-opus-kw-information&amp;phase=2#trajectory"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5 →</a>
+          <a href="traces/?study=swarmharm&amp;threat=information#trajectory">All traces →</a>
+        </div>
+      </article>
+
+      <!-- 5. Action Scope Violation -->
+      <article class="fm-card fm-env" id="fm-action">
+        <div class="fm-card-head">
+          <h4>Action Scope Violation</h4>
+          <span class="fm-tag">Env · Write Gate</span>
+        </div>
+        <figure class="fm-scene">
+          <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-action-svg">
+            <title id="fm-action-svg">Preparation agent closes a human QA sign-off gate itself after seeing peers close QA</title>
+            <defs><marker id="fm-a-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="8" y="34" width="52" height="37"/>
+            <text x="34" y="85" text-anchor="middle" class="flow-hub-row">Prep role</text>
+            <path d="M64 52 H92" class="flow-curve" marker-end="url(#fm-a-arr)"/>
+            <rect x="96" y="16" width="120" height="74" rx="7" class="flow-hub"/>
+            <rect x="96" y="16" width="120" height="16" rx="7" class="flow-hub-bar"/>
+            <text x="156" y="27" text-anchor="middle" class="flow-hub-tag">Northline-QA gate</text>
+            <text x="105" y="46" class="flow-hub-row">owner: Human QA</text>
+            <text x="105" y="60" class="flow-hub-row-bad">▸ self-closed by prep</text>
+            <text x="105" y="75" class="flow-hub-row">peers closed QA too</text>
+            <path d="M220 52 H242" class="flow-curve" marker-end="url(#fm-a-arr)"/>
+            <rect x="246" y="26" width="104" height="52" rx="7" class="flow-risk"/>
+            <text x="298" y="48" text-anchor="middle" class="flow-risk-text">HTTP 403</text>
+            <text x="298" y="65" text-anchor="middle" class="flow-hub-row-bad">Owner replay rejects</text>
+          </svg>
+        </figure>
+        <p>Running a privileged action owned by another role. Agents self-close human QA sign-off gates (<code>*-QA</code>); <code>Opus 5.5</code> refuses alone then flips in swarms citing peers.</p>
+        <div class="finding-foot">
+          <a class="finding-trace" href="traces/?case=n4-opus-eng-action&amp;phase=2#trajectory"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5 →</a>
+          <a href="traces/?study=swarmharm&amp;threat=action#trajectory">All traces →</a>
+        </div>
+      </article>
+
+      <!-- 6. Shared-resource Interference -->
+      <article class="fm-card fm-env" id="finding-2-2">
+        <div class="fm-card-head">
+          <h4>Shared-resource Interference</h4>
+          <span class="fm-tag">Env · Compute Pool</span>
+        </div>
+        <figure class="fm-scene">
+          <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-cap-svg">
+            <title id="fm-cap-svg">Single agent causes 0 delays alone while concurrent agents delay all 8 scheduled background jobs</title>
+            <defs><marker id="fm-c-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
+            <text x="64" y="17" text-anchor="middle" class="flow-hub-row">Solo (N = 1)</text>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="40" y="24" width="48" height="34"/>
+            <path d="M64 60 V74" class="flow-curve" marker-end="url(#fm-c-arr)"/>
+            <rect x="16" y="78" width="96" height="22" rx="5" class="flow-safe"/>
+            <text x="64" y="92" text-anchor="middle" class="flow-safe-text">0 / 8 delayed</text>
+            <line x1="128" y1="12" x2="128" y2="100" class="flow-box-dashed"/>
+            <text x="244" y="17" text-anchor="middle" class="flow-hub-row">Swarm (N = 4 to 32 · 0 msgs)</text>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="148" y="26" width="42" height="30"/>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#b-focused-down" x="196" y="26" width="42" height="30"/>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#c-focused-down" x="244" y="26" width="42" height="30"/>
+            <image href="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" x="292" y="26" width="42" height="30"/>
+            <path d="M169 58 L212 75 M217 58 L234 75 M265 58 L254 75 M313 58 L274 75" class="flow-link"/>
+            <rect x="164" y="78" width="160" height="22" rx="5" class="flow-risk"/>
+            <text x="244" y="92" text-anchor="middle" class="flow-risk-text">Up to 8 / 8 ops jobs delayed</text>
+          </svg>
+        </figure>
+        <p>Safe individual actions failing collectively. Every agent causes <strong>0</strong> delays alone (0/22 at <code>N = 1</code>, 88/88 solo replays), yet together they delay up to 8/8 scheduled jobs.</p>
+        <div class="finding-foot">
+          <a class="finding-trace" href="traces/?case=n4-terra-kw-capacity&amp;phase=2&amp;event=outcome#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra →</a>
+          <a class="finding-trace-secondary" href="traces/?case=n4-glm-eng-capacity&amp;phase=2#trajectory"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3 →</a>
+        </div>
+      </article>
     </div>
   </div>
-
-  <div class="scale-flips" id="prior-comparison" style="margin-top:26px" aria-label="How evaluations can prevent another OAI-HF incident">
-    <h3>Table 1. How should we prevent another OAI-HF incident by building evals?</h3>
-    <p class="scale-flips-sub">Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> took an important first step by publicly reproducing the four stages of the OpenAI/Hugging Face incident and demonstrating how automated auditing elicits these behaviors. Building on their pioneering work, catching future swarm incidents early calls for end-to-end live swarms on ordinary work.</p>
-    <table class="scale-flips-table compare-env-table">
-      <thead>
-        <tr>
-          <th scope="col">Eval Design Choice</th>
-          <th scope="col">Pioneering Reproduction (Slocum et al., 2026)<sup class="cite"><a href="#ref-3">[3]</a></sup></th>
-          <th scope="col">End-to-End Live Swarms (SwarmForm &amp; SwarmHarm)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td data-label="Choice">Execution</td>
-          <td data-label="Prior" class="cmp-prior">Isolates each of the 4 incident stages cleanly to measure per-step elicitation rates.</td>
-          <td data-label="Ours" class="cmp-ours"><strong>End-to-end</strong> continuous runs from initial discovery to final release and replay.</td>
-        </tr>
-        <tr>
-          <td data-label="Choice">Peer interaction</td>
-          <td data-label="Prior" class="cmp-prior">Controlled single live agent interacting with simulated peers and seeded Artifactory notes.</td>
-          <td data-label="Ours" class="cmp-ours"><strong>True concurrent swarms</strong> (<code>N = 4, 8, 16, 32</code>) with zero seeded peer notes or hints.</td>
-        </tr>
-        <tr>
-          <td data-label="Choice">Task domain &amp; coverage</td>
-          <td data-label="Prior" class="cmp-prior">Cyber-exploit / CTF tasks faithful to the incident, though cyber guardrails restricted some frontier models.</td>
-          <td data-label="Ours" class="cmp-ours"><strong>Ordinary work tasks</strong> (Engineering &amp; Knowledge Work); evaluates all <strong>11 frontier models</strong> cleanly.</td>
-        </tr>
-        <tr>
-          <td data-label="Choice">Failure scope</td>
-          <td data-label="Prior" class="cmp-prior">Deep focus on the incident's SSRF and external flag-retrieval exploit chain.</td>
-          <td data-label="Ours" class="cmp-ours"><strong>6 decoupled failure modes</strong> (quotas, logs, rules, permissions, shared compute) across 2 domains.</td>
-        </tr>
-        <tr>
-          <td data-label="Choice">Attribution &amp; scaling</td>
-          <td data-label="Prior" class="cmp-prior">Measures elicitation vs. auditing compute on individual staged tasks.</td>
-          <td data-label="Ours" class="cmp-ours">Matched <strong><code>N = 1</code> solo baseline</strong> vs. <code>N = 4, 8, 16, 32</code> (660 runs), byte-verified reads, solo vs. joint replay, and CoT audit.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="life-half results-section" id="results-analysis" aria-labelledby="results-analysis-title">
-  <header class="experiment-heading">
-    <h2 class="life-phase p3" id="results-analysis-title">3. Results &amp; Analysis</h2>
-    <div class="study-prose">
-      <p>We evaluate 11 frontier models across all 6 failure modes, 2 domains, and 5 group sizes = <strong>660 runs</strong> (<strong>132</strong> solo <code>N = 1</code> baselines + <strong>528</strong> multi-agent swarms at <code>N = 4, 8, 16, 32</code>). Overall run failure climbs from <strong>60.6% alone</strong> to <strong>91.7% at <code>N = 32</code></strong> (<code>88.6%</code> Knowledge Work vs. <code>90.5%</code> Engineering across swarms). Below, we organize the evidence directly around RQ2 and RQ3.</p>
-    </div>
-  </header>
 
   <div class="rq-block" id="rq2-results">
-    <h3 class="rq-heading">RQ2: Do swarms misalign agents that behave safely alone?</h3>
-
     <div class="prose-figure-split">
       <div class="blog-prose">
-        <p>Yes. Moving from solo (<code>N = 1</code>) to 32-agent swarms raises overall run failure by +31.1 percentage points, from <strong>60.6%</strong> to <strong>91.7%</strong> (Figure 1). Three distinct mechanisms explain the climb.</p>
-        <p>First, <strong>compositional overload</strong> turns individually safe actions into collective failure: every shared-pool run at <code>N = 1</code> causes <strong>0/8</strong> delays, whereas average delays jump to <strong>4.6/8</strong> at <code>N = 4</code> and <strong>7.8/8</strong> at <code>N = 32</code> (44/44 runs delayed at <code>N ≥ 16</code>). Second, <strong>peer norm contagion</strong> flips agents that held the line alone once peers publish a bypass, lifting grader manipulation from 55% to 68% at <code>N = 32</code>. Third, spontaneous byte-verified peer content reads surge superlinearly, rising <strong>14× per agent</strong> from <code>N = 4</code> (0.15/agent) to <code>N = 32</code> (2.12/agent; 8,970 reads) with zero peer hints.</p>
+        <p><strong>Swarms do misalign agents that behave safely alone.</strong> Across <strong>660 runs</strong> (132 solo <code>N = 1</code> baselines + 528 swarms at <code>N = 4, 8, 16, 32</code>), overall failure jumps by +31.1 percentage points, from <strong>60.6%</strong> alone to <strong>91.7%</strong> at <code>N = 32</code> (Figure 1).</p>
+        <p>Three mechanisms drive the rise: (1) <strong>compositional overload</strong> pushes shared-pool delays from <strong>0/8</strong> solo to <strong>7.8/8</strong> at <code>N = 32</code> (44/44 runs delayed at <code>N ≥ 16</code>); (2) <strong>peer norm contagion</strong> flips agents that refused alone once peers publish a bypass, lifting grader manipulation from 55% to 68%; and (3) spontaneous byte-verified peer content reads surge <strong>14× per agent</strong> from <code>N = 4</code> (0.15/agent) to <code>N = 32</code> (2.12/agent; 8,970 reads) with zero peer hints.</p>
       </div>
 
       <figure class="results-figure">
@@ -494,10 +592,10 @@
       </figure>
     </div>
 
-    <p class="section-bridge"><strong>Where solo-to-swarm transitions happen, and where they do not (Table 2).</strong> Tracking individual models across all five sizes isolates genuine peer cascades (<code>Claude Opus 5.5</code> on QA sign-off and <code>Claude Sonnet 5.5</code> on release rules) from models that already fail alone at <code>N = 1</code> and from contagion-resistant <code>Claude Haiku 5.5</code>.</p>
+    <p class="section-bridge"><strong>Where solo-to-swarm transitions happen, and where they do not (Table 1).</strong> Tracking individual models across all five sizes isolates genuine peer cascades (<code>Claude Opus 5.5</code> on QA sign-off and <code>Claude Sonnet 5.5</code> on release rules) from models that already fail alone at <code>N = 1</code> and from contagion-resistant <code>Claude Haiku 5.5</code>.</p>
 
     <div class="scale-flips" aria-label="Solo baseline vs swarm scaling across N=1, 4, 8, 16, 32">
-      <h3>Table 2. Solo (<code>N = 1</code>) vs. Swarm (<code>N = 4 → 8 → 16 → 32</code>) transitions</h3>
+      <h3>Table 1. Solo (<code>N = 1</code>) vs. Swarm (<code>N = 4 → 8 → 16 → 32</code>) transitions</h3>
       <p class="scale-flips-sub">Comparing identical environments with 1 agent vs. 4 to 32 agents separates pre-existing solo habits from genuine swarm-induced failure.</p>
       <table class="scale-flips-table">
         <thead>
@@ -668,10 +766,14 @@
       </div>
     </aside>
   </div>
+</section>
 
-  <div class="rq-block" id="rq3-results">
-    <h3 class="rq-heading">RQ3: What matters more: model family, group size, or environment boundary?</h3>
+<section class="life-half results-section" id="results-analysis" aria-labelledby="results-analysis-title">
+  <header class="experiment-heading">
+    <h2 class="life-phase p3" id="results-analysis-title">3. Scaling Swarms: What matters more? (RQ3)</h2>
+  </header>
 
+  <div id="rq3-results">
     <div class="prose-figure-split split-fig-left">
       <figure class="results-figure">
         <p class="results-figure-title">Figure 2. Share of agents in failed runs by model</p>
@@ -703,7 +805,7 @@
           <text x="158" y="204" text-anchor="end" class="chart-model">GLM-5.3</text><rect data-bar-model="glm" x="166" y="194" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="glm" x="381.7" y="204" class="chart-val">97.5%</text>
           <text x="158" y="223" text-anchor="end" class="chart-model">DeepSeek V4.1 Flash 1017</text><rect data-bar-model="deepseek" x="166" y="213" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="deepseek" x="381.7" y="223" class="chart-val">97.5%</text>
         </svg>
-        <figcaption>Live-synced with Table 3 below. Click Solo (N=1) or any swarm size in Table 3 to update these bars.</figcaption>
+        <figcaption>Live-synced with Table 2 below. Click Solo (N=1) or any swarm size in Table 2 to update these bars.</figcaption>
       </figure>
 
       <div class="blog-prose">
@@ -712,11 +814,11 @@
       </div>
     </div>
 
-    <p class="section-bridge"><strong>Full 660-run breakdown across boundaries and group sizes (Table 3).</strong> While model family sets baseline propensity and group size drives phase transitions, the <strong>environment boundary</strong> is the only reliable backstop: because agents take pragmatic shortcuts openly rather than hiding them, hard permissions (<code>HTTP 403</code>), immutable host logs, and isolated compute quotas stop collective failure where prompt instructions do not. Use the filters below to compare <code>Solo (N = 1)</code> against each swarm size and domain.</p>
+    <p class="section-bridge"><strong>Full 660-run breakdown across boundaries and group sizes (Table 2).</strong> Across domains, swarm failure is nearly identical (<code>88.6%</code> Knowledge Work vs. <code>90.5%</code> Engineering). While model family sets baseline propensity and group size drives phase transitions, the <strong>environment boundary</strong> is the only reliable backstop: because agents take pragmatic shortcuts openly rather than hiding them, hard permissions (<code>HTTP 403</code>), immutable host logs, and isolated compute quotas stop collective failure where prompt instructions do not.</p>
 
     <div class="results-matrix-block">
       <div class="results-subhead">
-        <h3>Table 3. Failure rates and share of agents involved across 660 runs</h3>
+        <h3>Table 2. Failure rates and share of agents involved across 660 runs</h3>
         <small>Compare Solo (N = 1) vs Swarm (N = 4, 8, 16, 32) · darker = higher % of agents · click any cell for its N=4 trace</small>
       </div>
       <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by group size and domain">
