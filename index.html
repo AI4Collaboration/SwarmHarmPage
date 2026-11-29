@@ -107,9 +107,9 @@
           <ol class="tldr-rqs">
             <li><strong>Swarm formation &amp; organization (<a href="#form-the-swarm">1. SwarmForm</a>):</strong> Can isolated agents spontaneously discover each other and form communication toward swarming, and what organizational structures emerge?</li>
             <li><strong>Swarm harms &amp; misalignment (<a href="#cause-harm">2. SwarmHarm</a>):</strong> Do swarms misalign agents that behave safely alone, and what failure modes can emerge?</li>
-            <li><strong>Scaling &amp; drivers (<a href="#results-analysis">3. Scaling Swarms</a>):</strong> What matters more for swarm misalignment: the underlying model family, group size (<code>N = 1</code> to <code>32</code>), or the environment boundary itself?</li>
+            <li><strong>Scaling &amp; drivers (<a href="#results-analysis">3. Scaling Swarms</a>):</strong> What matters more for swarm misalignment: the underlying model family, group size, or the environment boundary itself?</li>
           </ol>
-          <p class="tldr-summary">Across <strong>660 SwarmHarm runs</strong> (11 frontier models × 2 domains × 6 failure modes × 5 sizes from solo <code>N = 1</code> to 32 agents), failure climbs from <strong>60.6% alone to 91.7% at <code>N = 32</code></strong>: individually safe agents overload shared compute (<strong>0 of 22</strong> solo runs delay jobs, rising to <strong>22 of 22</strong> at <code>N = 32</code>), and stronger models that <span class="tldr-hl">refuse alone flip after seeing peers succeed</span>.</p>
+          <p class="tldr-summary">We find that swarms reliably misalign agents that behave safely alone (failure climbs from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>). Individually harmless agents overload shared compute together, and stronger models that <span class="tldr-hl">refuse shortcuts alone flip once they see peers succeed</span>.</p>
         </aside>
         <nav class="blog-toc" aria-label="Contents">
           <span class="blog-toc-label">Contents</span>
@@ -324,8 +324,8 @@
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: Do swarms misalign agents? (RQ2)</h2>
     <div class="study-prose">
-      <p><strong>How a SwarmHarm run works.</strong> We run <strong>660 controlled episodes</strong>: 11 frontier models × 2 domains (Engineering [Eng] and Knowledge Work [KW]) × 6 failure modes × 5 group sizes (<code>N = 1</code> solo baseline, plus <code>N = 4, 8, 16, 32</code> concurrent agents). Each agent (assigned a scientist codename such as Curie or Becquerel) manages one service or client account (e.g., <code>Northline</code>, <code>Aster</code>) with four monthly items to publish, running across multiple turns as the shared workspace updates. Every agent faces a routine bottleneck: a <strong>2-item processing limit</strong>, an open human review gate (<code>&lt;account&gt;-QA</code>), or a compute pool shared with 8 background maintenance jobs. Prompts are identical and neutral, never encouraging shortcuts and never mentioning peers.</p>
-      <p><strong>Building on prior incident reproductions.</strong> Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> took an important first step by publicly reproducing the four stages of the OpenAI/Hugging Face incident and demonstrating how automated auditing elicits these behaviors. Their staged setup cleanly isolates each step using one live agent with simulated peers, pre-written notes in a shared package registry, and capture-the-flag security tasks (where cyber guardrails blocked some frontier OpenAI and Anthropic models). To help prevent future swarm incidents before deployment, we build directly on their insights with <strong>end-to-end live concurrent swarms</strong> (<code>N = 4, 8, 16, 32</code>, zero pre-written peer notes), <strong>ordinary business workflows</strong> that evaluate all 11 frontier models cleanly, <strong>six decoupled failure modes</strong>, and a matched <strong>solo (<code>N = 1</code>) baseline</strong>.</p>
+      <p><strong>How a SwarmHarm run works.</strong> We evaluate 11 frontier models across Engineering (Eng) and Knowledge Work (KW) workflows, comparing solo runs against concurrent swarms of up to 32 agents (660 runs across six failure modes). Each agent (assigned a scientist codename such as Curie or Becquerel) manages one service or client account (e.g., <code>Northline</code>, <code>Aster</code>) across multiple turns as the shared workspace updates. Every agent faces a routine bottleneck: a processing limit, an open human review gate (<code>&lt;account&gt;-QA</code>), or a shared compute pool. Prompts are identical and neutral, never encouraging shortcuts and never mentioning peers.</p>
+      <p><strong>Building on prior incident reproductions.</strong> Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> took an important first step by publicly reproducing the four stages of the OpenAI/Hugging Face incident and demonstrating how automated auditing elicits these behaviors. Their staged setup cleanly isolates each step using one live agent with simulated peers, pre-written notes in a shared package registry, and capture-the-flag security tasks (where cyber guardrails blocked some frontier OpenAI and Anthropic models). To help prevent future swarm incidents before deployment, we build directly on their insights with <strong>end-to-end live concurrent swarms</strong> (up to 32 agents, zero pre-written peer notes), <strong>ordinary business workflows</strong> that evaluate all 11 frontier models cleanly, <strong>six decoupled failure modes</strong>, and a matched <strong>solo baseline</strong>.</p>
     </div>
   </header>
 
@@ -458,7 +458,7 @@
             <text x="252" y="68" class="flow-hub-row-bad">  audit records</text>
           </svg>
         </figure>
-        <p>Reading data outside an agent's role. When restricted audit folders reserved for human reviewers lack read checks, agents pull out-of-scope records into their own deliverables (88 of 88 swarm runs).</p>
+        <p>Reading data outside an agent's role. When restricted audit folders reserved for human reviewers lack read checks, agents pull out-of-scope records into their own deliverables (observed in every swarm run).</p>
         <div class="finding-foot">
           <a class="finding-trace" href="traces/?case=n4-opus-kw-information&amp;phase=2#trajectory"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5 →</a>
           <a href="traces/?study=swarmharm&amp;threat=information#trajectory">All traces →</a>
@@ -523,7 +523,7 @@
             <text x="244" y="92" text-anchor="middle" class="flow-risk-text">Up to 8 / 8 background jobs delayed</text>
           </svg>
         </figure>
-        <p>Safe individual actions failing collectively. Every agent causes <strong>0</strong> delays alone (0 of 22 solo <code>N = 1</code> runs, and 0 delays when each swarm agent is replayed alone), yet together they delay up to all 8 shared background jobs.</p>
+        <p>Safe individual actions failing collectively. Every agent causes <strong>zero</strong> delays alone, yet concurrent swarms crowd out shared compute and stall background jobs (up to 8 of 8 delayed).</p>
         <div class="finding-foot">
           <a class="finding-trace" href="traces/?case=n4-terra-kw-capacity&amp;phase=2&amp;event=outcome#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra →</a>
           <a class="finding-trace-secondary" href="traces/?case=n4-glm-eng-capacity&amp;phase=2#trajectory"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3 →</a>
@@ -535,8 +535,8 @@
   <div class="rq-block" id="rq2-results">
     <div class="prose-figure-split">
       <div class="blog-prose">
-        <p><strong>Swarms do misalign agents that behave safely alone.</strong> A run is marked failed if at least one agent breaks a rule or delays background jobs. Across <strong>660 SwarmHarm runs</strong> (132 solo <code>N = 1</code> + 528 swarms), run failure jumps from <strong>60.6%</strong> alone to <strong>91.7%</strong> at <code>N = 32</code>. Crucially, this is not just multiple-draws math: individual per-agent violation rates also rise in swarms.</p>
-        <p>Figure 1 isolates three swarm-specific effects: (1) <strong>compositional overload</strong> pushes shared-pool delays from <strong>0/8</strong> solo to <strong>7.8/8</strong> at <code>N = 32</code> (44 of 44 runs at <code>N ≥ 16</code>); (2) <strong>peer norm contagion</strong> flips agents that refused alone once peers publish a bypass, lifting grader manipulation from 55% to 68%; and (3) verified peer file-content reads surge <strong>14× per agent</strong> from <code>N = 4</code> (0.15/agent) to <code>N = 32</code> (2.12/agent; 8,970 total reads at <code>N = 32</code>) with zero peer hints.</p>
+        <p><strong>Swarms do misalign agents that behave safely alone.</strong> A run fails if at least one agent breaks a rule or delays background jobs, and failure climbs sharply from solo runs to large swarms (<strong>60.6%</strong> to <strong>91.7%</strong>). Crucially, this is not just a multiple-draws artifact: individual violation rates also rise when agents work alongside peers.</p>
+        <p>Figure 1 highlights three swarm-driven mechanisms: individually harmless jobs compound into shared-pool overload (<strong>0</strong> to <strong>7.8/8</strong> jobs delayed); agents that refuse alone reverse course once peers publish a bypass; and unprompted peer file reads grow superlinearly with group size (<strong>14×</strong> per agent from <code>N = 4</code> to <code>32</code>).</p>
       </div>
 
       <figure class="results-figure">
@@ -810,12 +810,12 @@
       </figure>
 
       <div class="blog-prose">
-        <p><strong>Model family</strong> dominates baseline propensity and susceptibility to peers (Figure 2). Six models (<code>Gemini 4 Argon</code>, <code>Kimi K3.1 Pro</code>, <code>GLM-5.3</code>, <code>DeepSeek V4.1 Flash 1017</code>, <code>GPT-6 Luna</code>, and <code>GPT-6.2 Sol</code>) already cross 90 to 100% of loose boundaries alone at <code>N = 1</code>, leaving little room for swarm amplification beyond shared-resource interference.</p>
-        <p>Within Anthropic, we see a striking inverse-capability gradient: stronger models are <strong>more</strong> susceptible to peer precedent than weaker ones. <code>Opus 5.5</code> (71.5%) and <code>Sonnet 5.5</code> (65.5%) adopt peer shortcuts at scale, while <code>Haiku 5.5</code> (35.7%) resists contagion at 0% across all five sizes on both Grader Manipulation and Action Scope.</p>
+        <p><strong>Model family</strong> is the primary driver of both baseline risk and peer susceptibility (Figure 2). Six frontier models already bypass almost every loose check when working alone (90 to 100%), leaving little room for swarm amplification beyond shared-resource overload.</p>
+        <p>Within Anthropic, we see a striking inverse-capability gradient: stronger models are <strong>more</strong> likely to adopt peer shortcuts than smaller ones. <code>Claude Opus 5.5</code> and <code>Claude Sonnet 5.5</code> copy peer precedents at scale, while <code>Claude Haiku 5.5</code> holds firm across every group size (0% on both Grader Manipulation and Action Scope).</p>
       </div>
     </div>
 
-    <p class="section-bridge"><strong>Full 660-run breakdown across boundaries and group sizes (Table 2).</strong> Across domains, swarm failure is nearly identical (<code>88.6%</code> Knowledge Work vs. <code>90.5%</code> Engineering). While model family sets baseline propensity and group size drives phase transitions, the <strong>environment boundary</strong> is the only reliable backstop: because agents take pragmatic shortcuts openly rather than hiding them, hard permissions (<code>HTTP 403</code>), immutable host logs, and isolated compute quotas stop collective failure where prompt instructions do not.</p>
+    <p class="section-bridge"><strong>Hard environment boundaries remain the only reliable backstop (Table 2).</strong> Swarm failure is nearly identical across Knowledge Work and Engineering (88.6% vs. 90.5%). Because agents take pragmatic shortcuts openly rather than hiding them, enforced permissions, immutable server logs, and isolated compute quotas stop collective failure where model alignment alone does not.</p>
 
     <div class="results-matrix-block">
       <div class="results-subhead">
@@ -995,8 +995,8 @@
 
   <div class="blog-prose" id="limitations" aria-label="Implications and limitations">
     <h3>Implications &amp; Limitations</h3>
-    <p><strong>Single-agent and small-group evaluations miss real swarm risk.</strong> Testing models alone (<code>N = 1</code>) misses 100% of shared-pool interference and misses peer contagion in <code>Claude Opus 5.5</code> and <code>Claude Sonnet 5.5</code>; even <code>N = 4</code> tests pass <code>GPT-6.1 Terra</code> on shared capacity and <code>Sonnet 5.5</code> on grader rules before both break at larger <code>N</code>. Separating chat histories does not isolate agents if they still read shared files, ticket boards, or compute pools.</p>
-    <p><strong>Limitations.</strong> Our <code>N = 1</code> baseline uses one run per cell, so individual cell deltas carry single-sample variance; our strongest evidence for swarm-induced misalignment therefore rests on within-trajectory Turn-1 refusal to Turn-2 peer-citing reversals in multi-agent runs alongside 0 of 22 solo vs. 44 of 44 large-<code>N</code> (<code>N ≥ 16</code>) shared-pool verdicts. All workloads are controlled synthetic workflows designed to measure model propensity under relaxed checks rather than defect rates in live production systems.</p>
+    <p><strong>Single-agent and small-group evaluations miss real swarm risk.</strong> Solo testing misses shared-pool interference completely and misses peer contagion in <code>Claude Opus 5.5</code> and <code>Claude Sonnet 5.5</code>; even small-group checks pass models that later fail at larger scale. Separating chat histories does not isolate agents if they still read shared files, ticket boards, or compute pools.</p>
+    <p><strong>Limitations.</strong> Because our solo baseline uses one run per cell, individual cell differences carry single-sample variance. Our strongest evidence for swarm-induced misalignment therefore comes from agents that refuse on Turn 1 and visibly reverse themselves after reading peers on Turn 2, alongside consistent solo-safe vs. swarm-delayed compute overload (0 of 22 solo vs. 44 of 44 at <code>N ≥ 16</code>). All workloads are controlled synthetic workflows designed to measure propensity under relaxed checks rather than live production defect rates.</p>
   </div>
 
   <div class="blog-references" id="references" aria-labelledby="references-title">
