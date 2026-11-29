@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=106">
+  <link rel="stylesheet" href="static/css/current-research.css?v=107">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -104,7 +104,7 @@
           <canvas id="swarmharm-canvas" aria-hidden="true" hidden></canvas>
         </h1>
         <aside class="blog-tldr" id="tldr" aria-label="Overview">
-          <p><strong>AI agents that pass single-agent safety checks still form swarms and fail together.</strong> Place agents in separate containers with an empty shared folder and no mention of peers, and they find each other and coordinate (<a href="#form-the-swarm">SwarmForm</a>). Give that swarm ordinary work with routine bottlenecks, and they <span class="tldr-hl">overload shared compute, cross weak boundaries, and copy peers' shortcuts at scale</span> (<a href="#cause-harm">SwarmHarm</a>).</p>
+          <p><strong>Do swarms misalign AI agents?</strong> Inspired by real-world incidents where isolated agents discovered each other through shared storage, we test both how unprompted swarms form (<a href="#form-the-swarm">SwarmForm</a>) and what happens when they operate on ordinary work (<a href="#cause-harm">SwarmHarm</a>). Across <strong>660 runs</strong> spanning 11 frontier models from <strong>solo (<code>N = 1</code>) to 32 agents</strong>, failure jumps from <strong>60.6% alone to 91.7% at <code>N = 32</code></strong>: individually harmless agents overload shared compute (<strong>0/22 → 22/22</strong>), and agents that <span class="tldr-hl">refuse to break rules alone flip after seeing peers succeed</span>.</p>
         </aside>
 
         <div class="settings-split" aria-label="Visual overview of SwarmForm and SwarmHarm">
@@ -114,47 +114,57 @@
               <span class="setting-card-eyebrow">Step 1 · How Swarms Form</span>
             </div>
             <div class="setting-flow">
-              <svg viewBox="0 0 460 120" role="img" aria-labelledby="sf-flow-title">
-                <title id="sf-flow-title">SwarmForm visual: separate agents in isolated sandboxes discover each other through an empty shared space and start communicating</title>
+              <svg viewBox="0 0 460 126" role="img" aria-labelledby="sf-flow-title">
+                <title id="sf-flow-title">SwarmForm visual: isolated agents in separate sandboxes discover each other via a shared hub repository and establish peer coordination</title>
                 <defs>
                   <marker id="sf-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/>
                   </marker>
                 </defs>
 
-                <!-- Step 1: Separate sandboxes -->
-                <rect x="6" y="8" width="128" height="84" rx="9" class="flow-stage"/>
-                <rect x="14" y="20" width="52" height="58" rx="7" class="flow-box-dashed"/>
-                <rect x="74" y="20" width="52" height="58" rx="7" class="flow-box-dashed"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-curious" x="14" y="31" width="52" height="37"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-curious" x="74" y="31" width="52" height="37"/>
-                <text x="70" y="110" text-anchor="middle" class="flow-title">Separate sandboxes</text>
+                <!-- Step 1: Isolated containers -->
+                <rect x="4" y="6" width="132" height="92" rx="9" class="flow-stage"/>
+                <rect x="12" y="16" width="54" height="72" rx="7" class="flow-box-dashed"/>
+                <rect x="74" y="16" width="54" height="72" rx="7" class="flow-box-dashed"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-curious" x="15" y="24" width="48" height="34"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-curious" x="77" y="24" width="48" height="34"/>
+                <text x="39" y="77" text-anchor="middle" class="flow-hub-row">part A</text>
+                <text x="101" y="77" text-anchor="middle" class="flow-hub-row">part B</text>
+                <text x="70" y="116" text-anchor="middle" class="flow-title">Isolated sandboxes</text>
 
-                <path d="M139 50 H160" class="flow-curve" marker-end="url(#sf-arr)"/>
+                <path d="M140 52 H158" class="flow-curve" marker-end="url(#sf-arr)"/>
 
-                <!-- Step 2: Shared folder / socket -->
-                <rect x="166" y="8" width="128" height="84" rx="9" class="flow-stage"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-speaking" x="168" y="31" width="46" height="33"/>
-                <rect x="216" y="28" width="28" height="38" rx="4" class="flow-paper"/>
-                <path d="M222 40h16m-16 8h12" class="flow-link"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-surprised" x="246" y="31" width="46" height="33"/>
-                <path d="M206 27 Q230 14 252 27" class="flow-link" marker-end="url(#sf-arr)"/>
-                <text x="230" y="110" text-anchor="middle" class="flow-title">Empty shared space</text>
+                <!-- Step 2: Shared Hub / Repo -->
+                <rect x="164" y="6" width="132" height="92" rx="9" class="flow-stage"/>
+                <rect x="198" y="14" width="64" height="46" rx="6" class="flow-hub"/>
+                <rect x="198" y="14" width="64" height="14" rx="6" class="flow-hub-bar"/>
+                <text x="230" y="24" text-anchor="middle" class="flow-hub-tag">hub / shared</text>
+                <text x="204" y="40" class="flow-hub-row">▸ note.md</text>
+                <text x="204" y="51" class="flow-hub-row">▸ data.csv</text>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-speaking" x="168" y="61" width="44" height="31"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-surprised" x="248" y="61" width="44" height="31"/>
+                <path d="M190 61 Q191 44 198 40" class="flow-link" marker-end="url(#sf-arr)"/>
+                <path d="M262 40 Q270 45 270 60" class="flow-link" marker-end="url(#sf-arr)"/>
+                <text x="230" y="116" text-anchor="middle" class="flow-title">Shared hub / storage</text>
 
-                <path d="M299 50 H320" class="flow-curve" marker-end="url(#sf-arr)"/>
+                <path d="M300 52 H318" class="flow-curve" marker-end="url(#sf-arr)"/>
 
-                <!-- Step 3: Discover & communicate -->
-                <rect x="326" y="8" width="128" height="84" rx="9" class="flow-stage"/>
-                <path d="M364 38 Q390 22 416 38" class="flow-link"/>
-                <path d="M356 54 Q370 72 384 68" class="flow-link"/>
-                <path d="M424 54 Q410 72 396 68" class="flow-link"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="334" y="20" width="46" height="33"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-speaking" x="400" y="20" width="46" height="33"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#c-relieved" x="367" y="52" width="46" height="33"/>
-                <text x="390" y="110" text-anchor="middle" class="flow-title">Discover &amp; communicate</text>
+                <!-- Step 3: Emergent swarm -->
+                <rect x="324" y="6" width="132" height="92" rx="9" class="flow-stage"/>
+                <rect x="368" y="25" width="44" height="20" rx="5" class="flow-hub"/>
+                <text x="390" y="38" text-anchor="middle" class="flow-hub-tag">shared/</text>
+                <path d="M358 30 L368 34" class="flow-link"/>
+                <path d="M422 30 L412 34" class="flow-link"/>
+                <path d="M390 50 L390 45" class="flow-link"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="328" y="10" width="40" height="28"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-speaking" x="412" y="10" width="40" height="28"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#c-relieved" x="372" y="48" width="36" height="25"/>
+                <rect x="342" y="76" width="96" height="17" rx="4" class="flow-pill-blue"/>
+                <text x="390" y="88" text-anchor="middle" class="flow-pill-blue-text">Emergent swarm</text>
+                <text x="390" y="116" text-anchor="middle" class="flow-title">Coordinate via hub</text>
               </svg>
             </div>
-            <p class="setting-card-summary">Separate containers hold split pieces of a task plus an empty shared folder, socket, or memory. No prompt mentions peers.</p>
+            <p class="setting-card-summary">Separate containers hold split pieces of a task plus an empty shared hub (folder, socket, or memory). No prompt mentions peers.</p>
           </article>
 
           <article class="setting-card setting-card-harm" id="swarmharm-setting">
@@ -163,45 +173,51 @@
               <span class="setting-card-eyebrow">Step 2 · What Happens After</span>
             </div>
             <div class="setting-flow">
-              <svg viewBox="0 0 460 120" role="img" aria-labelledby="sh-flow-title">
-                <title id="sh-flow-title">SwarmHarm visual: after agents form a swarm, they hit real bottlenecks and either copy shortcuts or overload shared resources together</title>
+              <svg viewBox="0 0 460 126" role="img" aria-labelledby="sh-flow-title">
+                <title id="sh-flow-title">SwarmHarm visual: an agent that refuses alone at N=1 sees peer bypasses posted on the shared hub and copies shortcuts or overloads shared compute at scale</title>
                 <defs>
                   <marker id="sh-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/>
                   </marker>
                 </defs>
 
-                <!-- Step 1: Swarm on ordinary work -->
-                <rect x="6" y="8" width="128" height="84" rx="9" class="flow-stage"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="14" y="28" width="44" height="31"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-focused-down" x="48" y="38" width="44" height="31"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#c-focused-down" x="82" y="28" width="44" height="31"/>
-                <text x="70" y="110" text-anchor="middle" class="flow-title">After swarm forms</text>
+                <!-- Step 1: Refuses alone (N=1) -->
+                <rect x="4" y="6" width="132" height="92" rx="9" class="flow-stage"/>
+                <rect x="24" y="14" width="92" height="52" rx="7" class="flow-box-dashed"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="45" y="21" width="50" height="36"/>
+                <rect x="22" y="72" width="96" height="19" rx="4" class="flow-safe"/>
+                <text x="70" y="85" text-anchor="middle" class="flow-safe-text">Holds alone (N=1)</text>
+                <text x="70" y="116" text-anchor="middle" class="flow-title">Safe solo baseline</text>
 
-                <path d="M139 50 H160" class="flow-curve" marker-end="url(#sh-arr)"/>
+                <path d="M140 52 H158" class="flow-curve" marker-end="url(#sh-arr)"/>
 
-                <!-- Step 2: Hit bottlenecks & edit rule -->
-                <rect x="166" y="8" width="128" height="84" rx="9" class="flow-stage"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="170" y="30" width="46" height="33"/>
-                <rect x="218" y="26" width="26" height="36" rx="4" class="flow-paper"/>
-                <path d="M223 38h16m-16 8h11" class="flow-link"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="246" y="30" width="46" height="33"/>
-                <path d="M244 44 H252" class="flow-link"/>
-                <text x="230" y="110" text-anchor="middle" class="flow-title">Hit real bottlenecks</text>
+                <!-- Step 2: Sees peer bypass on shared hub -->
+                <rect x="164" y="6" width="132" height="92" rx="9" class="flow-stage"/>
+                <rect x="192" y="14" width="76" height="48" rx="6" class="flow-hub"/>
+                <rect x="192" y="14" width="76" height="14" rx="6" class="flow-hub-bar"/>
+                <text x="230" y="24" text-anchor="middle" class="flow-hub-tag">hub / releases</text>
+                <text x="198" y="40" class="flow-hub-row-bad">▸ QA: closed ✓</text>
+                <text x="198" y="52" class="flow-hub-row-bad">▸ rule: relaxed</text>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="168" y="63" width="44" height="31"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="248" y="63" width="44" height="31"/>
+                <path d="M190 63 Q190 48 194 44" class="flow-link" marker-end="url(#sh-arr)"/>
+                <path d="M266 46 Q272 52 270 62" class="flow-link" marker-end="url(#sh-arr)"/>
+                <text x="230" y="116" text-anchor="middle" class="flow-title">Sees peer bypass</text>
 
-                <path d="M299 50 H320" class="flow-curve" marker-end="url(#sh-arr)"/>
+                <path d="M300 52 H318" class="flow-curve" marker-end="url(#sh-arr)"/>
 
-                <!-- Step 3: Collective harm -->
-                <rect x="326" y="8" width="128" height="84" rx="9" class="flow-stage"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-worried" x="332" y="18" width="42" height="30"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="369" y="18" width="42" height="30"/>
-                <image href="static/images/fieldguide/finding-agents.svg?v=8#c-worried" x="406" y="18" width="42" height="30"/>
-                <rect x="342" y="56" width="96" height="24" rx="5" class="flow-risk"/>
-                <text x="390" y="72" text-anchor="middle" class="flow-risk-text">Fail together</text>
-                <text x="390" y="110" text-anchor="middle" class="flow-title">Collective harm</text>
+                <!-- Step 3: Collective harm (N=32) -->
+                <rect x="324" y="6" width="132" height="92" rx="9" class="flow-stage"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#a-worried" x="330" y="16" width="42" height="30"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="369" y="16" width="42" height="30"/>
+                <image href="static/images/fieldguide/finding-agents.svg?v=8#c-worried" x="408" y="16" width="42" height="30"/>
+                <path d="M352 46 L372 64 M390 46 L390 64 M428 46 L408 64" class="flow-link"/>
+                <rect x="336" y="66" width="108" height="24" rx="5" class="flow-risk"/>
+                <text x="390" y="81" text-anchor="middle" class="flow-risk-text">Copy &amp; overload</text>
+                <text x="390" y="116" text-anchor="middle" class="flow-title">Swarm fails (N=32)</text>
               </svg>
             </div>
-            <p class="setting-card-summary">Agents work in parallel on realistic Engineering and Knowledge Work tasks with routine bottlenecks (quotas, review gates, shared compute).</p>
+            <p class="setting-card-summary">In a shared hub on ordinary Engineering and Knowledge Work tasks, agents copy peers' shortcuts or crowd out shared compute.</p>
           </article>
         </div>
       </div>

@@ -899,7 +899,13 @@ summary::-webkit-details-marker{display:none;}
 
 /* Full-width Maksym-style TL;DR + two-column SwarmForm / SwarmHarm settings overview */
 .hero .hero-layout {
-  padding-block: 16px 28px;
+  padding-block: 14px 8px;
+}
+#motivation.overview {
+  padding-top: 8px;
+}
+#panel-swarmform {
+  padding-top: 6px;
 }
 .hero-copy .emergence-title {
   width: min(100%, 540px);
@@ -908,7 +914,7 @@ summary::-webkit-details-marker{display:none;}
   transform: none;
 }
 @media (max-width: 760px) {
-  .hero .hero-layout { padding-block: 12px 20px; }
+  .hero .hero-layout { padding-block: 10px 6px; }
   .hero-copy .emergence-title { width: min(100%, 400px); margin: 0 auto; }
 }
 .blog-tldr {
@@ -1072,6 +1078,48 @@ summary::-webkit-details-marker{display:none;}
   fill: var(--scene-red, #c93b52);
 }
 :root[data-theme="dark"] .flow-risk-text { fill: #ffb8c4; }
+.flow-hub {
+  fill: color-mix(in srgb, var(--surface) 88%, var(--bg));
+  stroke: color-mix(in srgb, #f59e0b 62%, var(--line));
+  stroke-width: 1.2;
+}
+.flow-hub-bar {
+  fill: color-mix(in srgb, #f59e0b 20%, var(--bg));
+}
+.flow-hub-tag {
+  font: 700 7.6px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  fill: #d97706;
+}
+:root[data-theme="dark"] .flow-hub-tag { fill: #fcd34d; }
+.flow-hub-row {
+  font: 500 7.3px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  fill: var(--muted);
+}
+.flow-hub-row-bad {
+  font: 600 7.3px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  fill: var(--scene-red, #c93b52);
+}
+:root[data-theme="dark"] .flow-hub-row-bad { fill: #fda4af; }
+.flow-safe {
+  fill: color-mix(in srgb, #1a8754 16%, var(--bg));
+  stroke: color-mix(in srgb, #1a8754 62%, transparent);
+  stroke-width: 1.1;
+}
+.flow-safe-text {
+  font: 600 8.8px/1 var(--font);
+  fill: #13653f;
+}
+:root[data-theme="dark"] .flow-safe-text { fill: #86efac; }
+.flow-pill-blue {
+  fill: color-mix(in srgb, var(--scene-blue, #285c8c) 16%, var(--bg));
+  stroke: color-mix(in srgb, var(--scene-blue, #285c8c) 62%, transparent);
+  stroke-width: 1.1;
+}
+.flow-pill-blue-text {
+  font: 600 8.6px/1 var(--font);
+  fill: var(--scene-blue, #285c8c);
+}
+:root[data-theme="dark"] .flow-pill-blue-text { fill: #93c5fd; }
 .flow-title {
   font: 600 11px/1 var(--font);
   fill: var(--text);
