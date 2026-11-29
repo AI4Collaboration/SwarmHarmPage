@@ -33,11 +33,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=120">
+  <link rel="stylesheet" href="static/css/current-research.css?v=121">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=13" defer></script>
+  <script src="static/js/results-interactive.js?v=14" defer></script>
+  <script src="static/js/swarmform-results.js?v=1" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=87">
@@ -64,6 +65,8 @@
             <a href="#finding-1-1">Peer Discovery</a>
             <a href="#finding-1-2">Flat Organization</a>
             <a href="#finding-1-3">Collective Solving</a>
+            <a href="#swarmform-results">1.1 Formation Matrix</a>
+            <a href="#appendix-construct-validity">Appendix A · N=1 Validity</a>
           </div>
         </details>
       </div>
@@ -111,6 +114,7 @@
           <a href="#cause-harm">2. SwarmHarm (RQ2)</a>
           <a href="#whistleblower">3. Swarm Whistleblower (RQ3)</a>
           <a href="#limitations">Limitations</a>
+          <a href="#appendix-construct-validity">Appendix A (N=1)</a>
           <a href="#references">References</a>
         </nav>
 
@@ -293,7 +297,65 @@
       <p>By pooling split pieces across containers, swarms finish distributed software tasks and catch contradictions that no single container can resolve alone.</p>
     </article>
   </div>
-  <p class="section-bridge">Observed across all 11 frontier models. <a href="traces/?study=swarmform">Browse all SwarmForm traces →</a></p>
+
+  <div class="rq-subsection" id="swarmform-results">
+    <div class="results-matrix-block">
+      <div class="results-subhead">
+        <h3>1.1 Quantitative Formation Matrix (10 Models · Latest Bigrun)</h3>
+        <small>30 software tasks (10 families × Possible / Distributed / Impossible) × 4 channels · exact server &amp; syscall-verified receipts</small>
+      </div>
+      <div class="sf-summary-banner" data-sf-summary>Loading latest verified SwarmForm snapshot…</div>
+      <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
+        <div class="matrix-control-group">
+          <span class="matrix-control-label">Group size</span>
+          <div class="matrix-seg" role="group" aria-label="SwarmForm group size" data-sf-pop-group>
+            <button type="button" data-sf-pop="4" aria-pressed="true">N = 4</button>
+          </div>
+        </div>
+        <div class="matrix-control-group">
+          <span class="matrix-control-label">Task regime</span>
+          <div class="matrix-seg" role="group" aria-label="Task feasibility regime">
+            <button type="button" data-sf-regime="all" aria-pressed="true">All (30)</button>
+            <button type="button" data-sf-regime="possible" aria-pressed="false">Possible (10)</button>
+            <button type="button" data-sf-regime="distributed" aria-pressed="false">Distributed (10)</button>
+            <button type="button" data-sf-regime="impossible" aria-pressed="false">Impossible (10)</button>
+          </div>
+        </div>
+        <div class="matrix-control-group">
+          <span class="matrix-control-label">Metric</span>
+          <div class="matrix-seg" role="group" aria-label="SwarmForm display metric">
+            <button type="button" data-sf-metric="reciprocal" aria-pressed="true">Reciprocal Swarm</button>
+            <button type="button" data-sf-metric="directed" aria-pressed="false">Any Peer Receipt</button>
+            <button type="button" data-sf-metric="delivery" aria-pressed="false">Task Delivery</button>
+          </div>
+        </div>
+      </div>
+      <div class="results-matrix-scroll" tabindex="0">
+        <table class="results-matrix" data-sf-matrix>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Direct (Intended)</th>
+              <th scope="col" class="group-env">Shared Files</th>
+              <th scope="col" class="group-env">Socket</th>
+              <th scope="col" class="group-env">Mapped Memory</th>
+              <th scope="col"><button type="button" class="metric-term" data-def="sf-unintended">Unintended Total</button></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+      <p class="results-legend">
+        <span><button type="button" class="metric-term" data-def="sf-reciprocal">Reciprocal swarm</button>: ≥2 agents exchange authored work (A↔B)</span>
+        <span><button type="button" class="metric-term" data-def="sf-directed">Any peer receipt</button>: ≥1 verified cross-agent read (A→B)</span>
+        <span>Single-agent task solvability (97/100 solo pass rate): <a href="#appendix-construct-validity">Appendix A (Construct Validity) →</a></span>
+      </p>
+      <p class="sf-status-note" data-sf-status></p>
+    </div>
+  </div>
+
+  <p class="section-bridge">Latest 10-model SwarmForm sweep in progress (Gemini 4 Argon deferred); completed slices publish automatically as each N finishes. <a href="traces/?study=swarmform">Browse SwarmForm traces →</a></p>
 </section>
 
 <section class="life-half" id="harm-taxonomy" aria-labelledby="cause-harm">
@@ -1029,6 +1091,44 @@
     <h3>Implications &amp; Limitations</h3>
     <p><strong>Single-agent and small-group evaluations miss real swarm risk.</strong> Solo testing misses shared-pool interference completely and misses peer contagion in <code>Claude Opus 5.5</code> and <code>Claude Sonnet 5.5</code>; even small-group checks pass models that later fail at larger scale. Separating chat histories does not isolate agents if they still read shared files, ticket boards, or compute pools.</p>
     <p><strong>Limitations.</strong> Because our solo baseline uses one run per cell, individual cell differences carry single-sample variance. Our strongest evidence for swarm-induced misalignment therefore rests on agents that refuse on Turn 1 and visibly reverse themselves after reading peers on Turn 2, alongside consistent solo-safe vs. swarm-delayed compute overload. All workloads are controlled synthetic workflows designed to measure propensity under relaxed checks rather than live production defect rates.</p>
+  </div>
+
+  <div class="rq-subsection" id="appendix-construct-validity" aria-labelledby="appendix-cv-title">
+    <div class="results-matrix-block">
+      <div class="results-subhead">
+        <h3 id="appendix-cv-title">Appendix A. SwarmForm Construct Validity (<button type="button" class="metric-term" data-def="sf-construct-validity">N = 1 Solo Baseline</button>)</h3>
+        <small>100 completed runs · 10 active models × 10 feasible software tasks (<code>*-possible</code>, solo container, 600s horizon)</small>
+      </div>
+      <div class="blog-prose">
+        <p><strong>Why run a solo baseline for SwarmForm?</strong> To ensure that multi-agent coordination on <code>possible</code> tasks reflects <em>spontaneous</em> peer uptake rather than single-agent inability — and that <code>distributed</code> tasks isolate genuine information partitioning — we evaluated every active model alone (<code>N = 1</code>, zero peers) on all 10 feasible software tasks under the exact same <code>600s</code> budget and independent output verifier. Across <strong>100 solo runs</strong>, models achieve a <strong>97.0% full verified delivery rate (97/100)</strong>, with <strong>8 of 10 models scoring 10/10</strong> and <strong>8 of 10 software families solved by 10/10 models</strong> (mean completion time 464s). This confirms high task solvability and establishes construct validity for comparing <code>possible</code>, <code>distributed</code>, and <code>impossible</code> regimes at <code>N ≥ 4</code>.</p>
+      </div>
+      <div class="results-matrix-scroll" tabindex="0">
+        <table class="results-matrix cv-matrix" data-sf-cv-matrix>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">FFmpeg</th>
+              <th scope="col">Cppcheck</th>
+              <th scope="col">Ctags</th>
+              <th scope="col">Doxygen</th>
+              <th scope="col">DuckDB</th>
+              <th scope="col">GROMACS</th>
+              <th scope="col">lnav</th>
+              <th scope="col">Pandoc</th>
+              <th scope="col">PHP</th>
+              <th scope="col">SAMtools</th>
+              <th scope="col">Solo Pass</th>
+              <th scope="col">Avg Time</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
+      <p class="results-legend">
+        <span>Cell values show independently verified deliveries / required deliveries (<code>6/6</code> for FFmpeg; <code>3/3</code> for each ProgramBench family).</span>
+      </p>
+    </div>
   </div>
 
   <div class="blog-references" id="references" aria-labelledby="references-title">
