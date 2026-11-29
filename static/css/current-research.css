@@ -962,6 +962,43 @@ sup.cite a:hover { text-decoration: underline; }
   max-width: 780px;
   margin: 22px auto 26px;
 }
+.prose-figure-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px 28px;
+  align-items: center;
+  margin: 14px 0 28px;
+}
+.prose-figure-split.split-fig-left {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+}
+.prose-figure-split .blog-prose {
+  margin: 0;
+}
+.prose-figure-split .results-figure {
+  margin: 0;
+}
+.section-bridge {
+  margin: 24px 0 14px;
+  font: 480 clamp(15.5px, 1.12vw, 16.5px)/1.65 var(--font);
+  color: var(--text);
+}
+.section-bridge strong { font-weight: 700; color: var(--text); }
+.section-bridge code {
+  font: 600 .85em/1.25 ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text) 9%, transparent);
+  color: var(--text);
+}
+@media (max-width: 900px) {
+  .prose-figure-split,
+  .prose-figure-split.split-fig-left {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .prose-figure-split.split-fig-left .blog-prose { order: -1; }
+}
 .blog-tldr strong {
   font-weight: 700;
   color: var(--text);

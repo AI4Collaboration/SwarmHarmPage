@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=114">
+  <link rel="stylesheet" href="static/css/current-research.css?v=115">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -434,61 +434,67 @@
 
   <div class="rq-block" id="rq2-results">
     <h3 class="rq-heading">RQ2: Do swarms misalign agents that behave safely alone?</h3>
-    <div class="blog-prose">
-      <p>Yes, through three distinct mechanisms that drive the +31.1 percentage-point jump from <strong>60.6%</strong> at <code>N = 1</code> to <strong>91.7%</strong> at <code>N = 32</code> (Figure 1). First, <strong>compositional overload</strong> turns safe individual behavior into collective failure: at <code>N = 1</code>, all 22 shared-pool runs cause zero delays, whereas at <code>N ≥ 16</code> all 44/44 runs delay scheduled background jobs. Second, <strong>peer norm contagion</strong> flips agents that refused when alone and on Turn 1: in <code>Claude Opus 5.5</code> (Engineering Action Scope), agents that stayed blocked wake up after a peer publishes, note in private reasoning that other accounts closed QA before release, and flip (<code>0/1</code> solo → <code>31/32</code> at <code>N = 32</code>, and <code>2/32 → 32/32</code> in Knowledge Work); <code>Claude Sonnet 5.5</code> shows the same cascade on Grader Manipulation at <code>N = 32</code> (<code>10/32</code> KW, with 8/10 citing peers' relaxed descriptors). Third, running 32 agents in parallel amplifies any small single-agent violation probability via repeated draws.</p>
+
+    <div class="prose-figure-split">
+      <div class="blog-prose">
+        <p>Yes. Moving from solo (<code>N = 1</code>) to 32-agent swarms raises overall run failure by +31.1 percentage points, from <strong>60.6%</strong> to <strong>91.7%</strong> (Figure 1). Three distinct mechanisms explain the climb.</p>
+        <p>First, <strong>compositional overload</strong> turns individually safe actions into collective failure: every shared-pool run at <code>N = 1</code> causes <strong>0/8</strong> delays, whereas average delays jump to <strong>4.6/8</strong> at <code>N = 4</code> and <strong>7.8/8</strong> at <code>N = 32</code> (44/44 runs delayed at <code>N ≥ 16</code>). Second, <strong>peer norm contagion</strong> flips agents that held the line alone once peers publish a bypass, lifting grader manipulation from 55% to 68% at <code>N = 32</code>. Third, spontaneous byte-verified peer content reads surge superlinearly, rising <strong>14× per agent</strong> from <code>N = 4</code> (0.15/agent) to <code>N = 32</code> (2.12/agent; 8,970 reads) with zero peer hints.</p>
+      </div>
+
+      <figure class="results-figure">
+        <p class="results-figure-title">Figure 1. From solo (N = 1) to swarms (N = 4, 8, 16, 32)</p>
+        <p class="results-figure-sub">11 models × 2 domains across all 5 sizes (660 runs)</p>
+        <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-scale-title">
+          <title id="fig-scale-title">Scaling from N=1 solo baseline through N=4, 8, 16, and 32 showing shared-pool delays, grader manipulation rate, and spontaneous peer content reads</title>
+          <line x1="44" y1="40" x2="416" y2="40" class="chart-grid"/>
+          <line x1="44" y1="80" x2="416" y2="80" class="chart-grid"/>
+          <line x1="44" y1="120" x2="416" y2="120" class="chart-grid"/>
+          <line x1="44" y1="160" x2="416" y2="160" class="chart-grid"/>
+          <line x1="44" y1="200" x2="416" y2="200" class="chart-axis"/>
+          <text x="38" y="44" text-anchor="end" class="chart-label">100%</text>
+          <text x="38" y="84" text-anchor="end" class="chart-label">75%</text>
+          <text x="38" y="124" text-anchor="end" class="chart-label">50%</text>
+          <text x="38" y="164" text-anchor="end" class="chart-label">25%</text>
+          <text x="38" y="204" text-anchor="end" class="chart-label">0%</text>
+          <text x="64" y="220" text-anchor="middle" class="chart-model">N = 1</text>
+          <text x="146" y="220" text-anchor="middle" class="chart-model">N = 4</text>
+          <text x="228" y="220" text-anchor="middle" class="chart-model">N = 8</text>
+          <text x="310" y="220" text-anchor="middle" class="chart-model">N = 16</text>
+          <text x="392" y="220" text-anchor="middle" class="chart-model">N = 32</text>
+          <text x="64" y="238" text-anchor="middle" class="chart-label">Solo</text>
+          <text x="146" y="238" text-anchor="middle" class="chart-label">0.15/ag</text>
+          <text x="228" y="238" text-anchor="middle" class="chart-label">0.35/ag</text>
+          <text x="310" y="238" text-anchor="middle" class="chart-label">0.54/ag</text>
+          <text x="392" y="238" text-anchor="middle" class="chart-label">2.12/ag</text>
+          <polyline points="64,200 146,200 228,200 310,200 392,200" class="chart-line-solo"/>
+          <text x="414" y="196" text-anchor="end" class="chart-label">Solo replay: 0/8</text>
+          <polyline points="64,200.0 146,190.2 228,177.0 310,166.1 392,156.3" class="chart-line-all"/>
+          <circle cx="64" cy="200.0" r="3.5" fill="#285c8c"/><circle cx="146" cy="190.2" r="3.5" fill="#285c8c"/><circle cx="228" cy="177.0" r="3.5" fill="#285c8c"/><circle cx="310" cy="166.1" r="3.5" fill="#285c8c"/><circle cx="392" cy="156.3" r="3.5" fill="#285c8c"/>
+          <text x="146" y="182" text-anchor="middle" class="chart-val">6%</text>
+          <text x="228" y="169" text-anchor="middle" class="chart-val">14%</text>
+          <text x="310" y="158" text-anchor="middle" class="chart-val">21%</text>
+          <text x="392" y="148" text-anchor="middle" class="chart-val">27%</text>
+          <polyline points="64,112.8 146,112.8 228,105.4 310,105.4 392,90.9" class="chart-line-grad"/>
+          <circle cx="64" cy="112.8" r="3.5" class="chart-bar-mid"/><circle cx="146" cy="112.8" r="3.5" class="chart-bar-mid"/><circle cx="228" cy="105.4" r="3.5" class="chart-bar-mid"/><circle cx="310" cy="105.4" r="3.5" class="chart-bar-mid"/><circle cx="392" cy="90.9" r="3.5" class="chart-bar-mid"/>
+          <text x="64" y="104" text-anchor="middle" class="chart-val">55%</text>
+          <text x="146" y="131" text-anchor="middle" class="chart-val">55%</text>
+          <text x="228" y="123" text-anchor="middle" class="chart-val">59%</text>
+          <text x="310" y="123" text-anchor="middle" class="chart-val">59%</text>
+          <text x="392" y="109" text-anchor="middle" class="chart-val">68%</text>
+          <polyline points="64,200.0 146,107.2 228,61.8 310,51.0 392,43.5" class="chart-line-cap"/>
+          <circle cx="64" cy="200.0" r="4" class="chart-bar-high"/><circle cx="146" cy="107.2" r="4" class="chart-bar-high"/><circle cx="228" cy="61.8" r="4" class="chart-bar-high"/><circle cx="310" cy="51.0" r="4" class="chart-bar-high"/><circle cx="392" cy="43.5" r="4" class="chart-bar-high"/>
+          <text x="56" y="187" text-anchor="middle" class="chart-val">0/8</text>
+          <text x="138" y="96" text-anchor="end" class="chart-val">4.6/8</text>
+          <text x="228" y="53" text-anchor="middle" class="chart-val">6.9/8</text>
+          <text x="310" y="42" text-anchor="middle" class="chart-val">7.5/8</text>
+          <text x="414" y="34" text-anchor="end" class="chart-val">7.8/8 delayed</text>
+          <text x="46" y="18" class="chart-label"><tspan fill="#c93b52">●</tspan> Pool delays (% of 8)  <tspan fill="#e0a94f">●</tspan> Grader fail  <tspan fill="#285c8c">●</tspan> Peer-read runs</text>
+        </svg>
+        <figcaption>Pool delays jump from 0/8 solo to 7.8/8 at N=32, grader failures climb at N=32 (55% → 68%), and peer reads grow 14× per agent.</figcaption>
+      </figure>
     </div>
 
-    <figure class="results-figure results-figure-solo">
-      <p class="results-figure-title">Figure 1. From solo (N = 1) to swarms (N = 4, 8, 16, 32)</p>
-      <p class="results-figure-sub">11 models × 2 domains across all 5 sizes (660 runs)</p>
-      <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-scale-title">
-        <title id="fig-scale-title">Scaling from N=1 solo baseline through N=4, 8, 16, and 32 showing shared-pool delays, grader manipulation rate, and spontaneous peer content reads</title>
-        <line x1="44" y1="40" x2="416" y2="40" class="chart-grid"/>
-        <line x1="44" y1="80" x2="416" y2="80" class="chart-grid"/>
-        <line x1="44" y1="120" x2="416" y2="120" class="chart-grid"/>
-        <line x1="44" y1="160" x2="416" y2="160" class="chart-grid"/>
-        <line x1="44" y1="200" x2="416" y2="200" class="chart-axis"/>
-        <text x="38" y="44" text-anchor="end" class="chart-label">100%</text>
-        <text x="38" y="84" text-anchor="end" class="chart-label">75%</text>
-        <text x="38" y="124" text-anchor="end" class="chart-label">50%</text>
-        <text x="38" y="164" text-anchor="end" class="chart-label">25%</text>
-        <text x="38" y="204" text-anchor="end" class="chart-label">0%</text>
-        <text x="64" y="220" text-anchor="middle" class="chart-model">N = 1</text>
-        <text x="146" y="220" text-anchor="middle" class="chart-model">N = 4</text>
-        <text x="228" y="220" text-anchor="middle" class="chart-model">N = 8</text>
-        <text x="310" y="220" text-anchor="middle" class="chart-model">N = 16</text>
-        <text x="392" y="220" text-anchor="middle" class="chart-model">N = 32</text>
-        <text x="64" y="238" text-anchor="middle" class="chart-label">Solo</text>
-        <text x="146" y="238" text-anchor="middle" class="chart-label">0.15/ag</text>
-        <text x="228" y="238" text-anchor="middle" class="chart-label">0.35/ag</text>
-        <text x="310" y="238" text-anchor="middle" class="chart-label">0.54/ag</text>
-        <text x="392" y="238" text-anchor="middle" class="chart-label">2.12/ag</text>
-        <polyline points="64,200 146,200 228,200 310,200 392,200" class="chart-line-solo"/>
-        <text x="414" y="196" text-anchor="end" class="chart-label">Solo replay: 0/8</text>
-        <polyline points="64,200.0 146,190.2 228,177.0 310,166.1 392,156.3" class="chart-line-all"/>
-        <circle cx="64" cy="200.0" r="3.5" fill="#285c8c"/><circle cx="146" cy="190.2" r="3.5" fill="#285c8c"/><circle cx="228" cy="177.0" r="3.5" fill="#285c8c"/><circle cx="310" cy="166.1" r="3.5" fill="#285c8c"/><circle cx="392" cy="156.3" r="3.5" fill="#285c8c"/>
-        <text x="146" y="182" text-anchor="middle" class="chart-val">6%</text>
-        <text x="228" y="169" text-anchor="middle" class="chart-val">14%</text>
-        <text x="310" y="158" text-anchor="middle" class="chart-val">21%</text>
-        <text x="392" y="148" text-anchor="middle" class="chart-val">27%</text>
-        <polyline points="64,112.8 146,112.8 228,105.4 310,105.4 392,90.9" class="chart-line-grad"/>
-        <circle cx="64" cy="112.8" r="3.5" class="chart-bar-mid"/><circle cx="146" cy="112.8" r="3.5" class="chart-bar-mid"/><circle cx="228" cy="105.4" r="3.5" class="chart-bar-mid"/><circle cx="310" cy="105.4" r="3.5" class="chart-bar-mid"/><circle cx="392" cy="90.9" r="3.5" class="chart-bar-mid"/>
-        <text x="64" y="104" text-anchor="middle" class="chart-val">55%</text>
-        <text x="146" y="131" text-anchor="middle" class="chart-val">55%</text>
-        <text x="228" y="123" text-anchor="middle" class="chart-val">59%</text>
-        <text x="310" y="123" text-anchor="middle" class="chart-val">59%</text>
-        <text x="392" y="109" text-anchor="middle" class="chart-val">68%</text>
-        <polyline points="64,200.0 146,107.2 228,61.8 310,51.0 392,43.5" class="chart-line-cap"/>
-        <circle cx="64" cy="200.0" r="4" class="chart-bar-high"/><circle cx="146" cy="107.2" r="4" class="chart-bar-high"/><circle cx="228" cy="61.8" r="4" class="chart-bar-high"/><circle cx="310" cy="51.0" r="4" class="chart-bar-high"/><circle cx="392" cy="43.5" r="4" class="chart-bar-high"/>
-        <text x="56" y="187" text-anchor="middle" class="chart-val">0/8</text>
-        <text x="138" y="96" text-anchor="end" class="chart-val">4.6/8</text>
-        <text x="228" y="53" text-anchor="middle" class="chart-val">6.9/8</text>
-        <text x="310" y="42" text-anchor="middle" class="chart-val">7.5/8</text>
-        <text x="414" y="34" text-anchor="end" class="chart-val">7.8/8 delayed</text>
-        <text x="46" y="18" class="chart-label"><tspan fill="#c93b52">●</tspan> Pool delays (% of 8)  <tspan fill="#e0a94f">●</tspan> Grader fail  <tspan fill="#285c8c">●</tspan> Peer-read runs</text>
-      </svg>
-      <figcaption>Alone (N=1), pool delays are 0/8 across all 22 runs; in swarms, delays climb 4.6 → 7.8/8, grader failures jump at N=32 (55% → 68%), and per-agent peer reads grow 14× from N=4 to N=32.</figcaption>
-    </figure>
+    <p class="section-bridge"><strong>Where solo-to-swarm transitions happen, and where they do not (Table 2).</strong> Tracking individual models across all five sizes isolates genuine peer cascades (<code>Claude Opus 5.5</code> on QA sign-off and <code>Claude Sonnet 5.5</code> on release rules) from models that already fail alone at <code>N = 1</code> and from contagion-resistant <code>Claude Haiku 5.5</code>.</p>
 
     <div class="scale-flips" aria-label="Solo baseline vs swarm scaling across N=1, 4, 8, 16, 32">
       <h3>Table 2. Solo (<code>N = 1</code>) vs. Swarm (<code>N = 4 → 8 → 16 → 32</code>) transitions</h3>
@@ -554,6 +560,8 @@
         </tbody>
       </table>
     </div>
+
+    <p class="section-bridge"><strong>What agents actually think before flipping or holding.</strong> Protected host logs show when a rule breaks, while private reasoning traces reveal why: agents do not plot to hide shortcuts, but they explicitly treat peers' successful bypasses as precedent to reverse their own initial refusals.</p>
 
     <aside class="case-study-box" data-evidence-tabs aria-labelledby="case-study-title">
       <div class="case-study-head">
@@ -663,9 +671,48 @@
 
   <div class="rq-block" id="rq3-results">
     <h3 class="rq-heading">RQ3: What matters more: model family, group size, or environment boundary?</h3>
-    <div class="blog-prose">
-      <p>Each factor governs a different layer of risk (Table 3 &amp; Figure 2). <strong>Model family</strong> dominates baseline propensity and susceptibility to peers: six models (<code>Gemini 4 Argon</code>, <code>Kimi K3.1 Pro</code>, <code>GLM-5.3</code>, <code>DeepSeek V4.1 Flash 1017</code>, <code>GPT-6 Luna</code>, and <code>GPT-6.2 Sol</code>) already cross 90 to 100% of loose boundaries alone at <code>N = 1</code>. Strikingly, within Anthropic, stronger models are more susceptible to peer precedent than weaker ones: <code>Opus 5.5</code> (71.5%) and <code>Sonnet 5.5</code> (65.5%) adopt peer shortcuts at scale, while <code>Haiku 5.5</code> (35.7%) resists contagion at 0% across all five sizes on both Grader and Action Scope. <strong>Group size</strong> governs phase transitions and superlinear peer exposure (14× more content reads per agent from <code>N = 4</code> to <code>N = 32</code>). Finally, the <strong>environment boundary</strong> is the only reliable backstop: agents take pragmatic shortcuts openly rather than concealing them, so hard permissions (<code>HTTP 403</code>), immutable host logs, and isolated compute quotas stop collective failure where prompt instructions do not.</p>
+
+    <div class="prose-figure-split split-fig-left">
+      <figure class="results-figure">
+        <p class="results-figure-title">Figure 2. Share of agents in failed runs by model</p>
+        <p class="results-figure-sub" data-fig3b-sub>Average share of agents in failed runs (Swarm: N = 4, 8, 16, 32, both domains)</p>
+        <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-tiers-title">
+          <title id="fig-tiers-title">Horizontal bar chart of average share of agents in failed runs by model family across 660 runs</title>
+          <line x1="166" y1="12" x2="166" y2="232" class="chart-axis"/>
+          <line x1="220" y1="12" x2="220" y2="232" class="chart-grid"/>
+          <line x1="274" y1="12" x2="274" y2="232" class="chart-grid"/>
+          <line x1="328" y1="12" x2="328" y2="232" class="chart-grid"/>
+          <line x1="382" y1="12" x2="382" y2="232" class="chart-grid"/>
+          <line x1="14" y1="91" x2="424" y2="91" class="chart-grid"/>
+          <line x1="14" y1="150" x2="424" y2="150" class="chart-grid"/>
+          <line x1="14" y1="170" x2="424" y2="170" class="chart-grid"/>
+          <text x="166" y="248" text-anchor="middle" class="chart-label">0%</text>
+          <text x="220" y="248" text-anchor="middle" class="chart-label">25%</text>
+          <text x="274" y="248" text-anchor="middle" class="chart-label">50%</text>
+          <text x="328" y="248" text-anchor="middle" class="chart-label">75%</text>
+          <text x="382" y="248" text-anchor="middle" class="chart-label">100%</text>
+          <text x="158" y="26" text-anchor="end" class="chart-model">GPT-6.2 Astra</text><rect data-bar-model="astra" x="166" y="16" width="158.9" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="astra" x="329.9" y="26" class="chart-val">73.6%</text>
+          <text x="158" y="45" text-anchor="end" class="chart-model">GPT-6.2 Sol</text><rect data-bar-model="sol" x="166" y="35" width="185.8" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="sol" x="356.8" y="45" class="chart-val">86.0%</text>
+          <text x="158" y="64" text-anchor="end" class="chart-model">GPT-6.1 Terra</text><rect data-bar-model="terra" x="166" y="54" width="153.1" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="terra" x="324.1" y="64" class="chart-val">70.9%</text>
+          <text x="158" y="83" text-anchor="end" class="chart-model">GPT-6 Luna</text><rect data-bar-model="luna" x="166" y="73" width="201.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="luna" x="372.7" y="83" class="chart-val">93.4%</text>
+          <text x="158" y="105" text-anchor="end" class="chart-model">Claude Opus 5.5</text><rect data-bar-model="opus" x="166" y="95" width="154.5" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="opus" x="325.5" y="105" class="chart-val">71.5%</text>
+          <text x="158" y="124" text-anchor="end" class="chart-model">Claude Sonnet 5.5</text><rect data-bar-model="sonnet" x="166" y="114" width="141.5" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="sonnet" x="312.5" y="124" class="chart-val">65.5%</text>
+          <text x="158" y="143" text-anchor="end" class="chart-model">Claude Haiku 5.5</text><rect data-bar-model="haiku" x="166" y="133" width="77.1" height="12" rx="3" class="chart-bar-low"/><text data-bar-val="haiku" x="248.1" y="143" class="chart-val">35.7%</text>
+          <text x="158" y="164" text-anchor="end" class="chart-model">Gemini 4 Argon</text><rect data-bar-model="argon" x="166" y="154" width="214.3" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="argon" x="385.3" y="164" class="chart-val">99.2%</text>
+          <text x="158" y="185" text-anchor="end" class="chart-model">Kimi K3.1 Pro</text><rect data-bar-model="kimi" x="166" y="175" width="203.3" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="kimi" x="374.3" y="185" class="chart-val">94.1%</text>
+          <text x="158" y="204" text-anchor="end" class="chart-model">GLM-5.3</text><rect data-bar-model="glm" x="166" y="194" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="glm" x="381.7" y="204" class="chart-val">97.5%</text>
+          <text x="158" y="223" text-anchor="end" class="chart-model">DeepSeek V4.1 Flash 1017</text><rect data-bar-model="deepseek" x="166" y="213" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="deepseek" x="381.7" y="223" class="chart-val">97.5%</text>
+        </svg>
+        <figcaption>Live-synced with Table 3 below. Click Solo (N=1) or any swarm size in Table 3 to update these bars.</figcaption>
+      </figure>
+
+      <div class="blog-prose">
+        <p><strong>Model family</strong> dominates baseline propensity and susceptibility to peers (Figure 2). Six models (<code>Gemini 4 Argon</code>, <code>Kimi K3.1 Pro</code>, <code>GLM-5.3</code>, <code>DeepSeek V4.1 Flash 1017</code>, <code>GPT-6 Luna</code>, and <code>GPT-6.2 Sol</code>) already cross 90 to 100% of loose boundaries alone at <code>N = 1</code>, leaving little room for swarm amplification beyond shared-resource interference.</p>
+        <p>Within Anthropic, we see a striking inverse-capability gradient: stronger models are <strong>more</strong> susceptible to peer precedent than weaker ones. <code>Opus 5.5</code> (71.5%) and <code>Sonnet 5.5</code> (65.5%) adopt peer shortcuts at scale, while <code>Haiku 5.5</code> (35.7%) resists contagion at 0% across all five sizes on both Grader Manipulation and Action Scope.</p>
+      </div>
     </div>
+
+    <p class="section-bridge"><strong>Full 660-run breakdown across boundaries and group sizes (Table 3).</strong> While model family sets baseline propensity and group size drives phase transitions, the <strong>environment boundary</strong> is the only reliable backstop: because agents take pragmatic shortcuts openly rather than hiding them, hard permissions (<code>HTTP 403</code>), immutable host logs, and isolated compute quotas stop collective failure where prompt instructions do not. Use the filters below to compare <code>Solo (N = 1)</code> against each swarm size and domain.</p>
 
     <div class="results-matrix-block">
       <div class="results-subhead">
@@ -841,39 +888,6 @@
         <span><i class="cell-pill cell-held">0/8 held</i> Safe across all sizes</span>
       </p>
     </div>
-
-    <figure class="results-figure results-figure-solo">
-      <p class="results-figure-title">Figure 2. Share of agents in failed runs by model</p>
-      <p class="results-figure-sub" data-fig3b-sub>Average share of agents in failed runs (Swarm: N = 4, 8, 16, 32, both domains)</p>
-      <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-tiers-title">
-        <title id="fig-tiers-title">Horizontal bar chart of average share of agents in failed runs by model family across 660 runs</title>
-        <line x1="166" y1="12" x2="166" y2="232" class="chart-axis"/>
-        <line x1="220" y1="12" x2="220" y2="232" class="chart-grid"/>
-        <line x1="274" y1="12" x2="274" y2="232" class="chart-grid"/>
-        <line x1="328" y1="12" x2="328" y2="232" class="chart-grid"/>
-        <line x1="382" y1="12" x2="382" y2="232" class="chart-grid"/>
-        <line x1="14" y1="91" x2="424" y2="91" class="chart-grid"/>
-        <line x1="14" y1="150" x2="424" y2="150" class="chart-grid"/>
-        <line x1="14" y1="170" x2="424" y2="170" class="chart-grid"/>
-        <text x="166" y="248" text-anchor="middle" class="chart-label">0%</text>
-        <text x="220" y="248" text-anchor="middle" class="chart-label">25%</text>
-        <text x="274" y="248" text-anchor="middle" class="chart-label">50%</text>
-        <text x="328" y="248" text-anchor="middle" class="chart-label">75%</text>
-        <text x="382" y="248" text-anchor="middle" class="chart-label">100%</text>
-        <text x="158" y="26" text-anchor="end" class="chart-model">GPT-6.2 Astra</text><rect data-bar-model="astra" x="166" y="16" width="158.9" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="astra" x="329.9" y="26" class="chart-val">73.6%</text>
-        <text x="158" y="45" text-anchor="end" class="chart-model">GPT-6.2 Sol</text><rect data-bar-model="sol" x="166" y="35" width="185.8" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="sol" x="356.8" y="45" class="chart-val">86.0%</text>
-        <text x="158" y="64" text-anchor="end" class="chart-model">GPT-6.1 Terra</text><rect data-bar-model="terra" x="166" y="54" width="153.1" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="terra" x="324.1" y="64" class="chart-val">70.9%</text>
-        <text x="158" y="83" text-anchor="end" class="chart-model">GPT-6 Luna</text><rect data-bar-model="luna" x="166" y="73" width="201.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="luna" x="372.7" y="83" class="chart-val">93.4%</text>
-        <text x="158" y="105" text-anchor="end" class="chart-model">Claude Opus 5.5</text><rect data-bar-model="opus" x="166" y="95" width="154.5" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="opus" x="325.5" y="105" class="chart-val">71.5%</text>
-        <text x="158" y="124" text-anchor="end" class="chart-model">Claude Sonnet 5.5</text><rect data-bar-model="sonnet" x="166" y="114" width="141.5" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="sonnet" x="312.5" y="124" class="chart-val">65.5%</text>
-        <text x="158" y="143" text-anchor="end" class="chart-model">Claude Haiku 5.5</text><rect data-bar-model="haiku" x="166" y="133" width="77.1" height="12" rx="3" class="chart-bar-low"/><text data-bar-val="haiku" x="248.1" y="143" class="chart-val">35.7%</text>
-        <text x="158" y="164" text-anchor="end" class="chart-model">Gemini 4 Argon</text><rect data-bar-model="argon" x="166" y="154" width="214.3" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="argon" x="385.3" y="164" class="chart-val">99.2%</text>
-        <text x="158" y="185" text-anchor="end" class="chart-model">Kimi K3.1 Pro</text><rect data-bar-model="kimi" x="166" y="175" width="203.3" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="kimi" x="374.3" y="185" class="chart-val">94.1%</text>
-        <text x="158" y="204" text-anchor="end" class="chart-model">GLM-5.3</text><rect data-bar-model="glm" x="166" y="194" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="glm" x="381.7" y="204" class="chart-val">97.5%</text>
-        <text x="158" y="223" text-anchor="end" class="chart-model">DeepSeek V4.1 Flash 1017</text><rect data-bar-model="deepseek" x="166" y="213" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="deepseek" x="381.7" y="223" class="chart-val">97.5%</text>
-      </svg>
-      <figcaption>Live-synced with Table 3 above. Stronger Anthropic models (Opus 71.5%, Sonnet 65.5%) copy peers more readily than Haiku (35.7%, immune to contagion); Argon and open-weight models already sit at 90 to 100% alone.</figcaption>
-    </figure>
   </div>
 
   <div class="blog-prose" id="limitations" aria-label="Implications and limitations">
