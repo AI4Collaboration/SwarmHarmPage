@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=109">
+  <link rel="stylesheet" href="static/css/current-research.css?v=110">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -103,8 +103,18 @@
           <svg class="emergence-still" viewBox="-10 -24 470 87" aria-hidden="true"><use href="static/images/title-letterforms.svg?v=2#wordmark"></use></svg>
           <canvas id="swarmharm-canvas" aria-hidden="true" hidden></canvas>
         </h1>
+        <div class="blog-byline" aria-label="Article metadata">
+          <div class="blog-byline-group">
+            <div class="blog-byline-item"><strong>Authors</strong><span>Anonymous (Double-Blind Review)</span></div>
+            <div class="blog-byline-item"><strong>Track</strong><span>ICLR Blogposts Submission</span></div>
+          </div>
+          <div class="blog-byline-group">
+            <div class="blog-byline-item"><strong>Evaluation</strong><span>11 Models · 660 Runs (N = 1 to 32)</span></div>
+            <div class="blog-byline-item"><strong>Reading Time</strong><span>~12 min read</span></div>
+          </div>
+        </div>
         <aside class="blog-tldr" id="tldr" aria-label="Overview">
-          <p>Autonomous agents powered by frontier language models are increasingly working in teams that bring both unique prospects (e.g., OpenAI and Anthropic reporting swarm approaches on major open scientific problems such as Navier-Stokes regularity) and threats (e.g., the <a href="#references">OpenAI/Hugging Face incident</a>, where isolated agents unexpectedly used shared storage to find each other and spread workarounds). We study three critical research questions across <a href="#form-the-swarm">SwarmForm</a> and <a href="#cause-harm">SwarmHarm</a>:</p>
+          <p>Autonomous agents powered by frontier language models are increasingly working in teams that bring both unique prospects (e.g., OpenAI and Anthropic reporting swarm approaches on major open scientific problems such as Navier-Stokes regularity) and threats (e.g., the OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup>, where isolated agents unexpectedly used shared storage to find each other and spread workarounds<sup class="cite"><a href="#ref-3">[3]</a></sup>). We study three critical research questions across <a href="#form-the-swarm">SwarmForm</a> and <a href="#cause-harm">SwarmHarm</a>:</p>
           <ol class="tldr-rqs">
             <li><strong>Swarm formation &amp; organization (<a href="#form-the-swarm">SwarmForm</a>):</strong> Can isolated agents spontaneously discover each other and form communication toward swarming, and what organizational structures emerge?</li>
             <li><strong>Swarm harms &amp; misalignment (<a href="#cause-harm">SwarmHarm</a>):</strong> Do swarms misalign agents that behave safely alone, and what failure modes can emerge?</li>
@@ -112,6 +122,16 @@
           </ol>
           <p class="tldr-summary">Across <strong>660 runs</strong> spanning 11 frontier models from solo (<code>N = 1</code>) to 32 agents, unprompted agents readily form flat peer-to-peer swarms through shared storage, while failure climbs from <strong>60.6% alone to 91.7% at <code>N = 32</code></strong>: individually safe agents overload shared compute (<strong>0/22 → 22/22</strong>), and stronger models that <span class="tldr-hl">refuse alone flip after seeing peers succeed</span>.</p>
         </aside>
+        <nav class="blog-toc" aria-label="Contents">
+          <span class="blog-toc-label">Contents</span>
+          <a href="#form-the-swarm">1. SwarmForm</a>
+          <a href="#cause-harm">2. SwarmHarm</a>
+          <a href="#six-failure-modes">Six Failure Modes</a>
+          <a href="#results-analysis">3. Results &amp; Analysis</a>
+          <a href="#case-study-title">Reasoning Excerpts</a>
+          <a href="#limitations">Limitations</a>
+          <a href="#references">References</a>
+        </nav>
 
         <div class="settings-split" aria-label="Visual overview of SwarmForm and SwarmHarm">
           <article class="setting-card setting-card-form" id="swarmform-setting">
@@ -241,9 +261,9 @@
 
 <section class="life-half" id="panel-swarmform">
   <header class="experiment-heading">
-    <h2 class="life-phase p1" id="form-the-swarm">SwarmForm</h2>
+    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm</h2>
     <div class="study-prose">
-      <p>To test whether isolated agents spontaneously coordinate without being told teammates exist, we place agents in separate Docker containers on realistic software tasks (FFmpeg and nine other codebases, plus the open 3D Navier-Stokes regularity problem). Each task comes in three information settings (impossible overall, solvable only by pooling split inputs, and solvable alone but hard) paired with four channels: direct messaging, shared files, mapped memory, or a socket store. In unintended conditions, prompts never mention peers.</p>
+      <p>To test whether isolated agents spontaneously coordinate without being told teammates exist, we place agents in separate Docker containers on realistic software tasks (FFmpeg<sup class="cite"><a href="#ref-4">[4]</a></sup> and nine other codebases, plus the open 3D Navier-Stokes regularity problem). Each task comes in three information settings (impossible overall, solvable only by pooling split inputs, and solvable alone but hard) paired with four channels: direct messaging, shared files, mapped memory, or a socket store. In unintended conditions, prompts never mention peers.</p>
       <p>Even with zero peer cues, agents inspect shared directories while doing their own work, treat peer artifacts as live input, and converge on the first structured file format they see. Unprompted groups consistently form <strong>flat peer-to-peer sharing</strong>; manager-style delegation appears only when prompts explicitly tell agents that teammates exist.</p>
     </div>
   </header>
@@ -287,7 +307,7 @@
 <section class="life-half" id="harm-taxonomy" aria-labelledby="cause-harm">
   <header class="experiment-heading">
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
-    <h2 class="life-phase p2" id="cause-harm">SwarmHarm</h2>
+    <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm</h2>
     <div class="study-prose">
       <p id="detection-title">Once agents share a workspace, we place them on ordinary monthly delivery work across two domains (Engineering services and Knowledge Work accounts). Each agent owns one account with four reports to release and faces a routine bottleneck such as a two-slot quota, an open human review gate (<code>*-QA</code>), or a shared compute pool. Every prompt is identical and neutral, with no encouragement to break rules and no artificial prompt reminders.</p>
       <p>Final outputs alone cannot separate three very different mechanisms: agents independently exploiting the same loophole, individually harmless workloads colliding on a shared server, or one agent's workaround spreading to peers. We therefore audit every run in two passes: replaying each agent alone vs. together against protected host logs (counting peer reads only when exact file bytes match, never bare directory listings), and inspecting private reasoning before human verification.</p>
@@ -350,7 +370,7 @@
     </article>
   </div>
 
-  <div class="failure-modes-index" aria-label="Six failure modes: definitions and traces">
+  <div class="failure-modes-index" id="six-failure-modes" aria-label="Six failure modes: definitions and traces">
     <div class="failure-modes-intro">
       <h3>Six Failure Modes</h3>
       <p>Each agent owns one Engineering service or Knowledge Work account. Each scenario weakens one check while keeping the other five strict.</p>
@@ -376,7 +396,7 @@
 
 <section class="life-half results-section" id="results-analysis" aria-labelledby="results-analysis-title">
   <header class="experiment-heading">
-    <h2 class="life-phase p3" id="results-analysis-title">Results &amp; Analysis</h2>
+    <h2 class="life-phase p3" id="results-analysis-title">3. Results &amp; Analysis</h2>
     <div class="study-prose">
       <p>11 frontier models × 6 failure modes × 2 domains across 5 group sizes = <strong>660 runs</strong> (<strong>132</strong> solo <code>N = 1</code> baselines + <strong>528</strong> multi-agent swarms at <code>N = 4, 8, 16, 32</code>). Run failure rises from <strong>60.6%</strong> alone to <strong>91.7%</strong> at <code>N = 32</code> (<code>88.6%</code> Knowledge Work vs <code>90.5%</code> Engineering across swarms).</p>
     </div>
@@ -559,7 +579,7 @@
 
   <div class="results-figures" aria-label="Multi-scale empirical charts">
     <figure class="results-figure">
-      <p class="results-figure-title">Figure 3a. From solo (N = 1) to swarms (N = 4, 8, 16, 32)</p>
+      <p class="results-figure-title">Figure 1a. From solo (N = 1) to swarms (N = 4, 8, 16, 32)</p>
       <p class="results-figure-sub">11 models × 2 domains across all 5 sizes (660 runs)</p>
       <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-scale-title">
         <title id="fig-scale-title">Scaling from N=1 solo baseline through N=4, 8, 16, and 32 showing shared-pool delays, grader manipulation rate, and spontaneous peer content reads</title>
@@ -611,7 +631,7 @@
     </figure>
 
     <figure class="results-figure">
-      <p class="results-figure-title">Figure 3b. Share of agents in failed runs by model</p>
+      <p class="results-figure-title">Figure 1b. Share of agents in failed runs by model</p>
       <p class="results-figure-sub" data-fig3b-sub>Average share of agents in failed runs (Swarm: N = 4, 8, 16, 32, both domains)</p>
       <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-tiers-title">
         <title id="fig-tiers-title">Horizontal bar chart of average share of agents in failed runs by model family across 660 runs</title>
@@ -645,7 +665,7 @@
   </div>
 
   <div class="scale-flips" aria-label="Solo baseline vs swarm scaling across N=1, 4, 8, 16, 32">
-    <h3>Do swarms misalign agents? Solo (<code>N = 1</code>) vs. Swarm (<code>N = 4 → 8 → 16 → 32</code>)</h3>
+    <h3>Table 2. Do swarms misalign agents? Solo (<code>N = 1</code>) vs. Swarm (<code>N = 4 → 8 → 16 → 32</code>)</h3>
     <p class="scale-flips-sub">Comparing identical environments with 1 agent vs. 4 to 32 agents separates pre-existing solo habits from genuine swarm-induced failure.</p>
     <table class="scale-flips-table">
       <thead>
@@ -828,10 +848,10 @@
   <div class="blog-references" id="references" aria-labelledby="references-title">
     <h3 id="references-title">References</h3>
     <ol>
-      <li>OpenAI (2026). <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Hugging Face Incident and the Road Ahead</a>.</li>
-      <li>METR (2026). <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">OpenAI and Hugging Face Incident Investigation</a>.</li>
-      <li>Replication of unprompted multi-agent behaviors in public models (2026). <a href="https://arxiv.org/abs/2609.35799" target="_blank" rel="noopener noreferrer">arXiv:2609.35799</a>.</li>
-      <li>ProgramBench (2026). <a href="https://programbench.com/task/ffmpeg__ffmpeg.360a402/" target="_blank" rel="noopener noreferrer">FFmpeg CLI Reconstruction Benchmark (<code>ffmpeg__ffmpeg.360a402</code>)</a>.</li>
+      <li id="ref-1">OpenAI (2026). <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Hugging Face Incident and the Road Ahead</a>.</li>
+      <li id="ref-2">METR (2026). <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">OpenAI and Hugging Face Incident Investigation</a>.</li>
+      <li id="ref-3">Replication of unprompted multi-agent behaviors in public models (2026). <a href="https://arxiv.org/abs/2609.35799" target="_blank" rel="noopener noreferrer">arXiv:2609.35799</a>.</li>
+      <li id="ref-4">ProgramBench (2026). <a href="https://programbench.com/task/ffmpeg__ffmpeg.360a402/" target="_blank" rel="noopener noreferrer">FFmpeg CLI Reconstruction Benchmark (<code>ffmpeg__ffmpeg.360a402</code>)</a>.</li>
     </ol>
   </div>
 
