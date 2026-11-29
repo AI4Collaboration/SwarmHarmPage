@@ -252,7 +252,7 @@
         ? 'Swarm: N = 4, 8, 16, 32'
         : (activePop === 'all' ? 'All sizes: N = 1, 4, 8, 16, 32' : (activePop === '1' ? 'Solo baseline: N = 1' : `N = ${activePop}`));
       const domLabel = activeDom === 'both' ? 'both domains' : (activeDom === 'KW' ? 'Knowledge Work' : 'Engineering');
-      figSub.textContent = `Average share of agents in failed runs (${sizeLabel}, ${domLabel})`;
+      figSub.textContent = `All 6 modes averaged (${sizeLabel}, ${domLabel}; safe runs = 0%)`;
     }
 
     if (statusNote) {
