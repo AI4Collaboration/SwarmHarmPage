@@ -1830,6 +1830,29 @@ sup.cite a:hover { text-decoration: underline; }
 .scale-flips-table .sf-bad { color: #f69fb0; font-weight: 600; }
 :root[data-theme="light"] .scale-flips-table .sf-bad { color: #9b1c31; }
 .scale-flips-table .sf-note { color: var(--muted); font-size: 12.5px; }
+.compare-env-table td:first-child { font-weight: 600; color: var(--text); white-space: nowrap; }
+.compare-env-table .cmp-prior { color: var(--muted); font-size: 12.8px; line-height: 1.48; }
+.compare-env-table .cmp-ours { color: var(--text); font-size: 12.8px; line-height: 1.48; }
+.compare-env-table .cmp-ours strong { color: var(--text); font-weight: 650; }
+@media (max-width: 900px) {
+  .compare-env-table td.cmp-prior,
+  .compare-env-table td.cmp-ours {
+    flex: 1 0 100%;
+    padding: 4px 0 0;
+  }
+  .compare-env-table td.cmp-prior::before,
+  .compare-env-table td.cmp-ours::before {
+    content: attr(data-label) ": ";
+    font: 600 11px/1.2 var(--font);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--muted);
+  }
+  .compare-env-table td.cmp-ours::before {
+    color: var(--scene-blue, #285c8c);
+  }
+  :root[data-theme="dark"] .compare-env-table td.cmp-ours::before { color: #94c5f5; }
+}
 @media (max-width: 900px) {
   .scale-flips { padding: 14px 14px 12px; }
   .scale-flips-table,

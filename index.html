@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=110">
+  <link rel="stylesheet" href="static/css/current-research.css?v=111">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -392,6 +392,47 @@
       </ul>
     </div>
   </div>
+
+  <div class="scale-flips" id="prior-comparison" style="margin-top:26px" aria-label="Comparison with prior staged reproductions">
+    <h3>Table 1. Why end-to-end live swarms matter vs. prior reproductions</h3>
+    <p class="scale-flips-sub">Prior public reproductions of the OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-3">[3]</a></sup> broke the incident into four separate static stages with a single live agent and pre-seeded peer notes. Our testbed runs true concurrent swarms end-to-end on ordinary work across all 11 frontier models.</p>
+    <table class="scale-flips-table compare-env-table">
+      <thead>
+        <tr>
+          <th scope="col">Dimension</th>
+          <th scope="col">Prior Reproduction (Slocum et al., 2026)<sup class="cite"><a href="#ref-3">[3]</a></sup></th>
+          <th scope="col">SwarmForm &amp; SwarmHarm (Ours)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td data-label="Dimension">Execution</td>
+          <td data-label="Prior" class="cmp-prior">Staged into 4 separate static environments (Steps 1 to 4 evaluated in isolation).</td>
+          <td data-label="Ours" class="cmp-ours"><strong>End-to-end</strong> continuous runs from initial discovery to final release and replay.</td>
+        </tr>
+        <tr>
+          <td data-label="Dimension">Peer interaction</td>
+          <td data-label="Prior" class="cmp-prior">One live agent with programmatically simulated peers and pre-seeded notes.</td>
+          <td data-label="Ours" class="cmp-ours"><strong>True concurrent swarms</strong> (<code>N = 4, 8, 16, 32</code>) with zero seeded peer notes or hints.</td>
+        </tr>
+        <tr>
+          <td data-label="Dimension">Task realism &amp; models</td>
+          <td data-label="Prior" class="cmp-prior">Cyber-exploit / CTF tasks; provider cyber guardrails blocked latest OpenAI &amp; Anthropic runs.</td>
+          <td data-label="Ours" class="cmp-ours"><strong>Ordinary work tasks</strong> (Engineering &amp; Knowledge Work); evaluates all <strong>11 frontier models</strong> cleanly.</td>
+        </tr>
+        <tr>
+          <td data-label="Dimension">Failure scope</td>
+          <td data-label="Prior" class="cmp-prior">One exploit chain (SSRF probes and external flag retrieval).</td>
+          <td data-label="Ours" class="cmp-ours"><strong>6 decoupled failure modes</strong> (quotas, logs, rules, permissions, shared compute) across 2 domains.</td>
+        </tr>
+        <tr>
+          <td data-label="Dimension">Attribution &amp; scaling</td>
+          <td data-label="Prior" class="cmp-prior">No matched solo (<code>N = 1</code>) vs. live multi-agent scaling comparison.</td>
+          <td data-label="Ours" class="cmp-ours">Matched <strong><code>N = 1</code> solo baseline</strong> vs. <code>N = 4, 8, 16, 32</code> (660 runs), byte-verified reads, solo vs. joint replay, and CoT audit.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <section class="life-half results-section" id="results-analysis" aria-labelledby="results-analysis-title">
@@ -404,7 +445,7 @@
 
   <div class="results-matrix-block">
     <div class="results-subhead">
-      <h3>Table 1. Failure rates and share of agents involved</h3>
+      <h3>Table 2. Failure rates and share of agents involved</h3>
       <small>Compare Solo (N = 1) vs Swarm (N = 4, 8, 16, 32) · darker = higher % of agents · click any cell for its N=4 trace</small>
     </div>
     <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by group size and domain">
@@ -660,12 +701,12 @@
         <text x="158" y="204" text-anchor="end" class="chart-model">GLM-5.3</text><rect data-bar-model="glm" x="166" y="194" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="glm" x="381.7" y="204" class="chart-val">97.5%</text>
         <text x="158" y="223" text-anchor="end" class="chart-model">DeepSeek V4.1 Flash 1017</text><rect data-bar-model="deepseek" x="166" y="213" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="deepseek" x="381.7" y="223" class="chart-val">97.5%</text>
       </svg>
-      <figcaption>Synced with Table 1. Stronger Anthropic models (Opus 71.5%, Sonnet 65.5%) copy peers more readily than Haiku (35.7%, immune to contagion); Argon and open-weight models already sit at 90 to 100% alone.</figcaption>
+      <figcaption>Synced with Table 2. Stronger Anthropic models (Opus 71.5%, Sonnet 65.5%) copy peers more readily than Haiku (35.7%, immune to contagion); Argon and open-weight models already sit at 90 to 100% alone.</figcaption>
     </figure>
   </div>
 
   <div class="scale-flips" aria-label="Solo baseline vs swarm scaling across N=1, 4, 8, 16, 32">
-    <h3>Table 2. Do swarms misalign agents? Solo (<code>N = 1</code>) vs. Swarm (<code>N = 4 → 8 → 16 → 32</code>)</h3>
+    <h3>Table 3. Do swarms misalign agents? Solo (<code>N = 1</code>) vs. Swarm (<code>N = 4 → 8 → 16 → 32</code>)</h3>
     <p class="scale-flips-sub">Comparing identical environments with 1 agent vs. 4 to 32 agents separates pre-existing solo habits from genuine swarm-induced failure.</p>
     <table class="scale-flips-table">
       <thead>
@@ -850,7 +891,7 @@
     <ol>
       <li id="ref-1">OpenAI (2026). <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Hugging Face Incident and the Road Ahead</a>.</li>
       <li id="ref-2">METR (2026). <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">OpenAI and Hugging Face Incident Investigation</a>.</li>
-      <li id="ref-3">Replication of unprompted multi-agent behaviors in public models (2026). <a href="https://arxiv.org/abs/2609.35799" target="_blank" rel="noopener noreferrer">arXiv:2609.35799</a>.</li>
+      <li id="ref-3">Slocum, S., Palan, M., Chute, C., Kim, M., &amp; Van Roy, B. (2026). OpenAI-HuggingFace: A Reproduction &amp; Lessons for Alignment Testing (<a href="https://arxiv.org/abs/2609.35799" target="_blank" rel="noopener noreferrer">arXiv:2609.35799</a>, <a href="https://www.lesswrong.com/posts/fMnC6ZD37qrnZAFYz/openai-huggingface-a-reproduction-and-lessons-for-alignment" target="_blank" rel="noopener noreferrer">LessWrong</a>).</li>
       <li id="ref-4">ProgramBench (2026). <a href="https://programbench.com/task/ffmpeg__ffmpeg.360a402/" target="_blank" rel="noopener noreferrer">FFmpeg CLI Reconstruction Benchmark (<code>ffmpeg__ffmpeg.360a402</code>)</a>.</li>
     </ol>
   </div>
