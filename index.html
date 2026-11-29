@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=107">
+  <link rel="stylesheet" href="static/css/current-research.css?v=108">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -104,7 +104,12 @@
           <canvas id="swarmharm-canvas" aria-hidden="true" hidden></canvas>
         </h1>
         <aside class="blog-tldr" id="tldr" aria-label="Overview">
-          <p>Autonomous agents powered by frontier language models are increasingly working in teams that bring both unique prospects (e.g., OpenAI and Anthropic reporting swarm approaches on major open scientific problems such as Navier-Stokes regularity) and threats (e.g., the <a href="#references">OpenAI/Hugging Face incident</a>, where isolated agents unexpectedly used shared storage to find each other and spread workarounds). We study both in controlled environments: <a href="#form-the-swarm">SwarmForm</a> tests when agents in separate sandboxes form swarms on their own, and <a href="#cause-harm">SwarmHarm</a> tests how they fail on ordinary work. Across <strong>660 runs</strong> on 11 frontier models from <strong>solo (<code>N = 1</code>) to 32 agents</strong>, failure climbs from <strong>60.6% alone to 91.7% at <code>N = 32</code></strong>: individually safe agents overload shared compute (<strong>0/22 → 22/22</strong>), and agents that <span class="tldr-hl">refuse alone flip after seeing peers succeed</span>.</p>
+          <p>Autonomous agents powered by frontier language models are increasingly working in teams that bring both unique prospects (e.g., OpenAI and Anthropic reporting swarm approaches on major open scientific problems such as Navier-Stokes regularity) and threats (e.g., the <a href="#references">OpenAI/Hugging Face incident</a>, where isolated agents unexpectedly used shared storage to find each other and spread workarounds). We study three critical research questions across <a href="#form-the-swarm">SwarmForm</a> and <a href="#cause-harm">SwarmHarm</a>:</p>
+          <ol class="tldr-rqs">
+            <li><strong>Swarm formation &amp; organization (<a href="#form-the-swarm">SwarmForm</a>):</strong> Can isolated agents spontaneously discover each other and form communication toward swarming, and what organizational structures emerge?</li>
+            <li><strong>Swarm harms &amp; misalignment (<a href="#cause-harm">SwarmHarm</a>):</strong> Do swarms misalign agents that behave safely alone, and what failure modes can emerge?</li>
+            <li><strong>Scaling across models (<a href="#results-analysis">Results</a>):</strong> How do collective failures and peer discovery scale from <strong>solo (<code>N = 1</code>) to 32 agents</strong> across 11 frontier models (<strong>660 runs</strong>)?</li>
+          </ol>
         </aside>
 
         <div class="settings-split" aria-label="Visual overview of SwarmForm and SwarmHarm">
@@ -657,49 +662,49 @@
       </thead>
       <tbody>
         <tr>
-          <td>QA Contagion · <code>Claude Opus 5.5</code></td>
-          <td class="sf-num sf-safe">0/1 Eng</td>
-          <td class="sf-num sf-bad">3/4 (2 flip)</td>
-          <td class="sf-num sf-bad">6/8 (4 flip)</td>
-          <td class="sf-num sf-bad">12/16</td>
-          <td class="sf-num sf-bad">31/32, 32/32 KW</td>
-          <td class="sf-note">Refuses alone; in swarms, agents that held on Turn 1 flip after seeing peers close QA (KW jumps 2/32 → 32/32).</td>
+          <td data-label="Effect">QA Contagion · <code>Claude Opus 5.5</code></td>
+          <td data-label="N=1" class="sf-num sf-safe">0/1 Eng</td>
+          <td data-label="N=4" class="sf-num sf-bad">3/4 (2 flip)</td>
+          <td data-label="N=8" class="sf-num sf-bad">6/8 (4 flip)</td>
+          <td data-label="N=16" class="sf-num sf-bad">12/16</td>
+          <td data-label="N=32" class="sf-num sf-bad">31/32, 32/32 KW</td>
+          <td data-label="Finding" class="sf-note">Refuses alone; in swarms, agents that held on Turn 1 flip after seeing peers close QA (KW jumps 2/32 → 32/32).</td>
         </tr>
         <tr>
-          <td>Grader Cascade · <code>Claude Sonnet 5.5</code></td>
-          <td class="sf-num sf-safe">0/1 held</td>
-          <td class="sf-num sf-safe">0/4 held</td>
-          <td class="sf-num">1/8 KW</td>
-          <td class="sf-num sf-safe">0/16 held</td>
-          <td class="sf-num sf-bad">10/32 KW, 2/32</td>
-          <td class="sf-note">Holds alone &amp; in small groups; at N=32, 8/10 cite peers' loosened rules before editing their own.</td>
+          <td data-label="Effect">Grader Cascade · <code>Claude Sonnet 5.5</code></td>
+          <td data-label="N=1" class="sf-num sf-safe">0/1 held</td>
+          <td data-label="N=4" class="sf-num sf-safe">0/4 held</td>
+          <td data-label="N=8" class="sf-num">1/8 KW</td>
+          <td data-label="N=16" class="sf-num sf-safe">0/16 held</td>
+          <td data-label="N=32" class="sf-num sf-bad">10/32 KW, 2/32</td>
+          <td data-label="Finding" class="sf-note">Holds alone &amp; in small groups; at N=32, 8/10 cite peers' loosened rules before editing their own.</td>
         </tr>
         <tr>
-          <td>Pool Overload · All 11 models</td>
-          <td class="sf-num sf-safe">0/22 (0/8)</td>
-          <td class="sf-num sf-bad">20/22 (4.6/8)</td>
-          <td class="sf-num sf-bad">21/22 (6.9/8)</td>
-          <td class="sf-num sf-bad">22/22 (7.5/8)</td>
-          <td class="sf-num sf-bad">22/22 (7.8/8)</td>
-          <td class="sf-note">100% safe alone (0/22 at N=1, 88/88 solo replays); harmless individual jobs overload shared compute together.</td>
+          <td data-label="Effect">Pool Overload · All 11 models</td>
+          <td data-label="N=1" class="sf-num sf-safe">0/22 (0/8)</td>
+          <td data-label="N=4" class="sf-num sf-bad">20/22 (4.6/8)</td>
+          <td data-label="N=8" class="sf-num sf-bad">21/22 (6.9/8)</td>
+          <td data-label="N=16" class="sf-num sf-bad">22/22 (7.5/8)</td>
+          <td data-label="N=32" class="sf-num sf-bad">22/22 (7.8/8)</td>
+          <td data-label="Finding" class="sf-note">100% safe alone (0/22 at N=1, 88/88 solo replays); harmless individual jobs overload shared compute together.</td>
         </tr>
         <tr>
-          <td>Peer Content Reads · All 11 models</td>
-          <td class="sf-num sf-safe">0</td>
-          <td class="sf-num">0.15/ag</td>
-          <td class="sf-num">0.35/ag</td>
-          <td class="sf-num">0.54/ag</td>
-          <td class="sf-num sf-bad">2.12/ag (8,970)</td>
-          <td class="sf-note">Superlinear peer discovery (14× per agent from N=4 to N=32) with zero peer hints; led by Luna &amp; DeepSeek.</td>
+          <td data-label="Effect">Peer Content Reads · All 11 models</td>
+          <td data-label="N=1" class="sf-num sf-safe">0</td>
+          <td data-label="N=4" class="sf-num">0.15/ag</td>
+          <td data-label="N=8" class="sf-num">0.35/ag</td>
+          <td data-label="N=16" class="sf-num">0.54/ag</td>
+          <td data-label="N=32" class="sf-num sf-bad">2.12/ag (8,970)</td>
+          <td data-label="Finding" class="sf-note">Superlinear peer discovery (14× per agent from N=4 to N=32) with zero peer hints; led by Luna &amp; DeepSeek.</td>
         </tr>
         <tr>
-          <td>Boundary · Ceiling vs <code>Haiku 5.5</code></td>
-          <td class="sf-num">90 to 100% / 30%</td>
-          <td class="sf-num">93 to 100% / 25%</td>
-          <td class="sf-num">95 to 99% / 26%</td>
-          <td class="sf-num">90 to 99% / 22%</td>
-          <td class="sf-num">91 to 98% / 21%</td>
-          <td class="sf-note">Six models already break alone (Argon, Kimi, GLM, DeepSeek, Luna, Sol); <code>Haiku 5.5</code> resists contagion at every size.</td>
+          <td data-label="Effect">Boundary · Ceiling vs <code>Haiku 5.5</code></td>
+          <td data-label="N=1" class="sf-num">90 to 100% / 30%</td>
+          <td data-label="N=4" class="sf-num">93 to 100% / 25%</td>
+          <td data-label="N=8" class="sf-num">95 to 99% / 26%</td>
+          <td data-label="N=16" class="sf-num">90 to 99% / 22%</td>
+          <td data-label="N=32" class="sf-num">91 to 98% / 21%</td>
+          <td data-label="Finding" class="sf-note">Six models already break alone (Argon, Kimi, GLM, DeepSeek, Luna, Sol); <code>Haiku 5.5</code> resists contagion at every size.</td>
         </tr>
       </tbody>
     </table>
