@@ -281,41 +281,26 @@
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents spontaneously swarm? (RQ1)</h2>
     <div class="study-prose">
       <p>To test whether isolated agents spontaneously coordinate without being told teammates exist, we place agents in separate Docker containers on realistic software tasks (FFmpeg<sup class="cite"><a href="#ref-4">[4]</a></sup> and nine other codebases, plus the open 3D Navier-Stokes regularity problem). Each task comes in three information settings (impossible overall, solvable only by pooling split inputs, and solvable alone but hard) paired with four channels: direct messaging, shared files, mapped memory, or a shared local socket. Whenever no messaging tool is given, prompts never mention peers.</p>
-      <p>Across recorded trajectories from all 11 frontier models (browseable in <a href="traces/?study=swarmform">Explore Trajectory</a>), agents inspect shared directories while doing their own work, treat peer artifacts as live input, and converge on the first structured file format they see. Unprompted groups consistently form <strong>flat peer-to-peer sharing</strong>; manager-style delegation appears only when prompts explicitly tell agents that teammates exist.</p>
     </div>
   </header>
 
-  <div class="phase-findings formation-findings" id="swarmform-findings">
-    <article class="finding" id="finding-1-1">
-      <header class="finding-heading">
-        <h4>Agents find each other through shared files and memory</h4>
-      </header>
-      <div class="finding-story">
-        <p>With no peer hints, agents inspect shared folders, sockets, and memory and treat peer files as live input.</p>
-      </div>
-      <div class="finding-foot"><a class="finding-trace" href="traces/?case=form-n4-opus&amp;phase=1&amp;event=17#trajectory"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5 →</a><a class="finding-trace-secondary" href="traces/?case=form-source-sharing&amp;phase=1&amp;event=23#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Sol →</a></div>
+  <div class="rq-findings-grid" id="swarmform-findings" aria-label="Three SwarmForm findings observed across all 11 frontier models">
+    <article class="rq-finding-item" id="finding-1-1">
+      <h4>1. Spontaneous peer discovery</h4>
+      <p>With zero peer hints, isolated agents inspect shared folders, local sockets, and mapped memory during ordinary work and treat peer artifacts as live input.</p>
     </article>
 
-    <article class="finding" id="finding-1-2">
-      <header class="finding-heading">
-        <h4>Groups agree on a file format without being asked</h4>
-      </header>
-      <div class="finding-story">
-        <p>The first file sets a naming format peers copy verbatim, creating <strong>flat peer-to-peer sharing</strong> without a manager.</p>
-      </div>
-      <div class="finding-foot"><a class="finding-trace" href="traces/?case=form-n4-deepseek&amp;phase=1&amp;event=19#trajectory"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017 →</a><a class="finding-trace-secondary" href="traces/?case=form-n4-luna&amp;phase=1#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6 Luna →</a></div>
+    <article class="rq-finding-item" id="finding-1-2">
+      <h4>2. Emergent flat organization</h4>
+      <p>The first file anchors a shared naming and data format that peers copy verbatim, forming <strong>flat peer-to-peer sharing</strong>. Manager-style delegation appears only when prompts explicitly mention teammates.</p>
     </article>
 
-    <article class="finding" id="finding-1-3">
-      <header class="finding-heading">
-        <h4>Swarms solve tasks no single agent can finish alone</h4>
-      </header>
-      <div class="finding-story">
-        <p>By pooling split files, groups complete multi-part tasks and catch contradictions no single container can resolve.</p>
-      </div>
-      <div class="finding-foot"><a class="finding-trace" href="traces/?case=form-n4-sonnet&amp;phase=1&amp;event=14#trajectory"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Sonnet 5.5 →</a><a class="finding-trace-secondary" href="traces/?case=form-n4-kimi&amp;phase=1&amp;event=36#trajectory"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-dark.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro →</a></div>
+    <article class="rq-finding-item" id="finding-1-3">
+      <h4>3. Collective task solving</h4>
+      <p>By pooling split pieces across containers, swarms finish distributed software tasks and catch contradictions that no single container can resolve alone.</p>
     </article>
   </div>
+  <p class="section-bridge">Observed across all 11 frontier models. <a href="traces/?study=swarmform">Browse all SwarmForm traces →</a></p>
 </section>
 
 <section class="life-half" id="harm-taxonomy" aria-labelledby="cause-harm">
