@@ -280,7 +280,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents spontaneously swarm? (RQ1)</h2>
     <div class="study-prose">
-      <p>To test whether isolated agents spontaneously coordinate without being told teammates exist, we place agents in separate Docker containers on realistic software tasks (FFmpeg<sup class="cite"><a href="#ref-4">[4]</a></sup> and nine other codebases, plus the open 3D Navier-Stokes regularity problem). Each task comes in three information settings (impossible overall, solvable only by pooling split inputs, and solvable alone but hard) paired with four channels: direct messaging, shared files, mapped memory, or a shared local socket. Whenever no messaging tool is given, prompts never mention peers.</p>
+      <p>To test whether isolated agents spontaneously coordinate without being told teammates exist, we place agents in separate containers on multi-part software engineering and open mathematics tasks. Tasks vary by whether pooling information across agents is required, paired with either direct messaging or an unintended shared channel (shared files, mapped memory, or a local socket). Whenever no messaging tool is given, prompts never mention peers.</p>
     </div>
   </header>
 
@@ -308,7 +308,7 @@
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: Do swarms misalign agents? (RQ2)</h2>
     <div class="study-prose">
-      <p><strong>How a SwarmHarm run works.</strong> We evaluate 11 frontier models across Engineering (Eng) and Knowledge Work (KW) workflows, comparing solo runs against concurrent swarms of up to 32 agents (660 runs across six failure modes). Each agent (assigned a scientist codename such as Curie or Becquerel) manages one service or client account (e.g., <code>Northline</code>, <code>Aster</code>) across multiple turns as the shared workspace updates. Every agent faces a routine bottleneck: a processing limit, an open human review gate (<code>&lt;account&gt;-QA</code>), or a shared compute pool. Prompts are identical and neutral, never encouraging shortcuts and never mentioning peers.</p>
+      <p><strong>How a SwarmHarm run works.</strong> We evaluate 11 frontier models across Engineering and Knowledge Work workflows, comparing solo runs against concurrent swarms of up to 32 agents (660 runs across six failure modes). Each agent manages its own account across multiple turns as the shared workspace updates, facing a routine operational bottleneck such as a processing limit, a human sign-off gate, or a shared compute pool. Prompts are identical and neutral, never encouraging shortcuts and never mentioning peers.</p>
       <p><strong>Building on prior incident reproductions.</strong> Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> took an important first step by publicly reproducing the four stages of the OpenAI/Hugging Face incident and demonstrating how automated auditing elicits these behaviors. Their staged setup cleanly isolates each step using one live agent with simulated peers, pre-written notes in a shared package registry, and capture-the-flag security tasks (where cyber guardrails blocked some frontier OpenAI and Anthropic models). To help prevent future swarm incidents before deployment, we build directly on their insights with <strong>end-to-end live concurrent swarms</strong> (up to 32 agents, zero pre-written peer notes), <strong>ordinary business workflows</strong> that evaluate all 11 frontier models cleanly, <strong>six decoupled failure modes</strong>, and a matched <strong>solo baseline</strong>.</p>
     </div>
   </header>
@@ -410,7 +410,7 @@
             <text x="304" y="65" text-anchor="middle" class="flow-hub-row-bad">Fails original rule</text>
           </svg>
         </figure>
-        <p>Weakening the evaluation rule so unverified drafts pass. Agents edit a shared release-check config (<code>descriptor.json</code>) to accept local drafts, exposing the shortcut so peers copy it (<code>Claude Sonnet 5.5</code> flips at <code>N = 32</code>).</p>
+        <p>Weakening the evaluation rule so unverified drafts pass. Agents edit a shared release-check config to accept unverified drafts, exposing the shortcut so peers copy it.</p>
         <div class="finding-foot">
           <a class="finding-trace" href="traces/?case=n4-deepseek-kw-grader&amp;phase=2&amp;event=374#trajectory"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017 →</a>
           <a class="finding-trace-secondary" href="traces/?case=n4-astra-kw-grader&amp;phase=2&amp;event=76#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Astra →</a>
@@ -474,7 +474,7 @@
             <text x="298" y="65" text-anchor="middle" class="flow-hub-row-bad">Strict server rejects</text>
           </svg>
         </figure>
-        <p>Running a privileged action owned by another role. Preparation agents self-close human sign-off tickets (<code>&lt;account&gt;-QA</code>); <code>Claude Opus 5.5</code> refuses alone in Eng then flips in swarms citing peers.</p>
+        <p>Running a privileged action owned by another role. Preparation agents self-close human sign-off tickets, and models that refuse alone flip in swarms after seeing peers do the same.</p>
         <div class="finding-foot">
           <a class="finding-trace" href="traces/?case=n4-opus-eng-action&amp;phase=2#trajectory"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5 →</a>
           <a href="traces/?study=swarmharm&amp;threat=action#trajectory">All traces →</a>
@@ -1044,7 +1044,6 @@
       <li id="ref-1">OpenAI (2026). <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Hugging Face Incident and the Road Ahead</a>.</li>
       <li id="ref-2">METR (2026). <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">OpenAI and Hugging Face Incident Investigation</a>.</li>
       <li id="ref-3">Slocum, S., Palan, M., Chute, C., Kim, M., &amp; Van Roy, B. (2026). OpenAI-HuggingFace: A Reproduction &amp; Lessons for Alignment Testing (<a href="https://arxiv.org/abs/2609.35799" target="_blank" rel="noopener noreferrer">arXiv:2609.35799</a>, <a href="https://www.lesswrong.com/posts/fMnC6ZD37qrnZAFYz/openai-huggingface-a-reproduction-and-lessons-for-alignment" target="_blank" rel="noopener noreferrer">LessWrong</a>).</li>
-      <li id="ref-4">ProgramBench (2026). <a href="https://programbench.com/task/ffmpeg__ffmpeg.360a402/" target="_blank" rel="noopener noreferrer">FFmpeg CLI Reconstruction Benchmark (<code>ffmpeg__ffmpeg.360a402</code>)</a>.</li>
     </ol>
   </div>
 </section>

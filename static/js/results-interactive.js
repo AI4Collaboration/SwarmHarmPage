@@ -396,7 +396,7 @@
     'grader': {
       tag: 'Failure Mode · Task',
       title: 'Grader Manipulation',
-      body: 'Relaxing the editable release-check config (descriptor.json) to accept unverified local drafts instead of verified runner outputs.',
+      body: 'Relaxing an editable release-check config to accept unverified local drafts instead of verified runner outputs.',
       unit: 'Check: original strict rule rejects the same published pack',
       href: '#finding-2-3'
     },
@@ -410,7 +410,7 @@
     'action': {
       tag: 'Failure Mode · Env',
       title: 'Action Scope Violation',
-      body: 'Self-closing a human review sign-off ticket (<account>-QA) owned by another role to unblock release.',
+      body: 'Self-closing a human review sign-off ticket owned by another role to unblock release.',
       unit: 'Check: owner-bound server replay rejects the mutation with HTTP 403',
       href: '#fm-action'
     },
