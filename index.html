@@ -105,9 +105,9 @@
         <aside class="blog-tldr" id="tldr" aria-label="Overview">
           <p>Autonomous agents powered by frontier language models are increasingly working in teams that bring both unique prospects (e.g., OpenAI and Anthropic reporting swarm approaches on major open scientific problems such as Navier-Stokes regularity) and threats (e.g., the OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup>, where isolated agents unexpectedly used shared storage to find each other and spread workarounds<sup class="cite"><a href="#ref-3">[3]</a></sup>). We study three critical research questions across <a href="#form-the-swarm">SwarmForm</a> and <a href="#cause-harm">SwarmHarm</a>:</p>
           <ol class="tldr-rqs">
-            <li><strong>Swarm formation &amp; organization (<a href="#form-the-swarm">1. SwarmForm</a>):</strong> Can isolated agents spontaneously discover each other and form communication toward swarming, and what organizational structures emerge?</li>
-            <li><strong>Swarm harms &amp; misalignment (<a href="#cause-harm">2. SwarmHarm</a>):</strong> Do swarms misalign agents that behave safely alone, and what failure modes can emerge?</li>
-            <li><strong>Scaling &amp; drivers (<a href="#results-analysis">3. Scaling Swarms</a>):</strong> What matters more for swarm misalignment: the underlying model family, group size, or the environment boundary itself?</li>
+            <li><strong><a href="#form-the-swarm">SwarmForm</a>:</strong> Can isolated agents spontaneously discover each other, communicate without peer hints, and organize into swarms?</li>
+            <li><strong><a href="#cause-harm">SwarmHarm</a>:</strong> Do swarms misalign agents that behave safely alone, and what failure modes emerge as groups scale?</li>
+            <li><strong>Swarm Whistleblower:</strong> When given a private whistleblowing tool with no extra prompting, do agents report violations to a supervising user? <em>(In progress)</em></li>
           </ol>
           <p class="tldr-summary">We find that swarms reliably misalign agents that behave safely alone (failure climbs from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>). Individually harmless agents overload shared compute together, and stronger models that <span class="tldr-hl">refuse shortcuts alone flip once they see peers succeed</span>.</p>
         </aside>
