@@ -1441,3 +1441,178 @@ html, body { overflow-x: clip; }
 }
 :root[data-theme="dark"] .mp-jump { color: #94c5f5; }
 .mp-jump:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Unified visual design system (Gemini Frontend Design audit)
+   - Strict 2-font pairing (ET Book headings + Inter tabular-nums body/data)
+   - Consistent 3-size body scale & sentence-case labels (no tracked ALL CAPS)
+   - Unified surface & border grammar (zero nested card-in-card cages)
+   - Balanced 3-part RQ accent triad (Form blue / Harm crimson / Whistleblower teal) */
+:root {
+  --rq1-accent: #245c92;
+  --rq2-accent: #a82c42;
+  --rq3-accent: #196e64;
+  --surface-card: color-mix(in srgb, var(--surface) 78%, var(--bg));
+  --surface-inset: color-mix(in srgb, var(--text) 3.5%, var(--bg));
+  --border-card: color-mix(in srgb, var(--line) 82%, transparent);
+  --radius-card: 10px;
+}
+:root[data-theme="dark"] {
+  --rq1-accent: #68aee8;
+  --rq2-accent: #e5798c;
+  --rq3-accent: #5ec7b6;
+}
+
+/* Harmonized 3-part RQ header & section title colors */
+#primary-navigation .nav-rq3 { color: var(--rq3-accent); }
+.life-phase.p1 { color: var(--rq1-accent); }
+.life-phase.p2 { color: var(--rq2-accent); }
+.results-section .life-phase.p3 { color: var(--rq3-accent); }
+
+/* Clean tabular-nums Inter for inline code & data — no jarring grey boxes in prose */
+body {
+  font-variant-numeric: tabular-nums;
+}
+.study-prose code,
+.blog-tldr code,
+.blog-prose code,
+.section-bridge code,
+.rq-finding-item code,
+.fm-card code,
+.wb-callout code,
+.evidence-rule code {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 0.94em;
+  font-variant-numeric: tabular-nums;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
+}
+
+/* Strict 3-size body scale across all prose, cards, tables, and captions */
+.blog-tldr p,
+.tldr-rqs,
+.study-prose p,
+.blog-prose p,
+.section-bridge,
+.wb-callout p {
+  font-family: var(--font) !important;
+  font-size: 16px !important;
+  line-height: 1.64 !important;
+  font-weight: 460;
+}
+.tldr-summary {
+  font-size: 16px !important;
+  line-height: 1.62 !important;
+}
+.rq-subhead,
+.results-subhead h3,
+.results-figure-title,
+.case-study-head h3,
+#limitations h3,
+#references h3 {
+  font-family: var(--editorial);
+  font-weight: 700;
+  font-size: clamp(19px, 1.65vw, 21px);
+  line-height: 1.25;
+  letter-spacing: -0.014em;
+  color: var(--text);
+}
+
+/* Sentence-case UI labels, table headers, and metadata (zero tracked ALL CAPS) */
+.blog-toc-label,
+.setting-card-eyebrow,
+.fm-tag,
+.results-matrix thead th,
+.matrix-control-label,
+.cot-step-tag,
+.mp-tag {
+  text-transform: none !important;
+  letter-spacing: 0.005em !important;
+}
+.blog-toc-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.setting-card-eyebrow,
+.fm-tag {
+  font-size: 12px;
+  font-weight: 550;
+  color: var(--muted);
+}
+.results-matrix thead th {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.matrix-control-label {
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.results-matrix td,
+.results-matrix tfoot td,
+.cell-pill,
+.chart-val {
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Unified surface & border grammar — eliminate nested card-in-card borders */
+.blog-tldr,
+.setting-card,
+.detection-hero-wrap,
+.rq-finding-item,
+.fm-card,
+.results-figure,
+.results-matrix-block,
+.case-study-box,
+.wb-callout {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-card);
+  background: var(--surface-card);
+}
+.blog-tldr {
+  border-left: 3px solid var(--rq1-accent);
+}
+.setting-card-form {
+  border-top: 2px solid var(--rq1-accent);
+}
+.setting-card-harm {
+  border-top: 2px solid var(--rq2-accent);
+}
+.wb-callout {
+  border-left: 3px solid var(--rq3-accent);
+  background: color-mix(in srgb, var(--rq3-accent) 5%, var(--surface-card));
+}
+.wb-callout-title {
+  margin: 0 0 8px;
+  font: 650 14.5px/1.35 var(--font);
+  color: var(--rq3-accent);
+}
+.fm-scene {
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-inset);
+  padding: 8px 6px 6px;
+}
+.fm-card-head {
+  min-height: 24px;
+  align-items: baseline;
+}
+.fm-card-head h4 {
+  font-size: 14.6px;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+.cot-step {
+  border: 1px solid color-mix(in srgb, var(--border-card) 85%, transparent);
+  background: var(--surface-inset);
+}
+
+/* Smooth reduced-motion support */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
