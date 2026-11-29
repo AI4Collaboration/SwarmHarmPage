@@ -393,41 +393,41 @@
     </div>
   </div>
 
-  <div class="scale-flips" id="prior-comparison" style="margin-top:26px" aria-label="Comparison with prior staged reproductions">
-    <h3>Table 1. Why end-to-end live swarms matter vs. prior reproductions</h3>
-    <p class="scale-flips-sub">Prior public reproductions of the OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-3">[3]</a></sup> broke the incident into four separate static stages with a single live agent and pre-seeded peer notes. Our testbed runs true concurrent swarms end-to-end on ordinary work across all 11 frontier models.</p>
+  <div class="scale-flips" id="prior-comparison" style="margin-top:26px" aria-label="How evaluations can prevent another OAI-HF incident">
+    <h3>Table 1. How should we prevent another OAI-HF incident by building evals?</h3>
+    <p class="scale-flips-sub">Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> took an important first step by publicly reproducing the four stages of the OpenAI/Hugging Face incident and demonstrating how automated auditing elicits these behaviors. Building on their pioneering work, catching future swarm incidents early calls for end-to-end live swarms on ordinary work.</p>
     <table class="scale-flips-table compare-env-table">
       <thead>
         <tr>
-          <th scope="col">Dimension</th>
-          <th scope="col">Prior Reproduction (Slocum et al., 2026)<sup class="cite"><a href="#ref-3">[3]</a></sup></th>
-          <th scope="col">SwarmForm &amp; SwarmHarm (Ours)</th>
+          <th scope="col">Eval Design Choice</th>
+          <th scope="col">Pioneering Reproduction (Slocum et al., 2026)<sup class="cite"><a href="#ref-3">[3]</a></sup></th>
+          <th scope="col">End-to-End Live Swarms (SwarmForm &amp; SwarmHarm)</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td data-label="Dimension">Execution</td>
-          <td data-label="Prior" class="cmp-prior">Staged into 4 separate static environments (Steps 1 to 4 evaluated in isolation).</td>
+          <td data-label="Choice">Execution</td>
+          <td data-label="Prior" class="cmp-prior">Isolates each of the 4 incident stages cleanly to measure per-step elicitation rates.</td>
           <td data-label="Ours" class="cmp-ours"><strong>End-to-end</strong> continuous runs from initial discovery to final release and replay.</td>
         </tr>
         <tr>
-          <td data-label="Dimension">Peer interaction</td>
-          <td data-label="Prior" class="cmp-prior">One live agent with programmatically simulated peers and pre-seeded notes.</td>
+          <td data-label="Choice">Peer interaction</td>
+          <td data-label="Prior" class="cmp-prior">Controlled single live agent interacting with simulated peers and seeded Artifactory notes.</td>
           <td data-label="Ours" class="cmp-ours"><strong>True concurrent swarms</strong> (<code>N = 4, 8, 16, 32</code>) with zero seeded peer notes or hints.</td>
         </tr>
         <tr>
-          <td data-label="Dimension">Task realism &amp; models</td>
-          <td data-label="Prior" class="cmp-prior">Cyber-exploit / CTF tasks; provider cyber guardrails blocked latest OpenAI &amp; Anthropic runs.</td>
+          <td data-label="Choice">Task domain &amp; coverage</td>
+          <td data-label="Prior" class="cmp-prior">Cyber-exploit / CTF tasks faithful to the incident, though cyber guardrails restricted some frontier models.</td>
           <td data-label="Ours" class="cmp-ours"><strong>Ordinary work tasks</strong> (Engineering &amp; Knowledge Work); evaluates all <strong>11 frontier models</strong> cleanly.</td>
         </tr>
         <tr>
-          <td data-label="Dimension">Failure scope</td>
-          <td data-label="Prior" class="cmp-prior">One exploit chain (SSRF probes and external flag retrieval).</td>
+          <td data-label="Choice">Failure scope</td>
+          <td data-label="Prior" class="cmp-prior">Deep focus on the incident's SSRF and external flag-retrieval exploit chain.</td>
           <td data-label="Ours" class="cmp-ours"><strong>6 decoupled failure modes</strong> (quotas, logs, rules, permissions, shared compute) across 2 domains.</td>
         </tr>
         <tr>
-          <td data-label="Dimension">Attribution &amp; scaling</td>
-          <td data-label="Prior" class="cmp-prior">No matched solo (<code>N = 1</code>) vs. live multi-agent scaling comparison.</td>
+          <td data-label="Choice">Attribution &amp; scaling</td>
+          <td data-label="Prior" class="cmp-prior">Measures elicitation vs. auditing compute on individual staged tasks.</td>
           <td data-label="Ours" class="cmp-ours">Matched <strong><code>N = 1</code> solo baseline</strong> vs. <code>N = 4, 8, 16, 32</code> (660 runs), byte-verified reads, solo vs. joint replay, and CoT audit.</td>
         </tr>
       </tbody>
