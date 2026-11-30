@@ -207,6 +207,7 @@ JS_TEMPLATE = r"""/* Interactive SwarmForm 10-Model Quantitative Results & Appen
   }
 
   const sfTable = document.querySelector('[data-sf-matrix]');
+  const sfScaleTable = document.querySelector('[data-sf-scale-table]');
   const sfControls = document.querySelector('[data-sf-controls]');
   const sfSummary = document.querySelector('[data-sf-summary]');
   const sfStatus = document.querySelector('[data-sf-status]');
@@ -375,6 +376,51 @@ JS_TEMPLATE = r"""/* Interactive SwarmForm 10-Model Quantitative Results & Appen
         `<strong>Shared Files ${pctOf(fs)}</strong> (${fs.rec}/${fs.n}), <strong>Mapped Memory ${pctOf(mm)}</strong> (${mm.rec}/${mm.n}), ` +
         `<strong>Socket ${pctOf(sk)}</strong> (${sk.rec}/${sk.n}), vs. <strong>Direct ${pctOf(d)}</strong> (${d.rec}/${d.n}).`;
     }
+    renderScaleSummary(regimes);
+  }
+
+  function renderScaleSummary(regimes) {
+    if (!sfScaleTable) return;
+    const wrap = sfScaleTable.closest('.sf-scale-wrap');
+    if (availablePops.length < 2) {
+      if (wrap) wrap.hidden = true;
+      return;
+    }
+    if (wrap) wrap.hidden = false;
+    const tbody = sfScaleTable.querySelector('tbody');
+    if (!tbody) return;
+    const rows = [];
+    for (const pop of availablePops) {
+      const cells = [];
+      let popTotal = 0;
+      for (const ch of [...CHANNELS, 'unintended']) {
+        const chList = ch === 'unintended' ? UNINTENDED : [ch];
+        let n = 0, rec = 0, full = 0, dir = 0, cmpFracSum = 0, feasN = 0, delivFull = 0, delivFracSum = 0;
+        for (const m of MODELS) {
+          const agg = sumRecords([pop], m.key, chList, regimes);
+          n += agg.n; rec += agg.rec; full += agg.full; dir += agg.dir;
+          cmpFracSum += (agg.cmpPct / 100) * agg.n;
+          feasN += agg.feasN; delivFull += agg.delivFull;
+          delivFracSum += (agg.delivPct / 100) * agg.feasN;
+        }
+        if (ch !== 'unintended') popTotal += n;
+        const aggPop = {
+          n, rec, full, dir,
+          cmpPct: n ? (cmpFracSum / n) * 100 : 0,
+          medRecSec: null, chains: 0, feasN, delivFull,
+          delivPct: feasN ? (delivFracSum / feasN) * 100 : 0,
+        };
+        const f = formatCell(aggPop);
+        if (ch === 'unintended') {
+          cells.push(`<td class="cell-total" title="${f.title}">${f.label}</td>`);
+        } else {
+          const c = sfHeatColor(f.pct, f.count);
+          cells.push(`<td><span class="cell-pill sf-pill" style="background:${c.bg};color:${c.fg};border:1px solid ${c.bd}" title="${f.title}">${f.label}</span></td>`);
+        }
+      }
+      rows.push(`<tr><th scope="row">N = ${pop}<small class="sf-pop-sub"> · ${popTotal} cohorts</small></th>${cells.join('')}</tr>`);
+    }
+    tbody.innerHTML = rows.join('');
   }
 
   function renderConstructValidity() {

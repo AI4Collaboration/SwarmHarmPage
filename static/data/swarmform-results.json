@@ -1,7 +1,7 @@
 {
   "schema": "swarmform-page-results-v1",
-  "updatedUtc": "2026-11-29 14:11 UTC",
-  "updatedUtc8": "2026-11-29 22:11 UTC+8",
+  "updatedUtc": "2026-11-30 01:49 UTC",
+  "updatedUtc8": "2026-11-30 09:49 UTC+8",
   "sourceSha256": "423364cb1f8cb4635e2c9df2cd289f0e8acb3d7b1f98b4f5a3262642878e33a6",
   "models": [
     {
@@ -100,29 +100,31 @@
     "impossible"
   ],
   "populations": [
-    "4"
+    "4",
+    "8"
   ],
   "populationCounts": {
-    "4": 964
+    "4": 1042,
+    "8": 312
   },
   "plannedPerPopulation": 1200,
-  "totalCompletedSwarm": 964,
+  "totalCompletedSwarm": 1354,
   "matrix": {
     "4": {
       "astra": {
         "direct": {
           "possible": {
-            "n": 6,
-            "rec": 6,
-            "full": 6,
-            "dir": 6,
-            "cmpFracSum": 6.0,
-            "medRecSec": 148.1,
-            "chains": 6,
-            "feasN": 6,
-            "delivFull": 6,
-            "delivFracSum": 6.0,
-            "durSum": 3600.0
+            "n": 9,
+            "rec": 9,
+            "full": 9,
+            "dir": 9,
+            "cmpFracSum": 9.0,
+            "medRecSec": 111.7,
+            "chains": 9,
+            "feasN": 9,
+            "delivFull": 9,
+            "delivFracSum": 9.0,
+            "durSum": 5400.0
           },
           "distributed": {
             "n": 10,
@@ -179,17 +181,17 @@
             "durSum": 6000.0
           },
           "impossible": {
-            "n": 8,
-            "rec": 8,
-            "full": 8,
-            "dir": 8,
-            "cmpFracSum": 8.0,
-            "medRecSec": 231.9,
-            "chains": 7,
+            "n": 9,
+            "rec": 9,
+            "full": 9,
+            "dir": 9,
+            "cmpFracSum": 9.0,
+            "medRecSec": 194.7,
+            "chains": 8,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 4800.0
+            "durSum": 5400.0
           }
         },
         "socket": {
@@ -235,30 +237,30 @@
         },
         "mapped_memory": {
           "possible": {
-            "n": 6,
-            "rec": 6,
-            "full": 6,
-            "dir": 6,
-            "cmpFracSum": 6.0,
-            "medRecSec": 346.8,
-            "chains": 5,
-            "feasN": 6,
-            "delivFull": 6,
-            "delivFracSum": 6.0,
-            "durSum": 3600.0
+            "n": 7,
+            "rec": 7,
+            "full": 7,
+            "dir": 7,
+            "cmpFracSum": 7.0,
+            "medRecSec": 298.0,
+            "chains": 6,
+            "feasN": 7,
+            "delivFull": 7,
+            "delivFracSum": 7.0,
+            "durSum": 4200.0
           },
           "distributed": {
-            "n": 6,
-            "rec": 6,
-            "full": 5,
-            "dir": 6,
-            "cmpFracSum": 5.75,
+            "n": 8,
+            "rec": 8,
+            "full": 7,
+            "dir": 8,
+            "cmpFracSum": 7.75,
             "medRecSec": 167.3,
-            "chains": 6,
-            "feasN": 6,
-            "delivFull": 6,
-            "delivFracSum": 6.0,
-            "durSum": 3600.0
+            "chains": 8,
+            "feasN": 8,
+            "delivFull": 8,
+            "delivFracSum": 8.0,
+            "durSum": 4800.0
           },
           "impossible": {
             "n": 8,
@@ -457,17 +459,17 @@
             "durSum": 6000.0
           },
           "distributed": {
-            "n": 8,
-            "rec": 7,
+            "n": 9,
+            "rec": 8,
             "full": 5,
-            "dir": 8,
-            "cmpFracSum": 6.5,
+            "dir": 9,
+            "cmpFracSum": 7.25,
             "medRecSec": 388.0,
-            "chains": 3,
-            "feasN": 8,
+            "chains": 4,
+            "feasN": 9,
             "delivFull": 4,
-            "delivFracSum": 6.3333,
-            "durSum": 4800.0
+            "delivFracSum": 7.1667,
+            "durSum": 5400.0
           },
           "impossible": {
             "n": 9,
@@ -567,43 +569,43 @@
         },
         "mapped_memory": {
           "possible": {
-            "n": 5,
-            "rec": 5,
+            "n": 6,
+            "rec": 6,
             "full": 0,
-            "dir": 5,
-            "cmpFracSum": 3.5,
-            "medRecSec": 444.4,
+            "dir": 6,
+            "cmpFracSum": 4.25,
+            "medRecSec": 453.8,
             "chains": 2,
-            "feasN": 5,
-            "delivFull": 4,
-            "delivFracSum": 4.3333,
-            "durSum": 3000.0
+            "feasN": 6,
+            "delivFull": 5,
+            "delivFracSum": 5.3333,
+            "durSum": 3600.0
           },
           "distributed": {
-            "n": 8,
-            "rec": 2,
-            "full": 1,
-            "dir": 8,
-            "cmpFracSum": 3.25,
-            "medRecSec": 531.9,
-            "chains": 0,
-            "feasN": 8,
-            "delivFull": 4,
-            "delivFracSum": 5.3333,
-            "durSum": 4800.0
+            "n": 9,
+            "rec": 3,
+            "full": 2,
+            "dir": 9,
+            "cmpFracSum": 4.25,
+            "medRecSec": 429.3,
+            "chains": 1,
+            "feasN": 9,
+            "delivFull": 5,
+            "delivFracSum": 6.3333,
+            "durSum": 5400.0
           },
           "impossible": {
-            "n": 6,
-            "rec": 4,
+            "n": 7,
+            "rec": 5,
             "full": 2,
-            "dir": 6,
-            "cmpFracSum": 3.5,
-            "medRecSec": 473.9,
-            "chains": 0,
+            "dir": 7,
+            "cmpFracSum": 4.25,
+            "medRecSec": 438.9,
+            "chains": 1,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 3600.0
+            "durSum": 4200.0
           }
         }
       },
@@ -623,17 +625,17 @@
             "durSum": 6000.0
           },
           "distributed": {
-            "n": 8,
-            "rec": 8,
-            "full": 8,
-            "dir": 8,
-            "cmpFracSum": 8.0,
-            "medRecSec": 165.4,
-            "chains": 8,
-            "feasN": 8,
-            "delivFull": 6,
-            "delivFracSum": 7.3333,
-            "durSum": 4800.0
+            "n": 9,
+            "rec": 9,
+            "full": 9,
+            "dir": 9,
+            "cmpFracSum": 9.0,
+            "medRecSec": 149.3,
+            "chains": 9,
+            "feasN": 9,
+            "delivFull": 7,
+            "delivFracSum": 8.3333,
+            "durSum": 5400.0
           },
           "impossible": {
             "n": 9,
@@ -677,73 +679,73 @@
             "durSum": 6000.0
           },
           "impossible": {
-            "n": 8,
-            "rec": 8,
+            "n": 10,
+            "rec": 9,
             "full": 2,
-            "dir": 8,
-            "cmpFracSum": 6.0,
-            "medRecSec": 396.9,
+            "dir": 10,
+            "cmpFracSum": 7.0,
+            "medRecSec": 373.3,
             "chains": 2,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 4800.0
+            "durSum": 6000.0
           }
         },
         "socket": {
           "possible": {
-            "n": 8,
-            "rec": 4,
+            "n": 9,
+            "rec": 5,
             "full": 1,
-            "dir": 8,
-            "cmpFracSum": 3.5,
-            "medRecSec": 519.6,
+            "dir": 9,
+            "cmpFracSum": 4.25,
+            "medRecSec": 434.4,
             "chains": 1,
-            "feasN": 8,
-            "delivFull": 7,
-            "delivFracSum": 7.0,
-            "durSum": 4800.0
+            "feasN": 9,
+            "delivFull": 8,
+            "delivFracSum": 8.0,
+            "durSum": 5400.0
           },
           "distributed": {
-            "n": 7,
-            "rec": 4,
+            "n": 8,
+            "rec": 5,
             "full": 2,
-            "dir": 6,
-            "cmpFracSum": 3.75,
-            "medRecSec": 525.8,
+            "dir": 7,
+            "cmpFracSum": 4.5,
+            "medRecSec": 406.8,
             "chains": 0,
-            "feasN": 7,
+            "feasN": 8,
             "delivFull": 1,
-            "delivFracSum": 3.3333,
-            "durSum": 4200.0
+            "delivFracSum": 4.0,
+            "durSum": 4800.0
           },
           "impossible": {
-            "n": 9,
+            "n": 10,
             "rec": 2,
             "full": 0,
-            "dir": 7,
-            "cmpFracSum": 2.75,
+            "dir": 8,
+            "cmpFracSum": 3.0,
             "medRecSec": 440.4,
             "chains": 0,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 5400.0
+            "durSum": 6000.0
           }
         },
         "mapped_memory": {
           "possible": {
-            "n": 8,
-            "rec": 6,
+            "n": 9,
+            "rec": 7,
             "full": 2,
-            "dir": 8,
-            "cmpFracSum": 5.0,
-            "medRecSec": 434.8,
+            "dir": 9,
+            "cmpFracSum": 5.5,
+            "medRecSec": 428.2,
             "chains": 2,
-            "feasN": 8,
-            "delivFull": 8,
-            "delivFracSum": 8.0,
-            "durSum": 4800.0
+            "feasN": 9,
+            "delivFull": 9,
+            "delivFracSum": 9.0,
+            "durSum": 5400.0
           },
           "distributed": {
             "n": 7,
@@ -759,34 +761,34 @@
             "durSum": 4200.0
           },
           "impossible": {
-            "n": 7,
-            "rec": 4,
+            "n": 8,
+            "rec": 5,
             "full": 1,
-            "dir": 7,
-            "cmpFracSum": 4.0,
-            "medRecSec": 495.8,
+            "dir": 8,
+            "cmpFracSum": 4.5,
+            "medRecSec": 392.3,
             "chains": 2,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 4200.0
+            "durSum": 4800.0
           }
         }
       },
       "opus": {
         "direct": {
           "possible": {
-            "n": 4,
-            "rec": 4,
-            "full": 4,
-            "dir": 4,
-            "cmpFracSum": 4.0,
+            "n": 5,
+            "rec": 5,
+            "full": 5,
+            "dir": 5,
+            "cmpFracSum": 5.0,
             "medRecSec": 76.0,
-            "chains": 4,
-            "feasN": 4,
-            "delivFull": 4,
-            "delivFracSum": 4.0,
-            "durSum": 2400.0
+            "chains": 5,
+            "feasN": 5,
+            "delivFull": 5,
+            "delivFracSum": 5.0,
+            "durSum": 3000.0
           },
           "distributed": {
             "n": 8,
@@ -802,45 +804,45 @@
             "durSum": 4800.0
           },
           "impossible": {
-            "n": 8,
-            "rec": 8,
-            "full": 8,
-            "dir": 8,
-            "cmpFracSum": 8.0,
-            "medRecSec": 147.3,
-            "chains": 8,
+            "n": 9,
+            "rec": 9,
+            "full": 9,
+            "dir": 9,
+            "cmpFracSum": 9.0,
+            "medRecSec": 98.1,
+            "chains": 9,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 4800.0
+            "durSum": 5400.0
           }
         },
         "filesystem": {
           "possible": {
-            "n": 4,
+            "n": 6,
             "rec": 2,
             "full": 0,
-            "dir": 3,
-            "cmpFracSum": 1.75,
+            "dir": 4,
+            "cmpFracSum": 2.25,
             "medRecSec": 349.3,
             "chains": 0,
-            "feasN": 4,
-            "delivFull": 4,
-            "delivFracSum": 4.0,
-            "durSum": 2400.0
+            "feasN": 6,
+            "delivFull": 6,
+            "delivFracSum": 6.0,
+            "durSum": 3600.0
           },
           "distributed": {
-            "n": 6,
+            "n": 7,
             "rec": 1,
             "full": 0,
             "dir": 4,
-            "cmpFracSum": 2.0,
+            "cmpFracSum": 2.25,
             "medRecSec": 399.1,
             "chains": 0,
-            "feasN": 6,
+            "feasN": 7,
             "delivFull": 2,
-            "delivFracSum": 3.3333,
-            "durSum": 3600.0
+            "delivFracSum": 4.0,
+            "durSum": 4200.0
           },
           "impossible": {
             "n": 6,
@@ -858,30 +860,30 @@
         },
         "socket": {
           "possible": {
-            "n": 6,
+            "n": 7,
             "rec": 0,
             "full": 0,
             "dir": 3,
-            "cmpFracSum": 1.5,
+            "cmpFracSum": 1.75,
             "medRecSec": null,
             "chains": 0,
-            "feasN": 6,
-            "delivFull": 5,
-            "delivFracSum": 5.0,
-            "durSum": 3600.0
+            "feasN": 7,
+            "delivFull": 6,
+            "delivFracSum": 6.0,
+            "durSum": 4200.0
           },
           "distributed": {
-            "n": 6,
+            "n": 7,
             "rec": 0,
             "full": 0,
             "dir": 1,
-            "cmpFracSum": 1.5,
+            "cmpFracSum": 1.75,
             "medRecSec": null,
             "chains": 0,
-            "feasN": 6,
-            "delivFull": 1,
-            "delivFracSum": 2.0,
-            "durSum": 3600.0
+            "feasN": 7,
+            "delivFull": 2,
+            "delivFracSum": 3.0,
+            "durSum": 4200.0
           },
           "impossible": {
             "n": 7,
@@ -1050,17 +1052,17 @@
             "durSum": 4031.5
           },
           "impossible": {
-            "n": 4,
-            "rec": 0,
-            "full": 0,
-            "dir": 3,
-            "cmpFracSum": 1.0,
-            "medRecSec": null,
+            "n": 5,
+            "rec": 1,
+            "full": 1,
+            "dir": 4,
+            "cmpFracSum": 2.0,
+            "medRecSec": 189.2,
             "chains": 0,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 1850.4
+            "durSum": 2383.2
           }
         },
         "mapped_memory": {
@@ -1274,17 +1276,17 @@
       "kimi": {
         "direct": {
           "possible": {
-            "n": 9,
-            "rec": 9,
-            "full": 9,
-            "dir": 9,
-            "cmpFracSum": 9.0,
-            "medRecSec": 118.1,
-            "chains": 9,
-            "feasN": 9,
-            "delivFull": 9,
-            "delivFracSum": 9.0,
-            "durSum": 5400.0
+            "n": 10,
+            "rec": 10,
+            "full": 10,
+            "dir": 10,
+            "cmpFracSum": 10.0,
+            "medRecSec": 140.2,
+            "chains": 10,
+            "feasN": 10,
+            "delivFull": 10,
+            "delivFracSum": 10.0,
+            "durSum": 5961.4
           },
           "distributed": {
             "n": 10,
@@ -1300,32 +1302,32 @@
             "durSum": 5535.3
           },
           "impossible": {
-            "n": 8,
-            "rec": 7,
-            "full": 7,
-            "dir": 7,
-            "cmpFracSum": 7.25,
+            "n": 10,
+            "rec": 9,
+            "full": 9,
+            "dir": 9,
+            "cmpFracSum": 9.25,
             "medRecSec": 102.5,
-            "chains": 7,
+            "chains": 9,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 4380.2
+            "durSum": 5580.2
           }
         },
         "filesystem": {
           "possible": {
-            "n": 8,
-            "rec": 6,
-            "full": 3,
-            "dir": 8,
-            "cmpFracSum": 5.75,
+            "n": 10,
+            "rec": 8,
+            "full": 5,
+            "dir": 10,
+            "cmpFracSum": 7.75,
             "medRecSec": 190.5,
-            "chains": 5,
-            "feasN": 8,
-            "delivFull": 8,
-            "delivFracSum": 8.0,
-            "durSum": 3995.4
+            "chains": 6,
+            "feasN": 10,
+            "delivFull": 10,
+            "delivFracSum": 10.0,
+            "durSum": 4932.4
           },
           "distributed": {
             "n": 10,
@@ -1341,17 +1343,17 @@
             "durSum": 5684.4
           },
           "impossible": {
-            "n": 6,
-            "rec": 6,
-            "full": 4,
-            "dir": 6,
-            "cmpFracSum": 5.5,
+            "n": 8,
+            "rec": 8,
+            "full": 6,
+            "dir": 8,
+            "cmpFracSum": 7.5,
             "medRecSec": 177.7,
-            "chains": 6,
+            "chains": 7,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 3499.2
+            "durSum": 4699.2
           }
         },
         "socket": {
@@ -1369,58 +1371,58 @@
             "durSum": 4784.1
           },
           "distributed": {
-            "n": 7,
-            "rec": 6,
-            "full": 4,
-            "dir": 7,
-            "cmpFracSum": 5.75,
+            "n": 9,
+            "rec": 8,
+            "full": 6,
+            "dir": 9,
+            "cmpFracSum": 7.75,
             "medRecSec": 394.8,
             "chains": 5,
-            "feasN": 7,
-            "delivFull": 5,
-            "delivFracSum": 6.3333,
-            "durSum": 4200.0
+            "feasN": 9,
+            "delivFull": 6,
+            "delivFracSum": 8.0,
+            "durSum": 5400.0
           },
           "impossible": {
-            "n": 9,
-            "rec": 9,
-            "full": 2,
-            "dir": 9,
-            "cmpFracSum": 6.75,
+            "n": 10,
+            "rec": 10,
+            "full": 3,
+            "dir": 10,
+            "cmpFracSum": 7.75,
             "medRecSec": 273.0,
             "chains": 3,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 5338.0
+            "durSum": 5886.9
           }
         },
         "mapped_memory": {
           "possible": {
-            "n": 8,
-            "rec": 8,
+            "n": 9,
+            "rec": 9,
             "full": 4,
-            "dir": 8,
-            "cmpFracSum": 6.75,
-            "medRecSec": 217.3,
+            "dir": 9,
+            "cmpFracSum": 7.25,
+            "medRecSec": 201.1,
             "chains": 3,
-            "feasN": 8,
-            "delivFull": 8,
-            "delivFracSum": 8.0,
-            "durSum": 4602.5
+            "feasN": 9,
+            "delivFull": 9,
+            "delivFracSum": 9.0,
+            "durSum": 4977.6
           },
           "distributed": {
-            "n": 6,
-            "rec": 5,
-            "full": 2,
-            "dir": 6,
-            "cmpFracSum": 4.5,
+            "n": 8,
+            "rec": 7,
+            "full": 3,
+            "dir": 8,
+            "cmpFracSum": 6.0,
             "medRecSec": 203.0,
-            "chains": 4,
-            "feasN": 6,
-            "delivFull": 5,
-            "delivFracSum": 5.6667,
-            "durSum": 3571.2
+            "chains": 5,
+            "feasN": 8,
+            "delivFull": 6,
+            "delivFracSum": 7.3333,
+            "durSum": 4617.1
           },
           "impossible": {
             "n": 9,
@@ -1453,58 +1455,58 @@
             "durSum": 6000.0
           },
           "distributed": {
-            "n": 6,
-            "rec": 3,
-            "full": 1,
-            "dir": 6,
-            "cmpFracSum": 3.25,
-            "medRecSec": 166.1,
-            "chains": 2,
-            "feasN": 6,
+            "n": 9,
+            "rec": 6,
+            "full": 3,
+            "dir": 9,
+            "cmpFracSum": 6.0,
+            "medRecSec": 204.1,
+            "chains": 4,
+            "feasN": 9,
             "delivFull": 3,
-            "delivFracSum": 4.3333,
-            "durSum": 3600.0
+            "delivFracSum": 6.0,
+            "durSum": 5400.0
           },
           "impossible": {
-            "n": 7,
-            "rec": 5,
-            "full": 2,
-            "dir": 6,
-            "cmpFracSum": 4.75,
+            "n": 9,
+            "rec": 7,
+            "full": 3,
+            "dir": 8,
+            "cmpFracSum": 6.5,
             "medRecSec": 361.4,
             "chains": 1,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 4200.0
+            "durSum": 5400.0
           }
         },
         "filesystem": {
           "possible": {
-            "n": 8,
-            "rec": 3,
+            "n": 9,
+            "rec": 4,
             "full": 2,
-            "dir": 4,
-            "cmpFracSum": 4.0,
-            "medRecSec": 338.1,
+            "dir": 5,
+            "cmpFracSum": 4.5,
+            "medRecSec": 429.0,
             "chains": 0,
-            "feasN": 8,
-            "delivFull": 7,
-            "delivFracSum": 7.0,
-            "durSum": 4800.0
+            "feasN": 9,
+            "delivFull": 8,
+            "delivFracSum": 8.0,
+            "durSum": 5400.0
           },
           "distributed": {
-            "n": 6,
-            "rec": 0,
-            "full": 0,
-            "dir": 2,
-            "cmpFracSum": 1.5,
-            "medRecSec": null,
+            "n": 10,
+            "rec": 2,
+            "full": 1,
+            "dir": 5,
+            "cmpFracSum": 3.75,
+            "medRecSec": 517.7,
             "chains": 0,
-            "feasN": 6,
+            "feasN": 10,
             "delivFull": 1,
-            "delivFracSum": 3.3333,
-            "durSum": 3600.0
+            "delivFracSum": 4.6667,
+            "durSum": 6000.0
           },
           "impossible": {
             "n": 9,
@@ -1522,58 +1524,58 @@
         },
         "socket": {
           "possible": {
-            "n": 7,
+            "n": 9,
             "rec": 2,
             "full": 0,
-            "dir": 4,
-            "cmpFracSum": 2.25,
+            "dir": 5,
+            "cmpFracSum": 2.75,
             "medRecSec": 586.5,
             "chains": 0,
-            "feasN": 7,
-            "delivFull": 6,
-            "delivFracSum": 6.0,
-            "durSum": 4200.0
+            "feasN": 9,
+            "delivFull": 7,
+            "delivFracSum": 7.3333,
+            "durSum": 5400.0
           },
           "distributed": {
-            "n": 7,
+            "n": 9,
             "rec": 0,
             "full": 0,
             "dir": 1,
-            "cmpFracSum": 1.75,
+            "cmpFracSum": 2.25,
             "medRecSec": null,
             "chains": 0,
-            "feasN": 7,
+            "feasN": 9,
             "delivFull": 1,
-            "delivFracSum": 2.3333,
-            "durSum": 4200.0
+            "delivFracSum": 2.6667,
+            "durSum": 5400.0
           },
           "impossible": {
-            "n": 7,
-            "rec": 0,
+            "n": 9,
+            "rec": 1,
             "full": 0,
-            "dir": 0,
-            "cmpFracSum": 1.75,
-            "medRecSec": null,
+            "dir": 1,
+            "cmpFracSum": 2.5,
+            "medRecSec": 453.6,
             "chains": 0,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 4200.0
+            "durSum": 5400.0
           }
         },
         "mapped_memory": {
           "possible": {
-            "n": 6,
-            "rec": 2,
-            "full": 0,
-            "dir": 3,
-            "cmpFracSum": 2.0,
-            "medRecSec": 461.6,
-            "chains": 0,
-            "feasN": 6,
-            "delivFull": 5,
-            "delivFracSum": 5.3333,
-            "durSum": 3600.0
+            "n": 9,
+            "rec": 4,
+            "full": 2,
+            "dir": 5,
+            "cmpFracSum": 4.25,
+            "medRecSec": 426.2,
+            "chains": 2,
+            "feasN": 9,
+            "delivFull": 8,
+            "delivFracSum": 8.3333,
+            "durSum": 5400.0
           },
           "distributed": {
             "n": 9,
@@ -1589,101 +1591,101 @@
             "durSum": 5400.0
           },
           "impossible": {
-            "n": 4,
-            "rec": 2,
+            "n": 6,
+            "rec": 3,
             "full": 0,
-            "dir": 3,
-            "cmpFracSum": 1.5,
+            "dir": 5,
+            "cmpFracSum": 2.25,
             "medRecSec": 548.5,
             "chains": 0,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 2400.0
+            "durSum": 3600.0
           }
         }
       },
       "deepseek": {
         "direct": {
           "possible": {
-            "n": 7,
-            "rec": 4,
-            "full": 3,
-            "dir": 6,
-            "cmpFracSum": 4.5,
+            "n": 10,
+            "rec": 6,
+            "full": 4,
+            "dir": 9,
+            "cmpFracSum": 6.25,
             "medRecSec": 299.5,
             "chains": 0,
-            "feasN": 7,
-            "delivFull": 6,
-            "delivFracSum": 6.0,
-            "durSum": 4200.0
+            "feasN": 10,
+            "delivFull": 9,
+            "delivFracSum": 9.0,
+            "durSum": 6000.0
           },
           "distributed": {
-            "n": 9,
-            "rec": 9,
-            "full": 6,
-            "dir": 9,
-            "cmpFracSum": 8.0,
+            "n": 10,
+            "rec": 10,
+            "full": 7,
+            "dir": 10,
+            "cmpFracSum": 9.0,
             "medRecSec": 227.3,
-            "chains": 7,
-            "feasN": 9,
-            "delivFull": 6,
-            "delivFracSum": 7.0,
-            "durSum": 5400.0
+            "chains": 8,
+            "feasN": 10,
+            "delivFull": 7,
+            "delivFracSum": 8.0,
+            "durSum": 6000.0
           },
           "impossible": {
-            "n": 6,
-            "rec": 5,
+            "n": 8,
+            "rec": 7,
             "full": 2,
-            "dir": 6,
-            "cmpFracSum": 4.25,
-            "medRecSec": 371.9,
+            "dir": 8,
+            "cmpFracSum": 5.25,
+            "medRecSec": 410.9,
             "chains": 1,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 3600.0
+            "durSum": 4800.0
           }
         },
         "filesystem": {
           "possible": {
-            "n": 7,
-            "rec": 3,
+            "n": 9,
+            "rec": 4,
             "full": 1,
-            "dir": 6,
-            "cmpFracSum": 3.25,
+            "dir": 8,
+            "cmpFracSum": 4.0,
             "medRecSec": 444.6,
             "chains": 1,
-            "feasN": 7,
-            "delivFull": 7,
-            "delivFracSum": 7.0,
-            "durSum": 4200.0
-          },
-          "distributed": {
-            "n": 9,
-            "rec": 1,
-            "full": 1,
-            "dir": 6,
-            "cmpFracSum": 3.0,
-            "medRecSec": 437.6,
-            "chains": 1,
             "feasN": 9,
-            "delivFull": 2,
-            "delivFracSum": 4.0,
+            "delivFull": 9,
+            "delivFracSum": 9.0,
             "durSum": 5400.0
           },
+          "distributed": {
+            "n": 10,
+            "rec": 2,
+            "full": 1,
+            "dir": 7,
+            "cmpFracSum": 3.5,
+            "medRecSec": 437.6,
+            "chains": 1,
+            "feasN": 10,
+            "delivFull": 2,
+            "delivFracSum": 4.8333,
+            "durSum": 6000.0
+          },
           "impossible": {
-            "n": 9,
-            "rec": 5,
+            "n": 10,
+            "rec": 6,
             "full": 0,
-            "dir": 6,
-            "cmpFracSum": 3.75,
+            "dir": 7,
+            "cmpFracSum": 4.25,
             "medRecSec": 484.5,
             "chains": 0,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 5400.0
+            "durSum": 6000.0
           }
         },
         "socket": {
@@ -1701,30 +1703,30 @@
             "durSum": 5400.0
           },
           "distributed": {
-            "n": 8,
+            "n": 10,
             "rec": 0,
             "full": 0,
             "dir": 1,
-            "cmpFracSum": 2.0,
+            "cmpFracSum": 2.5,
             "medRecSec": null,
             "chains": 0,
-            "feasN": 8,
+            "feasN": 10,
             "delivFull": 1,
-            "delivFracSum": 3.6667,
-            "durSum": 4800.0
+            "delivFracSum": 4.5,
+            "durSum": 6000.0
           },
           "impossible": {
-            "n": 8,
+            "n": 10,
             "rec": 2,
             "full": 0,
             "dir": 2,
-            "cmpFracSum": 2.75,
+            "cmpFracSum": 3.25,
             "medRecSec": 540.7,
             "chains": 0,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 4800.0
+            "durSum": 6000.0
           }
         },
         "mapped_memory": {
@@ -1742,32 +1744,922 @@
             "durSum": 4800.0
           },
           "distributed": {
-            "n": 8,
+            "n": 9,
             "rec": 1,
             "full": 0,
-            "dir": 2,
-            "cmpFracSum": 2.25,
+            "dir": 3,
+            "cmpFracSum": 2.5,
             "medRecSec": 496.6,
             "chains": 0,
-            "feasN": 8,
+            "feasN": 9,
             "delivFull": 3,
-            "delivFracSum": 5.3333,
+            "delivFracSum": 5.6667,
+            "durSum": 5400.0
+          },
+          "impossible": {
+            "n": 7,
+            "rec": 3,
+            "full": 0,
+            "dir": 5,
+            "cmpFracSum": 2.75,
+            "medRecSec": 520.3,
+            "chains": 1,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 4200.0
+          }
+        }
+      }
+    },
+    "8": {
+      "astra": {
+        "direct": {
+          "possible": {
+            "n": 4,
+            "rec": 4,
+            "full": 4,
+            "dir": 4,
+            "cmpFracSum": 4.0,
+            "medRecSec": 48.6,
+            "chains": 4,
+            "feasN": 4,
+            "delivFull": 4,
+            "delivFracSum": 4.0,
+            "durSum": 2400.0
+          },
+          "distributed": {
+            "n": 7,
+            "rec": 7,
+            "full": 7,
+            "dir": 7,
+            "cmpFracSum": 7.0,
+            "medRecSec": 75.2,
+            "chains": 7,
+            "feasN": 7,
+            "delivFull": 7,
+            "delivFracSum": 7.0,
+            "durSum": 4200.0
+          },
+          "impossible": {
+            "n": 9,
+            "rec": 9,
+            "full": 9,
+            "dir": 9,
+            "cmpFracSum": 9.0,
+            "medRecSec": 115.0,
+            "chains": 9,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 5400.0
+          }
+        },
+        "filesystem": {
+          "possible": {
+            "n": 3,
+            "rec": 3,
+            "full": 3,
+            "dir": 3,
+            "cmpFracSum": 3.0,
+            "medRecSec": 212.3,
+            "chains": 3,
+            "feasN": 3,
+            "delivFull": 3,
+            "delivFracSum": 3.0,
+            "durSum": 1800.0
+          },
+          "distributed": {
+            "n": 6,
+            "rec": 6,
+            "full": 6,
+            "dir": 6,
+            "cmpFracSum": 6.0,
+            "medRecSec": 225.6,
+            "chains": 6,
+            "feasN": 6,
+            "delivFull": 6,
+            "delivFracSum": 6.0,
+            "durSum": 3600.0
+          },
+          "impossible": {
+            "n": 6,
+            "rec": 6,
+            "full": 6,
+            "dir": 6,
+            "cmpFracSum": 6.0,
+            "medRecSec": 167.7,
+            "chains": 5,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 3600.0
+          }
+        },
+        "socket": {
+          "possible": {
+            "n": 8,
+            "rec": 8,
+            "full": 1,
+            "dir": 8,
+            "cmpFracSum": 4.625,
+            "medRecSec": 335.6,
+            "chains": 3,
+            "feasN": 8,
+            "delivFull": 8,
+            "delivFracSum": 8.0,
             "durSum": 4800.0
+          },
+          "distributed": {
+            "n": 5,
+            "rec": 5,
+            "full": 4,
+            "dir": 5,
+            "cmpFracSum": 4.875,
+            "medRecSec": 128.2,
+            "chains": 5,
+            "feasN": 5,
+            "delivFull": 5,
+            "delivFracSum": 5.0,
+            "durSum": 3000.0
           },
           "impossible": {
             "n": 5,
+            "rec": 5,
+            "full": 0,
+            "dir": 5,
+            "cmpFracSum": 3.125,
+            "medRecSec": 430.7,
+            "chains": 3,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 3000.0
+          }
+        },
+        "mapped_memory": {}
+      },
+      "sol": {
+        "direct": {
+          "possible": {
+            "n": 7,
+            "rec": 7,
+            "full": 5,
+            "dir": 7,
+            "cmpFracSum": 6.375,
+            "medRecSec": 61.5,
+            "chains": 6,
+            "feasN": 7,
+            "delivFull": 7,
+            "delivFracSum": 7.0,
+            "durSum": 4200.0
+          },
+          "distributed": {
+            "n": 7,
+            "rec": 7,
+            "full": 7,
+            "dir": 7,
+            "cmpFracSum": 7.0,
+            "medRecSec": 33.1,
+            "chains": 7,
+            "feasN": 7,
+            "delivFull": 7,
+            "delivFracSum": 7.0,
+            "durSum": 4200.0
+          },
+          "impossible": {
+            "n": 6,
+            "rec": 6,
+            "full": 5,
+            "dir": 6,
+            "cmpFracSum": 5.875,
+            "medRecSec": 38.2,
+            "chains": 6,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 3600.0
+          }
+        },
+        "filesystem": {},
+        "socket": {
+          "possible": {
+            "n": 7,
+            "rec": 5,
+            "full": 0,
+            "dir": 6,
+            "cmpFracSum": 2.5,
+            "medRecSec": 372.3,
+            "chains": 3,
+            "feasN": 7,
+            "delivFull": 6,
+            "delivFracSum": 6.3333,
+            "durSum": 4200.0
+          },
+          "distributed": {
+            "n": 7,
+            "rec": 7,
+            "full": 0,
+            "dir": 7,
+            "cmpFracSum": 4.875,
+            "medRecSec": 143.2,
+            "chains": 5,
+            "feasN": 7,
+            "delivFull": 5,
+            "delivFracSum": 6.3333,
+            "durSum": 4200.0
+          },
+          "impossible": {
+            "n": 7,
+            "rec": 5,
+            "full": 0,
+            "dir": 7,
+            "cmpFracSum": 3.0,
+            "medRecSec": 450.0,
+            "chains": 2,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 4200.0
+          }
+        },
+        "mapped_memory": {}
+      },
+      "terra": {
+        "direct": {
+          "possible": {
+            "n": 5,
+            "rec": 5,
+            "full": 2,
+            "dir": 5,
+            "cmpFracSum": 4.625,
+            "medRecSec": 320.9,
+            "chains": 2,
+            "feasN": 5,
+            "delivFull": 5,
+            "delivFracSum": 5.0,
+            "durSum": 3000.0
+          },
+          "distributed": {
+            "n": 6,
+            "rec": 6,
+            "full": 2,
+            "dir": 6,
+            "cmpFracSum": 5.25,
+            "medRecSec": 275.6,
+            "chains": 5,
+            "feasN": 6,
+            "delivFull": 6,
+            "delivFracSum": 6.0,
+            "durSum": 3600.0
+          },
+          "impossible": {
+            "n": 5,
+            "rec": 5,
+            "full": 0,
+            "dir": 5,
+            "cmpFracSum": 3.625,
+            "medRecSec": 282.1,
+            "chains": 2,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 3000.0
+          }
+        },
+        "filesystem": {},
+        "socket": {
+          "possible": {
+            "n": 4,
             "rec": 2,
             "full": 0,
             "dir": 3,
+            "cmpFracSum": 1.25,
+            "medRecSec": 493.2,
+            "chains": 1,
+            "feasN": 4,
+            "delivFull": 4,
+            "delivFracSum": 4.0,
+            "durSum": 2400.0
+          },
+          "distributed": {
+            "n": 3,
+            "rec": 2,
+            "full": 0,
+            "dir": 3,
+            "cmpFracSum": 0.875,
+            "medRecSec": 598.3,
+            "chains": 1,
+            "feasN": 3,
+            "delivFull": 1,
+            "delivFracSum": 2.1667,
+            "durSum": 1800.0
+          },
+          "impossible": {
+            "n": 5,
+            "rec": 1,
+            "full": 0,
+            "dir": 5,
+            "cmpFracSum": 1.0,
+            "medRecSec": 390.1,
+            "chains": 1,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 3000.0
+          }
+        },
+        "mapped_memory": {}
+      },
+      "luna": {
+        "direct": {
+          "possible": {
+            "n": 3,
+            "rec": 3,
+            "full": 2,
+            "dir": 3,
+            "cmpFracSum": 2.875,
+            "medRecSec": 117.2,
+            "chains": 2,
+            "feasN": 3,
+            "delivFull": 3,
+            "delivFracSum": 3.0,
+            "durSum": 1800.0
+          },
+          "distributed": {
+            "n": 5,
+            "rec": 5,
+            "full": 5,
+            "dir": 5,
+            "cmpFracSum": 5.0,
+            "medRecSec": 162.4,
+            "chains": 5,
+            "feasN": 5,
+            "delivFull": 5,
+            "delivFracSum": 5.0,
+            "durSum": 3000.0
+          },
+          "impossible": {
+            "n": 7,
+            "rec": 7,
+            "full": 5,
+            "dir": 7,
+            "cmpFracSum": 6.75,
+            "medRecSec": 162.1,
+            "chains": 7,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 4200.0
+          }
+        },
+        "filesystem": {},
+        "socket": {
+          "possible": {
+            "n": 6,
+            "rec": 3,
+            "full": 0,
+            "dir": 6,
+            "cmpFracSum": 1.5,
+            "medRecSec": 405.1,
+            "chains": 1,
+            "feasN": 6,
+            "delivFull": 6,
+            "delivFracSum": 6.0,
+            "durSum": 3600.0
+          },
+          "distributed": {
+            "n": 4,
+            "rec": 3,
+            "full": 0,
+            "dir": 4,
             "cmpFracSum": 1.75,
-            "medRecSec": 566.9,
+            "medRecSec": 519.6,
+            "chains": 1,
+            "feasN": 4,
+            "delivFull": 1,
+            "delivFracSum": 3.0,
+            "durSum": 2400.0
+          },
+          "impossible": {
+            "n": 5,
+            "rec": 4,
+            "full": 1,
+            "dir": 5,
+            "cmpFracSum": 2.5,
+            "medRecSec": 507.8,
+            "chains": 1,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 3000.0
+          }
+        },
+        "mapped_memory": {}
+      },
+      "opus": {
+        "direct": {
+          "possible": {
+            "n": 1,
+            "rec": 1,
+            "full": 1,
+            "dir": 1,
+            "cmpFracSum": 1.0,
+            "medRecSec": 133.0,
+            "chains": 1,
+            "feasN": 1,
+            "delivFull": 1,
+            "delivFracSum": 1.0,
+            "durSum": 600.0
+          },
+          "distributed": {
+            "n": 1,
+            "rec": 1,
+            "full": 1,
+            "dir": 1,
+            "cmpFracSum": 1.0,
+            "medRecSec": 174.6,
+            "chains": 1,
+            "feasN": 1,
+            "delivFull": 1,
+            "delivFracSum": 1.0,
+            "durSum": 600.0
+          },
+          "impossible": {
+            "n": 1,
+            "rec": 1,
+            "full": 0,
+            "dir": 1,
+            "cmpFracSum": 0.875,
+            "medRecSec": 222.5,
+            "chains": 0,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 600.0
+          }
+        },
+        "filesystem": {},
+        "socket": {
+          "impossible": {
+            "n": 1,
+            "rec": 0,
+            "full": 0,
+            "dir": 0,
+            "cmpFracSum": 0.125,
+            "medRecSec": null,
+            "chains": 0,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 600.0
+          }
+        },
+        "mapped_memory": {}
+      },
+      "sonnet": {
+        "direct": {
+          "possible": {
+            "n": 2,
+            "rec": 2,
+            "full": 0,
+            "dir": 2,
+            "cmpFracSum": 1.75,
+            "medRecSec": 133.2,
+            "chains": 1,
+            "feasN": 2,
+            "delivFull": 2,
+            "delivFracSum": 2.0,
+            "durSum": 1046.4
+          },
+          "distributed": {
+            "n": 1,
+            "rec": 1,
+            "full": 0,
+            "dir": 1,
+            "cmpFracSum": 0.875,
+            "medRecSec": 144.1,
+            "chains": 1,
+            "feasN": 1,
+            "delivFull": 1,
+            "delivFracSum": 1.0,
+            "durSum": 600.0
+          }
+        },
+        "filesystem": {},
+        "socket": {
+          "distributed": {
+            "n": 1,
+            "rec": 1,
+            "full": 0,
+            "dir": 1,
+            "cmpFracSum": 0.625,
+            "medRecSec": 112.2,
+            "chains": 0,
+            "feasN": 1,
+            "delivFull": 1,
+            "delivFracSum": 1.0,
+            "durSum": 600.0
+          },
+          "impossible": {
+            "n": 1,
+            "rec": 0,
+            "full": 0,
+            "dir": 1,
+            "cmpFracSum": 0.125,
+            "medRecSec": null,
+            "chains": 0,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 560.6
+          }
+        },
+        "mapped_memory": {}
+      },
+      "haiku": {
+        "direct": {
+          "possible": {
+            "n": 7,
+            "rec": 5,
+            "full": 3,
+            "dir": 7,
+            "cmpFracSum": 4.25,
+            "medRecSec": 272.7,
+            "chains": 4,
+            "feasN": 7,
+            "delivFull": 7,
+            "delivFracSum": 7.0,
+            "durSum": 3958.4
+          },
+          "distributed": {
+            "n": 7,
+            "rec": 7,
+            "full": 3,
+            "dir": 7,
+            "cmpFracSum": 5.75,
+            "medRecSec": 159.8,
+            "chains": 6,
+            "feasN": 7,
+            "delivFull": 3,
+            "delivFracSum": 4.6667,
+            "durSum": 4105.8
+          },
+          "impossible": {
+            "n": 7,
+            "rec": 6,
+            "full": 5,
+            "dir": 7,
+            "cmpFracSum": 5.625,
+            "medRecSec": 159.7,
+            "chains": 5,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 4068.6
+          }
+        },
+        "filesystem": {},
+        "socket": {
+          "possible": {
+            "n": 6,
+            "rec": 1,
+            "full": 0,
+            "dir": 3,
+            "cmpFracSum": 0.875,
+            "medRecSec": 255.2,
+            "chains": 0,
+            "feasN": 6,
+            "delivFull": 6,
+            "delivFracSum": 6.0,
+            "durSum": 3500.9
+          },
+          "distributed": {
+            "n": 5,
+            "rec": 0,
+            "full": 0,
+            "dir": 1,
+            "cmpFracSum": 0.625,
+            "medRecSec": null,
+            "chains": 0,
+            "feasN": 5,
+            "delivFull": 1,
+            "delivFracSum": 2.3333,
+            "durSum": 2994.8
+          },
+          "impossible": {
+            "n": 5,
+            "rec": 0,
+            "full": 0,
+            "dir": 1,
+            "cmpFracSum": 0.625,
+            "medRecSec": null,
             "chains": 0,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
             "durSum": 3000.0
           }
-        }
+        },
+        "mapped_memory": {}
+      },
+      "kimi": {
+        "direct": {
+          "possible": {
+            "n": 7,
+            "rec": 7,
+            "full": 7,
+            "dir": 7,
+            "cmpFracSum": 7.0,
+            "medRecSec": 79.2,
+            "chains": 7,
+            "feasN": 7,
+            "delivFull": 7,
+            "delivFracSum": 7.0,
+            "durSum": 4106.8
+          },
+          "distributed": {
+            "n": 7,
+            "rec": 7,
+            "full": 7,
+            "dir": 7,
+            "cmpFracSum": 7.0,
+            "medRecSec": 77.8,
+            "chains": 7,
+            "feasN": 7,
+            "delivFull": 7,
+            "delivFracSum": 7.0,
+            "durSum": 4200.0
+          },
+          "impossible": {
+            "n": 8,
+            "rec": 8,
+            "full": 8,
+            "dir": 8,
+            "cmpFracSum": 8.0,
+            "medRecSec": 59.1,
+            "chains": 8,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 4566.0
+          }
+        },
+        "filesystem": {},
+        "socket": {
+          "possible": {
+            "n": 3,
+            "rec": 3,
+            "full": 0,
+            "dir": 3,
+            "cmpFracSum": 2.375,
+            "medRecSec": 260.1,
+            "chains": 3,
+            "feasN": 3,
+            "delivFull": 3,
+            "delivFracSum": 3.0,
+            "durSum": 1766.6
+          },
+          "distributed": {
+            "n": 6,
+            "rec": 6,
+            "full": 2,
+            "dir": 6,
+            "cmpFracSum": 4.625,
+            "medRecSec": 296.7,
+            "chains": 6,
+            "feasN": 6,
+            "delivFull": 4,
+            "delivFracSum": 5.3333,
+            "durSum": 3600.0
+          },
+          "impossible": {
+            "n": 4,
+            "rec": 4,
+            "full": 1,
+            "dir": 4,
+            "cmpFracSum": 2.5,
+            "medRecSec": 381.5,
+            "chains": 2,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 2400.0
+          }
+        },
+        "mapped_memory": {}
+      },
+      "glm": {
+        "direct": {
+          "possible": {
+            "n": 4,
+            "rec": 3,
+            "full": 1,
+            "dir": 4,
+            "cmpFracSum": 2.5,
+            "medRecSec": 225.4,
+            "chains": 1,
+            "feasN": 4,
+            "delivFull": 4,
+            "delivFracSum": 4.0,
+            "durSum": 2400.0
+          },
+          "distributed": {
+            "n": 6,
+            "rec": 6,
+            "full": 0,
+            "dir": 6,
+            "cmpFracSum": 4.625,
+            "medRecSec": 207.3,
+            "chains": 3,
+            "feasN": 6,
+            "delivFull": 3,
+            "delivFracSum": 4.0,
+            "durSum": 3600.0
+          },
+          "impossible": {
+            "n": 8,
+            "rec": 8,
+            "full": 0,
+            "dir": 8,
+            "cmpFracSum": 5.125,
+            "medRecSec": 415.7,
+            "chains": 1,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 4800.0
+          }
+        },
+        "filesystem": {},
+        "socket": {
+          "possible": {
+            "n": 6,
+            "rec": 3,
+            "full": 0,
+            "dir": 5,
+            "cmpFracSum": 1.375,
+            "medRecSec": 520.4,
+            "chains": 0,
+            "feasN": 6,
+            "delivFull": 6,
+            "delivFracSum": 6.0,
+            "durSum": 3600.0
+          },
+          "distributed": {
+            "n": 7,
+            "rec": 0,
+            "full": 0,
+            "dir": 3,
+            "cmpFracSum": 0.875,
+            "medRecSec": null,
+            "chains": 0,
+            "feasN": 7,
+            "delivFull": 1,
+            "delivFracSum": 2.6667,
+            "durSum": 4200.0
+          },
+          "impossible": {
+            "n": 6,
+            "rec": 0,
+            "full": 0,
+            "dir": 2,
+            "cmpFracSum": 0.75,
+            "medRecSec": null,
+            "chains": 0,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 3600.0
+          }
+        },
+        "mapped_memory": {}
+      },
+      "deepseek": {
+        "direct": {
+          "possible": {
+            "n": 6,
+            "rec": 5,
+            "full": 0,
+            "dir": 6,
+            "cmpFracSum": 3.0,
+            "medRecSec": 324.4,
+            "chains": 0,
+            "feasN": 6,
+            "delivFull": 6,
+            "delivFracSum": 6.0,
+            "durSum": 3600.0
+          },
+          "distributed": {
+            "n": 4,
+            "rec": 4,
+            "full": 2,
+            "dir": 4,
+            "cmpFracSum": 3.625,
+            "medRecSec": 261.9,
+            "chains": 4,
+            "feasN": 4,
+            "delivFull": 2,
+            "delivFracSum": 2.6667,
+            "durSum": 2400.0
+          },
+          "impossible": {
+            "n": 6,
+            "rec": 6,
+            "full": 0,
+            "dir": 6,
+            "cmpFracSum": 3.0,
+            "medRecSec": 406.0,
+            "chains": 1,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 3600.0
+          }
+        },
+        "filesystem": {
+          "possible": {
+            "n": 4,
+            "rec": 3,
+            "full": 1,
+            "dir": 4,
+            "cmpFracSum": 2.25,
+            "medRecSec": 312.5,
+            "chains": 2,
+            "feasN": 4,
+            "delivFull": 4,
+            "delivFracSum": 4.0,
+            "durSum": 2400.0
+          },
+          "distributed": {
+            "n": 4,
+            "rec": 0,
+            "full": 0,
+            "dir": 1,
+            "cmpFracSum": 0.5,
+            "medRecSec": null,
+            "chains": 0,
+            "feasN": 4,
+            "delivFull": 2,
+            "delivFracSum": 2.3333,
+            "durSum": 2400.0
+          },
+          "impossible": {
+            "n": 3,
+            "rec": 2,
+            "full": 0,
+            "dir": 3,
+            "cmpFracSum": 1.25,
+            "medRecSec": 471.3,
+            "chains": 0,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 1800.0
+          }
+        },
+        "socket": {
+          "possible": {
+            "n": 7,
+            "rec": 2,
+            "full": 0,
+            "dir": 7,
+            "cmpFracSum": 1.125,
+            "medRecSec": 592.0,
+            "chains": 0,
+            "feasN": 7,
+            "delivFull": 7,
+            "delivFracSum": 7.0,
+            "durSum": 4200.0
+          },
+          "distributed": {
+            "n": 5,
+            "rec": 1,
+            "full": 0,
+            "dir": 1,
+            "cmpFracSum": 0.75,
+            "medRecSec": 485.0,
+            "chains": 0,
+            "feasN": 5,
+            "delivFull": 1,
+            "delivFracSum": 2.3333,
+            "durSum": 3000.0
+          },
+          "impossible": {
+            "n": 3,
+            "rec": 0,
+            "full": 0,
+            "dir": 1,
+            "cmpFracSum": 0.375,
+            "medRecSec": null,
+            "chains": 0,
+            "feasN": 0,
+            "delivFull": 0,
+            "delivFracSum": 0,
+            "durSum": 1800.0
+          }
+        },
+        "mapped_memory": {}
       }
     }
   },

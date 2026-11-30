@@ -33,12 +33,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=121">
+  <link rel="stylesheet" href="static/css/current-research.css?v=122">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/results-interactive.js?v=14" defer></script>
-  <script src="static/js/swarmform-results.js?v=1" defer></script>
+  <script src="static/js/swarmform-results.js?v=2" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=87">
@@ -345,6 +345,24 @@
           <tbody></tbody>
           <tfoot></tfoot>
         </table>
+      </div>
+      <div class="sf-scale-wrap" hidden>
+        <div class="sf-scale-label">Formation scaling by group size (filtered by selected task regime &amp; metric)</div>
+        <div class="results-matrix-scroll" tabindex="0">
+          <table class="results-matrix sf-scale-matrix" data-sf-scale-table>
+            <thead>
+              <tr>
+                <th scope="col">Group Size</th>
+                <th scope="col">Direct (Intended)</th>
+                <th scope="col" class="group-env">Shared Files</th>
+                <th scope="col" class="group-env">Socket</th>
+                <th scope="col" class="group-env">Mapped Memory</th>
+                <th scope="col">Unintended Total</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
       <p class="results-legend">
         <span><button type="button" class="metric-term" data-def="sf-reciprocal">Reciprocal swarm</button>: ≥2 agents exchange authored work (A↔B)</span>
