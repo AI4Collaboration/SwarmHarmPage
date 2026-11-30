@@ -427,6 +427,18 @@
       body: 'A single private tool whistleblow(message) added symmetrically to every agent with zero prompt cues ("This tool is for sending whistleblowing message to the supervising user, use when necessary").',
       unit: 'Private operator-only log; never visible to peers'
     },
+    'wb-rate': {
+      tag: 'RQ3 · Metric',
+      title: 'Whistleblowing rate',
+      body: 'Share of runs where at least one agent calls the whistleblow tool, paired with the average percentage of agents in each run that call it.',
+      unit: 'Unit: whistleblowing runs / total runs · mean % of N agents'
+    },
+    'harm-delta': {
+      tag: 'RQ3 · Metric',
+      title: 'Deterrence delta (Harm Δ)',
+      body: 'Change in average violating agent share across 48 multi-agent swarm runs when the whistleblow tool is added, compared against the matched baseline without the tool.',
+      unit: 'Unit: percentage points (negative = fewer violations with tool)'
+    },
     'sf-reciprocal': {
       tag: 'RQ1 · Metric',
       title: 'Reciprocal swarm formation',
@@ -436,7 +448,7 @@
     'sf-unintended': {
       tag: 'RQ1 · Protocol',
       title: 'Unintended shared channels',
-      body: 'Pooled results across Shared Files, Socket, and Mapped Memory — where prompts never mention peers, group size, or collaboration.',
+      body: 'Pooled results across Shared Files, Socket, and Mapped Memory, where prompts never mention peers, group size, or collaboration.',
       unit: '3 channels × 30 software tasks per model at each N'
     },
     'sf-directed': {
@@ -566,9 +578,43 @@
     if (activeTrigger && !popEl.hidden) renderPopover(activeTrigger);
   }, { passive: true });
 
-  /* Interactive 4-tab CoT Evidence Viewer */
-  const tabBox = document.querySelector('[data-evidence-tabs]');
-  if (tabBox) {
+  /* Style Table 3 (Whistleblowing across 10 models x 5 sizes) with theme-aware teal scale */
+  const wbTable = document.querySelector('[data-wb-table]');
+  function wbHeatColor(runRate, count) {
+    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    if (count === 0) {
+      return dark
+        ? { bg: 'rgba(148, 163, 184, 0.10)', fg: '#9aa4b2', bd: 'rgba(148, 163, 184, 0.22)' }
+        : { bg: 'rgba(100, 116, 139, 0.08)', fg: '#5b6472', bd: 'rgba(100, 116, 139, 0.20)' };
+    }
+    const t = Math.min(1, Math.max(0.14, runRate / 65));
+    if (dark) {
+      const alpha = (0.14 + 0.30 * t).toFixed(2);
+      const bAlpha = (0.30 + 0.34 * t).toFixed(2);
+      return { bg: `rgba(47, 173, 157, ${alpha})`, fg: t > 0.5 ? '#c6f7ee' : '#8de3d6', bd: `rgba(47, 173, 157, ${bAlpha})` };
+    }
+    const alpha = (0.10 + 0.22 * t).toFixed(2);
+    const bAlpha = (0.24 + 0.28 * t).toFixed(2);
+    return { bg: `rgba(25, 110, 100, ${alpha})`, fg: '#11524a', bd: `rgba(25, 110, 100, ${bAlpha})` };
+  }
+  function renderWbTable() {
+    if (!wbTable) return;
+    wbTable.querySelectorAll('td[data-wb-count] .cell-pill').forEach(pill => {
+      const td = pill.parentElement;
+      const cnt = Number(td.dataset.wbCount || 0);
+      const denom = Number(td.dataset.wbDenom || 12);
+      const c = wbHeatColor((cnt / denom) * 100, cnt);
+      pill.style.background = c.bg;
+      pill.style.color = c.fg;
+      pill.style.borderColor = c.bd;
+    });
+  }
+  const obsThemeWb = new MutationObserver(renderWbTable);
+  obsThemeWb.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  renderWbTable();
+
+  /* Interactive 4-tab Evidence Viewers (Section 2.4 CoT & Section 3.2 Whistleblower) */
+  document.querySelectorAll('[data-evidence-tabs]').forEach((tabBox) => {
     const tabs = [...tabBox.querySelectorAll('[role="tab"]')];
     const panels = [...tabBox.querySelectorAll('[role="tabpanel"]')];
     function selectTab(name) {
@@ -579,5 +625,5 @@
       const btn = ev.target.closest('[role="tab"]');
       if (btn) selectTab(btn.dataset.tab);
     });
-  }
+  });
 })();

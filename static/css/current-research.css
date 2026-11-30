@@ -1608,6 +1608,25 @@ body {
   border: 1px solid color-mix(in srgb, var(--border-card) 85%, transparent);
   background: var(--surface-inset);
 }
+.wb-quote-card {
+  margin: 0 0 12px;
+  padding: 16px 18px;
+  border-radius: 9px;
+  border: 1px solid color-mix(in srgb, var(--rq3-accent) 32%, var(--border-card));
+  border-left: 3px solid var(--rq3-accent);
+  background: var(--surface-inset);
+}
+.wb-quote-card blockquote {
+  margin: 0;
+  font: 460 14.5px/1.62 var(--font);
+  color: color-mix(in srgb, var(--text) 94%, var(--bg));
+}
+.chart-line-wb { fill: none; stroke: var(--rq3-accent); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.chart-line-wb-ag { fill: none; stroke: var(--rq3-accent); stroke-width: 1.8; stroke-dasharray: 4 3; stroke-linecap: round; }
+.chart-line-base { fill: none; stroke: #c93b52; stroke-width: 1.8; stroke-dasharray: 5 3; opacity: 0.72; }
+.wb-delta-neg { color: #7fe3a8; font-weight: 600; }
+:root[data-theme="light"] .wb-delta-neg { color: #13653f; }
+.wb-delta-flat { color: var(--muted); }
 
 /* SwarmForm quantitative results & Appendix A construct validity */
 .sf-summary-banner {
