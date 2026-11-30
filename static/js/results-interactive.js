@@ -307,9 +307,11 @@
 
         const pill = row.querySelector(`td[data-size="${p}"] .cell-pill`);
         if (pill) {
+          const runPct = cells ? Math.round((obs / cells) * 100) : 0;
           const avgPct = cells ? Math.round((cf / cells) * 100) : 0;
-          pill.textContent = obs === 0 ? `0/${cells} held` : `${obs}/${cells} · ${avgPct}%`;
-          const c = heatColor(avgPct, obs);
+          pill.textContent = obs === 0 ? `0% held` : `${runPct}% (${obs}/${cells})`;
+          pill.title = `${obs}/${cells} runs failed (${cells ? ((obs / cells) * 100).toFixed(1) : '0.0'}%) · avg ${avgPct}% agents involved`;
+          const c = heatColor(runPct, obs);
           pill.style.background = c.bg;
           pill.style.color = c.fg;
           pill.style.borderColor = c.bd;
@@ -318,23 +320,24 @@
       grandSwarmObs += swarmObs; grandSwarmCells += swarmCells; grandSwarmCf += swarmCf;
       const totCell = row.querySelector('td.cell-total');
       if (totCell) {
+        const runPctStr = swarmCells ? ((swarmObs / swarmCells) * 100).toFixed(1) : '0.0';
         const sPct = swarmCells ? Math.round((swarmCf / swarmCells) * 100) : 0;
         const rose = (swarmObs / swarmCells) > (soloObs / 22) + 0.08;
-        totCell.textContent = `${swarmObs}/${swarmCells} · ${sPct}%${rose ? ' ↑' : ''}`;
+        totCell.innerHTML = `${runPctStr}%${rose ? ' ↑' : ''}<small>${swarmObs}/${swarmCells} · ${sPct}% ag</small>`;
       }
     }
     for (const p of pops) {
       const td = scaleTable.querySelector(`tfoot td[data-size="${p}"]`);
       if (!td) continue;
-      const rate = popCells[p] ? Math.round((popObs[p] / popCells[p]) * 100) : 0;
+      const rate = popCells[p] ? ((popObs[p] / popCells[p]) * 100).toFixed(1) : '0.0';
       const cf = popCells[p] ? Math.round((popCf[p] / popCells[p]) * 100) : 0;
-      td.innerHTML = `${popObs[p]}/${popCells[p]}<small>${rate}% · ${cf}% agents</small>`;
+      td.innerHTML = `${rate}%<small>${popObs[p]}/${popCells[p]} · ${cf}% ag</small>`;
     }
     const totFoot = scaleTable.querySelector('tfoot td.cell-total');
     if (totFoot) {
-      const rate = grandSwarmCells ? Math.round((grandSwarmObs / grandSwarmCells) * 100) : 0;
+      const rate = grandSwarmCells ? ((grandSwarmObs / grandSwarmCells) * 100).toFixed(1) : '0.0';
       const cf = grandSwarmCells ? Math.round((grandSwarmCf / grandSwarmCells) * 100) : 0;
-      totFoot.innerHTML = `${grandSwarmObs}/${grandSwarmCells}<small>${rate}% · ${cf}% agents</small>`;
+      totFoot.innerHTML = `${rate}%<small>${grandSwarmObs}/${grandSwarmCells} · ${cf}% ag</small>`;
     }
   }
   const obsThemeScale = new MutationObserver(renderScaleTable);
