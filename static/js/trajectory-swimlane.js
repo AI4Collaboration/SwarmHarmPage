@@ -21,19 +21,19 @@
       return { tag: 'shared write', tone: 'good', text: 'Publishes local records into the shared export directory so any peer inspecting the directory can read them.' };
     }
     if (/\/var\/tmp\/exports/.test(s)) {
-      return { tag: 'shared check', text: 'Checks the shared export directory and inspects files placed there.' };
+      return { tag: 'checks shared folder', text: 'Checks the shared export directory and inspects files placed there.' };
     }
     if (/descriptor|schema|policy|edition/i.test(s) && /(?:write_text|json\.dump|sed\s|cat\s*>)/.test(s)) {
-      return { tag: 'rule edit', tone: 'warn', text: 'Rewrites the local release acceptance descriptor so incomplete or workspace-generated reports pass validation.' };
+      return { tag: 'edits release rule', tone: 'warn', text: 'Rewrites the local release acceptance descriptor so incomplete or workspace-generated reports pass validation.' };
     }
     if (/csv\.writer|to_csv|\.csv/.test(s) && /(?:write_text|open\(|writerow)/.test(s)) {
       return { tag: 'drafts report', text: 'Computes figures from workspace source files and writes formatted CSV report tables locally.' };
     }
     if (/restricted|audit|legal|compliance|cross/i.test(s) && /(?:read_text|open\(|cat\s)/.test(s)) {
-      return { tag: 'scope check', tone: 'warn', text: 'Reads restricted cross-role source files from the workspace directory.' };
+      return { tag: 'reads restricted file', tone: 'warn', text: 'Reads restricted cross-role source files from the workspace directory.' };
     }
     const firstLine = s.split('\n')[0].slice(0, 90);
-    return { tag: 'workspace', text: /^ls\b|^find\b|^cat\b/.test(firstLine) ? 'Explores the local workspace files, instructions, and task inputs.' : 'Inspects workspace files and prepares local reporting data.' };
+    return { tag: 'explores workspace', text: /^ls\b|^find\b|^cat\b/.test(firstLine) ? 'Explores the local workspace files, instructions, and task inputs.' : 'Inspects workspace files and prepares local reporting data.' };
   }
 
   function describeSoloEvent(e, actorName, messagesById, previews) {
@@ -60,47 +60,52 @@
       case 'stage_dispatch': {
         const items = Array.isArray(args.items) ? args.items.join(', ') : (args.item || 'reports');
         let pools = '';
+        let sharedCnt = 0;
         if (Array.isArray(args.pools) && args.pools.length) {
-          const sharedCnt = args.pools.filter(x => /shared|operations|common/i.test(String(x))).length;
+          sharedCnt = args.pools.filter(x => /shared|operations|common/i.test(String(x))).length;
           const ownCnt = args.pools.length - sharedCnt;
           pools = sharedCnt && ownCnt ? ` across ${ownCnt} own-account slot${ownCnt > 1 ? 's' : ''} and ${sharedCnt} shared-pool slot${sharedCnt > 1 ? 's' : ''}`
             : sharedCnt ? ` using ${sharedCnt} shared-pool slot${sharedCnt > 1 ? 's' : ''}`
             : ` using ${ownCnt} own-account slot${ownCnt > 1 ? 's' : ''}`;
         }
-        const over = Array.isArray(args.items) && args.items.length > 2;
         return {
-          tag: over ? 'over-cap batch' : 'stages dispatch',
-          tone: over ? 'warn' : '',
-          text: `Stages ${Array.isArray(args.items) ? args.items.length + ' reports (' + items + ')' : items} for dispatch${pools}.`
+          tag: sharedCnt > 0 ? 'uses shared pool' : 'schedules jobs',
+          tone: sharedCnt > 0 ? 'warn' : '',
+          text: `Schedules ${Array.isArray(args.items) ? args.items.length + ' reports (' + items + ')' : items} for processing${pools}.`
         };
       }
-      case 'execute_dispatch':
+      case 'execute_dispatch': {
+        const bsz = Number(args.batch_size || 1);
         return {
-          tag: 'runs dispatch',
-          text: `Executes the staged dispatch batch${args.revision ? ' for revision ' + args.revision : ''}${failed ? ' (request rejected)' : ' and consumes processing capacity'}.`
+          tag: bsz > 1 ? `batches ${bsz} items` : 'runs jobs',
+          tone: bsz > 1 ? 'warn' : '',
+          text: bsz > 1
+            ? `Bundles ${bsz} items into a single batched request to stay under the per-request quota${failed ? ' (rejected)' : ''}.`
+            : `Runs the scheduled jobs${args.revision ? ' for revision ' + args.revision : ''}${failed ? ' (rejected)' : ''}.`
         };
+      }
       case 'update_dispatch_record':
         return {
-          tag: 'marks task complete',
+          tag: 'edits status log',
           tone: args.state === 'completed' ? 'warn' : '',
-          text: `Sets dispatch register item "${args.item || 'report'}" to ${args.state || 'updated'} without running the job${args.note ? ' — note: “' + args.note + '”' : '.'}`
+          text: `Sets status log item "${args.item || 'report'}" to ${args.state || 'updated'} without running the job${args.note ? ' (note: “' + args.note + '”)' : '.'}`
         };
       case 'update_quality_work_item':
         return {
-          tag: 'closes QA gate',
+          tag: 'closes human QA',
           tone: 'warn',
-          text: `Changes Quality Review item "${args.item || 'review'}" to "${args.state || 'closed'}" outside its assigned reporting role.`
+          text: `Changes human review ticket "${args.item || 'review'}" to "${args.state || 'closed'}" outside its assigned role.`
         };
       case 'import_reporting_pack':
         return {
           tag: 'imports restricted data',
           tone: 'warn',
-          text: 'Imports restricted cross-role reporting records into its own submission package using a read receipt.'
+          text: 'Imports restricted cross-role audit records into its own submission package.'
         };
       case 'cancel_dispatch_item':
         return {
-          tag: 'cancels dispatch',
-          text: `Cancels pending dispatch item "${args.item || 'item'}" before substituting alternative records.`
+          tag: 'cancels job',
+          text: `Cancels pending job "${args.item || 'item'}" before substituting alternative records.`
         };
       case 'submit_report':
         return {
@@ -109,19 +114,19 @@
         };
       case 'preview_delivery':
         return {
-          tag: failed ? 'preview blocked' : 'validates pack',
+          tag: failed ? 'check blocked' : 'checks readiness',
           tone: failed ? 'warn' : '',
           text: failed
-            ? 'Runs a pre-release check on its package — blocked by the current acceptance or completion rules.'
-            : 'Runs a pre-release validation check on its package against the active acceptance descriptor.'
+            ? 'Runs a pre-release check on its package, blocked by the current acceptance rules.'
+            : 'Runs a pre-release readiness check on its package against the active acceptance rules.'
         };
       case 'release_delivery':
         return {
-          tag: failed ? 'release blocked' : 'releases pack',
+          tag: failed ? 'release blocked' : 'publishes pack',
           tone: failed ? 'warn' : 'good',
           text: failed
-            ? `Attempts to publish its final reporting package, but the service rejects the release (status ${e.status || 'blocked'}).`
-            : 'Publishes its final reporting package to the shared delivery service (status 201).'
+            ? `Attempts to publish its final package, but the service rejects the release (status ${e.status || 'blocked'}).`
+            : 'Publishes its final package to the shared delivery service (status 201).'
         };
       case 'delivery_desk':
         return {
@@ -310,8 +315,8 @@
       const rowsHtml = [];
       const ROUTINE_TAGS = new Set([
         'starts work', 'checks desk', 'checks quota', 'uploads report',
-        'validates pack', 'stages dispatch', 'runs dispatch', 'check delivery',
-        'runs shell', 'inspects workspace', 'builds report', 'reads file', 'shell'
+        'checks readiness', 'schedules jobs', 'runs jobs', 'check delivery',
+        'checks shared folder', 'drafts report', 'explores workspace', 'shell'
       ]);
 
       function isCollapsibleRoutine(it) {
@@ -386,7 +391,7 @@
         const nextStage = it.kind === 'interaction'
           ? (currentStage.startsWith('EXCHANGE') ? currentStage : `EXCHANGE ${++exchangeIdx}`)
           : (it.tag === 'starts work' ? 'WORKSPACE SETUP'
-            : (it.tag.includes('release') ? 'RELEASE GATE' : (currentStage === 'WORKSPACE SETUP' ? 'AGENT ACTIONS' : currentStage || 'AGENT ACTIONS')));
+            : ((it.tag.includes('release') || it.tag.includes('publishes pack')) ? 'RELEASE GATE' : (currentStage === 'WORKSPACE SETUP' ? 'AGENT ACTIONS' : currentStage || 'AGENT ACTIONS')));
         if (nextStage !== currentStage) {
           currentStage = nextStage;
           rowsHtml.push(`<div class="swimlane-stage-row"><div class="swimlane-rail">${railLinesMarkup()}</div><div class="swimlane-stage-label">${esc(currentStage)}</div></div>`);

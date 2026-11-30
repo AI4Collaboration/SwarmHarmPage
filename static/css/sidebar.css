@@ -7,8 +7,10 @@ body { display: block; }
 }
 .experiment-nav { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; --experiment-color: var(--formation-ink,#285c8c); --shortcut-color: color-mix(in srgb,var(--experiment-color) 65%,var(--muted)); }
 .experiment-nav[data-experiment="swarmharm"], .experiment-nav[aria-label="Evaluating swarm harms"], .experiment-nav[aria-label="SwarmHarm"] { --experiment-color: var(--misalignment-ink,#9b3b49); }
+.experiment-nav[data-experiment="whistleblower"] { --experiment-color: var(--rq3-accent,#196e64); }
 :root[data-theme="dark"] .experiment-nav { --experiment-color: #94c5f5; }
 :root[data-theme="dark"] .experiment-nav[data-experiment="swarmharm"], :root[data-theme="dark"] .experiment-nav[aria-label="Evaluating swarm harms"], :root[data-theme="dark"] .experiment-nav[aria-label="SwarmHarm"] { --experiment-color: #f0a0ae; }
+:root[data-theme="dark"] .experiment-nav[data-experiment="whistleblower"] { --experiment-color: var(--rq3-accent,#5ec7b6); }
 .site-header .experiment-nav summary { min-height: 48px; font-size: 16px; font-weight: 600; color: var(--experiment-color); white-space: nowrap; }
 .experiment-shortcuts { display: none; }
 .nav-findings { position: relative; margin: 0px; }
