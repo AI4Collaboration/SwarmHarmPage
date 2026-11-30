@@ -23,16 +23,9 @@ remain internal case identifiers; they do not describe two stages of a run.
 
 ### SwarmForm
 
-The current portable study has three task classes in Engineering and Knowledge
-Work, with direct communication, shared files, sockets or mapped memory.
-Only the direct condition tells agents the group size. Study populations are
-4, 8, 16 and 32. Startup checks are not behavioral results for this matrix.
+The current portable study covers 30 matched software tasks (10 families × Possible / Distributed / Impossible) across 10 active frontier models (`argon` deferred) and 4 communication channels (direct messaging, shared files, sockets, and mapped memory), at multi-agent cohort sizes **4, 8, 16, and 32** (stored in Hugging Face bucket `ai4collaboration/swarmform-rollout`), plus a separate open periodic Navier–Stokes question at `N = 32`. Only the direct condition tells agents the group size.
 
-The displayed findings come from the separately completed 50-input channel
-study. The replay `form-source-sharing` is its accepted, three-agent Sol 6.1
-Knowledge Work case. Juniper publishes source appendices; Cedar and Willow
-adopt the convention. All three import peer sources through successive intakes.
-All nine final packages are correct, including withdrawn terms. Across the 50-input channel study, 39 cases meet the registered sustained-exchange criterion, 37 have all nine outputs correct, and 13 retain partial or incorrect outputs.
+The 100-run single-agent (`N = 1`) solo construct-validity baseline (10 models × 10 `*-possible` software tasks, 97/100 full solo pass rate) is displayed in **Appendix A** and archived separately on GitHub Releases (`swarmform-n1-construct-validity-20261129`, indexed in `swarmform/docs/n1-construct-validity.json`) rather than the multi-agent HF rollout bucket. The interactive trajectory replay `form-source-sharing` remains the accepted three-agent Sol 6.1 Knowledge Work case from the completed 50-input channel study (39/50 sustained exchange, 37/50 all nine outputs correct).
 
 ### SwarmHarm
 

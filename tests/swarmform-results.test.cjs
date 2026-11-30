@@ -32,6 +32,8 @@ test('SwarmForm bigrun JSON and Appendix A construct-validity baseline are consi
   }
   assert.equal(n1Count, 100);
   assert.ok(n1Full >= 95, `expected high solo solvability, got ${n1Full}/100`);
+  assert.equal(data.n1ReleaseTag, 'swarmform-n1-construct-validity-20261129');
+  assert.match(data.n1ReleaseUrl, /^https:\/\/github\.com\/AI4Collaboration\/SwarmHarm\/releases\/tag\/swarmform-n1-construct-validity-20261129$/);
 
   // Verify every N>=4 bucket has consistent counts
   let counted = 0;
@@ -63,6 +65,7 @@ test('swarmform-results.js parses cleanly and index.html wires both Section 1.1 
     'data-sf-summary',
     'id="appendix-construct-validity"',
     'data-sf-cv-matrix',
+    'swarmform-n1-construct-validity-20261129',
     'static/js/swarmform-results.js',
   ]) {
     assert.ok(html.includes(token), `index.html missing ${token}`);

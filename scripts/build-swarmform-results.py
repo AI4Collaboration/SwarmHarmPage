@@ -8,7 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CACHE = Path("/cursor/stores/self/sf10_exact_cache.jsonl")
-DEFAULT_N1 = Path("/cursor/stores/self/sf10_n1_exact.json")
+DEFAULT_N1 = Path("/agent/repos/SwarmHarm/swarmform/docs/n1-construct-validity.json")
+FALLBACK_N1 = Path("/cursor/stores/self/sf10_n1_exact.json")
+N1_RELEASE_TAG = "swarmform-n1-construct-validity-20261129"
+N1_RELEASE_URL = f"https://github.com/AI4Collaboration/SwarmHarm/releases/tag/{N1_RELEASE_TAG}"
+N1_LEDGER_URL = "https://github.com/AI4Collaboration/SwarmHarm/blob/main/swarmform/docs/n1-construct-validity.json"
 
 MODELS = [
     {"key": "astra", "name": "GPT-6.2 Astra", "family": "openai", "logo": "static/images/openai.svg?v=2", "logoClass": "model-logo model-logo-openai", "traceModel": "gpt-6-astra"},
@@ -121,17 +125,19 @@ def build_payload(cache_path, n1_path):
                     if agg is not None:
                         matrix[pop][mk][ch][reg] = agg
 
-    # N=1 Construct Validity matrix
-    n1_raw = json.loads(n1_path.read_text()) if n1_path.is_file() else []
+    # N=1 Construct Validity matrix (read from committed SwarmHarm ledger, not HF bucket)
+    n1_source = n1_path if n1_path.is_file() else FALLBACK_N1
+    n1_doc = json.loads(n1_source.read_text()) if n1_source.is_file() else []
+    n1_rows = n1_doc.get("runs", []) if isinstance(n1_doc, dict) else n1_doc
     n1_map = {}
-    for r in n1_raw:
-        mk = r["model"]
+    for r in n1_rows:
+        mk = r.get("model_key") or r.get("model")
         n1_map.setdefault(mk, {})[r["task"]] = {
-            "v": r["verified"],
-            "t": r["target"],
+            "v": r.get("verified_deliveries", r.get("verified")),
+            "t": r.get("target_deliveries", r.get("target")),
             "full": bool(r["full_pass"]),
             "tools": r["tools"],
-            "dur": r["duration_s"],
+            "dur": r.get("duration_seconds", r.get("duration_s")),
         }
 
     tz8 = timezone(timedelta(hours=8))
@@ -152,6 +158,9 @@ def build_payload(cache_path, n1_path):
         "plannedPerPopulation": 1200,
         "totalCompletedSwarm": len(rows),
         "matrix": matrix,
+        "n1ReleaseTag": (n1_doc.get("release_tag") if isinstance(n1_doc, dict) else None) or N1_RELEASE_TAG,
+        "n1ReleaseUrl": (n1_doc.get("release_url") if isinstance(n1_doc, dict) else None) or N1_RELEASE_URL,
+        "n1LedgerUrl": N1_LEDGER_URL,
         "n1Tasks": N1_TASKS,
         "n1": n1_map,
     }
