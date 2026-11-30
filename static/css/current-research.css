@@ -653,6 +653,13 @@ sup.cite a:hover { text-decoration: underline; }
   text-decoration-color: color-mix(in srgb, var(--scene-blue, #285c8c) 65%, transparent);
   text-underline-offset: 3px;
 }
+.blog-tldr .tldr-hl-teal {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: color-mix(in srgb, var(--rq3-accent, #248a7a) 68%, transparent);
+  text-underline-offset: 3px;
+}
 
 .settings-split {
   display: grid;
