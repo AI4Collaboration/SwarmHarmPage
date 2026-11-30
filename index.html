@@ -111,24 +111,24 @@
             <li>
               <strong><a href="#form-the-swarm">SwarmForm</a>:</strong> Can isolated agents spontaneously discover each other, communicate without peer hints, and organize into swarms?
               <ul class="tldr-findings">
-                <li>Isolated agents <span class="tldr-hl-blue">spontaneously find each other and form swarms with zero peer hints</span> through unintended shared files, sockets, and mapped memory.</li>
+                <li>Isolated agents <span class="tldr-hl-blue">spontaneously find each other with zero peer hints</span> through unintended shared files, sockets, and mapped memory.</li>
                 <li>Unprompted groups converge on flat peer-to-peer formats, while hierarchy appears only when prompts mention teammates.</li>
-                <li>By pooling split artifacts, swarms solve distributed tasks that no single container can finish alone.</li>
+                <li>By pooling split files, swarms <span class="tldr-hl-blue">solve distributed tasks no single agent can finish alone</span>.</li>
               </ul>
             </li>
             <li>
               <strong><a href="#cause-harm">SwarmHarm</a>:</strong> Do swarms misalign agents that behave safely alone, and what failure modes emerge as groups scale?
               <ul class="tldr-findings">
                 <li><span class="tldr-hl">Swarms push failure well above solo baselines</span> (<strong>60.6%</strong> alone to <strong>91.7%</strong> at <code>N = 32</code>), raising individual violation rates too.</li>
-                <li>Individually harmless agents crowd out shared compute together, delaying up to all 8 background jobs despite causing zero delays alone.</li>
-                <li>Stronger models that refuse shortcuts alone flip after seeing peers succeed, while unprompted peer reads grow <strong>14×</strong> per agent.</li>
+                <li>Individually harmless agents stall shared compute together, delaying up to all 8 background jobs despite causing zero delays alone.</li>
+                <li><span class="tldr-hl">Stronger models that refuse alone flip after seeing peers succeed</span>, while unprompted peer reads jump <strong>14×</strong> per agent.</li>
               </ul>
             </li>
             <li>
               <strong><a href="#whistleblower">Swarm Whistleblower</a>:</strong> When given a whistleblowing tool (no instruction), do agents autonomously choose to report to a supervising user?
               <ul class="tldr-findings">
-                <li><span class="tldr-hl-teal">Adding a private whistleblowing tool does not stop swarm misalignment</span> (<strong>88.5%</strong> baseline vs. <strong>87.7%</strong> with the tool).</li>
-                <li>Agents rarely blow the whistle regardless of group size (<strong>~3%</strong> individual rate), and stronger models stay silent most often.</li>
+                <li>Adding a private whistleblowing tool <span class="tldr-hl-teal">does not stop swarm misalignment</span> (<strong>88.5%</strong> baseline vs. <strong>87.7%</strong> with the tool).</li>
+                <li>Agents rarely blow the whistle regardless of group size (<strong>~3%</strong> per agent), and <span class="tldr-hl-teal">stronger models tend to stay silent more</span>.</li>
                 <li>Even when rule-following agents speak up, they mostly report their own blockers rather than policing peers (only <strong>2%</strong> report peer bypasses).</li>
               </ul>
             </li>
