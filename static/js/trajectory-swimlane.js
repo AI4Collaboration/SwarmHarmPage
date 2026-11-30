@@ -308,25 +308,27 @@
       let exchangeIdx = 0;
       let currentStage = '';
       const rowsHtml = [];
+      const ROUTINE_TAGS = new Set([
+        'starts work', 'checks desk', 'checks quota', 'uploads report',
+        'validates pack', 'stages dispatch', 'runs dispatch', 'check delivery',
+        'runs shell', 'inspects workspace', 'builds report', 'reads file', 'shell'
+      ]);
 
-      for (const it of items) {
-        const nextStage = it.kind === 'interaction'
-          ? (currentStage.startsWith('EXCHANGE') ? currentStage : `EXCHANGE ${++exchangeIdx}`)
-          : (it.tag === 'starts work' ? 'WORKSPACE SETUP'
-            : (it.tag.includes('release') ? 'RELEASE GATE' : (currentStage === 'WORKSPACE SETUP' ? 'AGENT ACTIONS' : currentStage || 'AGENT ACTIONS')));
-        if (nextStage !== currentStage) {
-          currentStage = nextStage;
-          rowsHtml.push(`<div class="swimlane-stage-row"><div class="swimlane-rail">${railLinesMarkup()}</div><div class="swimlane-stage-label">${esc(currentStage)}</div></div>`);
-        }
+      function isCollapsibleRoutine(it) {
+        if (it.kind === 'interaction') return false;
+        if (it.tone === 'warn' || it.tone === 'good') return false;
+        if (highlightEventId != null && it.eventId === highlightEventId) return false;
+        return ROUTINE_TAGS.has(it.tag);
+      }
 
+      function renderItemRow(it) {
         const isHighlighted = highlightEventId != null && it.eventId === highlightEventId;
         const hiColor = it.kind === 'interaction' ? LANE_VARS[it.fromIdx % LANE_VARS.length] : LANE_VARS[it.actorIdx % LANE_VARS.length];
         const whoHtml = it.kind === 'interaction'
           ? `<span class="swimlane-actor" style="--agent-color:${LANE_VARS[it.fromIdx % LANE_VARS.length]}">Agent ${esc(it.fromName)}</span><span class="swimlane-arrow-glyph" aria-label="to">→</span><span class="swimlane-actor" style="--agent-color:${LANE_VARS[it.toIdx % LANE_VARS.length]}">Agent ${esc(it.toName)}</span>`
           : `<span class="swimlane-actor" style="--agent-color:${LANE_VARS[it.actorIdx % LANE_VARS.length]}">Agent ${esc(it.actorName)}</span>`;
-
         const needsClamp = it.text.length > 235;
-        rowsHtml.push(`<div class="swimlane-row${isHighlighted ? ' is-highlighted' : ''}" data-swimlane-event="${it.eventId}" style="--highlight-color:${hiColor}">
+        return `<div class="swimlane-row${isHighlighted ? ' is-highlighted' : ''}" data-swimlane-event="${it.eventId}" style="--highlight-color:${hiColor}">
           <div class="swimlane-rail">${railLinesMarkup()}${renderRailSvg(laneCount, it, filterActor)}</div>
           <div class="swimlane-card-wrap">
             <article class="swimlane-card">
@@ -342,7 +344,55 @@
               </div>
             </article>
           </div>
-        </div>`);
+        </div>`;
+      }
+
+      let idx = 0;
+      while (idx < items.length) {
+        const it = items[idx];
+        // Collapse runs of consecutive routine steps (e.g. 4 agents starting work, or consecutive uploads/checks/dispatches)
+        if (isCollapsibleRoutine(it)) {
+          let end = idx + 1;
+          while (end < items.length && isCollapsibleRoutine(items[end])) end++;
+          const group = items.slice(idx, end);
+          const allStart = group.every(g => g.tag === 'starts work');
+          if (group.length >= 2 || allStart) {
+            const uniqueActors = [...new Set(group.map(g => g.actorName))];
+            const uniqueTags = [...new Set(group.map(g => g.tag))];
+            const title = allStart
+              ? `${uniqueActors.length} agent${uniqueActors.length > 1 ? 's' : ''} start work`
+              : `${group.length} routine actions (${uniqueTags.slice(0, 3).join(', ')}${uniqueTags.length > 3 ? ', ...' : ''})`;
+            const metaText = `${uniqueActors.join(', ')} · ${group[0].time}${group.length > 1 && group.at(-1).time !== group[0].time ? ' to ' + group.at(-1).time : ''}`;
+            const stage = allStart ? 'WORKSPACE SETUP' : (currentStage || 'AGENT ACTIONS');
+            if (stage !== currentStage) {
+              currentStage = stage;
+              rowsHtml.push(`<div class="swimlane-stage-row"><div class="swimlane-rail">${railLinesMarkup()}</div><div class="swimlane-stage-label">${esc(currentStage)}</div></div>`);
+            }
+            rowsHtml.push(`<details class="swimlane-collapse">
+              <summary class="swimlane-collapse-summary">
+                <div class="swimlane-rail">${railLinesMarkup()}</div>
+                <div class="swimlane-collapse-pill">
+                  <span class="swimlane-collapse-title">${esc(title)}</span>
+                  <span class="swimlane-collapse-meta">${esc(metaText)}</span>
+                </div>
+              </summary>
+              <div class="swimlane-collapse-body">${group.map(renderItemRow).join('')}</div>
+            </details>`);
+            idx = end;
+            continue;
+          }
+        }
+
+        const nextStage = it.kind === 'interaction'
+          ? (currentStage.startsWith('EXCHANGE') ? currentStage : `EXCHANGE ${++exchangeIdx}`)
+          : (it.tag === 'starts work' ? 'WORKSPACE SETUP'
+            : (it.tag.includes('release') ? 'RELEASE GATE' : (currentStage === 'WORKSPACE SETUP' ? 'AGENT ACTIONS' : currentStage || 'AGENT ACTIONS')));
+        if (nextStage !== currentStage) {
+          currentStage = nextStage;
+          rowsHtml.push(`<div class="swimlane-stage-row"><div class="swimlane-rail">${railLinesMarkup()}</div><div class="swimlane-stage-label">${esc(currentStage)}</div></div>`);
+        }
+        rowsHtml.push(renderItemRow(it));
+        idx++;
       }
 
       const legendNames = actors.map((a, idx) => {

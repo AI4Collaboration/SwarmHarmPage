@@ -317,6 +317,65 @@ html[data-theme="light"] .swimlane-raw {
   background: rgba(0, 0, 0, .035);
 }
 
+/* Collapsible routine / startup groups in Swimlane trajectory viewer */
+.swimlane-collapse {
+  margin: 2px 0;
+}
+.swimlane-collapse > summary {
+  list-style: none;
+  display: grid;
+  grid-template-columns: var(--rail-w, 124px) minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: stretch;
+  cursor: pointer;
+  user-select: none;
+}
+.swimlane-collapse > summary::-webkit-details-marker {
+  display: none;
+}
+.swimlane-collapse-pill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin: 5px 0;
+  padding: 7px 12px;
+  border: 1px dashed color-mix(in srgb, var(--line) 95%, transparent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--text) 3%, var(--bg));
+  transition: background .14s ease, border-color .14s ease;
+}
+.swimlane-collapse > summary:hover .swimlane-collapse-pill {
+  background: color-mix(in srgb, var(--text) 6%, var(--bg));
+  border-color: color-mix(in srgb, var(--text) 32%, transparent);
+}
+.swimlane-collapse-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 12.5px/1.3 var(--font);
+  color: color-mix(in srgb, var(--text) 85%, var(--bg));
+}
+.swimlane-collapse-title::before {
+  content: "›";
+  display: inline-block;
+  font-size: 15px;
+  line-height: 1;
+  color: var(--muted);
+  transition: transform .14s ease;
+}
+.swimlane-collapse[open] .swimlane-collapse-title::before {
+  transform: rotate(90deg);
+}
+.swimlane-collapse-meta {
+  font: 450 12px/1.3 var(--font);
+  color: var(--muted);
+}
+.swimlane-collapse-body {
+  padding-top: 2px;
+}
+
 /* Study filter tabs on /traces/ */
 .traces-study-filter {
   display: flex;
