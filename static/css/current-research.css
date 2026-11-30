@@ -1654,6 +1654,15 @@ body {
   background: color-mix(in srgb, var(--text) 6%, transparent);
   color: var(--text);
 }
+.tldr-finding {
+  display: block;
+  margin-top: 3px;
+  color: color-mix(in srgb, var(--text) 82%, var(--bg));
+}
+.tldr-finding strong {
+  color: var(--text);
+  font-weight: 650;
+}
 
 /* SwarmForm quantitative results & Appendix A construct validity */
 .sf-summary-banner {
