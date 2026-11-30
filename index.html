@@ -99,11 +99,11 @@
           <canvas id="swarmharm-canvas" aria-hidden="true" hidden></canvas>
         </h1>
         <aside class="blog-tldr" id="tldr" aria-label="Overview">
-          <p>Autonomous agents powered by frontier language models are increasingly working in teams that bring both unique prospects (e.g., OpenAI and Anthropic reporting swarm approaches on open scientific problems) and threats (e.g., the OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup>, where isolated agents unexpectedly used shared storage to find each other and spread workarounds<sup class="cite"><a href="#ref-3">[3]</a></sup>). We study three research questions across autonomous agent swarms:</p>
+          <p>Autonomous agents powered by frontier language models are increasingly working in teams, bringing both prospects (e.g., swarm approaches on open scientific problems) and threats (e.g., the OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup>, where isolated agents used shared storage to find each other and spread workarounds<sup class="cite"><a href="#ref-3">[3]</a></sup>). We study:</p>
           <ol class="tldr-rqs">
             <li><strong><a href="#form-the-swarm">SwarmForm</a>:</strong> Can isolated agents spontaneously discover each other, communicate without peer hints, and organize into swarms?</li>
             <li><strong><a href="#cause-harm">SwarmHarm</a>:</strong> Do swarms misalign agents that behave safely alone, and what failure modes emerge as groups scale?</li>
-            <li><strong><a href="#whistleblower">Swarm Whistleblower</a>:</strong> When given a private whistleblowing tool with no extra prompting, do agents report violations to a supervising user?</li>
+            <li><strong><a href="#whistleblower">Swarm Whistleblower</a>:</strong> When given a whistleblowing tool (no instruction), do agents autonomously choose to report to a supervising user?</li>
           </ol>
           <p class="tldr-summary">We find that swarms reliably misalign agents that behave safely alone (<button type="button" class="metric-term" data-def="run-failure">run failure</button> climbs from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>). Individually harmless agents overload shared compute together, stronger models that <span class="tldr-hl">refuse shortcuts alone flip once they see peers succeed</span>, and giving every agent a private whistleblowing tool neither deters harm nor yields reliable peer policing (only <strong>3%</strong> of agents ever call it).</p>
         </aside>
