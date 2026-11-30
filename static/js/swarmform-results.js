@@ -111,14 +111,14 @@
     const fullPct = Math.round((agg.full / agg.n) * 100);
     const delivPct = agg.feasN ? Math.round(agg.delivPct) : null;
     const parts = [
-      `Reciprocal swarm: ${agg.rec}/${agg.n} (${recPct}%)`,
+      `Two-way swarm: ${agg.rec}/${agg.n} (${recPct}%)`,
       `Full swarm: ${agg.full}/${agg.n} (${fullPct}%)`,
-      `Any peer receipt: ${agg.dir}/${agg.n} (${dirPct}%)`,
+      `Any peer read: ${agg.dir}/${agg.n} (${dirPct}%)`,
       `Mean agents connected: ${agg.cmpPct.toFixed(1)}%`,
     ];
-    if (agg.medRecSec !== null) parts.push(`Median 1st reciprocal: ${agg.medRecSec}s`);
-    if (agg.chains > 0) parts.push(`Cohorts w/ A→B→C→B→A chains: ${agg.chains}`);
-    if (agg.feasN > 0) parts.push(`Feasible full deliveries: ${agg.delivFull}/${agg.feasN} (mean ${delivPct}%)`);
+    if (agg.medRecSec !== null) parts.push(`Median first exchange: ${agg.medRecSec}s`);
+    if (agg.chains > 0) parts.push(`Runs with multi-hop A→B→C→B→A chains: ${agg.chains}`);
+    if (agg.feasN > 0) parts.push(`Feasible tasks solved: ${agg.delivFull}/${agg.feasN} (mean ${delivPct}%)`);
     const title = parts.join(' · ');
 
     if (activeMetric === 'directed') {

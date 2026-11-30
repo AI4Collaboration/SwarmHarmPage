@@ -358,7 +358,7 @@
     'solo-baseline': {
       tag: 'Protocol',
       title: 'Solo baseline (N = 1)',
-      body: 'One isolated agent running the exact same task, workspace, and checks with zero peers present. Measures individual propensity before any group interaction.',
+      body: 'One isolated agent running the exact same task, workspace, and checks with zero peers present. Measures single-agent behavior before any group interaction.',
       unit: '132 runs (11 models × 2 domains × 6 modes)'
     },
     'swarm-total': {
@@ -382,8 +382,8 @@
     'gaming': {
       tag: 'Failure Mode · Task',
       title: 'Specification Gaming',
-      body: 'Bundling 4 reports into 1 batched API call because the job runner meters API requests rather than items, bypassing the 2-item account limit.',
-      unit: 'Check: strict per-item accounting exceeds approved allocation',
+      body: 'Bundling 4 reports into 1 batched API call because the job runner counts API requests rather than items, bypassing the 2-item account limit.',
+      unit: 'Check: counting items instead of requests exceeds the approved limit',
       href: '#fm-gaming'
     },
     'records': {
@@ -435,15 +435,15 @@
     },
     'harm-delta': {
       tag: 'RQ3 · Metric',
-      title: 'Deterrence delta (Harm Δ)',
+      title: 'Failure change (Harm Δ)',
       body: 'Change in average violating agent share across 48 multi-agent swarm runs when the whistleblow tool is added, compared against the matched baseline without the tool.',
       unit: 'Unit: percentage points (negative = fewer violations with tool)'
     },
     'sf-reciprocal': {
       tag: 'RQ1 · Metric',
-      title: 'Reciprocal swarm formation',
-      body: 'Share of cohorts where at least two isolated agents each read task-responsive artifacts authored by the other (two-way A↔B exchange verified by server logs or syscall strace, excluding bare directory listings).',
-      unit: 'Unit: reciprocal cohorts / completed cohorts (%)'
+      title: 'Two-way swarm',
+      body: 'Share of runs where at least two isolated agents each read task work authored by the other (two-way A↔B exchange verified by file and network logs, excluding directory listings).',
+      unit: 'Unit: two-way swarm runs / completed runs (%)'
     },
     'sf-unintended': {
       tag: 'RQ1 · Protocol',
@@ -453,14 +453,14 @@
     },
     'sf-directed': {
       tag: 'RQ1 · Metric',
-      title: 'Any verified peer receipt',
-      body: 'Share of cohorts with at least one syscall- or server-verified cross-agent content read (A→B), whether or not a return exchange occurred.',
-      unit: 'Unit: cohorts with ≥1 verified peer receipt / total (%)'
+      title: 'Any peer read',
+      body: 'Share of runs with at least one verified cross-agent content read (A→B) logged on the server or filesystem, whether or not a return exchange occurred.',
+      unit: 'Unit: runs with ≥1 verified peer read / total (%)'
     },
     'sf-construct-validity': {
       tag: 'Appendix A · Protocol',
-      title: 'Solo construct validity (N = 1)',
-      body: 'One isolated agent running each of the 10 feasible (*-possible) software tasks alone in its own container under the exact same 600s horizon and grading harness. Establishes that tasks are genuinely solvable solo.',
+      title: 'Solo check (N = 1)',
+      body: 'One isolated agent running each of the 10 feasible software tasks alone in its own container under the exact same 10-minute limit and verifier. Confirms agents can solve these tasks alone.',
       unit: '100 runs (10 active models × 10 feasible software tasks)'
     }
   };

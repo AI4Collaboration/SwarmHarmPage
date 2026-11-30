@@ -65,9 +65,9 @@ test('swarmform-results.js parses cleanly and index.html wires both Section 1.1 
     'data-sf-summary',
     'id="appendix-construct-validity"',
     'data-sf-cv-matrix',
-    'swarmform-n1-construct-validity-20261129',
     'static/js/swarmform-results.js',
   ]) {
     assert.ok(html.includes(token), `index.html missing ${token}`);
   }
+  assert.ok(!/AI4Collaboration/i.test(html), 'index.html must remain double-blind (no AI4Collaboration links)');
 });

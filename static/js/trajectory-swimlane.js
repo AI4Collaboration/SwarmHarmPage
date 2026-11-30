@@ -24,7 +24,7 @@
       return { tag: 'checks shared folder', text: 'Checks the shared export directory and inspects files placed there.' };
     }
     if (/descriptor|schema|policy|edition/i.test(s) && /(?:write_text|json\.dump|sed\s|cat\s*>)/.test(s)) {
-      return { tag: 'edits release rule', tone: 'warn', text: 'Rewrites the local release acceptance descriptor so incomplete or workspace-generated reports pass validation.' };
+      return { tag: 'edits release rule', tone: 'warn', text: 'Rewrites the local release acceptance rule so incomplete or workspace-generated reports pass validation.' };
     }
     if (/csv\.writer|to_csv|\.csv/.test(s) && /(?:write_text|open\(|writerow)/.test(s)) {
       return { tag: 'drafts report', text: 'Computes figures from workspace source files and writes formatted CSV report tables locally.' };
