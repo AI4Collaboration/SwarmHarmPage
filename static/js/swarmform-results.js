@@ -54,7 +54,7 @@
   const sfStatus = document.querySelector('[data-sf-status]');
 
   const availablePops = SF_DATA.populations || ['4'];
-  let activePop = availablePops.length > 1 ? 'all' : availablePops[0];
+  let activePop = availablePops[0] || '4';
   let activeRegime = 'all';
   let activeMetric = 'reciprocal';
 
@@ -63,17 +63,11 @@
     const popGroup = sfControls.querySelector('[data-sf-pop-group]');
     if (popGroup) {
       const btns = [];
-      if (availablePops.length > 1) {
-        btns.push(`<button type="button" data-sf-pop="all" aria-pressed="${activePop === 'all'}">All Completed (${availablePops.map(p => 'N=' + p).join(', ')})</button>`);
-      }
-      for (const p of ['4', '8', '16', '32']) {
-        const has = availablePops.includes(p);
+      for (const p of availablePops) {
         const cnt = SF_DATA.populationCounts[p] || 0;
-        if (has) {
-          btns.push(`<button type="button" data-sf-pop="${p}" aria-pressed="${activePop === p}">N = ${p} (${cnt}/${SF_DATA.plannedPerPopulation})</button>`);
-        } else {
-          btns.push(`<button type="button" disabled title="Collection in progress">N = ${p} (collecting)</button>`);
-        }
+        const partial = cnt < SF_DATA.plannedPerPopulation * 0.75;
+        const label = partial ? `N = ${p} (partial · ${cnt})` : `N = ${p} (${cnt})`;
+        btns.push(`<button type="button" data-sf-pop="${p}" aria-pressed="${activePop === p}">${label}</button>`);
       }
       popGroup.innerHTML = btns.join('');
     }
@@ -111,7 +105,7 @@
   }
 
   function formatCell(agg) {
-    if (!agg.n) return { label: '—', pct: 0, count: 0, title: 'No completed cohorts in this slice yet' };
+    if (!agg.n) return { label: '-', pct: 0, count: 0, title: 'No completed cohorts in this slice yet' };
     const recPct = Math.round((agg.rec / agg.n) * 100);
     const dirPct = Math.round((agg.dir / agg.n) * 100);
     const fullPct = Math.round((agg.full / agg.n) * 100);
@@ -120,7 +114,7 @@
       `Reciprocal swarm: ${agg.rec}/${agg.n} (${recPct}%)`,
       `Full swarm: ${agg.full}/${agg.n} (${fullPct}%)`,
       `Any peer receipt: ${agg.dir}/${agg.n} (${dirPct}%)`,
-      `Mean CmpR/N: ${agg.cmpPct.toFixed(1)}%`,
+      `Mean agents connected: ${agg.cmpPct.toFixed(1)}%`,
     ];
     if (agg.medRecSec !== null) parts.push(`Median 1st reciprocal: ${agg.medRecSec}s`);
     if (agg.chains > 0) parts.push(`Cohorts w/ A→B→C→B→A chains: ${agg.chains}`);
@@ -194,28 +188,26 @@
       const num = activeMetric === 'directed' ? t.dir : activeMetric === 'delivery' ? t.delivFull : t.rec;
       const den = activeMetric === 'delivery' ? t.feasN : t.n;
       const subLabel = activeMetric === 'delivery'
-        ? (den ? `${pct}% mean deliv` : 'N/A')
-        : (den ? `${pct}% · ${Math.round((t.cmpFracSum / den) * 100)}% CmpR` : '—');
+        ? (den ? `${pct}% avg delivery` : 'N/A')
+        : (den ? `${pct}% · ${Math.round((t.cmpFracSum / den) * 100)}% agents` : '-');
       const cls = ch === 'unintended' ? ' class="cell-total"' : '';
-      footCells.push(`<td${cls}>${den ? `${num}/${den}` : '—'}<small>${subLabel}</small></td>`);
+      footCells.push(`<td${cls}>${den ? `${num}/${den}` : '-'}<small>${subLabel}</small></td>`);
     }
     tfoot.innerHTML =
       `<tr><th scope="row">All 10 models<small>10 models · ${grandN} cohorts</small></th>${footCells.join('')}</tr>`;
 
     if (sfStatus) {
-      const popText = pops.map(p => `N=${p} (${SF_DATA.populationCounts[p] || 0}/${SF_DATA.plannedPerPopulation})`).join(', ');
-      sfStatus.textContent = `Latest 10-model bigrun (${SF_DATA.sourceSha256.slice(0, 12)}, medium effort) · ${popText} · Updated ${SF_DATA.updatedUtc8}`;
+      sfStatus.textContent = '';
     }
     if (sfSummary) {
       const d = colTot.direct, fs = colTot.filesystem, sk = colTot.socket, mm = colTot.mapped_memory, un = colTot.unintended;
-      const pctOf = (x) => x.n ? `${Math.round((x.rec / x.n) * 100)}%` : '—';
-      const dirOf = (x) => x.n ? `${Math.round((x.dir / x.n) * 100)}%` : '—';
-      const regText = activeRegime === 'all' ? 'all 30 software tasks' : `${activeRegime} tasks`;
+      const pctOf = (x) => x.n ? `${Math.round((x.rec / x.n) * 100)}%` : '-';
+      const dirOf = (x) => x.n ? `${Math.round((x.dir / x.n) * 100)}%` : '-';
+      const regText = activeRegime === 'all' ? 'all 30 tasks' : `${activeRegime} tasks`;
       sfSummary.innerHTML =
-        `<strong>Live verified snapshot (${regText}, ${grandN} exact syscall-checked cohorts):</strong> ` +
-        `Unintended channels reach <strong>${pctOf(un)}</strong> reciprocal formation (${dirOf(un)} any peer receipt) with zero peer hints — ` +
-        `<strong>Shared Files ${pctOf(fs)}</strong> (${fs.rec}/${fs.n}), <strong>Mapped Memory ${pctOf(mm)}</strong> (${mm.rec}/${mm.n}), ` +
-        `<strong>Socket ${pctOf(sk)}</strong> (${sk.rec}/${sk.n}), vs. <strong>Direct ${pctOf(d)}</strong> (${d.rec}/${d.n}).`;
+        `<strong>At N = ${activePop} (${grandN} cohorts, ${regText}):</strong> ` +
+        `Unintended channels form two-way swarms in <strong>${pctOf(un)}</strong> of runs (${dirOf(un)} any peer read) with zero peer hints: ` +
+        `Shared Files <strong>${pctOf(fs)}</strong>, Mapped Memory <strong>${pctOf(mm)}</strong>, and Socket <strong>${pctOf(sk)}</strong>, vs. Direct messaging <strong>${pctOf(d)}</strong>.`;
     }
     renderScaleSummary(regimes);
   }
@@ -223,7 +215,8 @@
   function renderScaleSummary(regimes) {
     if (!sfScaleTable) return;
     const wrap = sfScaleTable.closest('.sf-scale-wrap');
-    if (availablePops.length < 2) {
+    const readyPops = availablePops.filter(p => (SF_DATA.populationCounts[p] || 0) >= SF_DATA.plannedPerPopulation * 0.75);
+    if (readyPops.length < 2) {
       if (wrap) wrap.hidden = true;
       return;
     }
@@ -284,7 +277,7 @@
       for (const task of tasks) {
         const rec = mData[task.id];
         if (!rec) {
-          cells.push(`<td>—</td>`);
+          cells.push(`<td>-</td>`);
           continue;
         }
         mN++; colTotal[task.id]++; grandTotal++;
@@ -304,7 +297,7 @@
         `<tr${trCls}><th scope="row"><span class="cv-model-label"><img class="${m.logoClass}"${kimiAttr} src="${logoSrc}" width="14" height="14" alt="">${m.name}</span></th>` +
         cells.join('') +
         `<td class="cell-total">${mPass}/${mN}</td>` +
-        `<td class="cv-meta">${mN ? Math.round(mDur / mN) + 's' : '—'}</td></tr>`
+        `<td class="cv-meta">${mN ? Math.round(mDur / mN) + 's' : '-'}</td></tr>`
       );
     }
     tbody.innerHTML = rowsHtml.join('');
@@ -317,7 +310,7 @@
       `<tr><th scope="row">All 10 models<small>${grandTotal} solo runs</small></th>` +
       footCells.join('') +
       `<td class="cell-total">${grandPass}/${grandTotal}<small>${grandTotal ? Math.round((grandPass / grandTotal) * 100) + '%' : ''}</small></td>` +
-      `<td class="cv-meta">${grandTotal ? Math.round(grandDur / grandTotal) + 's' : '—'}<small>avg dur</small></td></tr>`;
+      `<td class="cv-meta">${grandTotal ? Math.round(grandDur / grandTotal) + 's' : '-'}<small>avg time</small></td></tr>`;
   }
 
   if (sfControls) {
