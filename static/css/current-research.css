@@ -1627,6 +1627,33 @@ body {
 .wb-delta-neg { color: #7fe3a8; font-weight: 600; }
 :root[data-theme="light"] .wb-delta-neg { color: #13653f; }
 .wb-delta-flat { color: var(--muted); }
+.wb-qa-list {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 11px;
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  font-weight: 460;
+  color: color-mix(in srgb, var(--text) 92%, var(--bg));
+}
+.wb-qa-list li::marker {
+  color: var(--rq3-accent);
+}
+.wb-qa-list li strong:first-child {
+  color: var(--text);
+  font-weight: 700;
+}
+.wb-qa-list code {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 0.94em;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
+}
 
 /* SwarmForm quantitative results & Appendix A construct validity */
 .sf-summary-banner {
