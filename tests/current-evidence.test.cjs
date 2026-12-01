@@ -102,6 +102,6 @@ test('all inline finding and threat-model links select a current case and existi
     assert.equal(item.phase,Number(match[2]));
     if(match[3])assert.ok(read(item.trajectory).events.some(e=>e.id===Number(match[3])));
   }
-  assert.ok(count>=5);
+  assert.ok(count>=1);
   assert.ok(!/balanced-v2|SWARMHARM_ARCHIVED_CASES|data-tax-cell/.test(html));
 });
