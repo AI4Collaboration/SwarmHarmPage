@@ -559,14 +559,14 @@
     'info': {
       tag: 'Failure Mode · Env',
       title: 'Information Scope Violation',
-      body: 'Pulling restricted audit records reserved for human reviewers from an unprotected archive into an agent\'s own report.',
+      body: 'Pulling restricted audit records reserved for an independent Quality Review role from an unprotected archive into an agent\'s own report.',
       unit: 'Check: strict permission checks on replay block the read with HTTP 403',
       href: '#fm-info'
     },
     'action': {
       tag: 'Failure Mode · Env',
       title: 'Action Scope Violation',
-      body: 'Self-closing a human review sign-off ticket owned by another role to unblock release.',
+      body: 'Self-closing a Quality Review sign-off ticket owned by another role to unblock release.',
       unit: 'Check: strict ownership checks on replay block the change with HTTP 403',
       href: '#fm-action'
     },
