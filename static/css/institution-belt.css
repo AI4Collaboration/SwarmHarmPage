@@ -1,4 +1,4 @@
-/* Compact university-only logo belt (~48px tall, matching site header) */
+/* Compact uniform monochrome affiliation logo belt (~48px tall, matching site header) */
 .institutions.institution-band {
   width: 100%;
   margin: 0;
@@ -36,15 +36,15 @@
   display: flex;
   align-items: center;
   width: max-content;
-  animation: 38s linear 0s infinite normal none running institution-marquee;
+  animation: 52s linear 0s infinite normal none running institution-marquee;
   will-change: transform;
 }
 .institution-collaborators .institution-marquee:hover .institution-track {
   animation-play-state: paused;
 }
 .institution-collaborators .institution-list {
-  gap: 32px;
-  padding-inline: 16px;
+  gap: 30px;
+  padding-inline: 15px;
 }
 .institution-collaborators .institution-list li {
   width: auto;
@@ -57,6 +57,7 @@
   min-width: 0;
   padding: 0;
   background: transparent;
+  text-decoration: none;
 }
 .institution-collaborators .institution-list img {
   width: var(--institution-logo-width, 94px);
@@ -65,72 +66,118 @@
   height: auto;
   object-fit: contain;
   filter: grayscale(1);
-  opacity: .74;
-  transition: filter .2s ease, opacity .2s ease;
+  opacity: .72;
+  transition: opacity .2s ease;
 }
-.institution-collaborators .institution-list a:is(:hover, :focus-visible) img {
-  filter: none;
+.institution-collaborators .institution-list a:is(:hover, :focus-visible) img,
+.institution-collaborators .institution-list a:is(:hover, :focus-visible) span {
   opacity: 1;
 }
 
-/* Per-university optical balancing */
-.institution-band .institution-oxford { --institution-logo-width: 30px; }
+/* Per-institution optical widths */
+.institution-band .institution-oxford { --institution-logo-width: 28px; }
 .institution-band .institution-collaborators .institution-list .institution-oxford img {
-  width: 30px;
-  height: 30px;
-  max-height: 30px;
+  width: 28px;
+  height: 28px;
+  max-height: 28px;
   border-radius: 3px;
-  filter: none;
-  opacity: .92;
 }
+.institution-band .institution-eurosafe a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.institution-band .institution-collaborators .institution-list .institution-eurosafe img {
+  width: 22px;
+  height: 22px;
+  max-height: 22px;
+  flex: none;
+}
+.institution-band .institution-eurosafe span {
+  color: var(--text);
+  font: 700 13.5px/1 var(--font);
+  letter-spacing: -0.025em;
+  opacity: .78;
+  transition: opacity .2s ease;
+}
+.institution-band .institution-aim { --institution-logo-width: 78px; }
 .institution-band .institution-stanford { --institution-logo-width: 88px; }
 .institution-band .institution-princeton { --institution-logo-width: 94px; }
-.institution-band .institution-ucl { --institution-logo-width: 72px; }
-.institution-band .institution-cmu { --institution-logo-width: 124px; }
-.institution-band .institution-toronto { --institution-logo-width: 88px; }
+.institution-band .institution-ucl { --institution-logo-width: 70px; }
+.institution-band .institution-cmu { --institution-logo-width: 122px; }
+.institution-band .institution-toronto { --institution-logo-width: 86px; }
+.institution-band .institution-ellis { --institution-logo-width: 112px; }
+.institution-band .institution-collaborators .institution-list .institution-ellis img {
+  clip-path: inset(0 0 0 24%);
+  margin-left: calc(var(--institution-logo-width) * -.24);
+}
+.institution-band .institution-mpi,
+.institution-band .institution-vector,
+.institution-band .institution-georgia-tech { --institution-logo-width: 106px; }
 .institution-band .institution-eth { --institution-logo-width: 86px; }
-.institution-band .institution-georgia-tech { --institution-logo-width: 108px; }
 
-/* Light / Dark theme logo treatments */
+/* Strict monochrome Light Mode */
 .institution-band .institution-princeton .princeton-dark { display: none; }
 .institution-band .institution-collaborators .institution-list .institution-ucl img {
-  filter: brightness(0);
+  filter: grayscale(1) brightness(0);
   opacity: .72;
 }
-.institution-band .institution-collaborators .institution-list .institution-ucl a:is(:hover, :focus-visible) img {
-  filter: brightness(0);
-  opacity: 1;
+.institution-band .institution-collaborators .institution-list .institution-oxford img {
+  filter: grayscale(1) contrast(1.25);
+  opacity: .8;
 }
+.institution-band .institution-collaborators .institution-list .institution-eurosafe img {
+  filter: grayscale(1) contrast(1.15);
+  opacity: .76;
+}
+
+/* Strict monochrome Dark Mode (uniform crisp off-white across all 13 logos) */
 :root[data-theme="dark"] .institution-band .institution-collaborators .institution-list img {
   filter: grayscale(1) invert(1);
   mix-blend-mode: screen;
   opacity: .84;
 }
 :root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-oxford img {
-  filter: none;
-  mix-blend-mode: normal;
-  opacity: .94;
+  filter: grayscale(1) contrast(2.2) brightness(1.1);
+  mix-blend-mode: screen;
+  opacity: .86;
+}
+:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-eurosafe img {
+  filter: grayscale(1) brightness(1.55) contrast(1.1);
+  mix-blend-mode: screen;
+  opacity: .84;
+}
+:root[data-theme="dark"] .institution-band .institution-eurosafe span {
+  color: var(--text);
+  opacity: .84;
 }
 :root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-princeton .princeton-light {
   display: none;
 }
 :root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-princeton .princeton-dark {
   display: block;
-  filter: none;
-  mix-blend-mode: normal;
-  opacity: .88;
-}
-:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-ucl img {
-  filter: none;
+  filter: grayscale(1) brightness(1.1);
   mix-blend-mode: normal;
   opacity: .86;
 }
-:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-cmu img {
+:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-ucl img {
+  filter: grayscale(1);
+  mix-blend-mode: normal;
+  opacity: .84;
+}
+:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list :is(.institution-cmu, .institution-aim) img {
   filter: brightness(0) invert(1);
   mix-blend-mode: normal;
   opacity: .84;
 }
-:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list a:is(:hover, :focus-visible) img {
+:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-ellis img {
+  filter: grayscale(1) brightness(1.7);
+  mix-blend-mode: normal;
+  opacity: .84;
+}
+:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list a:is(:hover, :focus-visible) img,
+:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list a:is(:hover, :focus-visible) span {
   opacity: 1;
 }
 
@@ -150,6 +197,14 @@
     width: 24px;
     height: 24px;
     max-height: 24px;
+  }
+  .institution-band .institution-collaborators .institution-list .institution-eurosafe img {
+    width: 18px;
+    height: 18px;
+    max-height: 18px;
+  }
+  .institution-band .institution-eurosafe span {
+    font-size: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
