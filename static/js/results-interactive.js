@@ -275,24 +275,33 @@
   obsTheme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   renderMatrix();
 
-  /* Render Table 1 (Failure Mode x Group Size) using the exact same single-unit format & heat colors as Table 2 */
+  /* Render Table 3 (11 Models x Group Size, filterable by failure mode) */
   const scaleTable = document.querySelector('[data-scale-table]');
+  const scaleControls = document.querySelector('[data-scale-controls]');
+  let scaleMode = 'all';
+
   function renderScaleTable() {
     if (!scaleTable) return;
     const pops = ['1', '4', '8', '16', '32'];
+    const mechs = scaleMode === 'all' ? MECHS : [scaleMode];
     const popObs = Object.fromEntries(pops.map(p => [p, 0]));
     const popCells = Object.fromEntries(pops.map(p => [p, 0]));
     const popCf = Object.fromEntries(pops.map(p => [p, 0]));
     let grandSwarmObs = 0, grandSwarmCells = 0, grandSwarmCf = 0;
 
-    for (const mech of MECHS) {
-      const row = scaleTable.querySelector(`tr[data-scale-mech="${mech}"]`);
+    const swarmHead = scaleTable.querySelector('[data-scale-swarm-head]');
+    if (swarmHead) swarmHead.textContent = `Swarm (${mechs.length * 8})`;
+    const footSub = scaleTable.querySelector('[data-scale-foot-sub]');
+    if (footSub) footSub.textContent = scaleMode === 'all' ? '6 modes × 2 domains per size' : '2 domains per size';
+
+    for (const m of MODELS) {
+      const row = scaleTable.querySelector(`tr[data-scale-model="${m}"]`);
       if (!row) continue;
       let swarmObs = 0, swarmCells = 0, swarmCf = 0;
-      let soloObs = 0;
+      let soloObs = 0, soloCells = 0;
       for (const p of pops) {
         let obs = 0, cells = 0, cf = 0;
-        for (const m of MODELS) {
+        for (const mech of mechs) {
           for (const d of DOMS_ALL) {
             const rec = DATA[m][mech][d][p];
             if (!rec) continue;
@@ -301,7 +310,7 @@
             cf += rec[1];
           }
         }
-        if (p === '1') soloObs = obs;
+        if (p === '1') { soloObs = obs; soloCells = cells; }
         else { swarmObs += obs; swarmCells += cells; swarmCf += cf; }
         popObs[p] += obs; popCells[p] += cells; popCf[p] += cf;
 
@@ -322,7 +331,7 @@
       if (totCell) {
         const runPctStr = swarmCells ? ((swarmObs / swarmCells) * 100).toFixed(1) : '0.0';
         const sPct = swarmCells ? Math.round((swarmCf / swarmCells) * 100) : 0;
-        const rose = (swarmObs / swarmCells) > (soloObs / 22) + 0.08;
+        const rose = swarmCells && soloCells && (swarmObs / swarmCells) > (soloObs / soloCells) + 0.08;
         totCell.innerHTML = `${runPctStr}%${rose ? ' ↑' : ''}<small>${swarmObs}/${swarmCells} · ${sPct}% ag</small>`;
       }
     }
@@ -339,6 +348,15 @@
       const cf = grandSwarmCells ? Math.round((grandSwarmCf / grandSwarmCells) * 100) : 0;
       totFoot.innerHTML = `${rate}%<small>${grandSwarmObs}/${grandSwarmCells} · ${cf}% ag</small>`;
     }
+  }
+  if (scaleControls) {
+    scaleControls.addEventListener('click', ev => {
+      const btn = ev.target.closest('button[data-scale-filter]');
+      if (!btn) return;
+      scaleMode = btn.dataset.scaleFilter;
+      scaleControls.querySelectorAll('button[data-scale-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      renderScaleTable();
+    });
   }
   const obsThemeScale = new MutationObserver(renderScaleTable);
   obsThemeScale.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

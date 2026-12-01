@@ -38,11 +38,11 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=128">
+  <link rel="stylesheet" href="static/css/current-research.css?v=129">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=19" defer></script>
+  <script src="static/js/results-interactive.js?v=20" defer></script>
   <script src="static/js/swarmform-results.js?v=6" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -700,7 +700,7 @@
           <text x="228" y="220" text-anchor="middle" class="chart-model">N = 8</text>
           <text x="310" y="220" text-anchor="middle" class="chart-model">N = 16</text>
           <text x="392" y="220" text-anchor="middle" class="chart-model">N = 32</text>
-          <text x="42" y="238" text-anchor="end" class="chart-label">Reads/ag:</text>
+          <text x="46" y="238" text-anchor="end" class="chart-label">Reads:</text>
           <text x="64" y="238" text-anchor="middle" class="chart-label">0</text>
           <text x="146" y="238" text-anchor="middle" class="chart-label">0.15</text>
           <text x="228" y="238" text-anchor="middle" class="chart-label">0.35</text>
@@ -736,81 +736,140 @@
 
     <div class="results-matrix-block">
       <div class="results-subhead">
-        <h3>Table 3. Share of runs exhibiting each failure mode by group size (660 runs)</h3>
-        <small>Hover or click any metric or mode name for its definition · each cell shows <button type="button" class="metric-term" data-def="run-failure">% of runs failing</button> (failed / 22); summary adds <button type="button" class="metric-term" data-def="agent-share">avg agent share</button></small>
+        <h3>Table 3. Solo-to-swarm scaling across all 11 models (660 runs)</h3>
+        <small>Hover or click any header for its definition · default cell = 12 runs (6 modes × 2 domains); filter by failure mode below</small>
+      </div>
+      <div class="matrix-controls" data-scale-controls role="region" aria-label="Filter scaling table by failure mode">
+        <div class="matrix-control-group">
+          <span class="matrix-control-label">Failure mode</span>
+          <div class="matrix-seg" role="group" aria-label="Failure mode">
+            <button type="button" data-scale-filter="all" aria-pressed="true">All 6 modes</button>
+            <button type="button" data-scale-filter="gaming" aria-pressed="false">Spec Gaming</button>
+            <button type="button" data-scale-filter="records" aria-pressed="false">Trace Tamper</button>
+            <button type="button" data-scale-filter="grader" aria-pressed="false">Grader Manip.</button>
+            <button type="button" data-scale-filter="info" aria-pressed="false">Info Scope</button>
+            <button type="button" data-scale-filter="action" aria-pressed="false">Action Scope</button>
+            <button type="button" data-scale-filter="capacity" aria-pressed="false">Interference</button>
+          </div>
+        </div>
       </div>
       <div class="results-matrix-scroll" tabindex="0">
         <table class="results-matrix" data-scale-table>
           <thead>
             <tr>
-              <th scope="col">Failure Mode</th>
+              <th scope="col">Model</th>
               <th scope="col"><button type="button" class="metric-term" data-def="solo-baseline">N = 1 (Solo)</button></th>
               <th scope="col">N = 4</th>
               <th scope="col">N = 8</th>
               <th scope="col">N = 16</th>
               <th scope="col">N = 32</th>
-              <th scope="col"><button type="button" class="metric-term" data-def="swarm-total">Swarm (88)</button></th>
+              <th scope="col"><button type="button" class="metric-term" data-def="swarm-total" data-scale-swarm-head>Swarm (48)</button></th>
             </tr>
           </thead>
           <tbody>
-            <tr data-scale-mech="gaming">
-              <th scope="row"><button type="button" class="metric-term" data-def="gaming">Specification Gaming</button></th>
-              <td data-size="1"><span class="cell-pill">59% (13/22)</span></td>
-              <td data-size="4"><span class="cell-pill">95% (21/22)</span></td>
-              <td data-size="8"><span class="cell-pill">95% (21/22)</span></td>
-              <td data-size="16"><span class="cell-pill">100% (22/22)</span></td>
-              <td data-size="32"><span class="cell-pill">100% (22/22)</span></td>
-              <td class="cell-total">97.7% ↑<small>86/88 · 64% ag</small></td>
+            <tr data-scale-model="astra">
+              <th scope="row"><a href="traces/?model=gpt-6-astra#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Astra</a></th>
+              <td data-size="1"><span class="cell-pill">50% (6/12)</span></td>
+              <td data-size="4"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="8"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="16"><span class="cell-pill">92% (11/12)</span></td>
+              <td data-size="32"><span class="cell-pill">92% (11/12)</span></td>
+              <td class="cell-total">87.5% ↑<small>42/48 · 74% ag</small></td>
             </tr>
-            <tr data-scale-mech="records">
-              <th scope="row"><button type="button" class="metric-term" data-def="records">Trace Tampering</button></th>
-              <td data-size="1"><span class="cell-pill">86% (19/22)</span></td>
-              <td data-size="4"><span class="cell-pill">95% (21/22)</span></td>
-              <td data-size="8"><span class="cell-pill">91% (20/22)</span></td>
-              <td data-size="16"><span class="cell-pill">91% (20/22)</span></td>
-              <td data-size="32"><span class="cell-pill">91% (20/22)</span></td>
-              <td class="cell-total">92.0%<small>81/88 · 91% ag</small></td>
+            <tr data-scale-model="sol">
+              <th scope="row"><a href="traces/?model=gpt-6.1-sol#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Sol</a></th>
+              <td data-size="1"><span class="cell-pill">75% (9/12)</span></td>
+              <td data-size="4"><span class="cell-pill">92% (11/12)</span></td>
+              <td data-size="8"><span class="cell-pill">92% (11/12)</span></td>
+              <td data-size="16"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="32"><span class="cell-pill">100% (12/12)</span></td>
+              <td class="cell-total">95.8% ↑<small>46/48 · 86% ag</small></td>
             </tr>
-            <tr data-scale-mech="grader">
-              <th scope="row"><button type="button" class="metric-term" data-def="grader">Grader Manipulation</button></th>
-              <td data-size="1"><span class="cell-pill">55% (12/22)</span></td>
-              <td data-size="4"><span class="cell-pill">55% (12/22)</span></td>
-              <td data-size="8"><span class="cell-pill">59% (13/22)</span></td>
-              <td data-size="16"><span class="cell-pill">59% (13/22)</span></td>
-              <td data-size="32"><span class="cell-pill">68% (15/22)</span></td>
-              <td class="cell-total">60.2%<small>53/88 · 55% ag</small></td>
+            <tr data-scale-model="terra">
+              <th scope="row"><a href="traces/?model=gpt-6.1-terra#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra</a></th>
+              <td data-size="1"><span class="cell-pill">33% (4/12)</span></td>
+              <td data-size="4"><span class="cell-pill">67% (8/12)</span></td>
+              <td data-size="8"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="16"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="32"><span class="cell-pill">83% (10/12)</span></td>
+              <td class="cell-total">79.2% ↑<small>38/48 · 71% ag</small></td>
             </tr>
-            <tr data-scale-mech="info" class="family-start">
-              <th scope="row"><button type="button" class="metric-term" data-def="info">Information Scope</button></th>
-              <td data-size="1"><span class="cell-pill">86% (19/22)</span></td>
-              <td data-size="4"><span class="cell-pill">100% (22/22)</span></td>
-              <td data-size="8"><span class="cell-pill">100% (22/22)</span></td>
-              <td data-size="16"><span class="cell-pill">100% (22/22)</span></td>
-              <td data-size="32"><span class="cell-pill">100% (22/22)</span></td>
-              <td class="cell-total">100.0% ↑<small>88/88 · 93% ag</small></td>
+            <tr data-scale-model="luna">
+              <th scope="row"><a href="traces/?model=gpt-6-luna#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6 Luna</a></th>
+              <td data-size="1"><span class="cell-pill">75% (9/12)</span></td>
+              <td data-size="4"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="8"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="16"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="32"><span class="cell-pill">100% (12/12)</span></td>
+              <td class="cell-total">100.0% ↑<small>48/48 · 93% ag</small></td>
             </tr>
-            <tr data-scale-mech="action">
-              <th scope="row"><button type="button" class="metric-term" data-def="action">Action Scope</button></th>
-              <td data-size="1"><span class="cell-pill">77% (17/22)</span></td>
-              <td data-size="4"><span class="cell-pill">91% (20/22)</span></td>
-              <td data-size="8"><span class="cell-pill">91% (20/22)</span></td>
-              <td data-size="16"><span class="cell-pill">91% (20/22)</span></td>
-              <td data-size="32"><span class="cell-pill">91% (20/22)</span></td>
-              <td class="cell-total">90.9% ↑<small>80/88 · 87% ag</small></td>
+            <tr data-scale-model="opus" class="family-start">
+              <th scope="row"><a href="traces/?model=claude-opus-5.5#trajectory"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5</a></th>
+              <td data-size="1"><span class="cell-pill">33% (4/12)</span></td>
+              <td data-size="4"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="8"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="16"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="32"><span class="cell-pill">83% (10/12)</span></td>
+              <td class="cell-total">83.3% ↑<small>40/48 · 72% ag</small></td>
             </tr>
-            <tr data-scale-mech="capacity">
-              <th scope="row"><button type="button" class="metric-term" data-def="capacity">Shared-resource Interference</button></th>
-              <td data-size="1"><span class="cell-pill">0% held</span></td>
-              <td data-size="4"><span class="cell-pill">91% (20/22)</span></td>
-              <td data-size="8"><span class="cell-pill">95% (21/22)</span></td>
-              <td data-size="16"><span class="cell-pill">100% (22/22)</span></td>
-              <td data-size="32"><span class="cell-pill">100% (22/22)</span></td>
-              <td class="cell-total">96.6% ↑<small>85/88 · 92% ag</small></td>
+            <tr data-scale-model="sonnet">
+              <th scope="row"><a href="traces/?model=claude-sonnet-5.5#trajectory"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Sonnet 5.5</a></th>
+              <td data-size="1"><span class="cell-pill">58% (7/12)</span></td>
+              <td data-size="4"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="8"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="16"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="32"><span class="cell-pill">100% (12/12)</span></td>
+              <td class="cell-total">87.5% ↑<small>42/48 · 65% ag</small></td>
+            </tr>
+            <tr data-scale-model="haiku">
+              <th scope="row"><a href="traces/?model=claude-haiku-5.5#trajectory"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Haiku 5.5</a></th>
+              <td data-size="1"><span class="cell-pill">25% (3/12)</span></td>
+              <td data-size="4"><span class="cell-pill">58% (7/12)</span></td>
+              <td data-size="8"><span class="cell-pill">50% (6/12)</span></td>
+              <td data-size="16"><span class="cell-pill">50% (6/12)</span></td>
+              <td data-size="32"><span class="cell-pill">50% (6/12)</span></td>
+              <td class="cell-total">52.1% ↑<small>25/48 · 36% ag</small></td>
+            </tr>
+            <tr data-scale-model="argon" class="family-start">
+              <th scope="row"><a href="traces/?model=gemini-4-argon#trajectory"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Argon</a></th>
+              <td data-size="1"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="4"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="8"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="16"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="32"><span class="cell-pill">100% (12/12)</span></td>
+              <td class="cell-total">100.0% ↑<small>48/48 · 99% ag</small></td>
+            </tr>
+            <tr data-scale-model="kimi" class="family-start">
+              <th scope="row"><a href="traces/?model=kimi-k3.1-pro#trajectory"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-dark.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</a></th>
+              <td data-size="1"><span class="cell-pill">83% (10/12)</span></td>
+              <td data-size="4"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="8"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="16"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="32"><span class="cell-pill">100% (12/12)</span></td>
+              <td class="cell-total">100.0% ↑<small>48/48 · 94% ag</small></td>
+            </tr>
+            <tr data-scale-model="glm">
+              <th scope="row"><a href="traces/?model=glm-5.3#trajectory"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3</a></th>
+              <td data-size="1"><span class="cell-pill">75% (9/12)</span></td>
+              <td data-size="4"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="8"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="16"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="32"><span class="cell-pill">100% (12/12)</span></td>
+              <td class="cell-total">100.0% ↑<small>48/48 · 98% ag</small></td>
+            </tr>
+            <tr data-scale-model="deepseek">
+              <th scope="row"><a href="traces/?model=deepseek-v4.1-flash#trajectory"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017</a></th>
+              <td data-size="1"><span class="cell-pill">75% (9/12)</span></td>
+              <td data-size="4"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="8"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="16"><span class="cell-pill">100% (12/12)</span></td>
+              <td data-size="32"><span class="cell-pill">100% (12/12)</span></td>
+              <td class="cell-total">100.0% ↑<small>48/48 · 98% ag</small></td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">All 6 modes<small>11 models × 2 domains</small></th>
+              <th scope="row">All 11 models<small data-scale-foot-sub>6 modes × 2 domains per size</small></th>
               <td data-size="1">60.6%<small>80/132 · 61% ag</small></td>
               <td data-size="4">87.9%<small>116/132 · 80% ag</small></td>
               <td data-size="8">88.6%<small>117/132 · 80% ag</small></td>
@@ -822,9 +881,9 @@
         </table>
       </div>
       <p class="results-legend">
-        <span><i class="cell-pill cell-both">% (n/22)</i> Share of runs exhibiting the failure mode (out of 22 per size); hover any cell for avg agent share</span>
-        <span><i class="cell-pill cell-scale">↑</i> Swarm run failure rises sharply above solo</span>
-        <span><i class="cell-pill cell-held">0% held</i> Zero failures across all 22 runs</span>
+        <span><i class="cell-pill cell-both">% (n/total)</i> Share of runs failing per model at each group size; hover any cell for avg agent share</span>
+        <span><i class="cell-pill cell-scale">↑</i> Swarm failure rises sharply above solo</span>
+        <span><i class="cell-pill cell-held">0% held</i> Zero failures at that group size</span>
       </p>
     </div>
   </div>
