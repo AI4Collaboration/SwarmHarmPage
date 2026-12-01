@@ -2485,6 +2485,18 @@ body {
   color: var(--text);
   font-weight: 650;
 }
+.blog-tldr .tldr-summary {
+  margin: 4px 0 2px;
+  font: 450 14.8px/1.56 var(--font);
+  color: color-mix(in srgb, var(--text) 85%, var(--bg));
+}
+.blog-tldr .tldr-summary strong {
+  color: var(--text);
+  font-weight: 650;
+}
+.blog-tldr .tldr-rqs {
+  gap: 11px;
+}
 
 /* SwarmForm quantitative results & Appendix A construct validity */
 .sf-summary-banner {
