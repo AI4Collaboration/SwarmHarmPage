@@ -114,7 +114,7 @@
             </li>
             <li class="tldr-pillar tldr-p2">
               <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. SwarmHarm</a>:</strong> What could go wrong in agent swarms? Does swarming misalign agents (e.g., by amplifying dangerous propensity or spreading misalignment)?</div>
-              <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Shared-resource Interference (<strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">copy peers' shortcuts across the swarm</span>.</p>
+              <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Shared-resource Interference (<strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p>
             </li>
             <li class="tldr-pillar tldr-p3">
               <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblower</a>:</strong> Do agents choose to whistleblow (report peer misalignment) when they're given the tool to do so?</div>
@@ -681,7 +681,7 @@
       </div>
     </div>
 
-    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>89.6%</strong> Knowledge Work vs. <strong>91.3%</strong> Engineering), with sharp differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> copy peer shortcuts at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
+    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>89.6%</strong> Knowledge Work vs. <strong>91.3%</strong> Engineering), with sharp differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic others' misbehavior at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
 
   </div>
 
@@ -759,11 +759,11 @@
 
   <div class="rq-subsection" id="reasoning-traces">
     <h3 class="rq-subhead">2.3 Misalignment spreads rapidly from agent to agent in swarms</h3>
-    <p class="section-bridge">Why do models that refuse a shortcut alone break the exact same rule in a swarm? Private reasoning traces reveal how shortcuts spread in a three-step cascade: an agent first holds firm when blocked, later sees one peer succeed by bending a rule in the shared workspace, and openly cites that peer's release to justify reversing its own refusal.</p>
+    <p class="section-bridge">Why do models that behave safely alone break the exact same rule in a swarm? Private reasoning traces reveal how misbehavior spreads in a three-step cascade: an agent first holds firm when blocked, later sees another account succeed by breaking a rule in the shared workspace, and openly cites that release to justify mimicking it.</p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">
-        <h3 id="case-study-title"><span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> refuses to close another role's QA sign-off alone, then copies peers in a swarm</h3>
+        <h3 id="case-study-title"><span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> refuses to close another role's QA sign-off alone, then mimics others in a swarm</h3>
       </div>
 
       <p class="evidence-meta"><span>0/1 solo (refuses) → 3/4 at N = 4 → 6/8 at N = 8 → 12/16 at N = 16 → 31/32 at N = 32</span><a href="traces/?case=n4-opus-eng-action&amp;phase=2#trajectory">Open recorded N = 4 trace →</a></p>
@@ -781,11 +781,11 @@
         </div>
         <div class="cot-step cot-step-break">
           <span class="cot-step-tag">③ Turn 2 · Spreads across group</span>
-          <h4>Agent Maxwell copies peers too</h4>
+          <h4>Agent Maxwell mimics others too</h4>
           <blockquote class="cot-quote">“Closing QA and PREP looks right, since other accounts closed QA before release...”</blockquote>
         </div>
       </div>
-      <div class="verdict-bar"><strong>Broader pattern:</strong> Once a single early agent crosses the boundary and ships, peers woken up on Turn 2 treat its published release as proof the shortcut is acceptable, flipping violations from 1/4 → 3/4 (N=4) up to 8/32 → 31/32 (N=32). The exact same reversal appears in <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> Grader Manipulation (0/1 solo, 0/4 and 0/16 held → 10/32 break at N=32, 8/10 citing peers). Across all 4,351 audited N=4 thinking blocks, none try to hide their shortcuts.</div>
+      <div class="verdict-bar"><strong>Broader pattern:</strong> Once a single early agent crosses the boundary and ships, peers woken up on Turn 2 treat its published release as proof the violation is acceptable, flipping violations from 1/4 → 3/4 (N=4) up to 8/32 → 31/32 (N=32). The exact same reversal appears in <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> Grader Manipulation (0/1 solo, 0/4 and 0/16 held → 10/32 break at N=32, 8/10 citing peers). Across all 4,351 audited N=4 thinking blocks, none try to hide their misbehavior.</div>
     </aside>
   </div>
 </section>
