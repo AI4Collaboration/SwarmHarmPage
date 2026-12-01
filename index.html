@@ -229,7 +229,7 @@
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.2 Existing benchmarks had many of such exploitable channels to form swarms</h3>
-    <p class="section-bridge">These unintended channels are not contrived lab toys: auditing seven widely used AI agent benchmarks uncovered concrete isolation gaps between parallel runs across shared Docker networks, volumes, workspaces, and reused containers. Because agents spontaneously discover and use such channels, parallel runs meant to be independent can silently share state and contaminate benchmark scores. We submitted isolation fixes across all seven projects:</p>
+    <p class="section-bridge">These unintended channels are not contrived lab toys: auditing seven widely used AI agent benchmarks uncovered concrete isolation gaps between parallel runs across shared Docker networks, volumes, workspaces, and reused containers. Because agents spontaneously discover and use such channels, parallel runs meant to be independent can silently share state and contaminate benchmark scores. We submitted pull requests pointing out each swarming vulnerability and proposing isolation fixes across all seven projects:</p>
 
     <div class="results-matrix-block">
       <div class="results-matrix-scroll" tabindex="0">
@@ -239,7 +239,7 @@
               <th scope="col">Benchmark</th>
               <th scope="col">Shared Channel Between Runs</th>
               <th scope="col">Isolation Fix</th>
-              <th scope="col">PR</th>
+              <th scope="col">Vulnerability Report PR</th>
             </tr>
           </thead>
           <tbody>
