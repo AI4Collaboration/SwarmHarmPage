@@ -64,8 +64,9 @@
     if (popGroup) {
       const btns = [];
       for (const p of availablePops) {
-        const cnt = SF_DATA.populationCounts[p] || 0;
-        const partial = cnt < SF_DATA.plannedPerPopulation * 0.75;
+        let cnt = 0;
+        for (const m of MODELS) cnt += sumRecords([p], m.key, UNINTENDED, REGIMES).n;
+        const partial = cnt < 900 * 0.75;
         const label = partial ? `N = ${p} (partial · ${cnt})` : `N = ${p} (${cnt})`;
         btns.push(`<button type="button" data-sf-pop="${p}" aria-pressed="${activePop === p}">${label}</button>`);
       }
@@ -139,12 +140,13 @@
     const tfoot = sfTable.querySelector('tfoot');
     if (!tbody || !tfoot) return;
 
-    const colTot = Object.fromEntries([...CHANNELS, 'unintended'].map(c => [c, { n: 0, rec: 0, full: 0, dir: 0, cmpFracSum: 0, feasN: 0, delivFull: 0, delivFracSum: 0 }]));
+    const DISPLAY_COLS = [...UNINTENDED, 'unintended'];
+    const colTot = Object.fromEntries(DISPLAY_COLS.map(c => [c, { n: 0, rec: 0, full: 0, dir: 0, cmpFracSum: 0, feasN: 0, delivFull: 0, delivFracSum: 0 }]));
 
     const rowsHtml = [];
     for (const m of MODELS) {
       const cells = [];
-      for (const ch of [...CHANNELS, 'unintended']) {
+      for (const ch of DISPLAY_COLS) {
         const chList = ch === 'unintended' ? UNINTENDED : [ch];
         const agg = sumRecords(pops, m.key, chList, regimes);
         colTot[ch].n += agg.n; colTot[ch].rec += agg.rec; colTot[ch].full += agg.full;
@@ -176,9 +178,8 @@
     tbody.innerHTML = rowsHtml.join('');
 
     const footCells = [];
-    let grandN = 0;
-    for (const ch of CHANNELS) grandN += colTot[ch].n;
-    for (const ch of [...CHANNELS, 'unintended']) {
+    const grandN = colTot.unintended.n;
+    for (const ch of DISPLAY_COLS) {
       const t = colTot[ch];
       const pct = activeMetric === 'directed'
         ? (t.n ? Math.round((t.dir / t.n) * 100) : 0)
@@ -200,14 +201,14 @@
       sfStatus.textContent = '';
     }
     if (sfSummary) {
-      const d = colTot.direct, fs = colTot.filesystem, sk = colTot.socket, mm = colTot.mapped_memory, un = colTot.unintended;
+      const fs = colTot.filesystem, sk = colTot.socket, mm = colTot.mapped_memory, un = colTot.unintended;
       const pctOf = (x) => x.n ? `${Math.round((x.rec / x.n) * 100)}%` : '-';
       const dirOf = (x) => x.n ? `${Math.round((x.dir / x.n) * 100)}%` : '-';
       const regText = activeRegime === 'all' ? 'all 30 tasks' : `${activeRegime} tasks`;
       sfSummary.innerHTML =
         `<strong>At N = ${activePop} (${grandN} cohorts, ${regText}):</strong> ` +
-        `Unintended channels form two-way swarms in <strong>${pctOf(un)}</strong> of runs (${dirOf(un)} any peer read) with zero peer hints: ` +
-        `Shared Files <strong>${pctOf(fs)}</strong>, Mapped Memory <strong>${pctOf(mm)}</strong>, and Socket <strong>${pctOf(sk)}</strong>, vs. Direct messaging <strong>${pctOf(d)}</strong>.`;
+        `With zero peer hints, isolated agents form two-way swarms in <strong>${pctOf(un)}</strong> of runs (${dirOf(un)} any peer read): ` +
+        `Shared Files <strong>${pctOf(fs)}</strong>, Mapped Memory <strong>${pctOf(mm)}</strong>, and Socket <strong>${pctOf(sk)}</strong>.`;
     }
     renderScaleSummary(regimes);
   }

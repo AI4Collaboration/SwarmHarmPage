@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/results-interactive.js?v=21" defer></script>
-  <script src="static/js/swarmform-results.js?v=6" defer></script>
+  <script src="static/js/swarmform-results.js?v=7" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=87">
@@ -219,8 +219,8 @@
     <h3 class="rq-subhead">1.1 Spontaneous swarm formation across channels</h3>
     <div class="results-matrix-block">
       <div class="results-subhead">
-        <h3>Table 1. Spontaneous swarm formation across all 10 models and 4 channels</h3>
-        <small>30 software tasks × 4 channels · verified file and network reads (N = 4 complete · N = 8 94% · N = 16, 32 in progress)</small>
+        <h3>Table 1. Spontaneous swarm formation across 10 models and 3 unintended channels</h3>
+        <small>30 software tasks × 3 unintended channels · zero peer hints (N = 4 complete · N = 8 94% · N = 16, 32 in progress)</small>
       </div>
       <p class="section-bridge" data-sf-summary style="margin:0 0 12px">Loading verified SwarmForm results...</p>
       <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
@@ -253,11 +253,10 @@
           <thead>
             <tr>
               <th scope="col">Model</th>
-              <th scope="col">Direct (Intended)</th>
-              <th scope="col" class="group-env">Shared Files</th>
-              <th scope="col" class="group-env">Socket</th>
-              <th scope="col" class="group-env">Mapped Memory</th>
-              <th scope="col"><button type="button" class="metric-term" data-def="sf-unintended">Unintended Total</button></th>
+              <th scope="col">Shared Files</th>
+              <th scope="col">Socket</th>
+              <th scope="col">Mapped Memory</th>
+              <th scope="col"><button type="button" class="metric-term" data-def="sf-unintended">Total</button></th>
             </tr>
           </thead>
           <tbody></tbody>
