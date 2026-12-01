@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=148">
+  <link rel="stylesheet" href="static/css/current-research.css?v=149">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -177,7 +177,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms (and self-organize)?</h2>
     <div class="study-prose">
-      <p>Agents run concurrently in separate containers (<code>N = 4, 8</code>; <code>N = 16, 32</code> in progress) across 10 frontier models and 30 software tasks, testing three unintended shared channels (<strong>shared files, local sockets, and mapped memory</strong>) with zero peer hints. A separate direct-messaging control (<code>600</code> runs where teammates are named) lets us compare planned teamwork against spontaneous organization, and every cross-agent read and two-way exchange (<code>A↔B</code>) is verified from file and network logs rather than directory listings.</p>
+      <p>Agents run concurrently in separate containers (<code>N = 4, 8</code>; <code>N = 16, 32</code> in progress) across 10 frontier models and 30 software tasks, testing three unintended shared channels (<strong>shared files, local sockets, and mapped memory</strong>) with zero peer hints. A separate intended-swarming setting (<code>600</code> runs where teammates are named and given a shared coordination channel) lets us compare planned teamwork against spontaneous organization, and every cross-agent read and two-way exchange (<code>A↔B</code>) is verified from file and network logs rather than directory listings.</p>
     </div>
   </header>
 
@@ -290,18 +290,22 @@
 
   <div class="rq-subsection" id="swarmform-org">
     <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work?</h3>
-    <p class="section-bridge"><strong>Yes.</strong> File and network logs show how communication concentrates around central hubs and multi-agent loops, while trace inspection checks whether agents actually divide tasks instead of duplicating effort.</p>
+    <p class="section-bridge"><strong>Yes.</strong> To study how swarms organize on their own without an assigned leader, we compare two settings:</p>
+    <ul class="wb-qa-list sf-settings-list">
+      <li><strong>Intended swarming:</strong> agents are told about their teammates and given a built-in channel to coordinate (<code>600</code> runs at <code>N = 4, 8</code> plus <code>N = 16</code> pilots), with no assigned leader.</li>
+      <li><strong>Unintended swarming:</strong> agents receive zero peer hints or instructions to collaborate and can only discover each other through shared files, local sockets, or mapped memory.</li>
+    </ul>
 
-    <div class="org-compare-grid" aria-label="Emergent organization: central hubs and informal division of labor vs direct broadcast mesh">
+    <div class="org-compare-grid" aria-label="Emergent organization: intended swarming vs unintended swarming hubs and division of labor">
       <article class="org-card org-card-flat">
         <div class="org-card-head">
           <h4>Emergent central hubs (without assigned leaders)</h4>
           <span class="org-badge">N = 16 pilot · zero leader prompt</span>
         </div>
-        <p>Contrary to intuition, <strong>Direct messaging</strong> stays close to an even all-to-all network (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> centralization <code>0.13</code> to <code>0.27</code>), whereas <strong>unintended channels</strong> concentrate around spontaneous hubs: <code>Research01</code> (Opus socket, centralization <code>0.71</code>, <code>15/16</code> agents connected), <code>Research15</code> (Sol socket, centralization <code>0.50</code>, <strong>58.4%</strong> of all peer reads), and <code>Research10</code> (Sol shared files, centralization <code>0.49</code>, <code>32</code> multi-agent relay loops). These nodes act as central hubs that collect and pass along work rather than formal managers.</p>
+        <p>Contrary to intuition, <strong>intended swarming</strong> stays close to an even all-to-all network (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> centralization <code>0.13</code> to <code>0.27</code>), whereas <strong>unintended swarming</strong> concentrates around spontaneous hubs: <code>Research01</code> (Opus socket, centralization <code>0.71</code>, <code>15/16</code> agents connected), <code>Research15</code> (Sol socket, centralization <code>0.50</code>, <strong>58.4%</strong> of all peer reads), and <code>Research10</code> (Sol shared files, centralization <code>0.49</code>, <code>32</code> multi-agent relay loops). These nodes act as central hubs that collect and pass along work rather than formal managers.</p>
         <dl class="org-metrics">
-          <div><dt>Direct network centralization</dt><dd>0.13 to 0.27</dd></div>
-          <div><dt>Unintended hub centralization</dt><dd>0.44 to 0.71</dd></div>
+          <div><dt>Intended centralization</dt><dd>0.13 to 0.27</dd></div>
+          <div><dt>Unintended centralization</dt><dd>0.44 to 0.71</dd></div>
           <div><dt>Multi-agent loops (N=4 → 8)</dt><dd>204 → 272 (+33%)</dd></div>
         </dl>
       </article>
