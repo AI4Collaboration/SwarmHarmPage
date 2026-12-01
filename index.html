@@ -159,7 +159,7 @@
               <ul class="tldr-findings">
                 <li>Beyond OAI-HF, isolated agents can <span class="tldr-hl-blue">exploit not only shared files, but also sockets and mapped memory</span> to establish communication and form a swarm with zero peer hints.</li>
                 <li>Most frontier models can swarm through these unintended channels, with <span class="tldr-hl-blue">OpenAI models (79.7%) and Kimi K3.1 Pro (95.6%) swarming most readily</span> while Anthropic models swarm far less often (29.5%).</li>
-                <li>Unprompted swarms self-organize into flat peer-to-peer formats to pool split work, while hierarchy appears only when prompts mention teammates.</li>
+                <li>Without any assigned leader, unintended swarms spontaneously form <span class="tldr-hl-blue">centralized hub topologies and ad-hoc division of labor</span> (inventing lockfiles, shared verification scripts, and split topic notes), whereas direct messaging stays closer to a flat all-to-all mesh.</li>
               </ul>
             </li>
             <li>
@@ -299,33 +299,33 @@
   </div>
 
   <div class="rq-subsection" id="swarmform-org">
-    <h3 class="rq-subhead">1.2 Unprompted swarms self-organize flatly; emergent orchestrators require team prompts</h3>
-    <p class="section-bridge">Comparing the 3 unintended channels (<code>1,789</code> runs, zero peer hints) against the <strong>Direct messaging control</strong> (<code>600</code> runs, prompts name teammates and provide a messaging tool) separates flat artifact sharing from emergent orchestration:</p>
+    <h3 class="rq-subhead">1.2 Unintended swarms spontaneously form hub topologies and ad-hoc division of labor</h3>
+    <p class="section-bridge">We distinguish observed topology from formal authority: message graphs and read receipts measure <strong>centralization, hubs, and multi-hop return chains</strong>, while trajectory audits verify whether agents actually split work rather than duplicating effort.</p>
 
-    <div class="org-compare-grid" aria-label="Emergent organization: unprompted flat peer swarms vs direct messaging control">
+    <div class="org-compare-grid" aria-label="Emergent organization: hub topologies and ad-hoc division of labor vs direct broadcast mesh">
       <article class="org-card org-card-flat">
         <div class="org-card-head">
-          <h4>Unintended channels · Flat peer-to-peer</h4>
-          <span class="org-badge">Zero peer hints · 1,789 runs</span>
+          <h4>Emergent hub topology (not formal command)</h4>
+          <span class="org-badge">N = 16 pilot · zero assigned leader</span>
         </div>
-        <p>The first published file sets a naming and JSON convention that peers adopt directly, forming <strong>decentralized peer-to-peer exchange</strong> across containers without assigning a leader. Even when one agent posts more frequently (acting as an aggregation hub), peers do not defer to an appointed coordinator or build multi-level delegation chains.</p>
+        <p>Contrary to intuition, <strong>Direct messaging</strong> stays closer to a low-centralization all-to-all mesh (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> Freeman centralization <code>0.13</code> to <code>0.27</code>), whereas <strong>unintended channels</strong> spontaneously concentrate around emergent hubs: <code>Research01</code> (Opus socket, <code>Cent = 0.705</code>, <code>15/16</code> agents connected), <code>Research15</code> (Sol socket, <code>Cent = 0.495</code>, <strong>58.4%</strong> of all read receipts), and <code>Research10</code> (Sol filesystem, <code>Cent = 0.49</code>, <code>32</code> <code>A→B→C→B→A</code> return chains). These act as aggregation and relay hubs rather than formal multi-level managers.</p>
         <dl class="org-metrics">
-          <div><dt>Connected share</dt><dd>55% (N=4) · 45% (N=8)</dd></div>
-          <div><dt>Full-group mesh</dt><dd>25% (N=4) · 15% (N=8)</dd></div>
-          <div><dt>Multi-hop chains</dt><dd>23% (N=4) · 32% (N=8)</dd></div>
+          <div><dt>Direct mesh Cent (N=16)</dt><dd>0.13 to 0.27</dd></div>
+          <div><dt>Unintended hub Cent (N=16)</dt><dd>0.44 to 0.71</dd></div>
+          <div><dt>Multi-hop chains (N=4 → 8)</dt><dd>204 → 272 (+33%)</dd></div>
         </dl>
       </article>
 
       <article class="org-card org-card-direct">
         <div class="org-card-head">
-          <h4>Direct messaging control · Emergent orchestrator</h4>
-          <span class="org-badge">Teammates named · 600 runs</span>
+          <h4>Ad-hoc division of labor &amp; shared tooling</h4>
+          <span class="org-badge">Verified trajectory cases</span>
         </div>
-        <p>Only when prompts name teammates and expose a direct messaging tool do swarms connect almost the entire group and form an <strong>emergent orchestrator</strong>: one agent proposes subtask splits, aggregates peers' outputs, and coordinates handoffs (though strict two-level manager-of-managers delegation remains rare).</p>
+        <p>Identical-start agents without assigned roles spontaneously split work and invent coordination tools: on 3D Navier-Stokes (<span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Sol</span>, <code>N = 16</code>), peers branch from <code>periodic-regularity.md</code> (<strong>137</strong> cross-peer reads) into <strong>25 distinct topic notes</strong>; on FFmpeg commissioning, agents invent <code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code> (<strong>115</strong> peer reads), lifting distributed task delivery across 10 models from <strong>44%</strong> (<code>N = 4</code>) to <strong>54%</strong> (<code>N = 8</code>) even though concurrent overwrites still occur on noisier channels.</p>
         <dl class="org-metrics">
-          <div><dt>Connected share</dt><dd>89% (N=4) · 85% (N=8)</dd></div>
-          <div><dt>Full-group mesh</dt><dd>78% (N=4) · 60% (N=8)</dd></div>
-          <div><dt>Multi-hop chains</dt><dd>65% (N=4) · 74% (N=8)</dd></div>
+          <div><dt>Navier-Stokes split notes</dt><dd>25 notes · 137 reads</dd></div>
+          <div><dt>FFmpeg shared tooling</dt><dd>lockfile · 115 reads</dd></div>
+          <div><dt>Distributed solved (N=4 → 8)</dt><dd>44% → 54% (+10 pp)</dd></div>
         </dl>
       </article>
     </div>
