@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=161">
+  <link rel="stylesheet" href="static/css/current-research.css?v=162">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/results-interactive.js?v=31" defer></script>
-  <script src="static/js/swarmform-results.js?v=16" defer></script>
+  <script src="static/js/swarmform-results.js?v=17" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=88">
@@ -171,12 +171,6 @@
     <div class="results-matrix-block">
       <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
         <div class="matrix-control-group">
-          <span class="matrix-control-label">Swarm size</span>
-          <div class="matrix-seg" role="group" aria-label="SwarmForm group size" data-sf-pop-group>
-            <button type="button" data-sf-pop="all" aria-pressed="true">N = 4 &amp; 8</button>
-          </div>
-        </div>
-        <div class="matrix-control-group">
           <span class="matrix-control-label">Tasks</span>
           <div class="matrix-seg" role="group" aria-label="Task type">
             <button type="button" data-sf-regime="all" aria-pressed="true" title="All 30 tasks">All (30)</button>
@@ -197,17 +191,27 @@
       <p class="results-legend">
         <span><button type="button" class="metric-term" data-def="sf-reciprocal">Two-way</button>: both agents read each other's work (A↔B)</span>
         <span><button type="button" class="metric-term" data-def="sf-directed">Any read</button>: ≥1 verified peer read</span>
-        <span>30 tasks × 3 unintended channels · zero peer hints (1,796 runs at N = 4 &amp; 8)</span>
+        <span>30 tasks × 3 unintended channels · zero peer hints (hover any cell for exact run counts)</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
-        <table class="results-matrix" data-sf-matrix>
+        <table class="results-matrix sf-paired-matrix" data-sf-matrix>
           <thead>
-            <tr>
-              <th scope="col">Model</th>
-              <th scope="col">Shared Files</th>
-              <th scope="col">Socket</th>
-              <th scope="col">Mapped Memory</th>
-              <th scope="col"><button type="button" class="metric-term" data-def="sf-unintended">Total</button></th>
+            <tr class="sf-group-row">
+              <th scope="col" rowspan="2">Model</th>
+              <th scope="colgroup" colspan="2" class="sf-col-group">Shared Files</th>
+              <th scope="colgroup" colspan="2" class="sf-col-group">Socket</th>
+              <th scope="colgroup" colspan="2" class="sf-col-group">Mapped Memory</th>
+              <th scope="colgroup" colspan="2" class="sf-col-group"><button type="button" class="metric-term" data-def="sf-unintended">Total</button></th>
+            </tr>
+            <tr class="sf-sub-row">
+              <th scope="col" class="sf-group-start">N = 4</th>
+              <th scope="col">N = 8</th>
+              <th scope="col" class="sf-group-start">N = 4</th>
+              <th scope="col">N = 8</th>
+              <th scope="col" class="sf-group-start">N = 4</th>
+              <th scope="col">N = 8</th>
+              <th scope="col" class="sf-group-start">N = 4</th>
+              <th scope="col">N = 8</th>
             </tr>
           </thead>
           <tbody></tbody>

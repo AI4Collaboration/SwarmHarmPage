@@ -139,18 +139,18 @@
     const title = parts.join(' · ');
 
     if (activeMetric === 'directed') {
-      return { label: `${agg.dir}/${agg.n} · ${dirPct}%`, pct: dirPct, count: agg.dir, title };
+      return { label: `${dirPct}%`, frac: `${agg.dir}/${agg.n}`, pct: dirPct, count: agg.dir, title };
     }
     if (activeMetric === 'delivery') {
-      if (!agg.feasN) return { label: 'N/A', pct: 0, count: 0, title: 'Impossible tasks have no solvable target' };
-      return { label: `${agg.delivFull}/${agg.feasN} · ${fullSolvePct}%`, pct: fullSolvePct, count: agg.delivFull, title };
+      if (!agg.feasN) return { label: 'N/A', frac: '', pct: 0, count: 0, title: 'Impossible tasks have no solvable target' };
+      return { label: `${fullSolvePct}%`, frac: `${agg.delivFull}/${agg.feasN}`, pct: fullSolvePct, count: agg.delivFull, title };
     }
-    return { label: `${agg.rec}/${agg.n} · ${recPct}%`, pct: recPct, count: agg.rec, title };
+    return { label: `${recPct}%`, frac: `${agg.rec}/${agg.n}`, pct: recPct, count: agg.rec, title };
   }
 
   function renderSwarmForm() {
     if (!sfTable) return;
-    const pops = activePop === 'all' ? availablePops : [activePop];
+    const pops = availablePops;
     const regimes = activeRegime === 'all' ? REGIMES : [activeRegime];
     const tbody = sfTable.querySelector('tbody');
     if (!tbody) return;
@@ -163,20 +163,25 @@
       const cells = [];
       for (const ch of DISPLAY_COLS) {
         const chList = ch === 'unintended' ? UNINTENDED : [ch];
-        const agg = sumRecords(pops, m.key, chList, regimes);
-        colTot[ch].n += agg.n; colTot[ch].rec += agg.rec; colTot[ch].full += agg.full;
-        colTot[ch].dir += agg.dir; colTot[ch].cmpFracSum += (agg.cmpPct / 100) * agg.n;
-        colTot[ch].feasN += agg.feasN; colTot[ch].delivFull += agg.delivFull;
-        colTot[ch].delivFracSum += (agg.delivPct / 100) * agg.feasN;
+        for (let pi = 0; pi < pops.length; pi++) {
+          const pop = pops[pi];
+          const agg = sumRecords([pop], m.key, chList, regimes);
+          colTot[ch].n += agg.n; colTot[ch].rec += agg.rec; colTot[ch].full += agg.full;
+          colTot[ch].dir += agg.dir; colTot[ch].cmpFracSum += (agg.cmpPct / 100) * agg.n;
+          colTot[ch].feasN += agg.feasN; colTot[ch].delivFull += agg.delivFull;
+          colTot[ch].delivFracSum += (agg.delivPct / 100) * agg.feasN;
 
-        const f = formatCell(agg);
-        if (ch === 'unintended') {
-          cells.push(`<td class="cell-total" title="${f.title}">${f.label}</td>`);
-        } else {
-          const c = sfHeatColor(f.pct, f.count);
-          cells.push(
-            `<td data-sf-ch="${ch}"><span class="cell-pill sf-pill" style="background:${c.bg};color:${c.fg};border:1px solid ${c.bd}" title="${f.title}">${f.label}</span></td>`
-          );
+          const f = formatCell(agg);
+          const grpCls = pi === 0 ? ' sf-group-start' : '';
+          const tip = `N = ${pop} · ${f.title}`;
+          if (ch === 'unintended') {
+            cells.push(`<td class="cell-total${grpCls}" title="${tip}">${f.label}</td>`);
+          } else {
+            const c = sfHeatColor(f.pct, f.count);
+            cells.push(
+              `<td class="${grpCls.trim()}" data-sf-ch="${ch}" data-sf-pop="${pop}"><span class="cell-pill sf-pill-compact" style="background:${c.bg};color:${c.fg};border:1px solid ${c.bd}" title="${tip}">${f.label}</span></td>`
+            );
+          }
         }
       }
       const trCls = m.familyStart ? ' class="family-start"' : '';
