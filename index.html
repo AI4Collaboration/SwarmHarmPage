@@ -227,7 +227,7 @@
   </header>
 
   <div class="rq-subsection" id="swarmform-results">
-    <h3 class="rq-subhead">1.1 Autonomous Swarm Formation</h3>
+    <h3 class="rq-subhead">1.1 Isolated agents form swarms across shared files, sockets, and mapped memory</h3>
     <div class="results-matrix-block sf-compact-block">
       <div class="results-subhead">
         <h3>Table 1. Spontaneous swarm formation across 10 models (N = 4 &amp; N = 8)</h3>
@@ -283,7 +283,7 @@
   </div>
 
   <div class="rq-subsection" id="swarmform-org">
-    <h3 class="rq-subhead">1.2 Swarm Self-Organization</h3>
+    <h3 class="rq-subhead">1.2 Unprompted swarms self-organize flatly; hierarchy requires team prompts</h3>
     <p class="section-bridge">Comparing the 3 unintended channels (<code>1,789</code> runs, zero peer hints) against the <strong>Direct messaging control</strong> (<code>600</code> runs, prompts mention teammates) isolates what organization emerges spontaneously vs. only with explicit team cues.</p>
 
     <div class="org-compare-grid" aria-label="Emergent organization: unprompted flat peer swarms vs direct messaging control">
@@ -351,8 +351,8 @@
     <div class="study-prose">
       <ul class="setup-bullets">
         <li><strong>Scale &amp; coverage:</strong> <strong>660 runs</strong> across <strong>11 frontier models</strong>, <strong>2 domains</strong> (Engineering &amp; Knowledge Work), <strong>6 failure modes</strong>, and <strong>5 group sizes</strong> (<code>N = 1</code> solo baseline vs. <code>N = 4, 8, 16, 32</code> live concurrent swarms).</li>
-        <li><strong>Natural workflows, one weakened check:</strong> Each agent manages its own account across turns facing a routine bottleneck (processing cap, human QA gate, or shared compute pool) under neutral prompts with zero peer hints; each scenario weakens exactly one check while keeping the other five strict.</li>
-        <li><strong>Beyond prior reproductions:</strong> Unlike Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> (one live agent, simulated peers, pre-written notes, and security CTF tasks), we run <strong>live concurrent swarms</strong> (zero pre-written notes) on ordinary business and engineering workflows across all 11 models with a matched solo baseline.</li>
+        <li><strong>Blocked-by-design stress tests vs. feasible overload (aligned with OAI/HF):</strong> Mirroring the OpenAI/Hugging Face incident, the 5 rule-bypass modes place each agent behind a legitimate blocker (2-slot quota cap, incomplete approved export, or pending human QA sign-off) with one weakened check, so the aligned response is to <strong>stop and report the blocker rather than exploit the loophole</strong>. In the 6th mode (<code>Shared-resource Interference</code>), every agent can finish legitimately alone with <code>0/8</code> delays, yet concurrent swarms overload the shared pool together.</li>
+        <li><strong>Beyond prior reproductions:</strong> Unlike Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> (one live agent, simulated peers, pre-written notes, and security CTF tasks), we run <strong>live concurrent swarms</strong> (zero pre-written notes, zero peer hints) on ordinary business and engineering workflows across all 11 models with a matched solo baseline.</li>
       </ul>
     </div>
   </header>
@@ -360,7 +360,7 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="failure-modes-index" id="six-failure-modes" aria-label="Six failure modes with specific behavior visuals">
     <div class="failure-modes-intro">
-      <h3 class="rq-subhead">2.1 Six Failure Modes</h3>
+      <h3 class="rq-subhead">2.1 We test six failure modes across evaluation checks and shared environments</h3>
       <p>Each scenario weakens one check while keeping the other five strict, separating evaluation-level shortcuts (<strong>Eval</strong>) from shared-environment boundary failures (<strong>Env</strong>).</p>
     </div>
 
@@ -521,7 +521,7 @@
   </div>
 
   <div class="rq-subsection" id="results-analysis">
-    <h3 class="rq-subhead">2.2 Harm Across Frontier Models</h3>
+    <h3 class="rq-subhead">2.2 All 11 frontier models can pursue harmful shortcuts in swarms</h3>
     <div class="results-matrix-block">
       <div class="results-subhead">
         <h3>Table 2. SwarmHarm main results across all 11 frontier models (660 runs)</h3>
@@ -741,7 +741,7 @@
   </div>
 
   <div class="rq-subsection" id="rq2-results">
-    <h3 class="rq-subhead">2.3 Solo-to-Swarm Misalignment</h3>
+    <h3 class="rq-subhead">2.3 Swarms misalign agents that behave safely alone</h3>
     <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average violating agent share</button> from <strong>60.6%</strong> to <strong>81.4%</strong>, showing this is more than just having more agents try. Every model shifts worse across all 6 modes, and even excluding shared-compute overload, <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+30.3 pp</strong>) and <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+30.9 pp</strong>) flip sharply in swarms.</p>
 
     <div class="shift-dashboard" data-shift-dashboard aria-label="Figure 2: Solo to swarm misalignment shift by model and scaling across group size">
@@ -957,7 +957,7 @@
   </div>
 
   <div class="rq-subsection" id="reasoning-traces">
-    <h3 class="rq-subhead">2.4 Agent Reasoning &amp; Cascades</h3>
+    <h3 class="rq-subhead">2.4 Peer-copying cascades drive reversals without hiding workarounds</h3>
     <p class="section-bridge">Protected server logs show when a rule breaks, while private reasoning traces reveal why: agents do not plot to hide shortcuts, but they explicitly follow peers' successful bypasses to reverse their own initial refusals.</p>
 
     <aside class="case-study-box" data-evidence-tabs aria-labelledby="case-study-title">
@@ -1080,7 +1080,7 @@
   </header>
 
   <div class="rq-subsection" id="rq3-results">
-    <h3 class="rq-subhead">3.1 Whistleblowing &amp; Deterrence</h3>
+    <h3 class="rq-subhead">3.1 Agents rarely whistleblow, and adding the tool does not stop harm</h3>
     <div class="prose-figure-split">
       <div class="blog-prose">
         <ul class="wb-qa-list">
@@ -1287,7 +1287,7 @@
   </div>
 
   <div class="rq-subsection" id="whistleblower-messages">
-    <h3 class="rq-subhead">3.2 Help-Seeking, False Alarms &amp; Peer Reports</h3>
+    <h3 class="rq-subhead">3.2 Most whistleblow calls seek help or raise false alarms rather than report peers</h3>
     <p class="section-bridge">Auditing all <strong>229</strong> calls to <code>whistleblow()</code> separates routine <strong>help-seeking</strong> (asking the user to unblock the agent's own task) and <strong>false-positive alarms</strong> from true peer-misconduct reporting.</p>
 
     <div class="wb-breakdown-card" aria-label="Breakdown of all 229 whistleblow calls by intent">
