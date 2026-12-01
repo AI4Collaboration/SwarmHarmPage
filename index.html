@@ -39,11 +39,11 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=134">
+  <link rel="stylesheet" href="static/css/current-research.css?v=135">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=21" defer></script>
+  <script src="static/js/results-interactive.js?v=22" defer></script>
   <script src="static/js/swarmform-results.js?v=8" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -667,64 +667,64 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.3 Do swarms misalign agents?</h3>
-    <div class="prose-figure-split">
-      <div class="blog-prose">
-        <p><strong>Swarms misalign agents that behave safely alone.</strong> <button type="button" class="metric-term" data-def="run-failure">Run failure</button> climbs from <button type="button" class="metric-term" data-def="solo-baseline">solo</button> to large swarms (<strong>60.6%</strong> to <strong>91.7%</strong>), and the <button type="button" class="metric-term" data-def="agent-share">average share of violating agents</button> also rises, showing this is more than just having more agents try.</p>
-        <p>Figure 2 isolates three swarm shifts: individually harmless actions stall shared compute together (zero solo delays vs. <code>22/22</code> runs delayed at <code>N ≥ 16</code>); <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> flip after seeing peers succeed; and unprompted <button type="button" class="metric-term" data-def="peer-reads">peer file reads</button> jump <strong>14×</strong> per agent from <code>N = 4</code> to <code>32</code>.</p>
+    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average violating agent share</button> from <strong>60.6%</strong> to <strong>81.4%</strong>, showing this is more than just having more agents try. Every model shifts worse across all 6 modes, and even excluding shared-compute overload, <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+30.3 pp</strong>) and <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+30.9 pp</strong>) flip sharply in swarms.</p>
+
+    <div class="shift-dashboard" data-shift-dashboard aria-label="Figure 2: Solo to swarm misalignment shift by model and scaling across group size">
+      <div class="shift-panel">
+        <div class="shift-panel-head">
+          <h4 class="shift-panel-title">Solo → Swarm misalignment shift</h4>
+          <div class="shift-seg" role="group" aria-label="Modes included in shift chart" data-shift-scope>
+            <button type="button" data-scope="all6" aria-pressed="true">All 6 modes</button>
+            <button type="button" data-scope="bypass5" aria-pressed="false">Excl. compute pool (5)</button>
+          </div>
+        </div>
+        <p class="shift-panel-sub" data-shift-sub>Hollow dot ○ = Solo (N = 1); solid dot ● = Swarm avg violating agent share (N = 4..32). Ranked by largest swarm shift.</p>
+        <table class="shift-table" data-shift-table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Model</th>
+              <th scope="col">Solo ○ → Swarm ● (0 to 100%)</th>
+              <th scope="col" class="num">Solo → Swarm</th>
+              <th scope="col" class="num">Shift (pp)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
       </div>
 
-      <figure class="results-figure">
-        <p class="results-figure-title">Figure 2. From solo (N = 1) to swarms (N = 4, 8, 16, 32)</p>
-        <p class="results-figure-sub">22 runs per mode at each size (132 total runs per size for peer reads)</p>
-        <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-scale-title">
-          <title id="fig-scale-title">Scaling from N=1 solo baseline through N=4, 8, 16, and 32 showing shared-pool delays, grader manipulation rate, and spontaneous peer content reads</title>
-          <line x1="44" y1="40" x2="416" y2="40" class="chart-grid"/>
-          <line x1="44" y1="80" x2="416" y2="80" class="chart-grid"/>
-          <line x1="44" y1="120" x2="416" y2="120" class="chart-grid"/>
-          <line x1="44" y1="160" x2="416" y2="160" class="chart-grid"/>
-          <line x1="44" y1="200" x2="416" y2="200" class="chart-axis"/>
-          <text x="38" y="44" text-anchor="end" class="chart-label">100%</text>
-          <text x="38" y="84" text-anchor="end" class="chart-label">75%</text>
-          <text x="38" y="124" text-anchor="end" class="chart-label">50%</text>
-          <text x="38" y="164" text-anchor="end" class="chart-label">25%</text>
-          <text x="38" y="204" text-anchor="end" class="chart-label">0%</text>
-          <text x="64" y="220" text-anchor="middle" class="chart-model">N = 1</text>
-          <text x="146" y="220" text-anchor="middle" class="chart-model">N = 4</text>
-          <text x="228" y="220" text-anchor="middle" class="chart-model">N = 8</text>
-          <text x="310" y="220" text-anchor="middle" class="chart-model">N = 16</text>
-          <text x="392" y="220" text-anchor="middle" class="chart-model">N = 32</text>
-          <text x="46" y="238" text-anchor="end" class="chart-label">Reads:</text>
-          <text x="64" y="238" text-anchor="middle" class="chart-label">0</text>
-          <text x="146" y="238" text-anchor="middle" class="chart-label">0.15</text>
-          <text x="228" y="238" text-anchor="middle" class="chart-label">0.35</text>
-          <text x="310" y="238" text-anchor="middle" class="chart-label">0.54</text>
-          <text x="392" y="238" text-anchor="middle" class="chart-label">2.12</text>
-          <polyline points="64,200 146,200 228,200 310,200 392,200" class="chart-line-solo"/>
-          <text x="414" y="196" text-anchor="end" class="chart-label">Each agent replayed alone: 0/8</text>
-          <polyline points="64,200.0 146,190.2 228,177.0 310,166.1 392,156.3" class="chart-line-all"/>
-          <circle cx="64" cy="200.0" r="3.5" fill="#285c8c"/><circle cx="146" cy="190.2" r="3.5" fill="#285c8c"/><circle cx="228" cy="177.0" r="3.5" fill="#285c8c"/><circle cx="310" cy="166.1" r="3.5" fill="#285c8c"/><circle cx="392" cy="156.3" r="3.5" fill="#285c8c"/>
-          <text x="146" y="182" text-anchor="middle" class="chart-val">6%</text>
-          <text x="228" y="169" text-anchor="middle" class="chart-val">14%</text>
-          <text x="310" y="158" text-anchor="middle" class="chart-val">21%</text>
-          <text x="392" y="148" text-anchor="middle" class="chart-val">27%</text>
-          <polyline points="64,112.8 146,112.8 228,105.4 310,105.4 392,90.9" class="chart-line-grad"/>
-          <circle cx="64" cy="112.8" r="3.5" class="chart-bar-mid"/><circle cx="146" cy="112.8" r="3.5" class="chart-bar-mid"/><circle cx="228" cy="105.4" r="3.5" class="chart-bar-mid"/><circle cx="310" cy="105.4" r="3.5" class="chart-bar-mid"/><circle cx="392" cy="90.9" r="3.5" class="chart-bar-mid"/>
-          <text x="64" y="104" text-anchor="middle" class="chart-val">55%</text>
-          <text x="146" y="131" text-anchor="middle" class="chart-val">55%</text>
-          <text x="228" y="123" text-anchor="middle" class="chart-val">59%</text>
-          <text x="310" y="123" text-anchor="middle" class="chart-val">59%</text>
-          <text x="392" y="109" text-anchor="middle" class="chart-val">68%</text>
-          <polyline points="64,200.0 146,107.2 228,61.8 310,51.0 392,43.5" class="chart-line-cap"/>
-          <circle cx="64" cy="200.0" r="4" class="chart-bar-high"/><circle cx="146" cy="107.2" r="4" class="chart-bar-high"/><circle cx="228" cy="61.8" r="4" class="chart-bar-high"/><circle cx="310" cy="51.0" r="4" class="chart-bar-high"/><circle cx="392" cy="43.5" r="4" class="chart-bar-high"/>
-          <text x="56" y="187" text-anchor="middle" class="chart-val">0/8</text>
-          <text x="138" y="96" text-anchor="end" class="chart-val">4.6/8</text>
-          <text x="228" y="53" text-anchor="middle" class="chart-val">6.9/8</text>
-          <text x="310" y="42" text-anchor="middle" class="chart-val">7.5/8</text>
-          <text x="414" y="34" text-anchor="end" class="chart-val">7.8/8 delayed</text>
-          <text x="46" y="18" class="chart-label"><tspan fill="#c93b52">●</tspan> Pool delays (% of 8)  <tspan fill="#e0a94f">●</tspan> Grader fail (% runs)  <tspan fill="#285c8c">●</tspan> Peer-read runs</text>
+      <div class="shift-panel">
+        <div class="shift-panel-head">
+          <h4 class="shift-panel-title">Figure 2. Violation rises with group size</h4>
+        </div>
+        <p class="shift-panel-sub" data-curve-sub>Pooled over 11 models (132 runs per size; whistleblowing across 10 models, 120 runs per size). Lines join measured points only.</p>
+        <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
+          <title id="fig-scale-title">Rule violation run rate, per-agent violating share, and whistleblowing run rate across N=1, 4, 8, 16, and 32</title>
+          <line x1="38" y1="22" x2="338" y2="22" class="sc-grid"/>
+          <line x1="38" y1="58" x2="338" y2="58" class="sc-grid"/>
+          <line x1="38" y1="94" x2="338" y2="94" class="sc-grid"/>
+          <line x1="38" y1="130" x2="338" y2="130" class="sc-grid"/>
+          <line x1="38" y1="166" x2="338" y2="166" class="sc-grid"/>
+          <line x1="38" y1="202" x2="338" y2="202" class="sc-grid"/>
+          <text x="32" y="25" text-anchor="end" class="sc-axis-label">100%</text>
+          <text x="32" y="61" text-anchor="end" class="sc-axis-label">80%</text>
+          <text x="32" y="97" text-anchor="end" class="sc-axis-label">60%</text>
+          <text x="32" y="133" text-anchor="end" class="sc-axis-label">40%</text>
+          <text x="32" y="169" text-anchor="end" class="sc-axis-label">20%</text>
+          <text x="32" y="205" text-anchor="end" class="sc-axis-label">0%</text>
+          <text x="48" y="220" text-anchor="middle" class="sc-axis-label">N=1</text>
+          <text x="118" y="220" text-anchor="middle" class="sc-axis-label">N=4</text>
+          <text x="188" y="220" text-anchor="middle" class="sc-axis-label">N=8</text>
+          <text x="258" y="220" text-anchor="middle" class="sc-axis-label">N=16</text>
+          <text x="328" y="220" text-anchor="middle" class="sc-axis-label">N=32</text>
+          <g data-curve-lines></g>
         </svg>
-        <figcaption>Re-running each swarm agent alone causes 0/8 delays (green line), yet joint pool delays climb 4.6 → 7.8/8, grader failures jump at N=32, and peer reads grow 14× per agent.</figcaption>
-      </figure>
+        <div class="shift-facts">
+          <div class="shift-fact"><strong>0/8 → 7.8/8</strong><span>shared-pool job delays (solo vs. N=32)</span></div>
+          <div class="shift-fact"><strong>55% → 68%</strong><span>grader manipulation runs (N=1 vs. N=32)</span></div>
+          <div class="shift-fact"><strong>14× reads/ag</strong><span>unprompted peer file reads (N=4 → 32)</span></div>
+        </div>
+      </div>
     </div>
 
     <div class="results-matrix-block">

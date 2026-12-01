@@ -362,6 +362,141 @@
   obsThemeScale.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   renderScaleTable();
 
+  /* Render 2.3 Solo->Swarm Shift Leaderboard + Minimalist Scaling Curve */
+  const shiftDash = document.querySelector('[data-shift-dashboard]');
+  if (shiftDash) {
+    const MODEL_META = {
+      astra: { name: 'GPT-6.2 Astra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+      sol: { name: 'GPT-6.2 Sol', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+      terra: { name: 'GPT-6.1 Terra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+      luna: { name: 'GPT-6 Luna', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+      opus: { name: 'Claude Opus 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
+      sonnet: { name: 'Claude Sonnet 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
+      haiku: { name: 'Claude Haiku 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
+      argon: { name: 'Gemini 4 Argon', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
+      kimi: { name: 'Kimi K3.1 Pro', logo: 'static/images/models/kimi-dark.svg?v=1', cls: 'model-logo model-logo-kimi', kimi: true },
+      glm: { name: 'GLM-5.3', logo: 'static/images/models/zai.svg?v=1', cls: 'model-logo model-logo-mono' },
+      deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
+    };
+    const WB_RUN_RATES = {
+      all6: [1.7, 9.2, 15.8, 23.3, 28.3],
+      bypass5: [2.0, 8.0, 13.0, 19.0, 23.0]
+    };
+    let shiftScope = 'all6';
+
+    function renderShiftDashboard() {
+      const mechs = shiftScope === 'bypass5' ? ['gaming', 'records', 'grader', 'info', 'action'] : MECHS;
+      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      const rows = MODELS.map(m => {
+        let sSum = 0, sN = 0, wSum = 0, wN = 0;
+        for (const mech of mechs) {
+          for (const d of DOMS_ALL) {
+            const rs = DATA[m][mech][d]['1'];
+            if (rs) { sSum += rs[1]; sN++; }
+            for (const p of ['4', '8', '16', '32']) {
+              const rw = DATA[m][mech][d][p];
+              if (rw) { wSum += rw[1]; wN++; }
+            }
+          }
+        }
+        const solo = sN ? (sSum / sN) * 100 : 0;
+        const swarm = wN ? (wSum / wN) * 100 : 0;
+        return { key: m, solo, swarm, delta: swarm - solo };
+      }).sort((a, b) => b.delta - a.delta || b.swarm - a.swarm);
+
+      const tbody = shiftDash.querySelector('[data-shift-table] tbody');
+      if (tbody) {
+        tbody.innerHTML = rows.map((r, idx) => {
+          const meta = MODEL_META[r.key];
+          const src = meta.kimi ? (isLight ? 'static/images/models/kimi-light.svg?v=1' : 'static/images/models/kimi-dark.svg?v=1') : meta.logo;
+          const left = Math.min(r.solo, r.swarm);
+          const width = Math.max(0.5, Math.abs(r.swarm - r.solo));
+          const dirCls = r.delta > 1.5 ? 'is-up' : r.delta < -1.5 ? 'is-down' : 'is-flat';
+          const sign = r.delta >= 0 ? '+' : '';
+          return `<tr>
+            <td class="shift-rank">${idx + 1}</td>
+            <th scope="row" class="shift-model-cell"><span class="shift-model-wrap"><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="13" height="13" alt="">${meta.name}</span></th>
+            <td class="shift-track-cell" title="${meta.name}: Solo ${r.solo.toFixed(1)}% -> Swarm ${r.swarm.toFixed(1)}% (${sign}${r.delta.toFixed(1)} pp)">
+              <div class="shift-track">
+                <span class="shift-track-rail"></span>
+                <span class="shift-track-span ${r.delta >= 0 ? 'is-up' : 'is-down'}" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></span>
+                <span class="shift-dot-solo" style="left:${r.solo.toFixed(1)}%"></span>
+                <span class="shift-dot-swarm${r.delta < 0 ? ' is-down' : ''}" style="left:${r.swarm.toFixed(1)}%"></span>
+              </div>
+            </td>
+            <td class="num shift-pair">${Math.round(r.solo)}% → <strong>${Math.round(r.swarm)}%</strong></td>
+            <td class="num shift-delta ${dirCls}">${sign}${r.delta.toFixed(1)}</td>
+          </tr>`;
+        }).join('');
+      }
+
+      const sub = shiftDash.querySelector('[data-shift-sub]');
+      if (sub) {
+        sub.textContent = shiftScope === 'bypass5'
+          ? 'Excluding Shared-resource Interference (5 rule-bypass modes). Ranked by Solo ○ to Swarm ● shift (pp).'
+          : 'Hollow dot ○ = Solo (N = 1); solid dot ● = Swarm avg violating agent share (N = 4..32). Ranked by largest swarm shift.';
+      }
+      const curveSub = shiftDash.querySelector('[data-curve-sub]');
+      if (curveSub) {
+        const perSize = mechs.length * 22;
+        curveSub.textContent = `Pooled over 11 models (${perSize} runs per size; whistleblowing across 10 models). Lines join measured points only.`;
+      }
+
+      const pops = ['1', '4', '8', '16', '32'];
+      const xs = [48, 118, 188, 258, 328];
+      const yOf = pct => (202 - (pct / 100) * 180).toFixed(1);
+      const runRates = [], agRates = [];
+      for (const p of pops) {
+        let obs = 0, ag = 0, n = 0;
+        for (const m of MODELS) {
+          for (const mech of mechs) {
+            for (const d of DOMS_ALL) {
+              const rec = DATA[m][mech][d][p];
+              if (!rec) continue;
+              obs += rec[0]; ag += rec[1]; n++;
+            }
+          }
+        }
+        runRates.push(n ? (obs / n) * 100 : 0);
+        agRates.push(n ? (ag / n) * 100 : 0);
+      }
+      const wbRates = WB_RUN_RATES[shiftScope] || WB_RUN_RATES.all6;
+      const svgG = shiftDash.querySelector('[data-curve-lines]');
+      if (svgG) {
+        const makeLine = (vals, color, label, dy = 4) => {
+          const pts = vals.map((v, i) => `${xs[i]},${yOf(v)}`).join(' ');
+          const dots = vals.map((v, i) => `<circle cx="${xs[i]}" cy="${yOf(v)}" r="3.4" fill="${color}"/>`).join('');
+          const lastY = Number(yOf(vals[vals.length - 1])) + dy;
+          const lastVal = vals[vals.length - 1].toFixed(1);
+          return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` +
+            dots +
+            `<text x="336" y="${lastY.toFixed(1)}" fill="${color}" class="sc-end-label">${label} ${lastVal}%</text>`;
+        };
+        const runColor = isLight ? '#c22944' : '#ef657a';
+        const agColor = isLight ? '#2563c4' : '#6ea8f5';
+        const wbColor = isLight ? '#d16b1f' : '#eb8d44';
+        svgG.innerHTML =
+          makeLine(runRates, runColor, 'run fail', 3) +
+          makeLine(agRates, agColor, 'agent share', 4) +
+          makeLine(wbRates, wbColor, 'whistleblow', 4);
+      }
+    }
+
+    const scopeBar = shiftDash.querySelector('[data-shift-scope]');
+    if (scopeBar) {
+      scopeBar.addEventListener('click', ev => {
+        const btn = ev.target.closest('button[data-scope]');
+        if (!btn) return;
+        shiftScope = btn.dataset.scope;
+        scopeBar.querySelectorAll('button[data-scope]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderShiftDashboard();
+      });
+    }
+    const obsShiftTheme = new MutationObserver(renderShiftDashboard);
+    obsShiftTheme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    renderShiftDashboard();
+  }
+
   /* Interactive Hover + Click Floating Metric & Term Definitions */
   const METRIC_DEFS = {
     'run-failure': {
