@@ -12,27 +12,33 @@
   margin: 0;
   display: flex;
   align-items: center;
-  min-height: 50px;
-  padding: 10px clamp(20px, 3vw, 44px);
+  min-height: 48px;
+  padding: 8px clamp(16px, 2.5vw, 40px);
 }
 .institution-collaborators {
   width: 100%;
   min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.institution-collaborators::-webkit-scrollbar {
+  display: none;
 }
 .institution-band .institution-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
   list-style: none;
   margin: 0;
   padding: 0;
   width: 100%;
-  gap: 12px 20px;
+  gap: clamp(10px, 1.4vw, 24px);
 }
 .institution-collaborators .institution-list li {
   width: auto;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 .institution-collaborators .institution-list a {
   display: inline-flex;
@@ -44,8 +50,8 @@
   text-decoration: none;
 }
 .institution-collaborators .institution-list img {
-  width: var(--institution-logo-width, 82px);
-  max-width: 110px;
+  width: var(--institution-logo-width, 78px);
+  max-width: 100%;
   max-height: 22px;
   height: auto;
   object-fit: contain;
@@ -167,18 +173,19 @@
 
 @media (max-width: 1080px) {
   .institution-band .institution-list {
-    justify-content: center;
-    gap: 12px 22px;
+    gap: 14px;
+  }
+  .institution-collaborators .institution-list li {
+    flex: 0 0 auto;
   }
 }
 @media (max-width: 760px) {
   .institution-band-inner {
-    min-height: 44px;
-    padding: 10px 16px;
+    min-height: 42px;
+    padding: 7px 14px;
   }
   .institution-band .institution-list {
-    justify-content: center;
-    gap: 10px 16px;
+    gap: 16px;
   }
   .institution-collaborators .institution-list img {
     max-height: 18px;
