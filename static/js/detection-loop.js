@@ -198,7 +198,11 @@ function updateLabels(si, t) {
     if (o <= 0.01) { L.el.style.opacity = 0; continue; }
     L.posFn(t, tmpV); tmpV.project(cam);
     L.el.style.opacity = o.toFixed(3);
-    L.el.style.transform = `translate(${((tmpV.x * .5 + .5) * w).toFixed(1)}px,${((-tmpV.y * .5 + .5) * h).toFixed(1)}px) translate(-50%,-100%) scale(${(0.85 + 0.15 * o).toFixed(3)})`;
+    const lw = L.el.offsetWidth || 84;
+    const lh = L.el.offsetHeight || 22;
+    const px = clamp((tmpV.x * .5 + .5) * w, lw / 2 + 4, Math.max(lw / 2 + 4, w - lw / 2 - 4));
+    const py = clamp((-tmpV.y * .5 + .5) * h, lh + 4, Math.max(lh + 4, h - 4));
+    L.el.style.transform = `translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%) scale(${(0.85 + 0.15 * o).toFixed(3)})`;
   }
 }
 

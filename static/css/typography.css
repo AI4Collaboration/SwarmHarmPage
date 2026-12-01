@@ -38,9 +38,9 @@ body { font-optical-sizing: auto; -webkit-font-smoothing: auto; font-weight: 460
 .experiment-heading .detection-subheading { margin: 0 0 14px; }
 .experiment-heading h3 small { font-size: 13px; }
 
-/* Full-width diagrams on normal desktops; bounded reading distance on ultrawide screens. */
+/* Full-width layout on normal desktops; clean capped measure on ultrawide monitors. */
 @media(min-width:1900px){
- body:has(#main-content){--page-width:1800px;}
+ body:has(#main-content){--page-width:1240px;}
  .record-map-section{margin-inline:0;}
 }
 
