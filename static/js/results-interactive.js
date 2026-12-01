@@ -629,4 +629,84 @@
       if (btn) selectTab(btn.dataset.tab);
     });
   });
+  function renderCitationActions() {
+    const codeEl = document.getElementById('bibtex-entry');
+    if (!codeEl) return;
+    const statusEl = document.querySelector('[data-citation-status]');
+    const copyBtn = document.querySelector('[data-copy-bibtex]');
+    const bibBtn = document.querySelector('[data-download-bib]');
+    const zotBtn = document.querySelector('[data-download-zotero]');
+    const bibText = codeEl.textContent.trim() + '\n';
+    const risText = [
+      'TY  - GEN',
+      'TI  - SwarmHarm: Spontaneous Swarm Formation, Multi-Agent Misalignment, and Autonomous Whistleblowing',
+      'AU  - Anonymous Authors',
+      'PY  - 2026',
+      'UR  - https://swarmharm.com/',
+      'N1  - Anonymous project page under double-blind review',
+      'ER  - ',
+      ''
+    ].join('\r\n');
+
+    let statusTimer = null;
+    function flashStatus(msg) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      clearTimeout(statusTimer);
+      statusTimer = setTimeout(() => { statusEl.textContent = ''; }, 2600);
+    }
+
+    function triggerDownload(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(bibText);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = bibText;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          const span = copyBtn.querySelector('span');
+          if (span) {
+            span.textContent = 'Copied!';
+            setTimeout(() => { span.textContent = 'Copy BibTeX'; }, 1800);
+          }
+          flashStatus('BibTeX copied to clipboard.');
+        } catch {
+          flashStatus('Select and copy the BibTeX entry above.');
+        }
+      });
+    }
+    if (bibBtn) {
+      bibBtn.addEventListener('click', () => {
+        triggerDownload('swarmharm2026.bib', bibText, 'application/x-bibtex;charset=utf-8');
+        flashStatus('Downloaded swarmharm2026.bib');
+      });
+    }
+    if (zotBtn) {
+      zotBtn.addEventListener('click', () => {
+        triggerDownload('swarmharm2026.ris', risText, 'application/x-research-info-systems;charset=utf-8');
+        flashStatus('Downloaded swarmharm2026.ris for Zotero');
+      });
+    }
+  }
+  renderCitationActions();
 })();
