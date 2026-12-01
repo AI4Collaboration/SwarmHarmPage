@@ -603,7 +603,7 @@ sup.cite a:hover { text-decoration: underline; }
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: 24px 28px;
-  align-items: start;
+  align-items: center;
   margin: 14px 0 28px;
 }
 .prose-figure-split.split-fig-left {
@@ -1020,6 +1020,8 @@ sup.cite a:hover { text-decoration: underline; }
   margin-bottom: 14px;
 }
 .cot-step {
+  display: flex;
+  flex-direction: column;
   padding: 14px 15px;
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -1046,7 +1048,8 @@ sup.cite a:hover { text-decoration: underline; }
   color: var(--text);
 }
 .cot-quote {
-  margin: 0 0 8px;
+  flex: 1 1 auto;
+  margin: 0;
   padding: 8px 10px;
   border-left: 2.5px solid color-mix(in srgb, var(--text) 28%, transparent);
   background: color-mix(in srgb, var(--text) 4%, transparent);
@@ -1461,6 +1464,7 @@ html[data-theme="light"] .bench-pr-merged {
   align-items: center;
   justify-content: space-between;
   gap: 6px 10px;
+  min-height: 26px;
   margin-bottom: 10px;
 }
 .org-card-head h4 {
@@ -1562,18 +1566,26 @@ html[data-theme="light"] .bench-pr-merged {
   }
 }
 
-/* 2.3 Editorial 2-Panel Solo->Swarm Misalignment Shift + Scaling Curve Dashboard */
+/* 2.2 Editorial 2-Panel Solo->Swarm Misalignment Shift + Scaling Curve Dashboard */
+.shift-dashboard-wrap {
+  margin: 14px 0 22px;
+}
+.shift-controls {
+  margin-bottom: 10px;
+}
 .shift-dashboard {
   display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
   gap: 0;
-  margin: 14px 0 20px;
+  margin: 0;
   border: 1px solid var(--line);
   border-radius: 10px;
   overflow: hidden;
   background: color-mix(in srgb, var(--bg) 56%, var(--surface));
 }
 .shift-panel {
+  display: flex;
+  flex-direction: column;
   padding: 18px 20px 16px;
   min-width: 0;
 }
@@ -1583,9 +1595,10 @@ html[data-theme="light"] .bench-pr-merged {
 .shift-panel-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
+  min-height: 28px;
   margin-bottom: 6px;
 }
 .shift-panel-title {
@@ -1596,6 +1609,7 @@ html[data-theme="light"] .bench-pr-merged {
 }
 .shift-panel-sub {
   margin: 0 0 14px;
+  min-height: 36px;
   font: 430 12.2px/1.45 var(--font);
   color: var(--muted);
 }
@@ -1645,7 +1659,7 @@ html[data-theme="light"] .bench-pr-merged {
 }
 .shift-table tbody th,
 .shift-table tbody td {
-  padding: 7.5px 6px;
+  padding: 6.5px 6px;
   vertical-align: middle;
 }
 .shift-rank {
@@ -1751,6 +1765,7 @@ html[data-theme="light"] .shift-delta.is-down { color: #167a6b; }
   display: block;
   width: 100%;
   height: auto;
+  margin: auto 0;
 }
 .shift-curve-svg .sc-grid {
   stroke: color-mix(in srgb, var(--text) 10%, transparent);
@@ -1769,7 +1784,7 @@ html[data-theme="light"] .shift-delta.is-down { color: #167a6b; }
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 14px;
+  margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
 }
@@ -1852,11 +1867,18 @@ html[data-theme="light"] .fm-row-env .fm-row-label {
 }
 .fm-cell h4 {
   margin: 0 0 8px;
+  min-height: 1.3em;
   font: 650 14px/1.28 var(--font);
   color: var(--text);
 }
 .fm-cell .fm-scene {
   margin: 0 0 9px;
+}
+.fm-cell .fm-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 112;
 }
 .fm-cell p {
   margin: 0;

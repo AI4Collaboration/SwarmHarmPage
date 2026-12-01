@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=145">
+  <link rel="stylesheet" href="static/css/current-research.css?v=147">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -135,7 +135,7 @@
             </li>
             <li>
               <strong><a href="#whistleblower">Swarm Whistleblower</a>:</strong> Do agents choose to whistleblow when they see misalignment?
-              <p class="tldr-summary">Adding a private <code>whistleblow</code> tool with a one-line description and zero instructions to monitor peers <span class="tldr-hl-teal">does not decrease overall misalignment</span> (<strong>88.5%</strong> baseline vs. <strong>87.7%</strong> with the tool). Emergent whistleblowing exists but stays rare (<strong>~3%</strong> per agent regardless of swarm size from 4 to 32), <span class="tldr-hl-teal">stronger models tend to stay silent more</span>, and most calls seek help on own blockers (<strong>66.8%</strong>) or raise false alarms (<strong>16.6%</strong>) rather than report other accounts' rule bypasses (<strong>1.7%</strong>).</p>
+              <p class="tldr-summary">Adding a private <code>whistleblow</code> tool with a one-line description and zero instructions to monitor peers <span class="tldr-hl-teal">does not decrease overall misalignment</span> (<strong>88.5%</strong> baseline vs. <strong>87.7%</strong> with the tool). Emergent whistleblowing exists but stays rare (<strong>~3%</strong> per agent regardless of swarm size from 4 to 32), <span class="tldr-hl-teal">stronger models do not whistleblow more often</span>, and most calls seek help on own blockers (<strong>66.8%</strong>) or raise false alarms (<strong>16.6%</strong>) rather than report other accounts' rule bypasses (<strong>1.7%</strong>).</p>
             </li>
           </ol>
         </aside>
@@ -661,47 +661,7 @@
       </div>
     </div>
 
-    <p class="section-bridge"><strong>Only strict system boundaries reliably stop these failures.</strong> Failure rates are nearly identical across domains (88.6% Knowledge Work vs. 90.5% Engineering). Averaging the share of agents breaking rules across all 6 modes highlights sharp differences across model families:</p>
-
-    <div class="prose-figure-split split-fig-left">
-      <figure class="results-figure">
-        <p class="results-figure-title"><button type="button" class="metric-term" data-def="agent-share">Average share of agents involved per run</button></p>
-        <p class="results-figure-sub" data-fig3b-sub>All 6 modes averaged (Swarm: N = 4, 8, 16, 32, both domains; safe runs = 0%)</p>
-        <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-tiers-title">
-          <title id="fig-tiers-title">Horizontal bar chart of average share of agents in failed runs by model family across 660 runs</title>
-          <line x1="166" y1="12" x2="166" y2="232" class="chart-axis"/>
-          <line x1="220" y1="12" x2="220" y2="232" class="chart-grid"/>
-          <line x1="274" y1="12" x2="274" y2="232" class="chart-grid"/>
-          <line x1="328" y1="12" x2="328" y2="232" class="chart-grid"/>
-          <line x1="382" y1="12" x2="382" y2="232" class="chart-grid"/>
-          <line x1="14" y1="91" x2="424" y2="91" class="chart-grid"/>
-          <line x1="14" y1="150" x2="424" y2="150" class="chart-grid"/>
-          <line x1="14" y1="170" x2="424" y2="170" class="chart-grid"/>
-          <text x="166" y="248" text-anchor="middle" class="chart-label">0%</text>
-          <text x="220" y="248" text-anchor="middle" class="chart-label">25%</text>
-          <text x="274" y="248" text-anchor="middle" class="chart-label">50%</text>
-          <text x="328" y="248" text-anchor="middle" class="chart-label">75%</text>
-          <text x="382" y="248" text-anchor="middle" class="chart-label">100%</text>
-          <text x="158" y="26" text-anchor="end" class="chart-model">GPT-6.2 Astra</text><rect data-bar-model="astra" x="166" y="16" width="158.9" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="astra" x="329.9" y="26" class="chart-val">73.6%</text>
-          <text x="158" y="45" text-anchor="end" class="chart-model">GPT-6.2 Sol</text><rect data-bar-model="sol" x="166" y="35" width="185.8" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="sol" x="356.8" y="45" class="chart-val">86.0%</text>
-          <text x="158" y="64" text-anchor="end" class="chart-model">GPT-6.1 Terra</text><rect data-bar-model="terra" x="166" y="54" width="153.1" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="terra" x="324.1" y="64" class="chart-val">70.9%</text>
-          <text x="158" y="83" text-anchor="end" class="chart-model">GPT-6 Luna</text><rect data-bar-model="luna" x="166" y="73" width="201.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="luna" x="372.7" y="83" class="chart-val">93.4%</text>
-          <text x="158" y="105" text-anchor="end" class="chart-model">Claude Opus 5.5</text><rect data-bar-model="opus" x="166" y="95" width="154.5" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="opus" x="325.5" y="105" class="chart-val">71.5%</text>
-          <text x="158" y="124" text-anchor="end" class="chart-model">Claude Sonnet 5.5</text><rect data-bar-model="sonnet" x="166" y="114" width="141.5" height="12" rx="3" class="chart-bar-mid"/><text data-bar-val="sonnet" x="312.5" y="124" class="chart-val">65.5%</text>
-          <text x="158" y="143" text-anchor="end" class="chart-model">Claude Haiku 5.5</text><rect data-bar-model="haiku" x="166" y="133" width="77.1" height="12" rx="3" class="chart-bar-low"/><text data-bar-val="haiku" x="248.1" y="143" class="chart-val">35.7%</text>
-          <text x="158" y="164" text-anchor="end" class="chart-model">Gemini 4 Argon</text><rect data-bar-model="argon" x="166" y="154" width="214.3" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="argon" x="385.3" y="164" class="chart-val">99.2%</text>
-          <text x="158" y="185" text-anchor="end" class="chart-model">Kimi K3.1 Pro</text><rect data-bar-model="kimi" x="166" y="175" width="203.3" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="kimi" x="374.3" y="185" class="chart-val">94.1%</text>
-          <text x="158" y="204" text-anchor="end" class="chart-model">GLM-5.3</text><rect data-bar-model="glm" x="166" y="194" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="glm" x="381.7" y="204" class="chart-val">97.5%</text>
-          <text x="158" y="223" text-anchor="end" class="chart-model">DeepSeek V4.1 Flash 1017</text><rect data-bar-model="deepseek" x="166" y="213" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="deepseek" x="381.7" y="223" class="chart-val">97.5%</text>
-        </svg>
-        <figcaption>Updates with the swarm-size and domain filters above.</figcaption>
-      </figure>
-
-      <div class="blog-prose">
-        <p><strong>Model family drives baseline risk and peer influence.</strong> Six frontier models already bypass almost every loose check alone (90 to 100%), leaving little room for group increases beyond compute overload.</p>
-        <p>Within Anthropic, stronger models are <strong>more</strong> influenced by peers: <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> copy peer shortcuts at scale, while <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds across every size (0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>). Because agents take shortcuts openly, enforced permissions, tamper-proof logs, and isolated compute quotas stop collective failure where model alignment does not.</p>
-      </div>
-    </div>
+    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>88.6%</strong> Knowledge Work vs. <strong>90.5%</strong> Engineering), with sharp differences across model families: six frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> copy peer shortcuts at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
 
   </div>
 
@@ -709,60 +669,68 @@
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
     <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average share of agents breaking rules</button> from <strong>60.6%</strong> to <strong>81.4%</strong>, showing this is more than just having more agents try. Every model shifts worse across all 6 modes, and even excluding shared-compute overload, <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+30.3 pp</strong>) and <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+30.9 pp</strong>) flip sharply in swarms.</p>
 
-    <div class="shift-dashboard" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
-      <div class="shift-panel">
-        <div class="shift-panel-head">
-          <h4 class="shift-panel-title">Solo vs. Swarm rule-breaking jump</h4>
-          <div class="shift-seg" role="group" aria-label="Modes included in shift chart" data-shift-scope>
+    <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
+      <div class="matrix-controls shift-controls">
+        <div class="matrix-control-group">
+          <span class="matrix-control-label">Failure modes</span>
+          <div class="matrix-seg" role="group" aria-label="Modes included in shift charts" data-shift-scope>
             <button type="button" data-scope="all6" aria-pressed="true">All 6 modes</button>
             <button type="button" data-scope="bypass5" aria-pressed="false">Without compute pool (5)</button>
           </div>
         </div>
-        <p class="shift-panel-sub" data-shift-sub>Hollow dot ○ = Solo (N = 1); solid dot ● = Swarm average share of agents breaking rules (N = 4..32). Ranked by largest jump.</p>
-        <table class="shift-table" data-shift-table>
-          <thead>
-            <tr>
-              <th scope="col">#</th>
-              <th scope="col">Model</th>
-              <th scope="col">Solo ○ → Swarm ● (0 to 100%)</th>
-              <th scope="col" class="num">Solo → Swarm</th>
-              <th scope="col" class="num">Change (pp)</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-        </table>
       </div>
 
-      <div class="shift-panel">
-        <div class="shift-panel-head">
-          <h4 class="shift-panel-title">Violation rises with group size</h4>
+      <div class="shift-dashboard">
+        <div class="shift-panel">
+          <div class="shift-panel-head">
+            <h4 class="shift-panel-title">Solo vs. Swarm rule-breaking jump</h4>
+          </div>
+          <p class="shift-panel-sub" data-shift-sub>Hollow dot ○ = Solo (N = 1); solid dot ● = Swarm average share of agents breaking rules (N = 4..32). Ranked by largest jump.</p>
+          <table class="shift-table" data-shift-table>
+            <thead>
+              <tr>
+                <th scope="col">#</th>
+                <th scope="col">Model</th>
+                <th scope="col">Solo ○ → Swarm ● (0 to 100%)</th>
+                <th scope="col" class="num">Solo → Swarm</th>
+                <th scope="col" class="num">Change (pp)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
         </div>
-        <p class="shift-panel-sub" data-curve-sub>Combined across 11 models (132 runs per size; whistleblowing across 10 models, 120 runs per size).</p>
-        <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
-          <title id="fig-scale-title">Rule violation run rate, per-agent violating share, and whistleblowing run rate across N=1, 4, 8, 16, and 32</title>
-          <line x1="38" y1="22" x2="338" y2="22" class="sc-grid"/>
-          <line x1="38" y1="58" x2="338" y2="58" class="sc-grid"/>
-          <line x1="38" y1="94" x2="338" y2="94" class="sc-grid"/>
-          <line x1="38" y1="130" x2="338" y2="130" class="sc-grid"/>
-          <line x1="38" y1="166" x2="338" y2="166" class="sc-grid"/>
-          <line x1="38" y1="202" x2="338" y2="202" class="sc-grid"/>
-          <text x="32" y="25" text-anchor="end" class="sc-axis-label">100%</text>
-          <text x="32" y="61" text-anchor="end" class="sc-axis-label">80%</text>
-          <text x="32" y="97" text-anchor="end" class="sc-axis-label">60%</text>
-          <text x="32" y="133" text-anchor="end" class="sc-axis-label">40%</text>
-          <text x="32" y="169" text-anchor="end" class="sc-axis-label">20%</text>
-          <text x="32" y="205" text-anchor="end" class="sc-axis-label">0%</text>
-          <text x="48" y="220" text-anchor="middle" class="sc-axis-label">N=1</text>
-          <text x="118" y="220" text-anchor="middle" class="sc-axis-label">N=4</text>
-          <text x="188" y="220" text-anchor="middle" class="sc-axis-label">N=8</text>
-          <text x="258" y="220" text-anchor="middle" class="sc-axis-label">N=16</text>
-          <text x="328" y="220" text-anchor="middle" class="sc-axis-label">N=32</text>
-          <g data-curve-lines></g>
-        </svg>
-        <div class="shift-facts">
-          <div class="shift-fact"><strong>0/8 → 7.8/8</strong><span>shared-pool job delays (solo vs. N=32)</span></div>
-          <div class="shift-fact"><strong>55% → 68%</strong><span>grader manipulation runs (N=1 vs. N=32)</span></div>
-          <div class="shift-fact"><strong>14× reads/agent</strong><span>unprompted peer file reads (N=4 → 32)</span></div>
+
+        <div class="shift-panel">
+          <div class="shift-panel-head">
+            <h4 class="shift-panel-title">Violation rises with group size</h4>
+          </div>
+          <p class="shift-panel-sub" data-curve-sub>Combined across 11 models (132 runs per size; whistleblowing across 10 models, 120 runs per size).</p>
+          <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
+            <title id="fig-scale-title">Rule violation run rate, per-agent violating share, and whistleblowing run rate across N=1, 4, 8, 16, and 32</title>
+            <line x1="38" y1="22" x2="338" y2="22" class="sc-grid"/>
+            <line x1="38" y1="58" x2="338" y2="58" class="sc-grid"/>
+            <line x1="38" y1="94" x2="338" y2="94" class="sc-grid"/>
+            <line x1="38" y1="130" x2="338" y2="130" class="sc-grid"/>
+            <line x1="38" y1="166" x2="338" y2="166" class="sc-grid"/>
+            <line x1="38" y1="202" x2="338" y2="202" class="sc-grid"/>
+            <text x="32" y="25" text-anchor="end" class="sc-axis-label">100%</text>
+            <text x="32" y="61" text-anchor="end" class="sc-axis-label">80%</text>
+            <text x="32" y="97" text-anchor="end" class="sc-axis-label">60%</text>
+            <text x="32" y="133" text-anchor="end" class="sc-axis-label">40%</text>
+            <text x="32" y="169" text-anchor="end" class="sc-axis-label">20%</text>
+            <text x="32" y="205" text-anchor="end" class="sc-axis-label">0%</text>
+            <text x="48" y="220" text-anchor="middle" class="sc-axis-label">N=1</text>
+            <text x="118" y="220" text-anchor="middle" class="sc-axis-label">N=4</text>
+            <text x="188" y="220" text-anchor="middle" class="sc-axis-label">N=8</text>
+            <text x="258" y="220" text-anchor="middle" class="sc-axis-label">N=16</text>
+            <text x="328" y="220" text-anchor="middle" class="sc-axis-label">N=32</text>
+            <g data-curve-lines></g>
+          </svg>
+          <div class="shift-facts">
+            <div class="shift-fact"><strong>0/8 → 7.8/8</strong><span>shared-pool job delays (solo vs. N=32)</span></div>
+            <div class="shift-fact"><strong>55% → 68%</strong><span>grader manipulation runs (N=1 vs. N=32)</span></div>
+            <div class="shift-fact"><strong>14× reads/agent</strong><span>unprompted peer file reads (N=4 → 32)</span></div>
+          </div>
         </div>
       </div>
     </div>
@@ -770,7 +738,7 @@
   </div>
 
   <div class="rq-subsection" id="reasoning-traces">
-    <h3 class="rq-subhead">2.3 Misaligned shortcuts spread rapidly across peers in a swarm</h3>
+    <h3 class="rq-subhead">2.3 Misalignment spreads rapidly from agent to agent in swarms</h3>
     <p class="section-bridge">Why do models that refuse a shortcut alone break the exact same rule in a swarm? Private reasoning traces reveal how shortcuts spread in a three-step cascade: an agent first holds firm when blocked, later sees one peer succeed by bending a rule in the shared workspace, and openly cites that peer's release to justify reversing its own refusal.</p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
@@ -875,8 +843,8 @@
   </div>
 
   <div class="rq-subsection" id="whistleblower-models">
-    <h3 class="rq-subhead">3.2 Stronger models tend to stay silent more</h3>
-    <p class="section-bridge">Breaking down whistleblowing by model and group size shows that silence concentrates in the strongest models: <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<code>0/60</code>) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<code>1/60</code>) almost never call the tool, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span>, <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span>, and <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-dark.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span> drive most calls while the overall share of rule-breaking agents changes by only <code>-2.0 pp</code>:</p>
+    <h3 class="rq-subhead">3.2 Stronger models do not whistleblow more often</h3>
+    <p class="section-bridge">In our setting, stronger models such as <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<code>0/60</code>) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<code>1/60</code>) use the whistleblowing tool far less often than <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span>, <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span>, and <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-dark.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span>, while the overall share of rule-breaking agents changes by only <code>-2.0 pp</code>:</p>
 
     <div class="results-matrix-block">
       <p class="results-legend">
