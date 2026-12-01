@@ -42,7 +42,7 @@
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=20" defer></script>
+  <script src="static/js/results-interactive.js?v=21" defer></script>
   <script src="static/js/swarmform-results.js?v=6" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -456,7 +456,7 @@
     <div class="results-matrix-block">
       <div class="results-subhead">
         <h3>Table 2. SwarmHarm main results across all 11 frontier models (660 runs)</h3>
-        <small>Hover or click any column header for its definition · default cell = 8 runs (4 sizes × 2 domains) · click any cell for its N=4 trace</small>
+        <small>8 runs per cell (4 sizes × 2 domains) · click any cell to open its N = 4 trace</small>
       </div>
       <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by group size and domain">
         <div class="matrix-control-group">
@@ -658,7 +658,7 @@
           <text x="158" y="204" text-anchor="end" class="chart-model">GLM-5.3</text><rect data-bar-model="glm" x="166" y="194" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="glm" x="381.7" y="204" class="chart-val">97.5%</text>
           <text x="158" y="223" text-anchor="end" class="chart-model">DeepSeek V4.1 Flash 1017</text><rect data-bar-model="deepseek" x="166" y="213" width="210.7" height="12" rx="3" class="chart-bar-high"/><text data-bar-val="deepseek" x="381.7" y="223" class="chart-val">97.5%</text>
         </svg>
-        <figcaption>Live-synced with Table 2 above. Click Solo (N=1) or any swarm size in Table 2 to update these bars.</figcaption>
+        <figcaption>Updates with Table 2 filters above.</figcaption>
       </figure>
 
       <div class="blog-prose">
@@ -736,7 +736,7 @@
     <div class="results-matrix-block">
       <div class="results-subhead">
         <h3>Table 3. Solo-to-swarm scaling across all 11 models (660 runs)</h3>
-        <small>Hover or click any header for its definition · default cell = 12 runs (6 modes × 2 domains); filter by failure mode below</small>
+        <small>12 runs per cell (6 modes × 2 domains)</small>
       </div>
       <div class="matrix-controls" data-scale-controls role="region" aria-label="Filter scaling table by failure mode">
         <div class="matrix-control-group">
@@ -880,7 +880,7 @@
         </table>
       </div>
       <p class="results-legend">
-        <span><i class="cell-pill cell-both">% (n/total)</i> Share of runs failing per model at each group size; hover any cell for avg agent share</span>
+        <span><i class="cell-pill cell-both">% (n/total)</i> Share of runs failing per model at each group size</span>
         <span><i class="cell-pill cell-scale">↑</i> Swarm failure rises sharply above solo</span>
         <span><i class="cell-pill cell-held">0% held</i> Zero failures at that group size</span>
       </p>
@@ -1073,7 +1073,7 @@
     <div class="results-matrix-block">
       <div class="results-subhead">
         <h3>Table 4. Whistleblowing &amp; failure change across 10 models (600 runs)</h3>
-        <small>Hover or click any header for its definition · each size cell = 12 runs (6 modes × 2 domains); <button type="button" class="metric-term" data-def="wb-rate">WB runs · avg agent %</button></small>
+        <small>12 runs per cell (6 modes × 2 domains) · <button type="button" class="metric-term" data-def="wb-rate">WB runs · avg agent %</button></small>
       </div>
       <div class="results-matrix-scroll" tabindex="0">
         <table class="results-matrix" data-wb-table>
