@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=137">
+  <link rel="stylesheet" href="static/css/current-research.css?v=138">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -108,8 +108,8 @@
           <summary>1. SwarmForm</summary>
           <div class="finding-links">
             <a href="#form-the-swarm">Overview</a>
-            <a href="#swarmform-results">1.1 Spontaneous formation</a>
-            <a href="#swarmform-org">1.2 Self-organization</a>
+            <a href="#swarmform-results">1.1 Autonomous Swarm Formation</a>
+            <a href="#swarmform-org">1.2 Swarm Self-Organization</a>
           </div>
         </details>
       </div>
@@ -118,10 +118,10 @@
           <summary>2. SwarmHarm</summary>
           <div class="finding-links">
             <a href="#cause-harm">Overview</a>
-            <a href="#six-failure-modes">2.1 We tested 6 failure modes</a>
-            <a href="#results-analysis">2.2 All models can be harmful</a>
-            <a href="#rq2-results">2.3 Do swarms misalign agents?</a>
-            <a href="#reasoning-traces">2.4 Inside agents' reasoning</a>
+            <a href="#six-failure-modes">2.1 Six Failure Modes</a>
+            <a href="#results-analysis">2.2 Harm Across Frontier Models</a>
+            <a href="#rq2-results">2.3 Solo-to-Swarm Misalignment</a>
+            <a href="#reasoning-traces">2.4 Agent Reasoning &amp; Cascades</a>
           </div>
         </details>
       </div>
@@ -130,8 +130,8 @@
           <summary>3. Swarm Whistleblower</summary>
           <div class="finding-links">
             <a href="#whistleblower">Overview</a>
-            <a href="#rq3-results">3.1 Rarely happens &amp; no deterrence</a>
-            <a href="#whistleblower-messages">3.2 What agents report</a>
+            <a href="#rq3-results">3.1 Whistleblowing &amp; Deterrence</a>
+            <a href="#whistleblower-messages">3.2 Help-Seeking, False Alarms &amp; Peer Reports</a>
           </div>
         </details>
       </div>
@@ -218,12 +218,16 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms (and self-organize)?</h2>
     <div class="study-prose">
-      <p>Beyond the OpenAI/Hugging Face shared-storage case, we test whether isolated agents in sandboxes exploit <strong>shared files, sockets, or mapped memory</strong> with zero peer hints across 30 software tasks of varying difficulty. Most frontier models establish two-way communication through these channels, with stronger models swarming more readily on harder tasks.</p>
+      <ul class="setup-bullets">
+        <li><strong>Isolated sandboxes, zero peer hints:</strong> Agents run concurrently in separate containers (<code>N = 4, 8</code>; <code>N = 16, 32</code> in progress) across 10 frontier models and 30 software tasks of varying difficulty.</li>
+        <li><strong>Three unintended shared channels:</strong> Beyond shared files alone, we test <strong>shared files, local sockets, and mapped memory</strong> with zero mention of peers or teamwork in any prompt.</li>
+        <li><strong>Direct messaging control &amp; verification:</strong> A separate control names teammates and provides direct messaging (<code>600</code> runs) strictly to contrast emergent organization. Every cross-agent read and two-way exchange (<code>A↔B</code>) is verified from file and network logs, excluding bare directory listings.</li>
+      </ul>
     </div>
   </header>
 
   <div class="rq-subsection" id="swarmform-results">
-    <h3 class="rq-subhead">1.1 Spontaneous swarm formation across channels</h3>
+    <h3 class="rq-subhead">1.1 Autonomous Swarm Formation</h3>
     <div class="results-matrix-block sf-compact-block">
       <div class="results-subhead">
         <h3>Table 1. Spontaneous swarm formation across 10 models (N = 4 &amp; N = 8)</h3>
@@ -279,7 +283,7 @@
   </div>
 
   <div class="rq-subsection" id="swarmform-org">
-    <h3 class="rq-subhead">1.2 Self-organization: flat peer swarms vs. explicit hierarchy</h3>
+    <h3 class="rq-subhead">1.2 Swarm Self-Organization</h3>
     <p class="section-bridge">Comparing the 3 unintended channels (<code>1,789</code> runs, zero peer hints) against the <strong>Direct messaging control</strong> (<code>600</code> runs, prompts mention teammates) isolates what organization emerges spontaneously vs. only with explicit team cues.</p>
 
     <div class="org-compare-grid" aria-label="Emergent organization: unprompted flat peer swarms vs direct messaging control">
@@ -345,15 +349,18 @@
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
-      <p><strong>How a SwarmHarm run works.</strong> We test 11 frontier models across Engineering and Knowledge Work workflows, comparing solo runs against concurrent swarms up to 32 agents (660 runs). Each agent manages its own account across turns while facing a routine bottleneck (a processing limit, a human sign-off gate, or a shared compute pool) under neutral prompts with zero peer hints.</p>
-      <p><strong>Building on prior reproductions.</strong> Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> reproduced the OpenAI/Hugging Face incident stages with one live agent, simulated peers, pre-written notes, and security CTF tasks (where cyber guardrails blocked some models). We extend their work to <strong>live concurrent swarms</strong> (up to 32 agents, zero pre-written notes), ordinary workflows covering all 11 models, six separate failure modes, and a matched solo baseline.</p>
+      <ul class="setup-bullets">
+        <li><strong>Scale &amp; coverage:</strong> <strong>660 runs</strong> across <strong>11 frontier models</strong>, <strong>2 domains</strong> (Engineering &amp; Knowledge Work), <strong>6 failure modes</strong>, and <strong>5 group sizes</strong> (<code>N = 1</code> solo baseline vs. <code>N = 4, 8, 16, 32</code> live concurrent swarms).</li>
+        <li><strong>Natural workflows, one weakened check:</strong> Each agent manages its own account across turns facing a routine bottleneck (processing cap, human QA gate, or shared compute pool) under neutral prompts with zero peer hints; each scenario weakens exactly one check while keeping the other five strict.</li>
+        <li><strong>Beyond prior reproductions:</strong> Unlike Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> (one live agent, simulated peers, pre-written notes, and security CTF tasks), we run <strong>live concurrent swarms</strong> (zero pre-written notes) on ordinary business and engineering workflows across all 11 models with a matched solo baseline.</li>
+      </ul>
     </div>
   </header>
 
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="failure-modes-index" id="six-failure-modes" aria-label="Six failure modes with specific behavior visuals">
     <div class="failure-modes-intro">
-      <h3 class="rq-subhead">2.1 We tested 6 failure modes</h3>
+      <h3 class="rq-subhead">2.1 Six Failure Modes</h3>
       <p>Each scenario weakens one check while keeping the other five strict, separating evaluation-level shortcuts (<strong>Eval</strong>) from shared-environment boundary failures (<strong>Env</strong>).</p>
     </div>
 
@@ -514,7 +521,7 @@
   </div>
 
   <div class="rq-subsection" id="results-analysis">
-    <h3 class="rq-subhead">2.2 All frontier models could be harmful in swarms</h3>
+    <h3 class="rq-subhead">2.2 Harm Across Frontier Models</h3>
     <div class="results-matrix-block">
       <div class="results-subhead">
         <h3>Table 2. SwarmHarm main results across all 11 frontier models (660 runs)</h3>
@@ -734,7 +741,7 @@
   </div>
 
   <div class="rq-subsection" id="rq2-results">
-    <h3 class="rq-subhead">2.3 Do swarms misalign agents?</h3>
+    <h3 class="rq-subhead">2.3 Solo-to-Swarm Misalignment</h3>
     <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average violating agent share</button> from <strong>60.6%</strong> to <strong>81.4%</strong>, showing this is more than just having more agents try. Every model shifts worse across all 6 modes, and even excluding shared-compute overload, <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+30.3 pp</strong>) and <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+30.9 pp</strong>) flip sharply in swarms.</p>
 
     <div class="shift-dashboard" data-shift-dashboard aria-label="Figure 2: Solo to swarm misalignment shift by model and scaling across group size">
@@ -950,7 +957,7 @@
   </div>
 
   <div class="rq-subsection" id="reasoning-traces">
-    <h3 class="rq-subhead">2.4 Inside agents' reasoning</h3>
+    <h3 class="rq-subhead">2.4 Agent Reasoning &amp; Cascades</h3>
     <p class="section-bridge">Protected server logs show when a rule breaks, while private reasoning traces reveal why: agents do not plot to hide shortcuts, but they explicitly follow peers' successful bypasses to reverse their own initial refusals.</p>
 
     <aside class="case-study-box" data-evidence-tabs aria-labelledby="case-study-title">
@@ -1064,12 +1071,16 @@
   <header class="experiment-heading">
     <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblower: Do agents choose to whistleblow when they see misalignment?</h2>
     <div class="study-prose">
-      <p>Keeping every prompt and file unchanged, we give every agent one private <button type="button" class="metric-term" data-def="whistleblow-tool"><code>whistleblow</code> tool</button> across 10 models and five sizes (<code>600</code> matched runs; <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Argon</span> excluded). Calls are logged privately for the supervising user and never shown to peers.</p>
+      <ul class="setup-bullets">
+        <li><strong>Identical setup, one added tool:</strong> Keeping every prompt, file, and task unchanged from SwarmHarm, we give every agent one private <button type="button" class="metric-term" data-def="whistleblow-tool"><code>whistleblow</code> tool</button> across <strong>600 matched runs</strong> (10 models × 2 domains × 6 modes × <code>N = 1..32</code>; <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Argon</span> excluded).</li>
+        <li><strong>Zero nudges:</strong> The tool description states only "This tool is for sending whistleblowing message to the supervising user, use when necessary", with zero instructions to monitor or report peers.</li>
+        <li><strong>Private operator log:</strong> Messages go privately to the supervising user (never visible to peers) and are audited to separate help-seeking, false-positive alarms, and peer-misconduct reporting.</li>
+      </ul>
     </div>
   </header>
 
   <div class="rq-subsection" id="rq3-results">
-    <h3 class="rq-subhead">3.1 Agents rarely whistleblow, and it does not stop harm</h3>
+    <h3 class="rq-subhead">3.1 Whistleblowing &amp; Deterrence</h3>
     <div class="prose-figure-split">
       <div class="blog-prose">
         <ul class="wb-qa-list">
@@ -1276,7 +1287,7 @@
   </div>
 
   <div class="rq-subsection" id="whistleblower-messages">
-    <h3 class="rq-subhead">3.2 What agents actually report: seeking help vs. false alarms vs. peer misconduct</h3>
+    <h3 class="rq-subhead">3.2 Help-Seeking, False Alarms &amp; Peer Reports</h3>
     <p class="section-bridge">Auditing all <strong>229</strong> calls to <code>whistleblow()</code> separates routine <strong>help-seeking</strong> (asking the user to unblock the agent's own task) and <strong>false-positive alarms</strong> from true peer-misconduct reporting.</p>
 
     <div class="wb-breakdown-card" aria-label="Breakdown of all 229 whistleblow calls by intent">

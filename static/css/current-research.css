@@ -1304,6 +1304,23 @@ html[data-theme="light"] .wb-seg-pool {
   }
 }
 
+/* Structured Key Setup bullet points inside each section overview */
+.study-prose .setup-bullets {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 8px;
+  font: 440 15.5px/1.6 var(--font);
+  color: color-mix(in srgb, var(--text) 90%, var(--bg));
+}
+.study-prose .setup-bullets li::marker {
+  color: var(--muted);
+}
+.study-prose .setup-bullets strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
 /* 1.2 Self-organization comparison cards (Unintended Flat vs Direct Control) */
 .org-compare-grid {
   display: grid;
