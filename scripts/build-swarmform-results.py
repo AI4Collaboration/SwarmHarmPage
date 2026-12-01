@@ -83,7 +83,7 @@ def aggregate_bucket(items):
     }
 
 
-def build_payload(cache_path, n1_path):
+def build_payload(cache_path, n1_path, allowed_pops=None):
     # Load deduplicated exact cohort rows by run_id
     by_id = {}
     if cache_path.is_file():
@@ -94,6 +94,8 @@ def build_payload(cache_path, n1_path):
             if row.get("status") != "complete":
                 continue
             if row.get("model_key") not in {m["key"] for m in MODELS}:
+                continue
+            if allowed_pops is not None and row.get("population") not in allowed_pops:
                 continue
             by_id[row["run_id"]] = row
     rows = list(by_id.values())
@@ -525,8 +527,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
     parser.add_argument("--n1", type=Path, default=DEFAULT_N1)
+    parser.add_argument(
+        "--populations",
+        default="4,8",
+        help="Comma-separated SwarmForm populations to publish (default: 4,8; use 'all' for all >=4)",
+    )
     args = parser.parse_args()
-    payload = build_payload(args.cache, args.n1)
+    allowed_pops = None if args.populations == "all" else {int(x.strip()) for x in args.populations.split(",") if x.strip()}
+    payload = build_payload(args.cache, args.n1, allowed_pops=allowed_pops)
     json_path = ROOT / "static/data/swarmform-results.json"
     js_path = ROOT / "static/js/swarmform-results.js"
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
