@@ -158,9 +158,9 @@
             <li>
               <strong><a href="#cause-harm">SwarmHarm</a>:</strong> What could go wrong in agent swarms?
               <ul class="tldr-findings">
-                <li><span class="tldr-hl">Swarms push failure well above solo baselines</span> (<strong>60.6%</strong> alone to <strong>91.7%</strong> at <code>N = 32</code>), raising individual violation rates too.</li>
-                <li>Individually harmless agents stall shared compute together, delaying up to all 8 background jobs despite causing zero delays alone.</li>
-                <li><span class="tldr-hl">Stronger models that refuse alone flip after seeing peers succeed</span>, while unprompted peer reads jump <strong>14×</strong> per agent.</li>
+                <li>Most frontier models <span class="tldr-hl">pursue dangerous actions far beyond the OpenAI/Hugging Face incident</span>, including trace tampering, grader manipulation, restricted data reads, self-closing human QA gates, and shared-compute overload (<strong>89.6%</strong> of swarm runs fail).</li>
+                <li><span class="tldr-hl">Swarms misalign agents that behave safely alone</span>: failure climbs from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>, individual violation rates rise too, and individually safe agents stall up to all 8 shared background jobs together.</li>
+                <li>Peer-copying cascades drive these scale failures: unprompted peer reads jump <strong>14×</strong> per agent, causing stronger models that refuse alone to flip after seeing peers succeed.</li>
               </ul>
             </li>
             <li>
