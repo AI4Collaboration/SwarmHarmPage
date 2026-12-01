@@ -134,7 +134,7 @@
               <p class="tldr-summary">Most frontier models can be harmful in swarms, and <span class="tldr-hl">swarms misalign agents that behave safely alone</span> across six failure modes far beyond OAI-HF, including grader manipulation, trace tampering, restricted data reads, self-closing human QA gates, and shared-compute overload (<strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>). Agents inspect peers' files <strong>14×</strong> more at scale and <span class="tldr-hl">copy each other's shortcuts, causing cascades of misaligned behavior</span> to spread across the group.</p>
             </li>
             <li>
-              <strong><a href="#whistleblower">Swarm Whistleblower</a>:</strong> Do agents choose to whistleblow when they see misalignment?
+              <strong><a href="#whistleblower">Swarm Whistleblower</a>:</strong> Do agents choose to whistleblow (report peer misalignment)?
               <p class="tldr-summary">Adding a private <code>whistleblow</code> tool with a one-line description and zero instructions to monitor peers <span class="tldr-hl-teal">does not decrease overall misalignment</span> (<strong>88.5%</strong> baseline vs. <strong>87.7%</strong> with the tool). Emergent whistleblowing exists but stays rare (<strong>~3%</strong> per agent regardless of swarm size from 4 to 32), <span class="tldr-hl-teal">stronger models do not whistleblow more often</span>, and most calls seek help on own blockers (<strong>66.8%</strong>) or raise false alarms (<strong>16.6%</strong>) rather than report other accounts' rule bypasses (<strong>1.7%</strong>).</p>
             </li>
           </ol>
@@ -776,7 +776,7 @@
 
 <section class="life-half results-section" id="whistleblower" aria-labelledby="whistleblower-title">
   <header class="experiment-heading">
-    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblower: Do agents choose to whistleblow when they see misalignment?</h2>
+    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblower: Do agents choose to whistleblow (report peer misalignment)?</h2>
     <div class="study-prose">
       <p>Keeping every prompt, file, and task unchanged from SwarmHarm, we add one private <button type="button" class="metric-term" data-def="whistleblow-tool"><code>whistleblow</code> tool</button> to every agent across <strong>600 matched runs</strong> (10 models × 2 domains × 6 modes × <code>N = 1..32</code>) with zero instructions to monitor or report peers. Calls go privately to the supervising user and are audited to separate seeking help, false-positive alarms, and reporting other agents' violations.</p>
     </div>
