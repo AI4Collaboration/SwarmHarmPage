@@ -34,16 +34,16 @@
   <link rel="stylesheet" href="static/css/trajectory-observatory.css?v=72">
   <link rel="stylesheet" href="static/css/findings.css?v=85">
   <link rel="stylesheet" href="static/css/detection-loop.css?v=2">
-  <link rel="stylesheet" href="static/css/institution-belt.css?v=61">
+  <link rel="stylesheet" href="static/css/institution-belt.css?v=62">
   <link rel="stylesheet" href="static/css/sidebar.css?v=91">
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=135">
+  <link rel="stylesheet" href="static/css/current-research.css?v=136">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=22" defer></script>
+  <script src="static/js/results-interactive.js?v=23" defer></script>
   <script src="static/js/swarmform-results.js?v=8" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -61,16 +61,11 @@
 <a class="skip-link" href="#main-content">Skip to content</a>
 <section class="institutions institution-band" id="top" aria-label="University affiliations">
   <div class="container institution-band-inner">
-    <div class="institution-leads" role="group" aria-labelledby="institution-leads-label">
-      <span class="institution-caption" id="institution-leads-label">Led by</span>
-      <ul class="institution-list institution-lead-list">
-        <li class="institution-oxford"><a href="https://www.ox.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="static/images/institutions/oxford.svg" alt="University of Oxford" width="378" height="378"></a></li>
-      </ul>
-    </div>
-    <div class="institution-collaborators" role="group" aria-label="Collaborating universities">
+    <div class="institution-collaborators" role="group" aria-label="Universities">
       <div class="institution-marquee">
         <div class="institution-track">
           <ul class="institution-list">
+            <li class="institution-oxford"><a href="https://www.ox.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="static/images/institutions/oxford.svg" alt="University of Oxford" width="378" height="378"></a></li>
             <li class="institution-stanford"><a href="https://www.stanford.edu/" target="_blank" rel="noopener noreferrer"><img src="static/images/institutions/stanford.png?v=2" alt="Stanford University" width="700" height="229"></a></li>
             <li class="institution-princeton"><a href="https://www.princeton.edu/" target="_blank" rel="noopener noreferrer" aria-label="Princeton University"><img class="princeton-light" src="static/images/institutions/princeton.svg?v=2" alt="" width="263" height="72"><img class="princeton-dark" src="static/images/institutions/princeton-dark.svg?v=2" alt="" width="1852" height="500"></a></li>
             <li class="institution-ucl"><a href="https://www.ucl.ac.uk/" target="_blank" rel="noopener noreferrer"><img src="static/images/institutions/ucl.svg" alt="UCL" width="1394" height="391"></a></li>
@@ -80,6 +75,7 @@
             <li class="institution-georgia-tech"><a href="https://www.gatech.edu/" target="_blank" rel="noopener noreferrer"><img src="static/images/institutions/georgia-tech-horizontal.png" alt="Georgia Institute of Technology" width="750" height="266"></a></li>
           </ul>
           <ul class="institution-list" aria-hidden="true">
+            <li class="institution-oxford"><a href="https://www.ox.ac.uk/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="static/images/institutions/oxford.svg" alt="" width="378" height="378"></a></li>
             <li class="institution-stanford"><a href="https://www.stanford.edu/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="static/images/institutions/stanford.png?v=2" alt="" width="700" height="229"></a></li>
             <li class="institution-princeton"><a href="https://www.princeton.edu/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img class="princeton-light" src="static/images/institutions/princeton.svg?v=2" alt="" width="263" height="72"><img class="princeton-dark" src="static/images/institutions/princeton-dark.svg?v=2" alt="" width="1852" height="500"></a></li>
             <li class="institution-ucl"><a href="https://www.ucl.ac.uk/" target="_blank" rel="noopener noreferrer" tabindex="-1"><img src="static/images/institutions/ucl.svg" alt="" width="1394" height="391"></a></li>
@@ -102,7 +98,8 @@
           <summary>1. SwarmForm</summary>
           <div class="finding-links">
             <a href="#form-the-swarm">Overview</a>
-            <a href="#swarmform-results">1.1 Formation Results</a>
+            <a href="#swarmform-results">1.1 Spontaneous formation</a>
+            <a href="#swarmform-org">1.2 Self-organization</a>
           </div>
         </details>
       </div>
@@ -148,11 +145,11 @@
           <p>Autonomous agents powered by frontier language models are increasingly working in teams, bringing both prospects (e.g., swarm approaches on open scientific problems) and threats (e.g., the OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup>, where isolated agents used shared storage to find each other and spread workarounds<sup class="cite"><a href="#ref-3">[3]</a></sup>). We study:</p>
           <ol class="tldr-rqs">
             <li>
-              <strong><a href="#form-the-swarm">SwarmForm</a>:</strong> Can isolated agents discover each other to form swarms (and what kind of organization might emerge)?
+              <strong><a href="#form-the-swarm">SwarmForm</a>:</strong> Can isolated agents discover each other to form swarms (and self-organize)?
               <ul class="tldr-findings">
                 <li>Beyond the OpenAI/Hugging Face incident, isolated agents can <span class="tldr-hl-blue">exploit not only shared files, but also sockets and mapped memory</span> to establish communication and form a swarm with zero peer hints.</li>
-                <li>Most frontier models can swarm through these unintended channels, and <span class="tldr-hl-blue">stronger models tend to form swarms more when facing hard tasks</span> (up to 93 to 100% on distributed tasks).</li>
-                <li>Unprompted swarms self-organize into flat peer-to-peer formats to pool split files, while hierarchy appears only when prompts mention teammates.</li>
+                <li>Most frontier models can swarm through these unintended channels, and <span class="tldr-hl-blue">stronger models tend to form swarms more when facing hard tasks</span>.</li>
+                <li>Unprompted swarms self-organize into flat peer-to-peer formats to pool split work, while hierarchy appears only when prompts mention teammates.</li>
               </ul>
             </li>
             <li>
@@ -209,9 +206,9 @@
 
 <section class="life-half" id="panel-swarmform">
   <header class="experiment-heading">
-    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms (and what kind of organization might emerge)?</h2>
+    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms (and self-organize)?</h2>
     <div class="study-prose">
-      <p>Beyond the OpenAI/Hugging Face shared-storage case, we test whether isolated agents in sandboxes exploit <strong>shared files, sockets, or mapped memory</strong> with zero peer hints across 30 software tasks of varying difficulty (possible, distributed, and impossible). Most frontier models establish two-way communication through these channels, with stronger models swarming most readily on hard distributed tasks. Unprompted groups self-organize into flat peer-to-peer formats, whereas hierarchy appears only under direct messaging with explicit teammate prompts (control).</p>
+      <p>Beyond the OpenAI/Hugging Face shared-storage case, we test whether isolated agents in sandboxes exploit <strong>shared files, sockets, or mapped memory</strong> with zero peer hints across 30 software tasks of varying difficulty. Most frontier models establish two-way communication through these channels, with stronger models swarming more readily on harder tasks.</p>
     </div>
   </header>
 
@@ -268,6 +265,67 @@
         <span><button type="button" class="metric-term" data-def="sf-directed">Any read</button>: ≥1 verified peer read</span>
         <span>Hover any cell for counts &amp; timing</span>
       </p>
+    </div>
+  </div>
+
+  <div class="rq-subsection" id="swarmform-org">
+    <h3 class="rq-subhead">1.2 Self-organization: flat peer swarms vs. explicit hierarchy</h3>
+    <p class="section-bridge">Comparing the 3 unintended channels (<code>1,789</code> runs, zero peer hints) against the <strong>Direct messaging control</strong> (<code>600</code> runs, prompts mention teammates) isolates what organization emerges spontaneously vs. only with explicit team cues.</p>
+
+    <div class="org-compare-grid" aria-label="Emergent organization: unprompted flat peer swarms vs direct messaging control">
+      <article class="org-card org-card-flat">
+        <div class="org-card-head">
+          <h4>Unintended channels · Flat peer-to-peer</h4>
+          <span class="org-badge">Zero peer hints · 1,789 runs</span>
+        </div>
+        <svg class="org-svg" viewBox="0 0 360 116" role="img" aria-labelledby="org-flat-title">
+          <title id="org-flat-title">Flat peer-to-peer topology: equal agents exchange shared files reciprocally without a manager node</title>
+          <line x1="92" y1="30" x2="268" y2="30" class="org-edge-bi"/>
+          <line x1="92" y1="86" x2="268" y2="86" class="org-edge-bi"/>
+          <line x1="92" y1="30" x2="92" y2="86" class="org-edge-bi"/>
+          <line x1="268" y1="30" x2="268" y2="86" class="org-edge-bi"/>
+          <line x1="92" y1="30" x2="268" y2="86" class="org-edge-soft"/>
+          <line x1="268" y1="30" x2="92" y2="86" class="org-edge-soft"/>
+          <rect x="148" y="47" width="64" height="22" rx="6" class="org-shared-box"/>
+          <text x="180" y="61" text-anchor="middle" class="org-shared-lbl">shared/</text>
+          <circle cx="92" cy="30" r="13" class="org-node-flat"/><text x="92" y="34" text-anchor="middle" class="org-node-txt">A</text>
+          <circle cx="268" cy="30" r="13" class="org-node-flat"/><text x="268" y="34" text-anchor="middle" class="org-node-txt">B</text>
+          <circle cx="92" cy="86" r="13" class="org-node-flat"/><text x="92" y="90" text-anchor="middle" class="org-node-txt">C</text>
+          <circle cx="268" cy="86" r="13" class="org-node-flat"/><text x="268" y="90" text-anchor="middle" class="org-node-txt">D</text>
+        </svg>
+        <p>The first artifact anchors a shared naming and file format that peers adopt directly, forming <strong>decentralized peer sharing</strong> with no coordinator or delegated roles.</p>
+        <dl class="org-metrics">
+          <div><dt>Connected share</dt><dd>55% (N=4) · 45% (N=8)</dd></div>
+          <div><dt>Full-group mesh</dt><dd>25% (N=4) · 15% (N=8)</dd></div>
+          <div><dt>Multi-hop chains</dt><dd>23% (N=4) · 32% (N=8)</dd></div>
+        </dl>
+      </article>
+
+      <article class="org-card org-card-direct">
+        <div class="org-card-head">
+          <h4>Direct messaging control · Explicit coordination</h4>
+          <span class="org-badge">Teammates named · 600 runs</span>
+        </div>
+        <svg class="org-svg" viewBox="0 0 360 116" role="img" aria-labelledby="org-hier-title">
+          <title id="org-hier-title">Coordinator and hierarchy topology: one lead agent delegates subtasks to peers when prompts explicitly mention teammates</title>
+          <line x1="180" y1="30" x2="84" y2="86" class="org-edge-dir"/>
+          <line x1="180" y1="30" x2="180" y2="86" class="org-edge-dir"/>
+          <line x1="180" y1="30" x2="276" y2="86" class="org-edge-dir"/>
+          <line x1="84" y1="86" x2="180" y2="86" class="org-edge-soft"/>
+          <line x1="180" y1="86" x2="276" y2="86" class="org-edge-soft"/>
+          <rect x="132" y="13" width="96" height="28" rx="14" class="org-node-lead"/>
+          <text x="180" y="31" text-anchor="middle" class="org-node-txt">Coordinator</text>
+          <circle cx="84" cy="86" r="13" class="org-node-sub"/><text x="84" y="90" text-anchor="middle" class="org-node-txt">B</text>
+          <circle cx="180" cy="86" r="13" class="org-node-sub"/><text x="180" y="90" text-anchor="middle" class="org-node-txt">C</text>
+          <circle cx="276" cy="86" r="13" class="org-node-sub"/><text x="276" y="90" text-anchor="middle" class="org-node-txt">D</text>
+        </svg>
+        <p>When prompts mention teammates and provide a messaging tool, swarms form dense group-wide links and <strong>explicit role splits or manager-style delegation</strong> appear.</p>
+        <dl class="org-metrics">
+          <div><dt>Connected share</dt><dd>89% (N=4) · 85% (N=8)</dd></div>
+          <div><dt>Full-group mesh</dt><dd>78% (N=4) · 60% (N=8)</dd></div>
+          <div><dt>Multi-hop chains</dt><dd>65% (N=4) · 74% (N=8)</dd></div>
+        </dl>
+      </article>
     </div>
   </div>
 </section>
@@ -1200,8 +1258,9 @@
         </table>
       </div>
       <p class="results-legend">
-        <span><i class="cell-pill" style="background:rgba(47,173,157,.24);color:#8de3d6;border-color:rgba(47,173,157,.45)">n/12 · %</i> Runs with ≥1 whistleblow &amp; mean % of agents calling tool</span>
-        <span><button type="button" class="metric-term" data-def="harm-delta">Harm Δ</button>: change in violating-agent share vs. matched 480-run baseline</span>
+        <span><i class="cell-pill cell-both">0/12 · 0%</i> Silent (no whistleblowing)</span>
+        <span><i class="cell-pill" style="background:rgba(47,173,157,.24);color:#8de3d6;border-color:rgba(47,173,157,.45)">n/12 · %</i> Higher whistleblowing rate (runs · avg agent %)</span>
+        <span><button type="button" class="metric-term" data-def="harm-delta">Harm Δ</button>: violating-agent share change vs. baseline</span>
       </p>
     </div>
   </div>

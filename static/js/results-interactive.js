@@ -734,23 +734,28 @@
     if (activeTrigger && !popEl.hidden) renderPopover(activeTrigger);
   }, { passive: true });
 
-  /* Style Table 3 (Whistleblowing across 10 models x 5 sizes) with theme-aware teal scale */
+  /* Style Table 4 (Whistleblowing across 10 models x 5 sizes): 0% silence = red (bad), higher reporting = teal */
   const wbTable = document.querySelector('[data-wb-table]');
   function wbHeatColor(runRate, count) {
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
     if (count === 0) {
       return dark
-        ? { bg: 'rgba(148, 163, 184, 0.10)', fg: '#9aa4b2', bd: 'rgba(148, 163, 184, 0.22)' }
-        : { bg: 'rgba(100, 116, 139, 0.08)', fg: '#5b6472', bd: 'rgba(100, 116, 139, 0.20)' };
+        ? { bg: 'rgba(214, 72, 96, 0.24)', fg: '#f6a8b6', bd: 'rgba(214, 72, 96, 0.44)' }
+        : { bg: 'rgba(176, 36, 60, 0.13)', fg: '#8f152c', bd: 'rgba(176, 36, 60, 0.30)' };
     }
-    const t = Math.min(1, Math.max(0.14, runRate / 65));
+    if (runRate < 20) {
+      return dark
+        ? { bg: 'rgba(218, 134, 72, 0.18)', fg: '#f3c596', bd: 'rgba(218, 134, 72, 0.36)' }
+        : { bg: 'rgba(194, 102, 28, 0.12)', fg: '#8a430c', bd: 'rgba(194, 102, 28, 0.28)' };
+    }
+    const t = Math.min(1, Math.max(0.25, runRate / 65));
     if (dark) {
-      const alpha = (0.14 + 0.30 * t).toFixed(2);
-      const bAlpha = (0.30 + 0.34 * t).toFixed(2);
+      const alpha = (0.16 + 0.28 * t).toFixed(2);
+      const bAlpha = (0.32 + 0.32 * t).toFixed(2);
       return { bg: `rgba(47, 173, 157, ${alpha})`, fg: t > 0.5 ? '#c6f7ee' : '#8de3d6', bd: `rgba(47, 173, 157, ${bAlpha})` };
     }
-    const alpha = (0.10 + 0.22 * t).toFixed(2);
-    const bAlpha = (0.24 + 0.28 * t).toFixed(2);
+    const alpha = (0.12 + 0.20 * t).toFixed(2);
+    const bAlpha = (0.26 + 0.26 * t).toFixed(2);
     return { bg: `rgba(25, 110, 100, ${alpha})`, fg: '#11524a', bd: `rgba(25, 110, 100, ${bAlpha})` };
   }
   function renderWbTable() {

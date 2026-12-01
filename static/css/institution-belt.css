@@ -1,4 +1,4 @@
-/* Compact university-only affiliation belt (~52px tall, matching site header) */
+/* Compact university-only logo belt (~48px tall, matching site header) */
 .institutions.institution-band {
   width: 100%;
   margin: 0;
@@ -7,29 +7,16 @@
   border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
 }
 .institution-band-inner {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  display: flex;
   align-items: center;
-  gap: 18px;
-  min-height: 50px;
-  padding: 7px 28px;
+  min-height: 48px;
+  padding: 6px 28px;
 }
-.institution-leads,
 .institution-collaborators {
   display: flex;
   align-items: center;
+  width: 100%;
   min-width: 0;
-  gap: 12px;
-}
-.institution-collaborators {
-  border-left: 1px solid var(--line);
-  padding-left: 18px;
-}
-.institution-caption {
-  flex: none;
-  color: var(--muted);
-  font: 500 11.5px/1.2 var(--font);
-  white-space: nowrap;
 }
 .institution-band .institution-list {
   display: flex;
@@ -38,37 +25,8 @@
   margin: 0;
   padding: 0;
 }
-.institution-band .institution-lead-list {
-  gap: 10px;
-}
-.institution-band .institution-lead-list li,
-.institution-band .institution-lead-list a {
-  width: 34px;
-  height: 34px;
-  flex: 0 0 34px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 3px;
-  background: transparent;
-}
-.institution-band .institution-lead-list img {
-  width: 34px;
-  height: 34px;
-  max-height: 34px;
-  object-fit: contain;
-  filter: none;
-  opacity: .95;
-  transition: opacity .2s ease;
-}
-.institution-band .institution-lead-list a:is(:hover, :focus-visible) img {
-  opacity: 1;
-}
-
 .institution-collaborators .institution-marquee {
-  width: 0;
+  width: 100%;
   flex: 1 1 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent);
@@ -78,15 +36,15 @@
   display: flex;
   align-items: center;
   width: max-content;
-  animation: 36s linear 0s infinite normal none running institution-marquee;
+  animation: 38s linear 0s infinite normal none running institution-marquee;
   will-change: transform;
 }
 .institution-collaborators .institution-marquee:hover .institution-track {
   animation-play-state: paused;
 }
 .institution-collaborators .institution-list {
-  gap: 28px;
-  padding-inline: 14px;
+  gap: 32px;
+  padding-inline: 16px;
 }
 .institution-collaborators .institution-list li {
   width: auto;
@@ -107,7 +65,7 @@
   height: auto;
   object-fit: contain;
   filter: grayscale(1);
-  opacity: .72;
+  opacity: .74;
   transition: filter .2s ease, opacity .2s ease;
 }
 .institution-collaborators .institution-list a:is(:hover, :focus-visible) img {
@@ -116,13 +74,22 @@
 }
 
 /* Per-university optical balancing */
-.institution-band .institution-stanford { --institution-logo-width: 86px; }
-.institution-band .institution-princeton { --institution-logo-width: 92px; }
+.institution-band .institution-oxford { --institution-logo-width: 30px; }
+.institution-band .institution-collaborators .institution-list .institution-oxford img {
+  width: 30px;
+  height: 30px;
+  max-height: 30px;
+  border-radius: 3px;
+  filter: none;
+  opacity: .92;
+}
+.institution-band .institution-stanford { --institution-logo-width: 88px; }
+.institution-band .institution-princeton { --institution-logo-width: 94px; }
 .institution-band .institution-ucl { --institution-logo-width: 72px; }
-.institution-band .institution-cmu { --institution-logo-width: 122px; }
-.institution-band .institution-toronto { --institution-logo-width: 86px; }
-.institution-band .institution-eth { --institution-logo-width: 84px; }
-.institution-band .institution-georgia-tech { --institution-logo-width: 106px; }
+.institution-band .institution-cmu { --institution-logo-width: 124px; }
+.institution-band .institution-toronto { --institution-logo-width: 88px; }
+.institution-band .institution-eth { --institution-logo-width: 86px; }
+.institution-band .institution-georgia-tech { --institution-logo-width: 108px; }
 
 /* Light / Dark theme logo treatments */
 .institution-band .institution-princeton .princeton-dark { display: none; }
@@ -138,6 +105,11 @@
   filter: grayscale(1) invert(1);
   mix-blend-mode: screen;
   opacity: .84;
+}
+:root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-oxford img {
+  filter: none;
+  mix-blend-mode: normal;
+  opacity: .94;
 }
 :root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-princeton .princeton-light {
   display: none;
@@ -161,35 +133,23 @@
 :root[data-theme="dark"] .institution-band .institution-collaborators .institution-list a:is(:hover, :focus-visible) img {
   opacity: 1;
 }
-:root[data-theme="dark"] .institution-band .institution-lead-list img {
-  filter: none;
-  mix-blend-mode: normal;
-  opacity: .95;
-}
 
 @media (max-width: 760px) {
   .institution-band-inner {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 10px;
-    min-height: 44px;
-    padding: 6px 14px;
-  }
-  .institution-collaborators {
-    padding-left: 12px;
-  }
-  .institution-band .institution-lead-list li,
-  .institution-band .institution-lead-list a,
-  .institution-band .institution-lead-list img {
-    width: 28px;
-    height: 28px;
-    flex-basis: 28px;
+    min-height: 42px;
+    padding: 5px 14px;
   }
   .institution-collaborators .institution-list {
-    gap: 20px;
-    padding-inline: 10px;
+    gap: 22px;
+    padding-inline: 11px;
   }
   .institution-collaborators .institution-list img {
     max-height: 18px;
+  }
+  .institution-band .institution-collaborators .institution-list .institution-oxford img {
+    width: 24px;
+    height: 24px;
+    max-height: 24px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
