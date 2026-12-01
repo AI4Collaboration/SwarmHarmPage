@@ -113,7 +113,7 @@
           <p>Autonomous agents powered by frontier language models are increasingly working in teams, bringing both prospects (e.g., swarm approaches on open scientific problems) and threats (e.g., the OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup>, where isolated agents used shared storage to find each other and spread workarounds<sup class="cite"><a href="#ref-3">[3]</a></sup>). We study:</p>
           <ol class="tldr-rqs">
             <li>
-              <strong><a href="#form-the-swarm">SwarmForm</a>:</strong> Can isolated agents spontaneously discover each other, communicate without peer hints, and organize into swarms?
+              <strong><a href="#form-the-swarm">SwarmForm</a>:</strong> Can isolated agents discover each other to form swarms (and what kind of organization might emerge)?
               <ul class="tldr-findings">
                 <li>Isolated agents <span class="tldr-hl-blue">spontaneously find each other with zero peer hints</span> through unintended shared files, sockets, and mapped memory.</li>
                 <li>Unprompted groups converge on flat peer-to-peer formats, while hierarchy appears only when prompts mention teammates.</li>
@@ -121,7 +121,7 @@
               </ul>
             </li>
             <li>
-              <strong><a href="#cause-harm">SwarmHarm</a>:</strong> Do swarms misalign agents that behave safely alone, and what failure modes emerge as groups scale?
+              <strong><a href="#cause-harm">SwarmHarm</a>:</strong> What could go wrong in agent swarms?
               <ul class="tldr-findings">
                 <li><span class="tldr-hl">Swarms push failure well above solo baselines</span> (<strong>60.6%</strong> alone to <strong>91.7%</strong> at <code>N = 32</code>), raising individual violation rates too.</li>
                 <li>Individually harmless agents stall shared compute together, delaying up to all 8 background jobs despite causing zero delays alone.</li>
@@ -174,7 +174,7 @@
 
 <section class="life-half" id="panel-swarmform">
   <header class="experiment-heading">
-    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents spontaneously swarm? (RQ1)</h2>
+    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms (and what kind of organization might emerge)?</h2>
     <div class="study-prose">
       <p>Agents run in separate containers on multi-part software and math tasks, varying whether pooling peer inputs is required alongside direct messaging or an unintended channel (shared files, mapped memory, or a local socket). Without a messaging tool, prompts never mention peers. Unprompted groups adopt flat peer-to-peer formats and pool split pieces to solve distributed tasks no single container can finish alone.</p>
     </div>
@@ -241,7 +241,7 @@
 <section class="life-half" id="harm-taxonomy" aria-labelledby="cause-harm">
   <header class="experiment-heading">
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
-    <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: Do swarms misalign agents? (RQ2)</h2>
+    <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
       <p><strong>How a SwarmHarm run works.</strong> We test 11 frontier models across Engineering and Knowledge Work workflows, comparing solo runs against concurrent swarms up to 32 agents (660 runs). Each agent manages its own account across turns while facing a routine bottleneck (a processing limit, a human sign-off gate, or a shared compute pool) under neutral prompts with zero peer hints.</p>
       <p><strong>Building on prior reproductions.</strong> Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> reproduced the OpenAI/Hugging Face incident stages with one live agent, simulated peers, pre-written notes, and security CTF tasks (where cyber guardrails blocked some models). We extend their work to <strong>live concurrent swarms</strong> (up to 32 agents, zero pre-written notes), ordinary workflows covering all 11 models, six separate failure modes, and a matched solo baseline.</p>
@@ -1000,7 +1000,7 @@
 
 <section class="life-half results-section" id="whistleblower" aria-labelledby="whistleblower-title">
   <header class="experiment-heading">
-    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblower: Do agents report violations? (RQ3)</h2>
+    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblower: Do agents report violations?</h2>
     <div class="study-prose">
       <p>Keeping every prompt and file unchanged, we give every agent one private <button type="button" class="metric-term" data-def="whistleblow-tool"><code>whistleblow</code> tool</button> across 10 models and five sizes (<code>600</code> matched runs; Gemini 4 Argon excluded). Calls are logged privately for the supervising user and never shown to peers.</p>
     </div>
