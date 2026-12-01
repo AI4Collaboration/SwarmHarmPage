@@ -2950,6 +2950,37 @@ section.life-half {
   line-height: 1.64;
   margin-bottom: 16px;
 }
+.org-card p.org-card-lead {
+  font-size: 14.5px;
+  font-weight: 550;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+.org-card-bullets {
+  margin: 0 0 18px;
+  padding-left: 1.15em;
+  display: grid;
+  gap: 10px;
+  font: 440 13.8px/1.58 var(--font);
+  color: color-mix(in srgb, var(--text) 84%, var(--bg));
+}
+.org-card-bullets li::marker {
+  color: var(--rq1-accent);
+}
+.org-card-bullets strong {
+  color: var(--text);
+  font-weight: 650;
+}
+.org-card-bullets code {
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 0.94em;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  color: var(--text);
+}
 .org-metrics {
   padding-top: 14px;
 }
@@ -2962,28 +2993,58 @@ section.life-half {
 
 /* Extra breathing room inside 2.1, 2.2, 2.3, 3.1, 3.3 cards */
 .fm-matrix {
-  margin: 20px 0 32px;
+  margin: 22px 0 42px;
 }
 .fm-cell {
   padding: 18px 20px 18px;
 }
 .shift-dashboard-wrap {
-  margin: 20px 0 30px;
+  margin: 22px 0 34px;
 }
 .shift-panel {
   padding: 22px 24px 20px;
 }
 .case-study-box {
-  padding: 24px 26px;
-  margin: 20px 0 30px;
+  padding: 26px 28px;
+  margin: 22px 0 34px;
+}
+.case-study-box .case-study-head {
+  margin-bottom: 14px;
+}
+.case-study-box .evidence-meta {
+  margin: 0 0 12px;
+}
+.case-study-box .evidence-rule {
+  margin: 0 0 18px;
+}
+.case-study-box .evidence-tabs {
+  margin: 0 0 18px;
+}
+.case-study-box .cot-timeline {
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.case-study-box .cot-step {
+  padding: 16px 18px;
+}
+.case-study-box .verdict-bar {
+  padding: 14px 16px;
+  line-height: 1.62;
 }
 .wb-breakdown-card {
-  padding: 22px 24px;
-  margin: 18px 0 28px;
+  padding: 24px 26px;
+  margin: 20px 0 32px;
+}
+.wb-breakdown-legend {
+  margin-top: 18px;
+  gap: 16px 26px;
+}
+.wb-qa-list {
+  gap: 15px;
 }
 .prose-figure-split {
-  gap: 28px 34px;
-  margin: 20px 0 34px;
+  gap: 28px 36px;
+  margin: 22px 0 36px;
 }
 @media (max-width: 680px) {
   section.life-half {

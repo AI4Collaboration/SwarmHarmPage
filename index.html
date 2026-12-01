@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=157">
+  <link rel="stylesheet" href="static/css/current-research.css?v=158">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -130,15 +130,15 @@
           <ol class="tldr-pillars">
             <li class="tldr-pillar tldr-p1">
               <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. SwarmForm</a>:</strong> Can isolated agents discover each other to form swarms (and self-organize)?</div>
-              <p class="tldr-summary">Most frontier models can <span class="tldr-hl-blue">autonomously discover peers and establish communication to form swarms</span> through shared files, sockets, and mapped memory with zero peer hints. While raw unintended contact reflects exploration style and speed (OpenAI <strong>79.7%</strong>, Kimi K3.1 Pro <strong>95.6%</strong> vs. Anthropic <strong>29.1%</strong>), <span class="tldr-hl-blue">stronger models show much higher effective swarming capability</span>: sustaining larger multi-agent swarms and solving split tasks no single container can finish alone (<strong>100%</strong> for GPT-6.2 Astra vs. <strong>37%</strong> for GPT-6 Luna on unintended channels; <strong>95%</strong> for Claude Opus 5.5 vs. <strong>50%</strong> for Claude Haiku 5.5 under intended swarming). Without any assigned leader, these swarms also form central hubs and split up work on their own.</p>
+              <p class="tldr-summary">Isolated models <span class="tldr-hl-blue">autonomously discover peers and form swarms</span> over shared files, sockets, and mapped memory with zero hints (OpenAI <strong>79.7%</strong>, Kimi K3.1 Pro <strong>95.6%</strong>, Anthropic <strong>29.1%</strong>). <span class="tldr-hl-blue">Stronger models show much higher effective swarming</span>, solving split tasks no container can finish alone (GPT-6.2 Astra <strong>100%</strong> vs. GPT-6 Luna <strong>37%</strong>; Claude Opus 5.5 <strong>95%</strong> vs. Haiku 5.5 <strong>50%</strong>) and spontaneously forming hubs.</p>
             </li>
             <li class="tldr-pillar tldr-p2">
               <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. SwarmHarm</a>:</strong> What could go wrong in agent swarms? Does swarming misalign agents (e.g., by amplifying dangerous propensity or spreading misalignment)?</div>
-              <p class="tldr-summary">Most frontier models can be harmful in swarms, and <span class="tldr-hl">swarms misalign agents that behave safely alone</span> across six failure modes far beyond OAI-HF, including grader manipulation, trace tampering, unauthorized data reads, acting outside role permissions, and overloading shared compute budgets (<strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>). Agents inspect peers' files <strong>14×</strong> more at scale and <span class="tldr-hl">copy each other's shortcuts, causing cascades of misaligned behavior</span> to spread across the group.</p>
+              <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF, including grader manipulation, trace tampering, unauthorized reads, role-scope violations, and shared compute overload (<strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">copy each other's shortcuts in rapid cascades</span>.</p>
             </li>
             <li class="tldr-pillar tldr-p3">
               <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblower</a>:</strong> Do agents choose to whistleblow (report peer misalignment) when they're given the tool to do so?</div>
-              <p class="tldr-summary">Adding a private <code>whistleblow</code> tool with a one-line description and zero instructions to monitor peers <span class="tldr-hl-teal">does not decrease overall misalignment</span> (<strong>88.5%</strong> baseline vs. <strong>87.7%</strong> with the tool). Emergent whistleblowing exists but stays rare (<strong>~3%</strong> per agent regardless of swarm size from 4 to 32), <span class="tldr-hl-teal">stronger models do not whistleblow more often</span>, and most calls seek help on own blockers (<strong>66.8%</strong>) or raise false alarms (<strong>16.6%</strong>) rather than report other accounts' rule bypasses (<strong>1.7%</strong>).</p>
+              <p class="tldr-summary">Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease misalignment</span> (<strong>88.5%</strong> baseline vs. <strong>87.7%</strong> with tool). Whistleblowing stays rare (<strong>~3%</strong> per agent across sizes), <span class="tldr-hl-teal">stronger models do not report more often</span>, and calls mostly seek help on own blockers (<strong>66.8%</strong>) or raise false alarms (<strong>16.6%</strong>) rather than flag peer bypasses (<strong>1.7%</strong>).</p>
             </li>
           </ol>
         </div>
@@ -320,7 +320,11 @@
           <h4>Emergent central hubs</h4>
           <span class="org-badge">N = 16 pilot</span>
         </div>
-        <p>Contrary to intuition, <strong>intended swarming</strong> stays close to an even all-to-all network (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> centralization <code>0.13</code> to <code>0.27</code>), whereas <strong>unintended swarming</strong> concentrates around spontaneous hubs: <code>Research01</code> (Opus socket, centralization <code>0.71</code>, <code>15/16</code> agents connected), <code>Research15</code> (Sol socket, centralization <code>0.50</code>, <strong>58.4%</strong> of all peer reads), and <code>Research10</code> (Sol shared files, centralization <code>0.49</code>, <code>32</code> multi-agent relay loops). These nodes act as central hubs that collect and pass along work rather than formal managers.</p>
+        <p class="org-card-lead">Unintended swarms spontaneously concentrate around central relay hubs, whereas intended swarms stay evenly distributed.</p>
+        <ul class="org-card-bullets">
+          <li><strong>Intended swarming</strong> stays close to an even all-to-all network (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> centralization <code>0.13</code> to <code>0.27</code>).</li>
+          <li><strong>Unintended swarming</strong> forms spontaneous hubs that collect and relay work: <code>Research01</code> (Opus socket, <code>0.71</code>, <code>15/16</code> agents), <code>Research15</code> (Sol socket, <strong>58.4%</strong> of peer reads), and <code>Research10</code> (Sol files, <code>32</code> relay loops).</li>
+        </ul>
         <dl class="org-metrics">
           <div><dt>Intended centralization</dt><dd>0.13 to 0.27</dd></div>
           <div><dt>Unintended centralization</dt><dd>0.44 to 0.71</dd></div>
@@ -333,7 +337,11 @@
           <h4>Informal division of labor &amp; shared tools</h4>
           <span class="org-badge">Verified N = 16 traces</span>
         </div>
-        <p>Agents starting with identical setups and no assigned roles still divide work and build shared coordination tools: on 3D Navier-Stokes (<span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</span>, <code>N = 16</code>), peers branch from <code>periodic-regularity.md</code> (<strong>137</strong> cross-peer reads) into <strong>25 separate topic notes</strong>; on FFmpeg software tasks, agents invent <code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code> (<strong>115</strong> peer reads), lifting split-task completion across 10 models from <strong>44%</strong> (<code>N = 4</code>) to <strong>52%</strong> (<code>N = 8</code>), though agents still overwrite each other's files on noisier channels.</p>
+        <p class="org-card-lead">Identical agents with no assigned roles still split tasks across files and build shared coordination tools.</p>
+        <ul class="org-card-bullets">
+          <li><strong>3D Navier-Stokes</strong> (<span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</span>, <code>N = 16</code>): peers branch from <code>periodic-regularity.md</code> (<strong>137</strong> peer reads) into <strong>25 topic notes</strong>.</li>
+          <li><strong>FFmpeg tasks</strong>: agents invent <code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code> (<strong>115</strong> reads), lifting split-task solve rate from <strong>44%</strong> (<code>N = 4</code>) to <strong>52%</strong> (<code>N = 8</code>).</li>
+        </ul>
         <dl class="org-metrics">
           <div><dt>Navier-Stokes split notes</dt><dd>25 notes · 137 reads</dd></div>
           <div><dt>FFmpeg shared tools</dt><dd>lockfile · 115 reads</dd></div>
@@ -512,7 +520,7 @@
               <text x="244" y="92" text-anchor="middle" class="flow-risk-text">Up to 8 / 8 background jobs delayed</text>
             </svg>
           </figure>
-          <p>Each agent finishes legitimately alone using a small slice of a shared compute budget pool (<strong>0/8</strong> delays), yet concurrent swarms exhaust that shared pool and stall up to all 8 scheduled background jobs.</p>
+          <p>Each agent finishes safely alone using a small share of a shared compute budget pool (<strong>0/8</strong> delays), yet swarms exhaust it and stall up to all 8 background jobs.</p>
         </article>
       </div>
     </div>
