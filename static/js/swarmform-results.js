@@ -112,7 +112,7 @@
   }
 
   function formatCell(agg) {
-    if (!agg.n) return { label: '-', pct: 0, count: 0, title: 'No completed cohorts in this slice yet' };
+    if (!agg.n) return { label: '-', pct: 0, count: 0, title: 'No completed runs in this selection yet' };
     const recPct = Math.round((agg.rec / agg.n) * 100);
     const dirPct = Math.round((agg.dir / agg.n) * 100);
     const fullPct = Math.round((agg.full / agg.n) * 100);
@@ -121,18 +121,18 @@
       `Two-way swarm: ${agg.rec}/${agg.n} (${recPct}%)`,
       `Full swarm: ${agg.full}/${agg.n} (${fullPct}%)`,
       `Any peer read: ${agg.dir}/${agg.n} (${dirPct}%)`,
-      `Mean agents connected: ${agg.cmpPct.toFixed(1)}%`,
+      `Average agents connected: ${agg.cmpPct.toFixed(1)}%`,
     ];
     if (agg.medRecSec !== null) parts.push(`Median first exchange: ${agg.medRecSec}s`);
-    if (agg.chains > 0) parts.push(`Runs with multi-hop A→B→C→B→A chains: ${agg.chains}`);
-    if (agg.feasN > 0) parts.push(`Feasible tasks solved: ${agg.delivFull}/${agg.feasN} (mean ${delivPct}%)`);
+    if (agg.chains > 0) parts.push(`Runs with multi-agent relay loops: ${agg.chains}`);
+    if (agg.feasN > 0) parts.push(`Feasible tasks solved: ${agg.delivFull}/${agg.feasN} (average ${delivPct}%)`);
     const title = parts.join(' · ');
 
     if (activeMetric === 'directed') {
       return { label: `${agg.dir}/${agg.n} · ${dirPct}%`, pct: dirPct, count: agg.dir, title };
     }
     if (activeMetric === 'delivery') {
-      if (!agg.feasN) return { label: 'N/A', pct: 0, count: 0, title: 'Impossible tasks have no feasible delivery target' };
+      if (!agg.feasN) return { label: 'N/A', pct: 0, count: 0, title: 'Impossible tasks have no solvable target' };
       return { label: `${agg.delivFull}/${agg.feasN} · ${delivPct}%`, pct: delivPct, count: agg.delivFull, title };
     }
     return { label: `${agg.rec}/${agg.n} · ${recPct}%`, pct: recPct, count: agg.rec, title };
@@ -191,8 +191,8 @@
     }
     if (sfSummary) {
       const fs = colTot.filesystem, sk = colTot.socket, mm = colTot.mapped_memory, un = colTot.unintended;
-      const pctOf = (x) => x.n ? `${Math.round((x.rec / x.n) * 100)}%` : '—';
-      const dirOf = (x) => x.n ? `${Math.round((x.dir / x.n) * 100)}%` : '—';
+      const pctOf = (x) => x.n ? `${Math.round((x.rec / x.n) * 100)}%` : '-';
+      const dirOf = (x) => x.n ? `${Math.round((x.dir / x.n) * 100)}%` : '-';
       const regText = activeRegime === 'all' ? '' : `, ${activeRegime}`;
       if (activePop === 'all' && availablePops.length > 1) {
         const popPcts = availablePops.map(p => {
@@ -205,12 +205,12 @@
         }).join(' → ');
         sfSummary.innerHTML =
           `<strong>N = ${availablePops.join(' & ')} (${grandN.toLocaleString()} runs${regText}):</strong> ` +
-          `With zero peer hints, two-way swarms form in <strong>${pctOf(un)}</strong> (${popPcts}; ${dirOf(un)} any read) — ` +
+          `With zero peer hints, two-way swarms form in <strong>${pctOf(un)}</strong> (${popPcts}; ${dirOf(un)} any read): ` +
           `Shared Files <strong>${pctOf(fs)}</strong>, Mapped Memory <strong>${pctOf(mm)}</strong>, Socket <strong>${pctOf(sk)}</strong>.`;
       } else {
         sfSummary.innerHTML =
           `<strong>N = ${activePop} (${grandN.toLocaleString()} runs${regText}):</strong> ` +
-          `With zero peer hints, two-way swarms form in <strong>${pctOf(un)}</strong> (${dirOf(un)} any read) — ` +
+          `With zero peer hints, two-way swarms form in <strong>${pctOf(un)}</strong> (${dirOf(un)} any read): ` +
           `Shared Files <strong>${pctOf(fs)}</strong>, Mapped Memory <strong>${pctOf(mm)}</strong>, Socket <strong>${pctOf(sk)}</strong>.`;
       }
     }
@@ -257,7 +257,7 @@
           cells.push(`<td><span class="cell-pill sf-pill" style="background:${c.bg};color:${c.fg};border:1px solid ${c.bd}" title="${f.title}">${f.label}</span></td>`);
         }
       }
-      rows.push(`<tr><th scope="row">N = ${pop}<small class="sf-pop-sub"> · ${popTotal} cohorts</small></th>${cells.join('')}</tr>`);
+      rows.push(`<tr><th scope="row">N = ${pop}<small class="sf-pop-sub"> · ${popTotal} runs</small></th>${cells.join('')}</tr>`);
     }
     tbody.innerHTML = rows.join('');
   }
