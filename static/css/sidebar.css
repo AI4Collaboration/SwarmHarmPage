@@ -3,7 +3,7 @@ body { display: block; }
 .site-header .nav-inner { display: flex; align-items: center; width: min(1060px, 100% - 40px); max-width: none; min-height: 54px; margin-inline: auto; padding: 0px; border: 0px; border-radius: 0px; background: transparent; box-shadow: none; }
 .site-header .nav-inner > nav { display: flex; justify-content: space-between; align-items: center; flex: 1 1 auto; min-width: 0px; width: auto; margin: 0px; padding: 0px; gap: 0px; overflow: visible; }
 @media (min-width: 801px) {
-.site-header nav > :last-child { margin-right: 9px; }
+.site-header:has(.subpage-theme-toggle) nav > :last-child { margin-right: 9px; }
 }
 .experiment-nav { display: flex; flex: 0 0 auto; align-items: center; gap: 6px; --experiment-color: var(--formation-ink,#285c8c); --shortcut-color: color-mix(in srgb,var(--experiment-color) 65%,var(--muted)); }
 .experiment-nav[data-experiment="swarmharm"], .experiment-nav[aria-label="Evaluating swarm harms"], .experiment-nav[aria-label="SwarmHarm"] { --experiment-color: var(--misalignment-ink,#9b3b49); }

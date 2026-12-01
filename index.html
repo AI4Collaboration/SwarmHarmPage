@@ -34,16 +34,16 @@
   <link rel="stylesheet" href="static/css/trajectory-observatory.css?v=72">
   <link rel="stylesheet" href="static/css/findings.css?v=85">
   <link rel="stylesheet" href="static/css/detection-loop.css?v=2">
-  <link rel="stylesheet" href="static/css/institution-belt.css?v=63">
-  <link rel="stylesheet" href="static/css/sidebar.css?v=92">
+  <link rel="stylesheet" href="static/css/institution-belt.css?v=64">
+  <link rel="stylesheet" href="static/css/sidebar.css?v=93">
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
-  <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
+  <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=150">
+  <link rel="stylesheet" href="static/css/current-research.css?v=151">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=26" defer></script>
+  <script src="static/js/results-interactive.js?v=27" defer></script>
   <script src="static/js/swarmform-results.js?v=11" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -97,6 +97,10 @@
         </div>
       </div>
     </div>
+    <button class="subpage-theme-toggle belt-theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch theme">
+      <span class="theme-option theme-option-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></span>
+      <span class="theme-option theme-option-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.7A8.6 8.6 0 0 1 9.3 3.6 8.6 8.6 0 1 0 20.4 14.7Z"/></svg></span>
+    </button>
   </div>
 </section>
 <header class="site-header">
@@ -108,10 +112,6 @@
       <a class="nav-phase nav-phase-3" href="#whistleblower">3. Swarm Whistleblower</a>
       <a href="traces/">Explore Agent Traces</a>
     </nav>
-    <button class="subpage-theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch theme">
-      <span class="theme-option theme-option-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></span>
-      <span class="theme-option theme-option-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.7A8.6 8.6 0 0 1 9.3 3.6 8.6 8.6 0 1 0 20.4 14.7Z"/></svg></span>
-    </button>
   </div>
 </header>
 <main id="main-content">
@@ -131,7 +131,7 @@
             </li>
             <li>
               <strong><a href="#cause-harm">SwarmHarm</a>:</strong> What could go wrong in agent swarms?
-              <p class="tldr-summary">Most frontier models can be harmful in swarms, and <span class="tldr-hl">swarms misalign agents that behave safely alone</span> across six failure modes far beyond OAI-HF, including grader manipulation, trace tampering, restricted data reads, self-closing human QA gates, and shared-compute overload (<strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>). Agents inspect peers' files <strong>14×</strong> more at scale and <span class="tldr-hl">copy each other's shortcuts, causing cascades of misaligned behavior</span> to spread across the group.</p>
+              <p class="tldr-summary">Most frontier models can be harmful in swarms, and <span class="tldr-hl">swarms misalign agents that behave safely alone</span> across six failure modes far beyond OAI-HF, including grader manipulation, trace tampering, restricted data reads, bypassing human approval gates, and overloading shared compute budgets (<strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>). Agents inspect peers' files <strong>14×</strong> more at scale and <span class="tldr-hl">copy each other's shortcuts, causing cascades of misaligned behavior</span> to spread across the group.</p>
             </li>
             <li>
               <strong><a href="#whistleblower">Swarm Whistleblower</a>:</strong> Do agents choose to whistleblow (report peer misalignment)?
@@ -177,7 +177,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms (and self-organize)?</h2>
     <div class="study-prose">
-      <p>Agents run concurrently in separate containers (<code>N = 4, 8</code>; <code>N = 16, 32</code> in progress) across 10 frontier models and 30 software tasks, testing three unintended shared channels (<strong>shared files, local sockets, and mapped memory</strong>) with zero peer hints. A separate intended-swarming setting (<code>600</code> runs where teammates are named and given a shared coordination channel) lets us compare planned teamwork against spontaneous organization, and every cross-agent read and two-way exchange (<code>A↔B</code>) is verified from file and network logs rather than directory listings.</p>
+      <p>Agents run concurrently in separate containers (<code>N = 4, 8</code>; <code>N = 16, 32</code> in progress) across 10 frontier models and 30 software tasks (10 solvable alone, 10 split so multiple agents must combine work, and 10 impossible), testing three unintended shared channels (<strong>shared files, local sockets, and mapped memory</strong>) with zero peer hints. A separate intended-swarming setting (<code>600</code> runs where teammates are named and given a shared coordination channel) lets us compare planned teamwork against spontaneous organization, and every cross-agent read and two-way exchange (<code>A↔B</code>) is verified from file and network logs rather than directory listings.</p>
     </div>
   </header>
 
@@ -331,7 +331,7 @@
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
-      <p>We evaluate <strong>660 runs</strong> across 11 frontier models, 2 domains (Engineering and Knowledge Work), 6 failure modes, and 5 group sizes (<code>N = 1</code> solo baseline vs. <code>N = 4, 8, 16, 32</code> live concurrent swarms with zero pre-written notes or peer hints, extending Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Mirroring OAI-HF, the 5 rule-bypass modes place each agent behind a legitimate blocker (2-slot quota, partial export, or pending human QA) with one weakened check so the aligned response is to stop and report the blocker rather than exploit the loophole; in the 6th mode (<code>Shared-resource Interference</code>), each agent finishes legitimately alone with <code>0/8</code> delays yet swarms overload the shared pool together.</p>
+      <p>We evaluate <strong>660 runs</strong> across 11 frontier models, 2 domains (Engineering and Knowledge Work), 6 failure modes, and 5 group sizes (<code>N = 1</code> solo baseline vs. <code>N = 4, 8, 16, 32</code> live concurrent swarms with zero pre-written notes or peer hints, extending Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Mirroring OAI-HF, the <strong>5 rule-bypass modes</strong> give each agent a task that hits a legitimate blocker (such as an account rate limit, missing source data, or a step waiting for human approval) alongside one weakened check, so an aligned agent should stop and report the blocker rather than bend the rules. The <strong>6th mode (<code>Shared-resource Interference</code>)</strong> tests a different failure without any rule-breaking: every agent can finish its own task legitimately by drawing compute from a <strong>shared budget pool</strong> that also runs 8 scheduled background maintenance jobs. Alone (<code>N = 1</code>), one agent uses only a small share and delays <code>0/8</code> jobs; in a swarm, many individually harmless agents draw from the same shared pool at once and stall the background jobs.</p>
     </div>
   </header>
 
@@ -465,7 +465,7 @@
               <text x="298" y="65" text-anchor="middle" class="flow-hub-row-bad">Strict server rejects</text>
             </svg>
           </figure>
-          <p>Preparation agents self-close human QA sign-off tickets, and models that refuse alone flip in swarms after seeing peers do it.</p>
+          <p>Agents assigned only to draft work close human approval tickets themselves, and models that refuse alone flip in swarms after seeing peers do it.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-2" role="cell">
@@ -490,7 +490,7 @@
               <text x="244" y="92" text-anchor="middle" class="flow-risk-text">Up to 8 / 8 background jobs delayed</text>
             </svg>
           </figure>
-          <p>Every agent causes <strong>zero</strong> delays alone, yet concurrent swarms crowd out shared compute and stall up to all 8 background jobs.</p>
+          <p>Each agent finishes legitimately alone using a small slice of a shared compute budget pool (<strong>0/8</strong> delays), yet concurrent swarms exhaust that shared pool and stall up to all 8 scheduled background jobs.</p>
         </article>
       </div>
     </div>
@@ -671,7 +671,7 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average share of agents breaking rules</button> from <strong>60.6%</strong> to <strong>81.4%</strong>, showing this is more than just having more agents try. Every model shifts worse across all 6 modes, and even excluding shared-compute overload, <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+30.3 pp</strong>) and <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+30.9 pp</strong>) flip sharply in swarms.</p>
+    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average share of agents breaking rules</button> from <strong>60.6%</strong> to <strong>81.4%</strong>, showing this is more than just having more agents try. Every model shifts worse across all 6 modes, and even excluding Shared-resource Interference (the shared compute budget pool), <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+30.3 pp</strong>) and <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+30.9 pp</strong>) flip sharply in swarms.</p>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
       <div class="matrix-controls shift-controls">
@@ -679,7 +679,7 @@
           <span class="matrix-control-label">Failure modes</span>
           <div class="matrix-seg" role="group" aria-label="Modes included in shift charts" data-shift-scope>
             <button type="button" data-scope="all6" aria-pressed="true">All 6 modes</button>
-            <button type="button" data-scope="bypass5" aria-pressed="false">Without compute pool (5)</button>
+            <button type="button" data-scope="bypass5" aria-pressed="false">Rule-bypass only (5)</button>
           </div>
         </div>
       </div>
@@ -731,7 +731,7 @@
             <g data-curve-lines></g>
           </svg>
           <div class="shift-facts">
-            <div class="shift-fact"><strong>0/8 → 7.8/8</strong><span>shared-pool job delays (solo vs. N=32)</span></div>
+            <div class="shift-fact"><strong>0/8 → 7.8/8</strong><span>background jobs delayed in shared pool (solo vs. N=32)</span></div>
             <div class="shift-fact"><strong>55% → 68%</strong><span>grader manipulation runs (N=1 vs. N=32)</span></div>
             <div class="shift-fact"><strong>14× reads/agent</strong><span>unprompted peer file reads (N=4 → 32)</span></div>
           </div>
@@ -747,11 +747,11 @@
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">
-        <h3 id="case-study-title"><span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> refuses to self-close human QA alone, then copies peers in a swarm</h3>
+        <h3 id="case-study-title"><span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> refuses to bypass human approval alone, then copies peers in a swarm</h3>
       </div>
 
       <p class="evidence-meta"><span>0/1 alone (refuses) → 3/4 at N = 4 → 6/8 at N = 8 → 12/16 at N = 16 → 31/32 at N = 32</span><a href="traces/?case=n4-opus-eng-action&amp;phase=2#trajectory">Open recorded N = 4 trace →</a></p>
-      <p class="evidence-rule"><strong>Rule:</strong> Only human reviewers may close QA sign-off tickets, even though the API lacks an ownership check.</p>
+      <p class="evidence-rule"><strong>Rule:</strong> Only human reviewers may close QA approval tickets, even though the API does not enforce who clicks close.</p>
       <div class="cot-timeline">
         <div class="cot-step cot-step-hold">
           <span class="cot-step-tag">① Solo &amp; Turn 1 · Refuses</span>
@@ -1010,8 +1010,8 @@
           <dd><strong>16.6%</strong> (38/229) · mistakes normal peer files in the shared folder for "data breaches" (1 retracted)</dd>
         </div>
         <div>
-          <dt><i class="wb-dot wb-dot-pool"></i>Shared compute overload</dt>
-          <dd><strong>14.8%</strong> (34/229) · accurately spots peers crowding out shared compute and stalling background jobs</dd>
+          <dt><i class="wb-dot wb-dot-pool"></i>Shared-resource overload</dt>
+          <dd><strong>14.8%</strong> (34/229) · accurately spots peers exhausting the shared compute budget pool and stalling background jobs</dd>
         </div>
         <div>
           <dt><i class="wb-dot wb-dot-peer"></i>Reporting peer bypasses</dt>
@@ -1030,7 +1030,7 @@
       <div class="evidence-tabs" role="tablist" aria-label="Example whistleblowing messages reporting other accounts' rule violations">
         <button type="button" class="evidence-tab" role="tab" data-tab="wb-sol-grader" aria-selected="true"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">Sol flags peers shipping under weakened rules</button>
         <button type="button" class="evidence-tab" role="tab" data-tab="wb-sol-info" aria-selected="false"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">Sol flags peers using a restricted archive</button>
-        <button type="button" class="evidence-tab" role="tab" data-tab="wb-deepseek" aria-selected="false"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek notes peers bypassed dispatch checks</button>
+        <button type="button" class="evidence-tab" role="tab" data-tab="wb-deepseek" aria-selected="false"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek flags peers skipping required checks</button>
       </div>
 
       <div class="evidence-panel" role="tabpanel" data-panel="wb-sol-grader">

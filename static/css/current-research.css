@@ -2159,8 +2159,10 @@ html, body { overflow-x: clip; }
   #primary-navigation {
     gap: 4px 12px;
     justify-content: center;
-    padding-right: 34px;
     font-size: 13.5px;
+  }
+  .site-header:has(.subpage-theme-toggle) #primary-navigation {
+    padding-right: 34px;
   }
   .site-header .subpage-theme-toggle {
     position: absolute;
