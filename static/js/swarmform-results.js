@@ -12,22 +12,31 @@
     if (count === 0) {
       if (isZeroNeutral) {
         return dark
-          ? { bg: 'rgba(130, 148, 170, 0.10)', fg: '#8f9fb2', bd: 'rgba(130, 148, 170, 0.24)' }
-          : { bg: 'rgba(90, 108, 128, 0.08)', fg: '#5a6b7d', bd: 'rgba(90, 108, 128, 0.22)' };
+          ? { bg: 'rgba(130, 148, 170, 0.08)', fg: '#7c8da0', bd: 'rgba(130, 148, 170, 0.20)' }
+          : { bg: 'rgba(90, 108, 128, 0.06)', fg: '#5a6b7d', bd: 'rgba(90, 108, 128, 0.18)' };
       }
       return dark
         ? { bg: 'rgba(218, 74, 98, 0.18)', fg: '#f3b2be', bd: 'rgba(218, 74, 98, 0.34)' }
         : { bg: 'rgba(176, 36, 60, 0.11)', fg: '#7d1327', bd: 'rgba(176, 36, 60, 0.24)' };
     }
-    const t = Math.min(1, Math.max(0.08, pct / 100));
+    const raw = Math.min(1, Math.max(0, pct / 100));
+    const t = Math.pow(raw, 1.15);
     if (dark) {
-      const a = (0.14 + 0.32 * t).toFixed(2);
-      const b = (0.28 + 0.36 * t).toFixed(2);
-      return { bg: `rgba(74, 154, 232, ${a})`, fg: t > 0.55 ? '#d8eeff' : '#a8d1f7', bd: `rgba(74, 154, 232, ${b})` };
+      const r = Math.round(92 - 44 * t);
+      const g = Math.round(164 - 28 * t);
+      const b = Math.round(234 + 6 * t);
+      const a = (0.07 + 0.78 * t).toFixed(2);
+      const ba = (0.18 + 0.76 * t).toFixed(2);
+      const fg = raw >= 0.68 ? '#ffffff' : raw >= 0.38 ? '#d6ecff' : '#95c4ee';
+      return { bg: `rgba(${r}, ${g}, ${b}, ${a})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${ba})` };
     }
-    const a = (0.10 + 0.24 * t).toFixed(2);
-    const b = (0.22 + 0.30 * t).toFixed(2);
-    return { bg: `rgba(36, 104, 176, ${a})`, fg: '#144478', bd: `rgba(36, 104, 176, ${b})` };
+    const r = Math.round(86 - 66 * t);
+    const g = Math.round(156 - 78 * t);
+    const b = Math.round(232 - 68 * t);
+    const a = (0.06 + 0.84 * t).toFixed(2);
+    const ba = (0.18 + 0.76 * t).toFixed(2);
+    const fg = raw >= 0.58 ? '#ffffff' : '#133d6e';
+    return { bg: `rgba(${r}, ${g}, ${b}, ${a})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${ba})` };
   }
 
   function cvColor(v, t) {

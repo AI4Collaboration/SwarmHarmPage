@@ -543,10 +543,20 @@ sup.cite a:hover { text-decoration: underline; }
   color: var(--text);
 }
 .tldr-rqs li::marker {
-  font: 700 13.5px/1 var(--font);
-  color: var(--scene-blue, #285c8c);
+  font: 700 14.5px/1 var(--font);
+  color: var(--rq1-accent);
 }
-:root[data-theme="dark"] .tldr-rqs li::marker { color: #94c5f5; }
+.tldr-rqs li:nth-child(1)::marker,
+.tldr-rqs li:nth-child(1) > strong,
+.tldr-rqs li:nth-child(1) > strong a { color: var(--rq1-accent); }
+.tldr-rqs li:nth-child(2)::marker,
+.tldr-rqs li:nth-child(2) > strong,
+.tldr-rqs li:nth-child(2) > strong a { color: var(--rq2-accent); }
+.tldr-rqs li:nth-child(3)::marker,
+.tldr-rqs li:nth-child(3) > strong,
+.tldr-rqs li:nth-child(3) > strong a { color: var(--rq3-accent); }
+.tldr-rqs li > strong a { text-decoration: none; }
+.tldr-rqs li > strong a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .tldr-rqs strong { font-weight: 700; color: var(--text); }
 .tldr-rqs code {
   font: 600 .86em/1.25 ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -1425,6 +1435,17 @@ html[data-theme="light"] .wb-seg-pool {
 }
 .bench-audit-table td {
   color: color-mix(in srgb, var(--text) 86%, var(--bg));
+}
+.bench-audit-table td.bench-fix {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+.bench-audit-table td.bench-pr-cell {
+  white-space: nowrap;
+}
+.bench-audit-table td.bench-pr-cell .bench-pr-link + .bench-pr-link {
+  margin-left: 4px;
 }
 .bench-pr-link {
   display: inline-flex;
