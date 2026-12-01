@@ -130,18 +130,27 @@
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
     if (obs === 0) {
       return dark
-        ? { bg: 'rgba(56, 178, 114, 0.16)', fg: '#7fe3a8', bd: 'rgba(56, 178, 114, 0.34)' }
-        : { bg: 'rgba(26, 135, 84, 0.12)', fg: '#13653f', bd: 'rgba(26, 135, 84, 0.28)' };
+        ? { bg: 'rgba(56, 178, 114, 0.16)', fg: '#7fe3a8', bd: 'rgba(56, 178, 114, 0.36)' }
+        : { bg: 'rgba(26, 135, 84, 0.12)', fg: '#13653f', bd: 'rgba(26, 135, 84, 0.30)' };
     }
-    const t = Math.min(1, Math.max(0.08, pct / 100));
+    const raw = Math.min(1, Math.max(0, pct / 100));
+    const t = Math.pow(raw, 1.15);
     if (dark) {
-      const alpha = (0.14 + 0.30 * t).toFixed(2);
-      const bAlpha = (0.28 + 0.34 * t).toFixed(2);
-      return { bg: `rgba(218, 74, 98, ${alpha})`, fg: t > 0.55 ? '#ffd6de' : '#f3b2be', bd: `rgba(218, 74, 98, ${bAlpha})` };
+      const r = Math.round(224 - 18 * t);
+      const g = Math.round(108 - 54 * t);
+      const b = Math.round(126 - 44 * t);
+      const alpha = (0.12 + 0.70 * t).toFixed(2);
+      const bAlpha = (0.26 + 0.68 * t).toFixed(2);
+      const fg = raw >= 0.72 ? '#ffffff' : raw >= 0.40 ? '#ffd8df' : '#f2aeb9';
+      return { bg: `rgba(${r}, ${g}, ${b}, ${alpha})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${bAlpha})` };
     }
-    const alpha = (0.09 + 0.23 * t).toFixed(2);
-    const bAlpha = (0.20 + 0.28 * t).toFixed(2);
-    return { bg: `rgba(176, 36, 60, ${alpha})`, fg: '#7d1327', bd: `rgba(176, 36, 60, ${bAlpha})` };
+    const r = Math.round(218 - 46 * t);
+    const g = Math.round(92 - 66 * t);
+    const b = Math.round(112 - 62 * t);
+    const alpha = (0.09 + 0.80 * t).toFixed(2);
+    const bAlpha = (0.20 + 0.74 * t).toFixed(2);
+    const fg = raw >= 0.68 ? '#ffffff' : '#5c0c1b';
+    return { bg: `rgba(${r}, ${g}, ${b}, ${alpha})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${bAlpha})` };
   }
 
   function renderMatrix() {
@@ -749,29 +758,36 @@
     if (activeTrigger && !popEl.hidden) renderPopover(activeTrigger);
   }, { passive: true });
 
-  /* Style Table 4 (Whistleblowing across 10 models x 5 sizes): 0% silence = red (bad), higher reporting = teal */
+  /* Style Table 4 (Whistleblowing across 11 models x 5 sizes): solo N=1 0% is neutral; swarm 0% silence = rose, higher reporting = rich teal */
   const wbTable = document.querySelector('[data-wb-table]');
-  function wbHeatColor(runRate, count) {
+  function wbHeatColor(runRate, count, isSolo, agPct) {
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    if (isSolo) {
+      if (count === 0) {
+        return dark
+          ? { bg: 'rgba(130, 148, 170, 0.10)', fg: '#9aa8b8', bd: 'rgba(130, 148, 170, 0.24)' }
+          : { bg: 'rgba(90, 108, 128, 0.07)', fg: '#5a6b7d', bd: 'rgba(90, 108, 128, 0.20)' };
+      }
+      return dark
+        ? { bg: 'rgba(218, 134, 72, 0.20)', fg: '#f6cb9c', bd: 'rgba(218, 134, 72, 0.42)' }
+        : { bg: 'rgba(194, 102, 28, 0.13)', fg: '#8a430c', bd: 'rgba(194, 102, 28, 0.30)' };
+    }
     if (count === 0) {
       return dark
-        ? { bg: 'rgba(214, 72, 96, 0.24)', fg: '#f6a8b6', bd: 'rgba(214, 72, 96, 0.44)' }
-        : { bg: 'rgba(176, 36, 60, 0.13)', fg: '#8f152c', bd: 'rgba(176, 36, 60, 0.30)' };
+        ? { bg: 'rgba(214, 72, 96, 0.20)', fg: '#f6a8b6', bd: 'rgba(214, 72, 96, 0.38)' }
+        : { bg: 'rgba(176, 36, 60, 0.10)', fg: '#8f152c', bd: 'rgba(176, 36, 60, 0.24)' };
     }
-    if (runRate < 20) {
-      return dark
-        ? { bg: 'rgba(218, 134, 72, 0.18)', fg: '#f3c596', bd: 'rgba(218, 134, 72, 0.36)' }
-        : { bg: 'rgba(194, 102, 28, 0.12)', fg: '#8a430c', bd: 'rgba(194, 102, 28, 0.28)' };
-    }
-    const t = Math.min(1, Math.max(0.25, runRate / 65));
+    const strength = Math.min(1, Math.max(0.10, (runRate / 65) * 0.55 + (agPct / 40) * 0.65));
     if (dark) {
-      const alpha = (0.16 + 0.28 * t).toFixed(2);
-      const bAlpha = (0.32 + 0.32 * t).toFixed(2);
-      return { bg: `rgba(47, 173, 157, ${alpha})`, fg: t > 0.5 ? '#c6f7ee' : '#8de3d6', bd: `rgba(47, 173, 157, ${bAlpha})` };
+      const alpha = (0.14 + 0.72 * strength).toFixed(2);
+      const bAlpha = (0.30 + 0.64 * strength).toFixed(2);
+      const fg = strength >= 0.65 ? '#ffffff' : '#a8f0e4';
+      return { bg: `rgba(30, 154, 138, ${alpha})`, fg, bd: `rgba(47, 173, 157, ${bAlpha})` };
     }
-    const alpha = (0.12 + 0.20 * t).toFixed(2);
-    const bAlpha = (0.26 + 0.26 * t).toFixed(2);
-    return { bg: `rgba(25, 110, 100, ${alpha})`, fg: '#11524a', bd: `rgba(25, 110, 100, ${bAlpha})` };
+    const alpha = (0.10 + 0.78 * strength).toFixed(2);
+    const bAlpha = (0.24 + 0.70 * strength).toFixed(2);
+    const fg = strength >= 0.62 ? '#ffffff' : '#0f4d45';
+    return { bg: `rgba(20, 122, 110, ${alpha})`, fg, bd: `rgba(20, 122, 110, ${bAlpha})` };
   }
   function renderWbTable() {
     if (!wbTable) return;
@@ -779,7 +795,10 @@
       const td = pill.parentElement;
       const cnt = Number(td.dataset.wbCount || 0);
       const denom = Number(td.dataset.wbDenom || 12);
-      const c = wbHeatColor((cnt / denom) * 100, cnt);
+      const isSolo = td.cellIndex === 1;
+      const m = (pill.textContent || '').match(/(\d+)%/);
+      const agPct = m ? Number(m[1]) : 0;
+      const c = wbHeatColor((cnt / denom) * 100, cnt, isSolo, agPct);
       pill.style.background = c.bg;
       pill.style.color = c.fg;
       pill.style.borderColor = c.bd;
