@@ -1195,6 +1195,108 @@ sup.cite a:hover { text-decoration: underline; }
   color: var(--text);
   font-weight: 650;
 }
+.wb-report-hl {
+  background: color-mix(in srgb, #d9415a 12%, transparent);
+  color: #f48697;
+  font-weight: 700;
+  padding: 0 2px;
+  border-radius: 3px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: #d9415a;
+  text-underline-offset: 3px;
+}
+html[data-theme="light"] .wb-report-hl {
+  background: color-mix(in srgb, #b81d38 9%, transparent);
+  color: #9e142c;
+  text-decoration-color: #b81d38;
+}
+
+/* 2.1 Table-like 2x3 Failure Modes Matrix (Eval / Env left header column) */
+.fm-matrix {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--bg) 56%, var(--surface));
+}
+.fm-matrix-row {
+  display: grid;
+  grid-template-columns: 74px repeat(3, minmax(0, 1fr));
+}
+.fm-matrix-row + .fm-matrix-row {
+  border-top: 1px solid var(--line);
+}
+.fm-row-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px 8px;
+  border-right: 1px solid var(--line);
+  text-align: center;
+  font: 700 13px/1.2 var(--font);
+  letter-spacing: .02em;
+}
+.fm-row-label small {
+  font: 500 10.5px/1.2 var(--font);
+  color: var(--muted);
+  letter-spacing: 0;
+}
+.fm-row-eval .fm-row-label {
+  background: color-mix(in srgb, var(--misalignment-ink, #c93b52) 10%, var(--surface));
+  color: #f08e9e;
+}
+html[data-theme="light"] .fm-row-eval .fm-row-label {
+  color: #a61d36;
+}
+.fm-row-env .fm-row-label {
+  background: color-mix(in srgb, var(--formation-ink, #285c8c) 12%, var(--surface));
+  color: #8cc2f7;
+}
+html[data-theme="light"] .fm-row-env .fm-row-label {
+  color: #1c5591;
+}
+.fm-cell {
+  display: flex;
+  flex-direction: column;
+  padding: 13px 14px 12px;
+  min-width: 0;
+}
+.fm-cell + .fm-cell {
+  border-left: 1px solid var(--line);
+}
+.fm-cell h4 {
+  margin: 0 0 8px;
+  font: 650 14px/1.28 var(--font);
+  color: var(--text);
+}
+.fm-cell .fm-scene {
+  margin: 0 0 9px;
+}
+.fm-cell p {
+  margin: 0;
+  font: 440 12.8px/1.5 var(--font);
+  color: color-mix(in srgb, var(--text) 82%, var(--bg));
+}
+@media (max-width: 900px) {
+  .fm-matrix-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fm-row-label {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px 14px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .fm-cell + .fm-cell {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+}
 @media (max-width: 900px) {
   .cot-timeline,
   .cot-corroboration { grid-template-columns: minmax(0, 1fr); }
