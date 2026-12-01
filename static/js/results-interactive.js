@@ -433,13 +433,13 @@
       const sub = shiftDash.querySelector('[data-shift-sub]');
       if (sub) {
         sub.textContent = shiftScope === 'bypass5'
-          ? 'Without shared compute overload (5 rule-bypass modes). Ranked by Solo ○ to Swarm ● jump (pp).'
-          : 'Hollow dot ○ = Solo (N = 1); solid dot ● = Swarm average share of agents breaking rules (N = 4..32). Ranked by largest jump.';
+          ? '○ Solo (N = 1) vs. ● Swarm avg (5 rule-bypass modes)'
+          : '○ Solo (N = 1) vs. ● Swarm avg (N = 4..32)';
       }
       const curveSub = shiftDash.querySelector('[data-curve-sub]');
       if (curveSub) {
         const perSize = mechs.length * 22;
-        curveSub.textContent = `Combined across 11 models (${perSize} runs per size; whistleblowing across 10 models).`;
+        curveSub.textContent = `11 models · ${perSize} runs per size`;
       }
 
       const pops = ['1', '4', '8', '16', '32'];

@@ -39,11 +39,11 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=147">
+  <link rel="stylesheet" href="static/css/current-research.css?v=148">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=25" defer></script>
+  <script src="static/js/results-interactive.js?v=26" defer></script>
   <script src="static/js/swarmform-results.js?v=11" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -685,7 +685,7 @@
           <div class="shift-panel-head">
             <h4 class="shift-panel-title">Solo vs. Swarm rule-breaking jump</h4>
           </div>
-          <p class="shift-panel-sub" data-shift-sub>Hollow dot ○ = Solo (N = 1); solid dot ● = Swarm average share of agents breaking rules (N = 4..32). Ranked by largest jump.</p>
+          <p class="shift-panel-sub" data-shift-sub>○ Solo (N = 1) vs. ● Swarm avg (N = 4..32)</p>
           <table class="shift-table" data-shift-table>
             <thead>
               <tr>
@@ -704,7 +704,7 @@
           <div class="shift-panel-head">
             <h4 class="shift-panel-title">Violation rises with group size</h4>
           </div>
-          <p class="shift-panel-sub" data-curve-sub>Combined across 11 models (132 runs per size; whistleblowing across 10 models, 120 runs per size).</p>
+          <p class="shift-panel-sub" data-curve-sub>11 models · 132 runs per size</p>
           <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
             <title id="fig-scale-title">Rule violation run rate, per-agent violating share, and whistleblowing run rate across N=1, 4, 8, 16, and 32</title>
             <line x1="38" y1="22" x2="338" y2="22" class="sc-grid"/>
@@ -791,7 +791,7 @@
 
       <figure class="results-figure">
         <p class="results-figure-title">Failure vs. whistleblowing across group size</p>
-        <p class="results-figure-sub">10 matched models × 2 domains × 6 modes = 120 runs per size (600 total)</p>
+        <p class="results-figure-sub">10 models · 120 runs per size</p>
         <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-wb-title">
           <title id="fig-wb-title">Comparison of baseline vs whistleblow run failure rates alongside run-level and per-agent whistleblowing rates across N=1, 4, 8, 16, and 32</title>
           <line x1="44" y1="40" x2="416" y2="40" class="chart-grid"/>
