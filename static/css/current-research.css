@@ -3066,6 +3066,26 @@ section.life-half {
   }
 }
 
+.cell-wb-legend {
+  background: rgba(25, 110, 100, 0.14);
+  color: #11524a;
+  border: 1px solid rgba(25, 110, 100, 0.34);
+}
+:root[data-theme="dark"] .cell-wb-legend {
+  background: rgba(47, 173, 157, 0.24);
+  color: #8de3d6;
+  border-color: rgba(47, 173, 157, 0.45);
+}
+@media (max-width: 680px) {
+  .matrix-seg button {
+    flex: 1 1 auto;
+    text-align: center;
+  }
+  .rq-subsection {
+    scroll-margin-top: 106px;
+  }
+}
+
 /* Smooth reduced-motion support */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

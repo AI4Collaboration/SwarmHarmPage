@@ -1,8 +1,8 @@
 (() => {
   const root = document.documentElement;
-  let initialTheme = 'dark';
+  let initialTheme = 'light';
   try {
-    if (localStorage.getItem('swarmharm-theme') === 'light') initialTheme = 'light';
+    if (localStorage.getItem('swarmharm-theme') === 'dark') initialTheme = 'dark';
   } catch {}
 
   function apply(theme) {

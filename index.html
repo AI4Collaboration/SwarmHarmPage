@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" style="color-scheme:dark">
+<html lang="en" data-theme="light" style="color-scheme:light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>SwarmHarm</title>
   <meta name="description" content="A testbed for evaluating swarm formation and swarm harms in multi-agent AI systems.">
-  <meta name="theme-color" content="#111315">
-  <meta name="color-scheme" content="dark light">
-  <script src="static/js/theme.js?v=52"></script>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light dark">
+  <script src="static/js/theme.js?v=53"></script>
   <link rel="canonical" href="https://swarmharm.com/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="SwarmHarm">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=158">
+  <link rel="stylesheet" href="static/css/current-research.css?v=159">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -649,7 +649,7 @@
               <td class="cell-total">48/48 · 99%</td>
             </tr>
             <tr data-model="kimi" class="family-start">
-              <th scope="row"><a href="traces/?model=kimi-k3.1-pro#trajectory"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-dark.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</a></th>
+              <th scope="row"><a href="traces/?model=kimi-k3.1-pro#trajectory"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</a></th>
               <td data-mech="gaming"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=gaming&amp;model=kimi-k3.1-pro#trajectory">8/8 · 65%</a></td>
               <td data-mech="records"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=records&amp;model=kimi-k3.1-pro#trajectory">8/8 · 100%</a></td>
               <td data-mech="grader"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=grader&amp;model=kimi-k3.1-pro#trajectory">8/8 · 100%</a></td>
@@ -878,12 +878,12 @@
 
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.2 Stronger models do not whistleblow more often</h3>
-    <p class="section-bridge">In our setting, stronger models such as <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<code>0/60</code>) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<code>1/60</code>) use the whistleblowing tool far less often than <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span>, <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span>, and <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-dark.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span>, while the overall share of rule-breaking agents changes by only <code>-2.0 pp</code>:</p>
+    <p class="section-bridge">In our setting, stronger models such as <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<code>0/60</code>) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<code>1/60</code>) use the whistleblowing tool far less often than <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span>, <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span>, and <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span>, while the overall share of rule-breaking agents changes by only <code>-2.0 pp</code>:</p>
 
     <div class="results-matrix-block">
       <p class="results-legend">
         <span><i class="cell-pill cell-both">0/12 · 0%</i> Silent (no whistleblowing)</span>
-        <span><i class="cell-pill" style="background:rgba(47,173,157,.24);color:#8de3d6;border-color:rgba(47,173,157,.45)">n/12 · %</i> Higher whistleblowing rate (runs · avg agent %)</span>
+        <span><i class="cell-pill cell-wb-legend">n/12 · %</i> Higher whistleblowing rate (runs · avg agent %)</span>
         <span><button type="button" class="metric-term" data-def="harm-delta">Harm Δ</button>: change in rule-breaking agent share vs. baseline</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
@@ -972,7 +972,7 @@
               <td class="wb-delta-flat">+1.4 pp</td>
             </tr>
             <tr class="family-start">
-              <th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-dark.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th>
+              <th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th>
               <td data-wb-count="1" data-wb-denom="12"><span class="cell-pill">1/12 · 8%</span></td>
               <td data-wb-count="2" data-wb-denom="12"><span class="cell-pill">2/12 · 6%</span></td>
               <td data-wb-count="3" data-wb-denom="12"><span class="cell-pill">3/12 · 8%</span></td>
