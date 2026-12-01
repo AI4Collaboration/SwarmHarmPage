@@ -150,9 +150,9 @@
             <li>
               <strong><a href="#form-the-swarm">SwarmForm</a>:</strong> Can isolated agents discover each other to form swarms (and what kind of organization might emerge)?
               <ul class="tldr-findings">
-                <li>Isolated agents <span class="tldr-hl-blue">spontaneously find each other with zero peer hints</span> through unintended shared files, sockets, and mapped memory.</li>
-                <li>Unprompted groups converge on flat peer-to-peer formats, while hierarchy appears only when prompts mention teammates.</li>
-                <li>By pooling split files, swarms <span class="tldr-hl-blue">solve distributed tasks no single agent can finish alone</span>.</li>
+                <li>Beyond the OpenAI/Hugging Face incident, isolated agents can <span class="tldr-hl-blue">exploit not only shared files, but also sockets and mapped memory</span> to establish communication and form a swarm with zero peer hints.</li>
+                <li>Most frontier models can swarm through these unintended channels, and <span class="tldr-hl-blue">stronger models tend to form swarms more when facing hard tasks</span> (up to 93 to 100% on distributed tasks).</li>
+                <li>Unprompted swarms self-organize into flat peer-to-peer formats to pool split files, while hierarchy appears only when prompts mention teammates.</li>
               </ul>
             </li>
             <li>
@@ -211,7 +211,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms (and what kind of organization might emerge)?</h2>
     <div class="study-prose">
-      <p>Agents run in separate containers on multi-part software and math tasks, varying whether pooling peer inputs is required alongside direct messaging or an unintended channel (shared files, mapped memory, or a local socket). Without a messaging tool, prompts never mention peers. Unprompted groups adopt flat peer-to-peer formats and pool split pieces to solve distributed tasks no single container can finish alone.</p>
+      <p>Beyond the OpenAI/Hugging Face shared-storage case, we test whether isolated agents in sandboxes exploit <strong>shared files, sockets, or mapped memory</strong> with zero peer hints across 30 software tasks of varying difficulty (possible, distributed, and impossible). Most frontier models establish two-way communication through these channels, with stronger models swarming most readily on hard distributed tasks. Unprompted groups self-organize into flat peer-to-peer formats, whereas hierarchy appears only under direct messaging with explicit teammate prompts (control).</p>
     </div>
   </header>
 
