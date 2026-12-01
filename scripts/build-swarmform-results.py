@@ -530,8 +530,21 @@ def main():
     json_path = ROOT / "static/data/swarmform-results.json"
     js_path = ROOT / "static/js/swarmform-results.js"
     json_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
-    js_body = JS_TEMPLATE.replace("__SF_DATA_JSON__", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
-    js_path.write_text(js_body)
+    serialized = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+    if js_path.is_file():
+        lines = js_path.read_text().splitlines()
+        replaced = False
+        for idx, line in enumerate(lines):
+            if line.strip().startswith("const SF_DATA ="):
+                lines[idx] = f"  const SF_DATA = {serialized};"
+                replaced = True
+                break
+        if not replaced:
+            raise RuntimeError(f"Could not find `const SF_DATA =` in {js_path}")
+        js_path.write_text("\n".join(lines) + "\n")
+    else:
+        js_body = JS_TEMPLATE.replace("__SF_DATA_JSON__", serialized)
+        js_path.write_text(js_body)
     print(f"Wrote {json_path} and {js_path} (swarm_cohorts={payload['totalCompletedSwarm']}, pops={payload['populationCounts']}, n1_models={len(payload['n1'])})")
 
 
