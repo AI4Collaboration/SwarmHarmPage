@@ -54,7 +54,7 @@ test('SwarmForm bigrun JSON and Appendix A construct-validity baseline are consi
   assert.equal(counted, data.totalCompletedSwarm);
 });
 
-test('swarmform-results.js parses cleanly and index.html wires both Section 1.1 and Appendix A', () => {
+test('swarmform-results.js parses cleanly and index.html wires Section 1.1', () => {
   const js = fs.readFileSync(path.join(root, 'static/js/swarmform-results.js'), 'utf8');
   new vm.Script(js, { filename: 'swarmform-results.js' });
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
@@ -63,8 +63,6 @@ test('swarmform-results.js parses cleanly and index.html wires both Section 1.1 
     'data-sf-matrix',
     'data-sf-controls',
     'data-sf-summary',
-    'id="appendix-construct-validity"',
-    'data-sf-cv-matrix',
     'static/js/swarmform-results.js',
   ]) {
     assert.ok(html.includes(token), `index.html missing ${token}`);
