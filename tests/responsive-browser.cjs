@@ -62,7 +62,7 @@ const widths=[320,360,375,390,414,430,520,521,600,700,720,721,760,761,768,800,80
      assert.ok(box.x>=0&&box.x+box.width<=d.width+1&&box.y+box.height<=d.height+1,d.name+' menu outside viewport');
      await p.keyboard.press('Escape');
     }
-    for(const layout of ['spiral','straight','graph']){
+    for(const layout of ['spiral','graph']){
      await p.locator(`[data-track-layout="${layout}"]`).click();await inspect(p,`${d.name} ${theme} ${layout}`);
     }
     await p.locator('[data-original="action"]').click();await p.waitForSelector('dialog[open]');

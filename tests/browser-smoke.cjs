@@ -15,7 +15,7 @@ const base=process.env.SWARMHARM_PREVIEW_URL||'http://127.0.0.1:8793';
       await page.selectOption('[data-case-select]',key);
       await page.waitForFunction(()=>!document.querySelector('.trajectory-viewer').hasAttribute('aria-busy'));
       await page.waitForSelector('.obs-workbench');
-      for(const layout of ['straight','graph','spiral']){
+      for(const layout of ['graph','spiral']){
         await page.locator(`[data-track-layout="${layout}"]`).click();
         assert.equal(await page.locator('.obs-spatial').getAttribute('data-layout'),layout);
       }

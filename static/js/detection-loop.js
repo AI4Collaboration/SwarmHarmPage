@@ -242,7 +242,7 @@ function newScene(cam, info) { const g = new THREE.Group(); g.visible = false; s
 (() => {
   const si = 0;
   const S = newScene({ pos: new V(0.3, 6.2, 13.0), target: new V(0.2, 0.9, 0.4) }, {
-    title: 'Recorded run', text: 'Agents in separate sandboxes find shared channels and talk through them. Every action and artifact is recorded for replay.', tag: 'record', color: '#201c17'
+    title: 'Recorded run', text: 'Agents in separate workspaces discover a shared resource and communicate through it. Every action and artifact is recorded for replay.', tag: 'record', color: '#201c17'
   });
   const g = S.group;
   // the agents stand in a ring around the shared channels

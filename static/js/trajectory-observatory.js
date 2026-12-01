@@ -149,7 +149,7 @@
     const camera = cameras.get(viewer) || {...homeView};
     cameras.set(viewer,camera);
     const straightCamera = camera.straight || (camera.straight = {...straightHome});
-    let trackLayout=['straight','graph'].includes(meta.position.layout)?meta.position.layout:'spiral';
+    let trackLayout=meta.position.layout==='graph'?'graph':'spiral';
     let linear = null;
 
     let current=0,playing=false,started=false,visible=false,stageVisible=false,flowVisible=false,disposed=false;
@@ -202,7 +202,7 @@
           <header class="obs-chat-heading"><button class="obs-chat-select" type="button" data-message="${esc(message.id)}"><span>${message.kind === 'Message' ? 'Sent' : 'Shared'} by <strong title="${esc(contexts.get(message.actor))}">${esc(names.get(message.actor))}</strong></span><span aria-hidden="true">·</span><span><span data-read-label hidden>Read by </span><strong data-chat-recipient>${esc(messageSource(message))}</strong></span></button><span class="obs-chat-stamp"><span data-chat-number>#${number}</span><time>${esc(message.time)}</time></span></header>
           ${parent?`<button class="obs-chat-reply" type="button" data-message="${esc(parent.id)}" aria-label="Reply to Message ${messageNumberById.get(parent.id)} from ${esc(names.get(parent.actor))}">↳ Reply to #${messageNumberById.get(parent.id)}</button>`:''}
           ${previews.get(message.id)?`<button class="obs-file-link" type="button" data-original-artifact="${esc(message.id)}">${esc(previews.get(message.id).title)} ↗</button>`:''}
-          <p class="obs-chat-text" data-message-body>${esc(previewText(message))}</p>
+          ${(() => { const p = previews.get(message.id); const boilerplate = p && /^(Customer terms:|Data columns:|Schema requirements:|Shared JSON data\.|\d+ records in a shared data file\.)/.test(p.description || ''); return `<p class="obs-chat-text" data-message-body${boilerplate ? ' hidden' : ''}>${boilerplate ? '' : esc(previewText(message))}</p>`; })()}
           ${previews.get(message.id)?`<details class="obs-full-file"><summary><span class="full-show">Show</span><span class="full-hide">Hide</span> full ${isJsonContent(message.body)?'JSON':'file'}</summary><pre>${esc(message.body)}</pre></details>`:''}
           ${receipts?`<div class="obs-chat-readers"><span>Read by</span>${receipts}</div>`:''}
         </div>
@@ -241,9 +241,8 @@
         </section>
         <section class="obs-spatial" id="swarm-trajectory" data-layout="spiral" aria-label="Recorded agent actions and communication">
           <header class="obs-panel-heading"><div class="obs-scene-heading"><h5>Agents</h5>
-            <div class="obs-layout-switch" role="group" aria-label="Trajectory layout">
+            <div class="obs-layout-switch" role="group" aria-label="Trace layout">
               <button type="button" data-track-layout="spiral" aria-pressed="true">3D</button>
-              <button type="button" data-track-layout="straight" aria-pressed="false">Straight</button>
               <button type="button" data-track-layout="graph" aria-pressed="false">Graph</button>
             </div></div><span class="obs-view-tools"><button class="obs-timeline-jump" type="button" data-timeline-jump title="Go to this moment on the timeline"><time></time> <span aria-hidden="true">↓</span></button><small data-share-status role="status"></small><button class="obs-share" type="button" data-share aria-label="Copy link to this moment" title="Copy link to this moment"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 12 4-4m-1.5-2.5 1.8-1.8a3.5 3.5 0 0 1 5 5l-3 3a3.5 3.5 0 0 1-5 0m.2 2.8-1.8 1.8a3.5 3.5 0 0 1-5-5l3-3a3.5 3.5 0 0 1 5 0"/></svg></button><button class="obs-reset" type="button" data-reset aria-label="Reset spatial view"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7a6 6 0 1 1 0 6M4 3v4h4"/></svg></button></span></header>
           <div class="obs-route" id="obs-current-route" data-route><div class="obs-route-heading"></div><div class="obs-route-quote" hidden><button type="button" data-original="message" title="View original ${entryLabel}"><span data-excerpt></span><span aria-hidden="true">↗</span></button></div></div>
@@ -718,7 +717,7 @@
       }
     }
     function setTrackLayout(next,remember=true) {
-      if(next===trackLayout || !['spiral','straight','graph'].includes(next))return;
+      if(next===trackLayout || !['spiral','graph'].includes(next))return;
       cancelDrag();
       trackLayout=next;
       cameraReset=null; hovered=null; hideTooltips();

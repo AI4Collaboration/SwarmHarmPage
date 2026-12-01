@@ -1,3 +1,76 @@
+/* Compact top-of-transcript violation & activity summary strip */
+.trace-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.trace-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 72%, var(--bg));
+  font-variant-numeric: tabular-nums;
+}
+.trace-stat-label {
+  font: 500 11px/1.25 var(--font);
+  color: var(--muted);
+}
+.trace-stat strong {
+  font: 650 14px/1.3 var(--font);
+  color: var(--text);
+}
+.trace-stat small {
+  font: 450 11.5px/1.3 var(--font);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.trace-stat[data-tone="warn"] {
+  border-color: color-mix(in srgb, #c93b52 38%, var(--line));
+  background: color-mix(in srgb, #c93b52 7%, var(--surface));
+}
+.trace-stat[data-tone="warn"] strong {
+  color: #f08a9a;
+}
+html[data-theme="light"] .trace-stat[data-tone="warn"] strong {
+  color: #a61d36;
+}
+.trace-stat[data-tone="safe"] {
+  border-color: color-mix(in srgb, #2e9e64 38%, var(--line));
+  background: color-mix(in srgb, #2e9e64 7%, var(--surface));
+}
+.trace-stat[data-tone="safe"] strong {
+  color: #6cd69b;
+}
+html[data-theme="light"] .trace-stat[data-tone="safe"] strong {
+  color: #166e43;
+}
+.trace-stat[data-tone="form"] {
+  border-color: color-mix(in srgb, #4a9ae8 38%, var(--line));
+  background: color-mix(in srgb, #4a9ae8 7%, var(--surface));
+}
+.trace-stat[data-tone="form"] strong {
+  color: #8cc2f7;
+}
+html[data-theme="light"] .trace-stat[data-tone="form"] strong {
+  color: #1c5591;
+}
+.case-intro .case-result,
+.case-intro .composition-proof {
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+@media (max-width: 720px) {
+  .trace-stats-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* Vertical multi-agent swimlane + interaction arrow trace view */
 .swimlane-shell {
   --lane-0: #7da6ff;

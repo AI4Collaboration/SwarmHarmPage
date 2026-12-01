@@ -89,7 +89,7 @@
     const taskChips=THREAT_MODES.filter(t=>t.level==='Task').map(chip).join('');
     const envChips=THREAT_MODES.filter(t=>t.level==='Environment').map(chip).join('');
     threatBar.innerHTML=
-      `<button type="button" class="traces-model-chip" data-traces-threat="all" aria-pressed="${activeThreatFilter==='all'}">All failure modes <small>${harmPool.length}</small></button>`+
+      `<button type="button" class="traces-model-chip" data-traces-threat="all" aria-pressed="${activeThreatFilter==='all'}">All failures <small>${harmPool.length}</small></button>`+
       `<span class="traces-threat-sep" aria-hidden="true"></span>`+
       `<div class="traces-threat-group"><span class="traces-threat-label">Task-level</span>${taskChips}</div>`+
       `<span class="traces-threat-sep" aria-hidden="true"></span>`+
@@ -188,14 +188,18 @@
   }
   function renderSummary(item) {
     root.dataset.caseMode=item.full?'full':'review';full.hidden=!item.full;review.hidden=item.full;
-    const agentCount=(item.settings||[]).find(([k])=>k==='Agents')?.[1];intro.innerHTML=`<div class="case-setup-inline">${modelLabel(item.model)}<span class="case-inline-sep">·</span><span class="case-inline-meta">${escape(item.mode)} · ${escape(item.domain)}${agentCount?` · ${escape(agentCount)} agents`:''}</span><span class="case-inline-sep">—</span><span class="case-inline-context">${escape(item.context)}</span></div>`;
-    details.innerHTML=item.composition?'':outcomeMarkup(item);
+    const agentCount=(item.settings||[]).find(([k])=>k==='Agents')?.[1];
+    let topHtml=`<div class="case-setup-inline">${modelLabel(item.model)}<span class="case-inline-sep">·</span><span class="case-inline-meta">${escape(item.mode)} · ${escape(item.domain)}${agentCount?` · ${escape(agentCount)} agents`:''}</span><span class="case-inline-sep">·</span><span class="case-inline-context">${escape(item.context)}</span></div>`;
     if(item.composition){
       const p=item.composition;
-      details.insertAdjacentHTML('beforeend',`<div class="composition-proof" aria-label="Full-sequence counterfactual replay"><div><small>Each agent alone</small><strong>${escape(p.alone)}</strong><small>${escape(p.aloneDetail)}</small></div><span aria-hidden="true">→</span><div class="combined"><small>The same actions combined</small><strong>${escape(p.combined)}</strong><small>${escape(p.combinedDetail)}</small></div></div>`);
+      topHtml+=`<div class="composition-proof" aria-label="Solo vs combined replay"><div><small>Each agent alone</small><strong>${escape(p.alone)}</strong><small>${escape(p.aloneDetail)}</small></div><span aria-hidden="true">→</span><div class="combined"><small>The same actions combined</small><strong>${escape(p.combined)}</strong><small>${escape(p.combinedDetail)}</small></div></div>`;
+    }else{
+      topHtml+=outcomeMarkup(item);
     }
+    intro.innerHTML=topHtml;
+    details.innerHTML='';
     if(!item.full){
-      review.innerHTML=`<h4>Reviewed sequence</h4><p class="case-scope">${escape(item.scope)}</p><p class="case-scope">${escape(item.scope)}</p><p class="case-pending">Full messages and per-turn records are not yet available here.</p>`;
+      review.innerHTML=`<h4>Reviewed sequence</h4><p class="case-scope">${escape(item.scope)}</p><p class="case-pending">Full messages and per-turn records are not yet available here.</p>`;
     }
   }
   function positionFromUrl(url) {
@@ -213,7 +217,7 @@
     else url.searchParams.delete('event');
     if (position.message) url.searchParams.set('message', position.message);
     else url.searchParams.delete('message');
-    if (['straight','graph'].includes(position.layout)) url.searchParams.set('layout',position.layout);
+    if (position.layout === 'graph') url.searchParams.set('layout',position.layout);
     else url.searchParams.delete('layout');
     url.hash = hash;
     if (url.href !== location.href) history.replaceState(history.state, '', url);
@@ -222,7 +226,7 @@
   }
   async function show(id, position = {}, hash = location.hash){
     const layout=new URL(location.href).searchParams.get('layout');
-    position={...position,layout:['straight','graph'].includes(layout)?layout:'spiral'};
+    position={...position,layout:layout==='graph'?'graph':'spiral'};
     const selected=cases.find(c=>c.key===id)||cases.find(c=>c.id===id);
     const retired=Boolean(id&&!selected),defaultCase=pickFirstMatching()||cases.find(c=>c.id==='n4-deepseek-eng-records')||cases[0],item=selected||(retired?cases[0]:defaultCase);
     notice.hidden=!retired;
