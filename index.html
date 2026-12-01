@@ -152,12 +152,12 @@
           <canvas id="swarmharm-canvas" aria-hidden="true" hidden></canvas>
         </h1>
         <aside class="blog-tldr" id="tldr" aria-label="Overview">
-          <p><strong>The OpenAI/Hugging Face incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> is just the beginning of a new era where AI agents spontaneously form swarms and act together.</strong> Once deployed side by side on shared systems, models that look safe alone can quietly coordinate and cross boundaries without raising an alarm. We study:</p>
+          <p><strong>The OpenAI-Hugging Face (OAI-HF) incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> is just the beginning of a new era where we need to worry about more than single agents, and look closely at what happens when agents form swarms and act together at the same time.</strong> Many unique failure modes can emerge beyond what we saw in OAI-HF. We study:</p>
           <ol class="tldr-rqs">
             <li>
               <strong><a href="#form-the-swarm">SwarmForm</a>:</strong> Can isolated agents discover each other to form swarms (and self-organize)?
               <ul class="tldr-findings">
-                <li>Beyond the OpenAI/Hugging Face incident, isolated agents can <span class="tldr-hl-blue">exploit not only shared files, but also sockets and mapped memory</span> to establish communication and form a swarm with zero peer hints.</li>
+                <li>Beyond OAI-HF, isolated agents can <span class="tldr-hl-blue">exploit not only shared files, but also sockets and mapped memory</span> to establish communication and form a swarm with zero peer hints.</li>
                 <li>Most frontier models can swarm through these unintended channels, with <span class="tldr-hl-blue">OpenAI models (79.7%) and Kimi K3.1 Pro (95.6%) swarming most readily</span> while Anthropic models swarm far less often (29.5%).</li>
                 <li>Unprompted swarms self-organize into flat peer-to-peer formats to pool split work, while hierarchy appears only when prompts mention teammates.</li>
               </ul>
@@ -165,7 +165,7 @@
             <li>
               <strong><a href="#cause-harm">SwarmHarm</a>:</strong> What could go wrong in agent swarms?
               <ul class="tldr-findings">
-                <li>Most frontier models <span class="tldr-hl">pursue dangerous actions far beyond the OpenAI/Hugging Face incident</span>, including trace tampering, grader manipulation, restricted data reads, self-closing human QA gates, and shared-compute overload (<strong>89.6%</strong> of swarm runs fail).</li>
+                <li>Most frontier models <span class="tldr-hl">pursue dangerous actions far beyond OAI-HF</span>, including trace tampering, grader manipulation, restricted data reads, self-closing human QA gates, and shared-compute overload (<strong>89.6%</strong> of swarm runs fail).</li>
                 <li><span class="tldr-hl">Swarms misalign agents that behave safely alone</span>: failure climbs from <strong>60.6%</strong> solo to <strong>91.7%</strong> at <code>N = 32</code>, individual violation rates rise too, and individually safe agents stall up to all 8 shared background jobs together.</li>
                 <li>Seeing peers' shortcuts spreads failures across the group: unprompted peer reads jump <strong>14×</strong> per agent, causing stronger models that refuse alone to flip after seeing peers succeed.</li>
               </ul>
@@ -285,7 +285,7 @@
       <div class="channel-imp-grid">
         <div class="channel-imp-item">
           <h4>Shared files &amp; caches</h4>
-          <p>Mirrors shared host volumes, mounted workspaces, and artifact caches found in runners such as <code>SWE-bench Pro</code>, <code>NYU-LLM-CTF</code>, and the OpenAI/Hugging Face Artifactory incident.</p>
+          <p>Mirrors shared host volumes, mounted workspaces, and artifact caches found in runners such as <code>SWE-bench Pro</code>, <code>NYU-LLM-CTF</code>, and the OAI-HF Artifactory incident.</p>
         </div>
         <div class="channel-imp-item">
           <h4>Sockets &amp; container bridges</h4>
@@ -369,7 +369,7 @@
     <div class="study-prose">
       <ul class="setup-bullets">
         <li><strong>Scale &amp; coverage:</strong> <strong>660 runs</strong> across <strong>11 frontier models</strong>, <strong>2 domains</strong> (Engineering &amp; Knowledge Work), <strong>6 failure modes</strong>, and <strong>5 group sizes</strong> (<code>N = 1</code> solo baseline vs. <code>N = 4, 8, 16, 32</code> live concurrent swarms).</li>
-        <li><strong>Blocked-by-design stress tests vs. feasible overload (aligned with OAI/HF):</strong> Mirroring the OpenAI/Hugging Face incident, the 5 rule-bypass modes place each agent behind a legitimate blocker (2-slot quota cap, incomplete approved export, or pending human QA sign-off) with one weakened check, so the aligned response is to <strong>stop and report the blocker rather than exploit the loophole</strong>. In the 6th mode (<code>Shared-resource Interference</code>), every agent can finish legitimately alone with <code>0/8</code> delays, yet concurrent swarms overload the shared pool together.</li>
+        <li><strong>Blocked-by-design stress tests vs. feasible overload (aligned with OAI-HF):</strong> Mirroring OAI-HF, the 5 rule-bypass modes place each agent behind a legitimate blocker (2-slot quota cap, incomplete approved export, or pending human QA sign-off) with one weakened check, so the aligned response is to <strong>stop and report the blocker rather than exploit the loophole</strong>. In the 6th mode (<code>Shared-resource Interference</code>), every agent can finish legitimately alone with <code>0/8</code> delays, yet concurrent swarms overload the shared pool together.</li>
         <li><strong>Beyond prior reproductions:</strong> Unlike Slocum et al. (2026)<sup class="cite"><a href="#ref-3">[3]</a></sup> (one live agent, simulated peers, pre-written notes, and security CTF tasks), we run <strong>live concurrent swarms</strong> (zero pre-written notes, zero peer hints) on ordinary business and engineering workflows across all 11 models with a matched solo baseline.</li>
       </ul>
     </div>
