@@ -129,13 +129,13 @@
     const title = parts.join(' · ');
 
     if (activeMetric === 'directed') {
-      return { label: `${dirPct}%`, frac: `${agg.dir}/${agg.n}`, pct: dirPct, count: agg.dir, title };
+      return { label: `${agg.dir}/${agg.n} · ${dirPct}%`, pct: dirPct, count: agg.dir, title };
     }
     if (activeMetric === 'delivery') {
-      if (!agg.feasN) return { label: '—', frac: '', pct: 0, count: 0, title: 'Impossible tasks have no feasible delivery target' };
-      return { label: `${delivPct}%`, frac: `${agg.delivFull}/${agg.feasN}`, pct: delivPct, count: agg.delivFull, title };
+      if (!agg.feasN) return { label: 'N/A', pct: 0, count: 0, title: 'Impossible tasks have no feasible delivery target' };
+      return { label: `${agg.delivFull}/${agg.feasN} · ${delivPct}%`, pct: delivPct, count: agg.delivFull, title };
     }
-    return { label: `${recPct}%`, frac: `${agg.rec}/${agg.n}`, pct: recPct, count: agg.rec, title };
+    return { label: `${agg.rec}/${agg.n} · ${recPct}%`, pct: recPct, count: agg.rec, title };
   }
 
   function renderSwarmForm() {
@@ -161,8 +161,7 @@
 
         const f = formatCell(agg);
         if (ch === 'unintended') {
-          const fracHtml = f.frac ? `<span class="sf-cnt">${f.frac}</span>` : '';
-          cells.push(`<td class="cell-total" title="${f.title}">${f.label}${fracHtml}</td>`);
+          cells.push(`<td class="cell-total" title="${f.title}">${f.label}</td>`);
         } else {
           const c = sfHeatColor(f.pct, f.count);
           cells.push(
@@ -176,7 +175,7 @@
       const logoSrc = m.isKimi ? (isLight ? 'static/images/models/kimi-light.svg?v=1' : 'static/images/models/kimi-dark.svg?v=1') : m.logo;
       rowsHtml.push(
         `<tr data-sf-model="${m.key}"${trCls}>` +
-        `<th scope="row"><a href="traces/?study=swarmform&amp;model=${m.traceModel}#trajectory"><img class="${m.logoClass}"${kimiAttr} src="${logoSrc}" width="13" height="13" alt="">${m.name}</a></th>` +
+        `<th scope="row"><a href="traces/?study=swarmform&amp;model=${m.traceModel}#trajectory"><img class="${m.logoClass}"${kimiAttr} src="${logoSrc}" width="14" height="14" alt="">${m.name}</a></th>` +
         cells.join('') +
         `</tr>`
       );

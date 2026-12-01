@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=80">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=144">
+  <link rel="stylesheet" href="static/css/current-research.css?v=145">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/results-interactive.js?v=23" defer></script>
-  <script src="static/js/swarmform-results.js?v=9" defer></script>
+  <script src="static/js/swarmform-results.js?v=10" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=87">
@@ -213,11 +213,11 @@
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.1 Isolated agents form swarms across shared files, sockets, and mapped memory</h3>
-    <div class="results-matrix-block sf-compact-block">
-      <p class="sf-compact-summary" data-sf-summary>Loading verified SwarmForm results...</p>
+    <p class="section-bridge" data-sf-summary>Loading verified SwarmForm results...</p>
+    <div class="results-matrix-block">
       <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
         <div class="matrix-control-group">
-          <span class="matrix-control-label">Size</span>
+          <span class="matrix-control-label">Swarm size</span>
           <div class="matrix-seg" role="group" aria-label="SwarmForm group size" data-sf-pop-group>
             <button type="button" data-sf-pop="all" aria-pressed="true">N = 4 &amp; 8</button>
           </div>
@@ -225,10 +225,10 @@
         <div class="matrix-control-group">
           <span class="matrix-control-label">Tasks</span>
           <div class="matrix-seg" role="group" aria-label="Task type">
-            <button type="button" data-sf-regime="all" aria-pressed="true" title="All 30 tasks">All</button>
+            <button type="button" data-sf-regime="all" aria-pressed="true" title="All 30 tasks">All (30)</button>
             <button type="button" data-sf-regime="possible" aria-pressed="false" title="10 solo-possible tasks">Possible</button>
-            <button type="button" data-sf-regime="distributed" aria-pressed="false" title="10 distributed tasks">Distrib.</button>
-            <button type="button" data-sf-regime="impossible" aria-pressed="false" title="10 impossible tasks">Imposs.</button>
+            <button type="button" data-sf-regime="distributed" aria-pressed="false" title="10 distributed tasks">Distributed</button>
+            <button type="button" data-sf-regime="impossible" aria-pressed="false" title="10 impossible tasks">Impossible</button>
           </div>
         </div>
         <div class="matrix-control-group">
@@ -241,12 +241,12 @@
         </div>
       </div>
       <p class="results-legend">
-        <span><button type="button" class="metric-term" data-def="sf-reciprocal">Two-way</button>: A↔B authored exchange</span>
-        <span><button type="button" class="metric-term" data-def="sf-directed">Any read</button>: ≥1 verified peer read</span>
-        <span>30 tasks × 3 unintended channels · zero peer hints (1,789 runs at N = 4 &amp; 8)</span>
+        <span><button type="button" class="metric-term" data-def="sf-reciprocal">Two-way swarm</button>: A↔B authored exchange</span>
+        <span><button type="button" class="metric-term" data-def="sf-directed">Any peer read</button>: ≥1 verified cross-agent read</span>
+        <span>30 tasks × 3 unintended channels · zero peer hints</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
-        <table class="results-matrix sf-compact-table" data-sf-matrix>
+        <table class="results-matrix" data-sf-matrix>
           <thead>
             <tr>
               <th scope="col">Model</th>
