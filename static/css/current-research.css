@@ -3188,6 +3188,14 @@ section.life-half {
   fill: color-mix(in srgb, var(--rq1-accent) 6%, var(--bg));
   stroke: color-mix(in srgb, var(--rq1-accent) 36%, var(--border-card));
 }
+.sch-box-red {
+  fill: color-mix(in srgb, var(--rq2-accent) 6%, var(--bg));
+  stroke: color-mix(in srgb, var(--rq2-accent) 36%, var(--border-card));
+}
+.sch-box-amber {
+  fill: color-mix(in srgb, #c2781e 6%, var(--bg));
+  stroke: color-mix(in srgb, #c2781e 38%, var(--border-card));
+}
 .sch-sandbox {
   fill: var(--surface-inset);
   stroke: color-mix(in srgb, var(--line) 95%, transparent);
@@ -3199,11 +3207,41 @@ section.life-half {
   stroke: color-mix(in srgb, var(--rq1-accent) 44%, var(--border-card));
   stroke-width: 1.2;
 }
+.sch-pill-safe {
+  fill: rgba(26, 135, 84, 0.11);
+  stroke: rgba(26, 135, 84, 0.34);
+  stroke-width: 1.1;
+}
+:root[data-theme="dark"] .sch-pill-safe {
+  fill: rgba(56, 178, 114, 0.14);
+  stroke: rgba(56, 178, 114, 0.38);
+}
+.sch-pill-red {
+  fill: rgba(188, 36, 62, 0.10);
+  stroke: rgba(188, 36, 62, 0.36);
+  stroke-width: 1.1;
+}
+:root[data-theme="dark"] .sch-pill-red {
+  fill: rgba(224, 86, 108, 0.16);
+  stroke: rgba(224, 86, 108, 0.42);
+}
+.sch-pill-amber {
+  fill: rgba(194, 120, 30, 0.11);
+  stroke: rgba(194, 120, 30, 0.36);
+  stroke-width: 1.1;
+}
+:root[data-theme="dark"] .sch-pill-amber {
+  fill: rgba(224, 152, 62, 0.16);
+  stroke: rgba(224, 152, 62, 0.42);
+}
 .sch-head {
   fill: var(--text);
   font: 650 13.5px/1.2 var(--font);
 }
 .sch-head-blue { fill: var(--rq1-accent); }
+.sch-head-red { fill: var(--rq2-accent); }
+.sch-head-amber { fill: #9a5508; }
+:root[data-theme="dark"] .sch-head-amber { fill: #f2bd76; }
 .sch-sub {
   fill: var(--muted);
   font: 450 11px/1.2 var(--font);
@@ -3216,6 +3254,39 @@ section.life-half {
   fill: var(--rq1-accent);
   font: 650 11px/1.2 var(--font);
 }
+.sch-safe-txt {
+  fill: #13653f;
+  font: 650 11px/1.2 var(--font);
+}
+:root[data-theme="dark"] .sch-safe-txt { fill: #84e4ae; }
+.sch-red-txt {
+  fill: #8f152c;
+  font: 650 11px/1.2 var(--font);
+}
+:root[data-theme="dark"] .sch-red-txt { fill: #ffadb9; }
+.sch-amber-txt {
+  fill: #8a430c;
+  font: 650 11.5px/1.2 var(--font);
+}
+:root[data-theme="dark"] .sch-amber-txt { fill: #f6cb94; }
+.cascade-schematic { margin: 14px 0 22px; }
+.cas-n-safe {
+  fill: rgba(26, 135, 84, 0.15);
+  stroke: rgba(26, 135, 84, 0.55);
+  stroke-width: 1.5;
+}
+:root[data-theme="dark"] .cas-n-safe {
+  fill: rgba(56, 178, 114, 0.22);
+  stroke: rgba(56, 178, 114, 0.65);
+}
+.cas-n-bad {
+  fill: rgba(188, 36, 62, 0.85);
+  stroke: rgba(140, 18, 40, 0.95);
+  stroke-width: 1.5;
+}
+.cas-txt-safe { fill: #13653f; font: 700 12px/1 var(--font); }
+:root[data-theme="dark"] .cas-txt-safe { fill: #84e4ae; }
+.cas-txt-bad { fill: #ffffff; font: 700 13px/1 var(--font); }
 .sch-pill-txt {
   fill: var(--text);
   font: 650 12px/1.2 var(--font);
