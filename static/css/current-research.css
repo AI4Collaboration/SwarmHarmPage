@@ -172,9 +172,9 @@ summary::-webkit-details-marker{display:none;}
 .results-matrix-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: color-mix(in srgb, var(--bg) 55%, var(--surface));
+  border: 1px solid var(--border-card, var(--line));
+  border-radius: var(--radius-card, 10px);
+  background: var(--surface-card, color-mix(in srgb, var(--bg) 55%, var(--surface)));
 }
 .results-matrix {
   width: 100%;
@@ -184,12 +184,13 @@ summary::-webkit-details-marker{display:none;}
 }
 .results-matrix th,
 .results-matrix td {
-  padding: 10px 10px;
+  padding: 11px 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
   text-align: center;
   vertical-align: middle;
 }
 .results-matrix thead th {
+  padding: 13px 12px;
   font: 600 11px/1.3 var(--font);
   letter-spacing: .04em;
   text-transform: uppercase;
@@ -206,8 +207,14 @@ summary::-webkit-details-marker{display:none;}
 .results-matrix thead th:first-child,
 .results-matrix tbody th {
   text-align: left;
-  padding-left: 14px;
+  padding-left: 20px;
+  padding-right: 16px;
   white-space: nowrap;
+}
+.results-matrix thead th:last-child,
+.results-matrix tbody td:last-child {
+  padding-left: 14px;
+  padding-right: 20px;
 }
 .results-matrix tbody th a {
   display: inline-flex;
@@ -242,8 +249,8 @@ summary::-webkit-details-marker{display:none;}
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 58px;
-  padding: 3px 8px;
+  min-width: 60px;
+  padding: 4px 10px;
   border-radius: 999px;
   font: 600 11.5px/1.3 var(--font);
   font-style: normal;
@@ -324,11 +331,16 @@ summary::-webkit-details-marker{display:none;}
   background: color-mix(in srgb, var(--text) 3.5%, var(--bg));
   font: 600 11.5px/1.35 var(--font);
   color: var(--text);
-  padding: 10px 8px;
+  padding: 12px 12px;
 }
 .results-matrix tfoot th {
   text-align: left;
+  padding-left: 20px;
+  padding-right: 16px;
+}
+.results-matrix tfoot td:last-child {
   padding-left: 14px;
+  padding-right: 20px;
 }
 .results-matrix tfoot small {
   display: block;
@@ -1375,19 +1387,32 @@ html[data-theme="light"] .wb-seg-pool {
 .bench-audit-table {
   width: 100%;
   border-collapse: collapse;
-  font: 450 13.5px/1.48 var(--font);
+  font: 450 13.5px/1.5 var(--font);
 }
 .bench-audit-table th,
 .bench-audit-table td {
-  padding: 10px 12px;
+  padding: 12px 16px;
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
 }
 .bench-audit-table thead th {
-  font: 600 12px/1.25 var(--font);
+  padding: 13px 16px;
+  font: 600 12.5px/1.25 var(--font);
   color: var(--muted);
+  background: color-mix(in srgb, var(--text) 4%, var(--bg));
   border-bottom: 1px solid var(--line);
+}
+.bench-audit-table th:first-child,
+.bench-audit-table tbody th {
+  padding-left: 20px;
+}
+.bench-audit-table th:last-child,
+.bench-audit-table td:last-child {
+  padding-right: 20px;
+}
+.bench-audit-table tbody tr:hover {
+  background: color-mix(in srgb, var(--text) 3%, transparent);
 }
 .bench-audit-table tbody tr:last-child th,
 .bench-audit-table tbody tr:last-child td {
@@ -1405,7 +1430,7 @@ html[data-theme="light"] .wb-seg-pool {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px 8px;
+  padding: 3px 10px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--formation-ink, #285c8c) 45%, var(--line));
   background: color-mix(in srgb, var(--formation-ink, #285c8c) 12%, var(--bg));
@@ -1645,7 +1670,7 @@ html[data-theme="light"] .bench-pr-merged {
   font-variant-numeric: tabular-nums;
 }
 .shift-table thead th {
-  padding: 0 6px 8px;
+  padding: 6px 8px 9px;
   border-bottom: 1px solid var(--line);
   font: 500 11px/1.2 var(--font);
   color: var(--muted);
@@ -1662,8 +1687,16 @@ html[data-theme="light"] .bench-pr-merged {
 }
 .shift-table tbody th,
 .shift-table tbody td {
-  padding: 6.5px 6px;
+  padding: 7.5px 8px;
   vertical-align: middle;
+}
+.shift-table thead th:first-child,
+.shift-table tbody td:first-child {
+  padding-left: 2px;
+}
+.shift-table thead th:last-child,
+.shift-table tbody td:last-child {
+  padding-right: 2px;
 }
 .shift-rank {
   width: 22px;
@@ -1862,7 +1895,7 @@ html[data-theme="light"] .fm-row-env .fm-row-label {
 .fm-cell {
   display: flex;
   flex-direction: column;
-  padding: 13px 14px 12px;
+  padding: 16px 18px 15px;
   min-width: 0;
 }
 .fm-cell + .fm-cell {
@@ -2169,7 +2202,12 @@ html, body { overflow-x: clip; }
     background: color-mix(in srgb, var(--bg) 94%, var(--surface));
     box-shadow: 2px 0 6px rgba(0, 0, 0, .18);
   }
-  .results-matrix th, .results-matrix td { padding: 7px 7px; font-size: 12px; }
+  .results-matrix th, .results-matrix td { padding: 9px 10px; font-size: 12px; }
+  .results-matrix thead th:first-child, .results-matrix tbody th, .results-matrix tfoot th { padding-left: 14px; padding-right: 12px; }
+  .results-matrix thead th:last-child, .results-matrix tbody td:last-child, .results-matrix tfoot td:last-child { padding-right: 14px; }
+  .bench-audit-table th, .bench-audit-table td { padding: 10px 12px; font-size: 12.5px; }
+  .bench-audit-table th:first-child, .bench-audit-table tbody th { padding-left: 14px; }
+  .bench-audit-table th:last-child, .bench-audit-table td:last-child { padding-right: 14px; }
   .results-figure { padding: 12px 10px 11px; }
   .case-study-box { padding: 14px 13px 15px; margin: 20px 0 22px; }
   .evidence-tabs { gap: 6px; }
@@ -2458,7 +2496,6 @@ body {
 .rq-finding-item,
 .fm-card,
 .results-figure,
-.results-matrix-block,
 .case-study-box,
 .wb-callout {
   border-radius: var(--radius-card);
