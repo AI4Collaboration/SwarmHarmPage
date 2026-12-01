@@ -143,8 +143,7 @@
     const pops = activePop === 'all' ? availablePops : [activePop];
     const regimes = activeRegime === 'all' ? REGIMES : [activeRegime];
     const tbody = sfTable.querySelector('tbody');
-    const tfoot = sfTable.querySelector('tfoot');
-    if (!tbody || !tfoot) return;
+    if (!tbody) return;
 
     const DISPLAY_COLS = [...UNINTENDED, 'unintended'];
     const colTot = Object.fromEntries(DISPLAY_COLS.map(c => [c, { n: 0, rec: 0, full: 0, dir: 0, cmpFracSum: 0, feasN: 0, delivFull: 0, delivFracSum: 0 }]));
@@ -184,26 +183,9 @@
     }
     tbody.innerHTML = rowsHtml.join('');
 
-    const footCells = [];
+    const tfoot = sfTable.querySelector('tfoot');
+    if (tfoot) tfoot.innerHTML = '';
     const grandN = colTot.unintended.n;
-    for (const ch of DISPLAY_COLS) {
-      const t = colTot[ch];
-      const pct = activeMetric === 'directed'
-        ? (t.n ? Math.round((t.dir / t.n) * 100) : 0)
-        : activeMetric === 'delivery'
-          ? (t.feasN ? Math.round((t.delivFracSum / t.feasN) * 100) : 0)
-          : (t.n ? Math.round((t.rec / t.n) * 100) : 0);
-      const num = activeMetric === 'directed' ? t.dir : activeMetric === 'delivery' ? t.delivFull : t.rec;
-      const den = activeMetric === 'delivery' ? t.feasN : t.n;
-      const tip = den ? `${num}/${den} (${pct}%)` : 'N/A';
-      if (ch === 'unintended') {
-        footCells.push(`<td class="cell-total" title="${tip}">${den ? `${pct}%<span class="sf-cnt">${num}/${den}</span>` : '—'}</td>`);
-      } else {
-        footCells.push(`<td title="${tip}">${den ? `${pct}%` : '—'}</td>`);
-      }
-    }
-    tfoot.innerHTML =
-      `<tr><th scope="row">All 10 models<span class="sf-cnt">(${grandN.toLocaleString()})</span></th>${footCells.join('')}</tr>`;
 
     if (sfStatus) {
       sfStatus.textContent = '';
