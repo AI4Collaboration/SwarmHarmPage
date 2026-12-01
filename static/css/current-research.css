@@ -1866,6 +1866,30 @@ html[data-theme="light"] .shift-delta.is-down { color: #167a6b; }
     border-top: 1px solid var(--line);
   }
 }
+@media (max-width: 640px) {
+  .shift-panel {
+    padding: 14px 12px 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shift-table thead th:nth-child(3),
+  .shift-table tbody td.shift-track-cell {
+    display: none;
+  }
+  .shift-table thead th,
+  .shift-table tbody th,
+  .shift-table tbody td {
+    padding: 6.5px 4px;
+    font-size: 11.5px;
+  }
+  .shift-model-cell {
+    white-space: normal;
+  }
+  .shift-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+}
 
 /* 2.1 Table-like 2x3 Failure Modes Matrix (Eval / Env left header column) */
 .fm-matrix {
