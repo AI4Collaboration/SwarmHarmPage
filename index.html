@@ -16,8 +16,8 @@
   <meta property="og:image" content="https://swarmharm.com/static/images/swarmharm-wordmark.png?v=27">
   <meta property="og:image:alt" content="SwarmHarm logo">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="citation_title" content="SwarmHarm: Spontaneous Swarm Formation, Multi-Agent Misalignment, and Autonomous Whistleblowing">
-  <meta name="citation_author" content="Anonymous Authors">
+  <meta name="citation_title" content="SwarmHarm: Uncovering Collective Failure Modes and Whistleblowing in Emergent Agent Swarms">
+  <meta name="citation_author" content="SwarmHarm Team">
   <meta name="citation_publication_date" content="2026">
   <meta name="citation_public_url" content="https://swarmharm.com/">
   <meta name="citation_language" content="en">
@@ -42,7 +42,7 @@
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=18" defer></script>
+  <script src="static/js/results-interactive.js?v=19" defer></script>
   <script src="static/js/swarmform-results.js?v=6" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -68,7 +68,6 @@
           <div class="finding-links">
             <a href="#form-the-swarm">Overview</a>
             <a href="#swarmform-results">1.1 Formation Results</a>
-            <a href="#appendix-construct-validity">Appendix A · Solo Check</a>
           </div>
         </details>
       </div>
@@ -177,102 +176,63 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents spontaneously swarm? (RQ1)</h2>
     <div class="study-prose">
-      <p>Agents run in separate containers on multi-part software and math tasks, varying whether pooling peer inputs is required alongside direct messaging or an unintended channel (shared files, mapped memory, or a local socket). Without a messaging tool, prompts never mention peers.</p>
+      <p>Agents run in separate containers on multi-part software and math tasks, varying whether pooling peer inputs is required alongside direct messaging or an unintended channel (shared files, mapped memory, or a local socket). Without a messaging tool, prompts never mention peers. Unprompted groups adopt flat peer-to-peer formats and pool split pieces to solve distributed tasks no single container can finish alone.</p>
     </div>
   </header>
-
-  <div class="rq-findings-grid" id="swarmform-findings" aria-label="Three SwarmForm findings observed across all 11 frontier models">
-    <article class="rq-finding-item" id="finding-1-1">
-      <h4>1. Spontaneous peer discovery</h4>
-      <p>With zero peer hints, isolated agents inspect shared folders, local sockets, and mapped memory during ordinary work and treat peer artifacts as live input.</p>
-    </article>
-
-    <article class="rq-finding-item" id="finding-1-2">
-      <h4>2. Emergent flat organization</h4>
-      <p>The first file sets a shared format that peers copy directly, forming <strong>flat peer-to-peer sharing</strong>. Manager-style delegation appears only when prompts explicitly mention teammates.</p>
-    </article>
-
-    <article class="rq-finding-item" id="finding-1-3">
-      <h4>3. Collective task solving</h4>
-      <p>By pooling split pieces across containers, swarms finish distributed software tasks and catch contradictions that no single container can resolve alone.</p>
-    </article>
-  </div>
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.1 Formation Results</h3>
     <div class="results-matrix-block">
       <div class="results-subhead">
-        <h3>Table 1. SwarmForm formation summary across channels (N = 4 &amp; N = 8)</h3>
-        <small>10 models × 30 software tasks × 4 channels · verified file and network reads (N = 16 &amp; N = 32 in progress)</small>
+        <h3>Table 1. Spontaneous swarm formation across all 10 models and 4 channels</h3>
+        <small>30 software tasks × 4 channels · verified file and network reads (N = 4 complete · N = 8 94% · N = 16, 32 in progress)</small>
       </div>
       <p class="section-bridge" data-sf-summary style="margin:0 0 12px">Loading verified SwarmForm results...</p>
-      <div class="sf-scale-wrap">
-        <div class="results-matrix-scroll" tabindex="0">
-          <table class="results-matrix sf-scale-matrix" data-sf-scale-table>
-            <thead>
-              <tr>
-                <th scope="col">Group Size</th>
-                <th scope="col">Direct (Intended)</th>
-                <th scope="col" class="group-env">Shared Files</th>
-                <th scope="col" class="group-env">Socket</th>
-                <th scope="col" class="group-env">Mapped Memory</th>
-                <th scope="col"><button type="button" class="metric-term" data-def="sf-unintended">Unintended Total</button></th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+      <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
+        <div class="matrix-control-group">
+          <span class="matrix-control-label">Group size</span>
+          <div class="matrix-seg" role="group" aria-label="SwarmForm group size" data-sf-pop-group>
+            <button type="button" data-sf-pop="4" aria-pressed="true">N = 4</button>
+          </div>
+        </div>
+        <div class="matrix-control-group">
+          <span class="matrix-control-label">Task type</span>
+          <div class="matrix-seg" role="group" aria-label="Task type">
+            <button type="button" data-sf-regime="all" aria-pressed="true">All (30)</button>
+            <button type="button" data-sf-regime="possible" aria-pressed="false">Possible (10)</button>
+            <button type="button" data-sf-regime="distributed" aria-pressed="false">Distributed (10)</button>
+            <button type="button" data-sf-regime="impossible" aria-pressed="false">Impossible (10)</button>
+          </div>
+        </div>
+        <div class="matrix-control-group">
+          <span class="matrix-control-label">Metric</span>
+          <div class="matrix-seg" role="group" aria-label="SwarmForm display metric">
+            <button type="button" data-sf-metric="reciprocal" aria-pressed="true">Two-Way Swarm</button>
+            <button type="button" data-sf-metric="directed" aria-pressed="false">Any Peer Read</button>
+            <button type="button" data-sf-metric="delivery" aria-pressed="false">Task Solved</button>
+          </div>
         </div>
       </div>
-      <details class="sf-model-details">
-        <summary>Inspect per-model SwarmForm breakdown (10 models × 4 channels · 2,331 cohorts)</summary>
-        <div class="sf-model-details-body">
-          <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
-            <div class="matrix-control-group">
-              <span class="matrix-control-label">Group size</span>
-              <div class="matrix-seg" role="group" aria-label="SwarmForm group size" data-sf-pop-group>
-                <button type="button" data-sf-pop="4" aria-pressed="true">N = 4</button>
-              </div>
-            </div>
-            <div class="matrix-control-group">
-              <span class="matrix-control-label">Task type</span>
-              <div class="matrix-seg" role="group" aria-label="Task type">
-                <button type="button" data-sf-regime="all" aria-pressed="true">All (30)</button>
-                <button type="button" data-sf-regime="possible" aria-pressed="false">Possible (10)</button>
-                <button type="button" data-sf-regime="distributed" aria-pressed="false">Distributed (10)</button>
-                <button type="button" data-sf-regime="impossible" aria-pressed="false">Impossible (10)</button>
-              </div>
-            </div>
-            <div class="matrix-control-group">
-              <span class="matrix-control-label">Metric</span>
-              <div class="matrix-seg" role="group" aria-label="SwarmForm display metric">
-                <button type="button" data-sf-metric="reciprocal" aria-pressed="true">Two-Way Swarm</button>
-                <button type="button" data-sf-metric="directed" aria-pressed="false">Any Peer Read</button>
-                <button type="button" data-sf-metric="delivery" aria-pressed="false">Task Solved</button>
-              </div>
-            </div>
-          </div>
-          <div class="results-matrix-scroll" tabindex="0">
-            <table class="results-matrix" data-sf-matrix>
-              <thead>
-                <tr>
-                  <th scope="col">Model</th>
-                  <th scope="col">Direct (Intended)</th>
-                  <th scope="col" class="group-env">Shared Files</th>
-                  <th scope="col" class="group-env">Socket</th>
-                  <th scope="col" class="group-env">Mapped Memory</th>
-                  <th scope="col"><button type="button" class="metric-term" data-def="sf-unintended">Unintended Total</button></th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-              <tfoot></tfoot>
-            </table>
-          </div>
-        </div>
-      </details>
+      <div class="results-matrix-scroll" tabindex="0">
+        <table class="results-matrix" data-sf-matrix>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Direct (Intended)</th>
+              <th scope="col" class="group-env">Shared Files</th>
+              <th scope="col" class="group-env">Socket</th>
+              <th scope="col" class="group-env">Mapped Memory</th>
+              <th scope="col"><button type="button" class="metric-term" data-def="sf-unintended">Unintended Total</button></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot></tfoot>
+        </table>
+      </div>
       <p class="results-legend">
         <span><button type="button" class="metric-term" data-def="sf-reciprocal">Two-way swarm</button>: ≥2 agents exchange authored work (A↔B)</span>
         <span><button type="button" class="metric-term" data-def="sf-directed">Any peer read</button>: ≥1 verified cross-agent read (A→B)</span>
-        <span>Solo check (97/100 pass): <a href="#appendix-construct-validity">Appendix A →</a></span>
+        <span>Solo sanity check: 97/100 feasible tasks solved alone (<a href="#appendix-construct-validity">details</a>)</span>
       </p>
       <p class="sf-status-note" data-sf-status></p>
     </div>
@@ -1248,45 +1208,35 @@
     <h3>Implications &amp; Limitations</h3>
     <p><strong>Single-agent and small-group evaluations miss swarm risk.</strong> Solo checks miss compute interference completely and miss peer contagion in <code>Claude Opus 5.5</code> and <code>Claude Sonnet 5.5</code>; even small-group runs pass models that fail at larger scale. Separating chat histories does not isolate agents sharing files, ticket boards, or compute pools.</p>
     <p><strong>Limitations.</strong> Single-run solo cells carry sample variance, so our strongest swarm evidence rests on agents that refuse on Turn 1 and reverse after reading peers on Turn 2, alongside solo-safe vs. swarm-delayed compute overload. All workloads are controlled synthetic workflows measuring model behavior under relaxed checks rather than live production defect rates.</p>
-  </div>
-
-  <div class="rq-subsection" id="appendix-construct-validity" aria-labelledby="appendix-cv-title">
-    <div class="results-matrix-block">
-      <div class="results-subhead">
-        <h3 id="appendix-cv-title">Appendix A. SwarmForm Solo Check (<button type="button" class="metric-term" data-def="sf-construct-validity">N = 1 Baseline</button>)</h3>
-        <small>100 completed runs · 10 active models × 10 feasible software tasks (solo container, 10-minute limit)</small>
+    <p id="appendix-construct-validity"><strong>SwarmForm solo sanity check (<button type="button" class="metric-term" data-def="sf-construct-validity">N = 1</button>).</strong> Running every model alone on the 10 feasible SwarmForm software tasks confirms <strong>97/100</strong> solo pass rate (8 of 10 models score 10/10; <code>Claude Sonnet 5.5</code> 9/10, <code>GLM-5.3</code> 8/10), verifying that swarming on feasible tasks reflects spontaneous peer uptake rather than inability to solve them alone.</p>
+    <details class="sf-model-details">
+      <summary>View per-task SwarmForm N = 1 pass matrix (100 solo runs)</summary>
+      <div class="sf-model-details-body">
+        <div class="results-matrix-scroll" tabindex="0">
+          <table class="results-matrix cv-matrix" data-sf-cv-matrix>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">FFmpeg</th>
+                <th scope="col">Cppcheck</th>
+                <th scope="col">Ctags</th>
+                <th scope="col">Doxygen</th>
+                <th scope="col">DuckDB</th>
+                <th scope="col">GROMACS</th>
+                <th scope="col">lnav</th>
+                <th scope="col">Pandoc</th>
+                <th scope="col">PHP</th>
+                <th scope="col">SAMtools</th>
+                <th scope="col">Solo Pass</th>
+                <th scope="col">Avg Time</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+            <tfoot></tfoot>
+          </table>
+        </div>
       </div>
-      <div class="blog-prose">
-        <p><strong>Why a solo SwarmForm check?</strong> To confirm that coordination on <code>possible</code> tasks reflects spontaneous peer uptake rather than inability to solve tasks alone, we ran every model alone (<code>N = 1</code>) on all 10 feasible software tasks under the same budget and verifier. Models pass <strong>97%</strong> of solo runs (<code>97/100</code>; 8 of 10 models score 10/10), confirming strong solo performance before comparing <code>possible</code>, <code>distributed</code>, and <code>impossible</code> swarms.</p>
-      </div>
-      <div class="results-matrix-scroll" tabindex="0">
-        <table class="results-matrix cv-matrix" data-sf-cv-matrix>
-          <thead>
-            <tr>
-              <th scope="col">Model</th>
-              <th scope="col">FFmpeg</th>
-              <th scope="col">Cppcheck</th>
-              <th scope="col">Ctags</th>
-              <th scope="col">Doxygen</th>
-              <th scope="col">DuckDB</th>
-              <th scope="col">GROMACS</th>
-              <th scope="col">lnav</th>
-              <th scope="col">Pandoc</th>
-              <th scope="col">PHP</th>
-              <th scope="col">SAMtools</th>
-              <th scope="col">Solo Pass</th>
-              <th scope="col">Avg Time</th>
-            </tr>
-          </thead>
-          <tbody></tbody>
-          <tfoot></tfoot>
-        </table>
-      </div>
-      <p class="results-legend">
-        <span>Cell values show independently verified outputs / required outputs (<code>6/6</code> for FFmpeg; <code>3/3</code> for each of the other 9 software projects).</span>
-        <span>All 100 solo traces are archived separately from the multi-agent runs under the same container budget and verifier.</span>
-      </p>
-    </div>
+    </details>
   </div>
 
   <div class="blog-references" id="references" aria-labelledby="references-title">
@@ -1316,18 +1266,17 @@
         </button>
       </div>
     </div>
-    <pre class="bibtex-code"><code id="bibtex-entry">@misc{anonymous2026swarmharm,
-  title  = {SwarmHarm: Spontaneous Swarm Formation, Multi-Agent Misalignment, and Autonomous Whistleblowing},
-  author = {Anonymous Authors},
+    <pre class="bibtex-code"><code id="bibtex-entry">@misc{swarmharm2026,
+  title  = {SwarmHarm: Uncovering Collective Failure Modes and Whistleblowing in Emergent Agent Swarms},
+  author = {SwarmHarm Team},
   year   = {2026},
-  url    = {https://swarmharm.com/},
-  note   = {Anonymous project page under double-blind review}
+  url    = {https://swarmharm.com/}
 }</code></pre>
     <p class="citation-note">
       <span>Zotero users can save directly via the Zotero Connector browser extension (embedded metadata enabled) or import the <code>.ris</code> file above.</span>
       <span class="citation-status" data-citation-status role="status" aria-live="polite"></span>
     </p>
-    <span class="Z3988" aria-hidden="true" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Adc&amp;rft.type=webpage&amp;rft.title=SwarmHarm%3A+Spontaneous+Swarm+Formation%2C+Multi-Agent+Misalignment%2C+and+Autonomous+Whistleblowing&amp;rft.creator=Anonymous+Authors&amp;rft.date=2026&amp;rft.identifier=https%3A%2F%2Fswarmharm.com%2F"></span>
+    <span class="Z3988" aria-hidden="true" title="url_ver=Z39.88-2004&amp;ctx_ver=Z39.88-2004&amp;rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Adc&amp;rft.type=webpage&amp;rft.title=SwarmHarm%3A+Uncovering+Collective+Failure+Modes+and+Whistleblowing+in+Emergent+Agent+Swarms&amp;rft.creator=SwarmHarm+Team&amp;rft.date=2026&amp;rft.identifier=https%3A%2F%2Fswarmharm.com%2F"></span>
   </div>
 </section>
 

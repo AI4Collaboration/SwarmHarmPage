@@ -639,11 +639,10 @@
     const bibText = codeEl.textContent.trim() + '\n';
     const risText = [
       'TY  - GEN',
-      'TI  - SwarmHarm: Spontaneous Swarm Formation, Multi-Agent Misalignment, and Autonomous Whistleblowing',
-      'AU  - Anonymous Authors',
+      'TI  - SwarmHarm: Uncovering Collective Failure Modes and Whistleblowing in Emergent Agent Swarms',
+      'AU  - SwarmHarm Team',
       'PY  - 2026',
       'UR  - https://swarmharm.com/',
-      'N1  - Anonymous project page under double-blind review',
       'ER  - ',
       ''
     ].join('\r\n');
