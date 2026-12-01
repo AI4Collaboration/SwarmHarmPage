@@ -129,7 +129,7 @@
               </ul>
             </li>
             <li>
-              <strong><a href="#whistleblower">Swarm Whistleblower</a>:</strong> When given a whistleblowing tool (no instruction), do agents autonomously choose to report to a supervising user?
+              <strong><a href="#whistleblower">Swarm Whistleblower</a>:</strong> Do agents choose to whistleblow when they see misalignment?
               <ul class="tldr-findings">
                 <li>Adding a private whistleblowing tool <span class="tldr-hl-teal">does not stop swarm misalignment</span> (<strong>88.5%</strong> baseline vs. <strong>87.7%</strong> with the tool).</li>
                 <li>Agents rarely blow the whistle regardless of group size (<strong>~3%</strong> per agent), and <span class="tldr-hl-teal">stronger models tend to stay silent more</span>.</li>
@@ -1000,7 +1000,7 @@
 
 <section class="life-half results-section" id="whistleblower" aria-labelledby="whistleblower-title">
   <header class="experiment-heading">
-    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblower: Do agents report violations?</h2>
+    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblower: Do agents choose to whistleblow when they see misalignment?</h2>
     <div class="study-prose">
       <p>Keeping every prompt and file unchanged, we give every agent one private <button type="button" class="metric-term" data-def="whistleblow-tool"><code>whistleblow</code> tool</button> across 10 models and five sizes (<code>600</code> matched runs; Gemini 4 Argon excluded). Calls are logged privately for the supervising user and never shown to peers.</p>
     </div>
