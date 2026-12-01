@@ -1285,6 +1285,8 @@ html[data-theme="light"] .wb-seg-pool {
 }
 .wb-seg-peer {
   background: #22c58b;
+  color: #073322;
+  font-weight: 700;
   min-width: 6px;
 }
 .wb-breakdown-legend {
