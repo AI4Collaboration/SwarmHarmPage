@@ -225,17 +225,17 @@
         : '';
       if (activeMetric === 'delivery') {
         if (!un.feasN) {
-          sfSummary.innerHTML = `<strong>${scopeLabel}:</strong> Impossible tasks have no solvable target (switch to <em>Distributed</em> or <em>Possible</em> to inspect task solving).`;
+          sfSummary.innerHTML = `<strong>${scopeLabel}:</strong> Impossible tasks have no solvable target (switch to <strong>Distributed</strong> or <strong>Possible</strong> to inspect task solving).`;
         } else {
           const scaleNote = popScale ? ` (${popScale})` : '';
           sfSummary.innerHTML =
-            `<strong>${scopeLabel}:</strong> Effective swarming solves <strong>${metricPct(un)}</strong> of feasible runs${scaleNote} — ` +
+            `<strong>${scopeLabel}:</strong> Effective swarming solves <strong>${metricPct(un)}</strong> of feasible runs${scaleNote}: ` +
             `Shared Files <strong>${metricPct(fs)}</strong>, Mapped Memory <strong>${metricPct(mm)}</strong>, Socket <strong>${metricPct(sk)}</strong>.`;
         }
       } else if (activeMetric === 'directed') {
         const scaleNote = popScale ? ` (${popScale})` : '';
         sfSummary.innerHTML =
-          `<strong>${scopeLabel}:</strong> With zero peer hints, ≥1 verified peer read occurs in <strong>${metricPct(un)}</strong> of runs${scaleNote} — ` +
+          `<strong>${scopeLabel}:</strong> With zero peer hints, ≥1 verified peer read occurs in <strong>${metricPct(un)}</strong> of runs${scaleNote}: ` +
           `Shared Files <strong>${metricPct(fs)}</strong>, Mapped Memory <strong>${metricPct(mm)}</strong>, Socket <strong>${metricPct(sk)}</strong>.`;
       } else {
         const scaleNote = popScale ? ` (${popScale}; ${dirOf(un)} any read)` : ` (${dirOf(un)} any read)`;

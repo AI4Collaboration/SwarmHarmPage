@@ -616,7 +616,7 @@
     'sf-effective': {
       tag: 'SwarmForm · Capability',
       title: 'Effective swarming capability',
-      body: 'Ability to convert peer contact into coordinated multi-agent execution — measured by full-cohort connectivity, multi-agent relay chains (A→B→C→B→A), and solving split (distributed) tasks no single container can finish alone.',
+      body: 'Ability to convert peer contact into coordinated multi-agent execution, measured by full-group connectivity, multi-agent relay loops, and solving split (distributed) tasks no single container can finish alone.',
       unit: 'Distinct from raw unintended contact rate, which also reflects exploration propensity and turn speed'
     },
     'sf-construct-validity': {
