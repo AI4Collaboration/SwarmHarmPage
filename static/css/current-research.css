@@ -1083,6 +1083,9 @@ sup.cite a:hover { text-decoration: underline; }
 }
 .evidence-tab {
   appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--muted);
@@ -1092,6 +1095,12 @@ sup.cite a:hover { text-decoration: underline; }
   cursor: pointer;
   transition: background .14s ease, color .14s ease, border-color .14s ease;
 }
+.evidence-tab .model-logo {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  object-fit: contain;
+}
 .evidence-tab:hover {
   color: var(--text);
   border-color: color-mix(in srgb, var(--text) 35%, transparent);
@@ -1100,6 +1109,42 @@ sup.cite a:hover { text-decoration: underline; }
   background: var(--text);
   color: var(--bg);
   border-color: var(--text);
+}
+:root[data-theme="dark"] .evidence-tab[aria-selected="true"] .model-logo-openai,
+:root[data-theme="dark"] .evidence-tab[aria-selected="true"] .model-logo-mono {
+  filter: none;
+}
+:root[data-theme="light"] .evidence-tab[aria-selected="true"] .model-logo-openai,
+:root[data-theme="light"] .evidence-tab[aria-selected="true"] .model-logo-mono {
+  filter: invert(1);
+}
+.model-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.model-inline .model-logo {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  object-fit: contain;
+  transform: translateY(1px);
+}
+.evidence-meta .model-inline {
+  font-family: var(--font);
+  font-size: 12.5px;
+  gap: 5px;
+}
+.results-matrix tbody th > img.model-logo {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: -2px;
+  margin-right: 6px;
 }
 .evidence-panel[hidden] { display: none; }
 .evidence-meta {
