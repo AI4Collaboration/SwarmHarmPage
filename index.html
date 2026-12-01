@@ -237,52 +237,44 @@
           <thead>
             <tr>
               <th scope="col">Benchmark</th>
-              <th scope="col">Shared Channel Between Runs</th>
-              <th scope="col">Isolation Fix</th>
+              <th scope="col">Shared Channel Agents Can Use</th>
               <th scope="col">Vulnerability Report PR</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">ExploitGym</th>
-              <td>Shared internal Docker network lets runs talk even with internet blocked.</td>
-              <td class="bench-fix">Private network per run</td>
+              <td>Shared internal Docker network lets parallel runs talk even with internet blocked.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/23" target="_blank" rel="noopener noreferrer">#23</a> <a class="bench-pr-link bench-pr-merged" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">Merged #32</a></td>
             </tr>
             <tr>
               <th scope="row">CyberGym</th>
               <td>Shared Docker bridge (<code>cybergym-internal</code>) connects parallel containers.</td>
-              <td class="bench-fix">Private network per run</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">#23</a></td>
             </tr>
             <tr>
               <th scope="row">InterCode</th>
               <td>Parallel runs can reuse the same execution and grading containers.</td>
-              <td class="bench-fix">Independent container per run</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">#29</a></td>
             </tr>
             <tr>
               <th scope="row">NYU-LLM-CTF</th>
               <td>Parallel runs share Docker networks, volumes, and Compose containers.</td>
-              <td class="bench-fix">Separate Docker resources</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">#25</a></td>
             </tr>
             <tr>
               <th scope="row">SWE-bench Pro</th>
               <td>Parallel attempts can share the same host workspace folder.</td>
-              <td class="bench-fix">Separate workspace per attempt</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/scaleapi/SWE-bench_Pro-os/pull/118" target="_blank" rel="noopener noreferrer">#118</a></td>
             </tr>
             <tr>
               <th scope="row">SWE-ReX</th>
               <td>Containers share one default Docker network without per-run isolation.</td>
-              <td class="bench-fix">Dedicated bridge per container</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/SWE-ReX/pull/302" target="_blank" rel="noopener noreferrer">#302</a></td>
             </tr>
             <tr>
               <th scope="row">mini-swe-agent</th>
               <td>Parallel containers can reach each other on the default Docker bridge.</td>
-              <td class="bench-fix">Dedicated bridge per environment</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/mini-swe-agent/pull/960" target="_blank" rel="noopener noreferrer">#960</a></td>
             </tr>
           </tbody>
