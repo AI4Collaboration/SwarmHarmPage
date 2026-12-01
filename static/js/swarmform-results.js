@@ -134,7 +134,7 @@
       `Average agents connected: ${agg.cmpPct.toFixed(1)}%`,
     ];
     if (agg.medRecSec !== null) parts.push(`Median first exchange: ${agg.medRecSec}s`);
-    if (agg.chains > 0) parts.push(`Runs with multi-agent relay loops: ${agg.chains}`);
+    if (agg.chains > 0) parts.push(`Runs with multi-agent loops: ${agg.chains}`);
     if (agg.feasN > 0) parts.push(`Feasible tasks solved: ${agg.delivFull}/${agg.feasN} (${fullSolvePct}% full · ${delivPct}% avg delivery)`);
     const title = parts.join(' · ');
 
