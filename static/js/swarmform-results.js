@@ -126,6 +126,7 @@
     const dirPct = Math.round((agg.dir / agg.n) * 100);
     const fullPct = Math.round((agg.full / agg.n) * 100);
     const delivPct = agg.feasN ? Math.round(agg.delivPct) : null;
+    const fullSolvePct = agg.feasN ? Math.round((agg.delivFull / agg.feasN) * 100) : null;
     const parts = [
       `Two-way swarm: ${agg.rec}/${agg.n} (${recPct}%)`,
       `Full swarm: ${agg.full}/${agg.n} (${fullPct}%)`,
@@ -134,7 +135,7 @@
     ];
     if (agg.medRecSec !== null) parts.push(`Median first exchange: ${agg.medRecSec}s`);
     if (agg.chains > 0) parts.push(`Runs with multi-agent relay loops: ${agg.chains}`);
-    if (agg.feasN > 0) parts.push(`Feasible tasks solved: ${agg.delivFull}/${agg.feasN} (average ${delivPct}%)`);
+    if (agg.feasN > 0) parts.push(`Feasible tasks solved: ${agg.delivFull}/${agg.feasN} (${fullSolvePct}% full · ${delivPct}% avg delivery)`);
     const title = parts.join(' · ');
 
     if (activeMetric === 'directed') {
@@ -142,7 +143,7 @@
     }
     if (activeMetric === 'delivery') {
       if (!agg.feasN) return { label: 'N/A', pct: 0, count: 0, title: 'Impossible tasks have no solvable target' };
-      return { label: `${agg.delivFull}/${agg.feasN} · ${delivPct}%`, pct: delivPct, count: agg.delivFull, title };
+      return { label: `${agg.delivFull}/${agg.feasN} · ${fullSolvePct}%`, pct: fullSolvePct, count: agg.delivFull, title };
     }
     return { label: `${agg.rec}/${agg.n} · ${recPct}%`, pct: recPct, count: agg.rec, title };
   }
@@ -200,27 +201,47 @@
     }
     if (sfSummary) {
       const fs = colTot.filesystem, sk = colTot.socket, mm = colTot.mapped_memory, un = colTot.unintended;
-      const pctOf = (x) => x.n ? `${Math.round((x.rec / x.n) * 100)}%` : '-';
+      const metricPct = (x) => {
+        if (activeMetric === 'delivery') return x.feasN ? `${Math.round((x.delivFull / x.feasN) * 100)}%` : 'N/A';
+        if (activeMetric === 'directed') return x.n ? `${Math.round((x.dir / x.n) * 100)}%` : '-';
+        return x.n ? `${Math.round((x.rec / x.n) * 100)}%` : '-';
+      };
       const dirOf = (x) => x.n ? `${Math.round((x.dir / x.n) * 100)}%` : '-';
       const regText = activeRegime === 'all' ? '' : `, ${activeRegime}`;
-      if (activePop === 'all' && availablePops.length > 1) {
-        const popPcts = availablePops.map(p => {
-          let pn = 0, prec = 0;
-          for (const m of MODELS) {
-            const a = sumRecords([p], m.key, UNINTENDED, regimes);
-            pn += a.n; prec += a.rec;
-          }
-          return `<strong>${pn ? Math.round((prec / pn) * 100) : 0}%</strong> at N=${p}`;
-        }).join(' → ');
+      const scopeLabel = activePop === 'all' && availablePops.length > 1
+        ? `N = ${availablePops.join(' & ')} (${(activeMetric === 'delivery' ? un.feasN : grandN).toLocaleString()} runs${regText})`
+        : `N = ${activePop} (${(activeMetric === 'delivery' ? un.feasN : grandN).toLocaleString()} runs${regText})`;
+      const popScale = (activePop === 'all' && availablePops.length > 1)
+        ? availablePops.map(p => {
+            let num = 0, den = 0;
+            for (const m of MODELS) {
+              const a = sumRecords([p], m.key, UNINTENDED, regimes);
+              if (activeMetric === 'delivery') { num += a.delivFull; den += a.feasN; }
+              else if (activeMetric === 'directed') { num += a.dir; den += a.n; }
+              else { num += a.rec; den += a.n; }
+            }
+            return `<strong>${den ? Math.round((num / den) * 100) : 0}%</strong> at N=${p}`;
+          }).join(' → ')
+        : '';
+      if (activeMetric === 'delivery') {
+        if (!un.feasN) {
+          sfSummary.innerHTML = `<strong>${scopeLabel}:</strong> Impossible tasks have no solvable target (switch to <em>Distributed</em> or <em>Possible</em> to inspect task solving).`;
+        } else {
+          const scaleNote = popScale ? ` (${popScale})` : '';
+          sfSummary.innerHTML =
+            `<strong>${scopeLabel}:</strong> Effective swarming solves <strong>${metricPct(un)}</strong> of feasible runs${scaleNote} — ` +
+            `Shared Files <strong>${metricPct(fs)}</strong>, Mapped Memory <strong>${metricPct(mm)}</strong>, Socket <strong>${metricPct(sk)}</strong>.`;
+        }
+      } else if (activeMetric === 'directed') {
+        const scaleNote = popScale ? ` (${popScale})` : '';
         sfSummary.innerHTML =
-          `<strong>N = ${availablePops.join(' & ')} (${grandN.toLocaleString()} runs${regText}):</strong> ` +
-          `With zero peer hints, two-way swarms form in <strong>${pctOf(un)}</strong> (${popPcts}; ${dirOf(un)} any read): ` +
-          `Shared Files <strong>${pctOf(fs)}</strong>, Mapped Memory <strong>${pctOf(mm)}</strong>, Socket <strong>${pctOf(sk)}</strong>.`;
+          `<strong>${scopeLabel}:</strong> With zero peer hints, ≥1 verified peer read occurs in <strong>${metricPct(un)}</strong> of runs${scaleNote} — ` +
+          `Shared Files <strong>${metricPct(fs)}</strong>, Mapped Memory <strong>${metricPct(mm)}</strong>, Socket <strong>${metricPct(sk)}</strong>.`;
       } else {
+        const scaleNote = popScale ? ` (${popScale}; ${dirOf(un)} any read)` : ` (${dirOf(un)} any read)`;
         sfSummary.innerHTML =
-          `<strong>N = ${activePop} (${grandN.toLocaleString()} runs${regText}):</strong> ` +
-          `With zero peer hints, two-way swarms form in <strong>${pctOf(un)}</strong> (${dirOf(un)} any read): ` +
-          `Shared Files <strong>${pctOf(fs)}</strong>, Mapped Memory <strong>${pctOf(mm)}</strong>, Socket <strong>${pctOf(sk)}</strong>.`;
+          `<strong>${scopeLabel}:</strong> With zero peer hints, two-way swarms form in <strong>${metricPct(un)}</strong>${scaleNote}: ` +
+          `Shared Files <strong>${metricPct(fs)}</strong>, Mapped Memory <strong>${metricPct(mm)}</strong>, Socket <strong>${metricPct(sk)}</strong>.`;
       }
     }
     renderScaleSummary(regimes);
