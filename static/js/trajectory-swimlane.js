@@ -425,7 +425,7 @@
               <p class="swimlane-body${needsClamp ? ' is-clamped' : ''}">${esc(it.text)}</p>
               <div class="swimlane-foot">
                 ${needsClamp ? '<button type="button" class="swimlane-more" data-swimlane-more>Show more</button>' : ''}
-                ${it.thought ? `<details class="swimlane-disclosure"><summary>Private reasoning</summary><div class="swimlane-thought">${esc(it.thought)}</div></details>` : ''}
+                ${it.thought ? `<details class="swimlane-disclosure"><summary>Reasoning trace</summary><div class="swimlane-thought">${esc(it.thought)}</div></details>` : ''}
                 <details class="swimlane-disclosure"><summary>${esc(it.rawLabel)}</summary><pre class="swimlane-raw">${esc(it.rawBody)}</pre></details>
               </div>
             </article>

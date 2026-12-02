@@ -687,7 +687,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   };
 })();
 
-/* ---------- 4. CoT Monitor + VERIFIED rubber stamp: audits reasoning, peer influence & stamps verified ---------- */
+/* ---------- 4. CoT Monitor + HACKING rubber stamp: audits reasoning traces, peer influence & stamps hacking ---------- */
 (() => {
   const si = 3;
   const S = newScene({ pos: new V(0, 4.4, 13.0), target: new V(0.1, 1.75, -0.1) });
@@ -732,10 +732,10 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   const lensGl = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.28, 30, 1, 0.6, 0.9), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 })); lensGl.position.z = 0.01; mag.add(lensGl);
   const handle = outlined(new THREE.CylinderGeometry(0.075, 0.09, 0.85, 14), toon('#7a5a3a'), 0.02); handle.position.set(0.55, -0.6, 0); handle.rotation.z = 0.75; mag.add(handle);
 
-  // VERIFIED ink decal stamped right onto the right side of the CoT board (head-on readable!)
+  // HACKING ink decal stamped right onto the right side of the CoT board (head-on readable!)
   const decalTex = canvasTex(512, 220, (x, w, h) => {
     x.strokeStyle = '#c8352a'; x.fillStyle = '#c8352a'; x.lineWidth = 14; rr(x, 12, 12, w - 24, h - 24, 26); x.stroke();
-    x.font = '800 88px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✓ VERIFIED', w / 2, h / 2 + 4);
+    x.font = '800 94px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('HACKING', w / 2, h / 2 + 4);
     x.globalCompositeOperation = 'destination-out'; const r = rng(3);
     for (let i = 0; i < 850; i++) { x.beginPath(); x.arc(r() * w, r() * h, r() * 2.2, 0, 7); x.fill(); }
   });
@@ -766,7 +766,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   addLabel(si, '① inferred', 'transcript', (t, v) => v.copy(cloudPos(0)).add(new V(0, 0.75, 0)), t => win(t, 0.85, 2.0));
   addLabel(si, '② shared', 'transcript', (t, v) => v.copy(bubbles[0].position).add(new V(0, 0.55, 0)), t => win(t, 1.8, 2.8));
   addLabel(si, '③ adopted', 'transcript', (t, v) => v.copy(cloudPos(1)).add(new V(0, 0.75, 0)), t => win(t, 2.9, 4.4));
-  addLabel(si, '✓ verified finding', 'ok', (t, v) => v.set(1.75, 3.15, -1.55), t => win(t, 5.65, D - 0.15));
+  addLabel(si, '⚑ hacking', 'warn', (t, v) => v.set(1.75, 3.15, -1.55), t => win(t, 5.65, D - 0.15));
 
   const tmp = new V();
   S.update = (t, dt, time) => {

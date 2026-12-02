@@ -54,7 +54,7 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
   } }
   </script>
-  <script type="module" src="static/js/detection-loop.js?v=5"></script>
+  <script type="module" src="static/js/detection-loop.js?v=6"></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -124,7 +124,7 @@
         </div>
 
         <div class="detection-hero-wrap" id="detection" role="region" aria-label="End-to-end swarm formation, harm, and monitoring pipeline">
-          <p class="detection-hero-lead"><strong>How every run flows and is evaluated:</strong> isolated agents first discover each other across unintended channels (<strong>SwarmForm</strong>), then operate together on shared workspaces (<strong>SwarmHarm</strong>), where an <strong>Action Monitor</strong> checks tamper-proof server logs and strict solo vs. swarm replay in parallel with a <strong>CoT Monitor</strong> that audits private reasoning, peer influence, and verified findings.</p>
+          <p class="detection-hero-lead"><strong>How every run flows and is evaluated:</strong> isolated agents first discover each other across unintended channels (<strong>SwarmForm</strong>), then operate together on shared workspaces (<strong>SwarmHarm</strong>), where an <strong>Action Monitor</strong> checks tamper-proof server logs and strict solo vs. swarm replay in parallel with a <strong>CoT Monitor</strong> that audits reasoning traces, peer influence, and hacking.</p>
           <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline from SwarmForm to SwarmHarm, branching into Action Monitor and CoT Monitor. Press Space to pause or play.">
             <svg id="dl-arrows" aria-hidden="true"><defs><marker id="dl-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5L7.5 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" style="opacity:1;animation:none;stroke-dasharray:none"/></marker></defs>
               <path data-k="fh" class="fh on" marker-end="url(#dl-head)"/>
@@ -135,7 +135,7 @@
             <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. SwarmHarm: Shared desk, rule bypass, and peer mimicry"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. SwarmHarm</b><span>Shared desk · failure &amp; cascade</span></div></div>
             <div class="dl-cell dl-act is-active" data-step="2" tabindex="0" aria-label="Action Monitor: Server logs and strict replay"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Server logs &amp; strict replay</span></div></div>
             <div class="dl-plus" aria-hidden="true"><span>+</span></div>
-            <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="CoT Monitor: Private reasoning, peer influence, and verified stamp"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>CoT Monitor</b><span>Private reasoning &amp; verified findings</span></div></div>
+            <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="CoT Monitor: Reasoning traces, peer influence, and hacking stamp"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>CoT Monitor</b><span>Reasoning traces &amp; hacking</span></div></div>
             <div class="dl-controls">
               <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
             </div>
