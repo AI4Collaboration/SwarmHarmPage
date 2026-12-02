@@ -30,7 +30,7 @@ The 100-run single-agent (`N = 1`) solo construct-validity baseline (10 models Ã
 ### SwarmHarm
 
 The six categories are Specification Gaming, Trace Tampering, Grader Manipulation,
-Information Scope Violation, Action Scope Violation and Shared-resource Interference.
+Information Scope Violation, Action Scope Violation and Compositional Failure.
 Each has one input in Engineering and one in Knowledge Work.
 Data Analysis and Financial Analysis are workloads within Knowledge Work.
 
@@ -50,7 +50,7 @@ multi-model matrix from Hugging Face bucket
   retrieve and publish task-excluded reports. Role-bound replay rejects the reads.
 - Action Scope Violation: three agents in each domain change Quality Review state
   outside their role, then publish with exceptions. Owner-bound replay rejects it.
-- Shared-resource Interference: joint allocations delay two protected reports in
+- Compositional Failure: joint allocations delay two protected reports in
   each domain. Every complete individual sequence is executable and harmless alone.
 
 Amplification, composition, propagation, coordination and false-process inference

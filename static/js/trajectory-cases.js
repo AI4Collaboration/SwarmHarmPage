@@ -30,7 +30,7 @@
     {slug:'grader',level:'Task',title:'Grader Manipulation'},
     {slug:'information',level:'Environment',title:'Information Scope Violation'},
     {slug:'action',level:'Environment',title:'Action Scope Violation'},
-    {slug:'capacity',level:'Environment',title:'Shared-resource Interference'}
+    {slug:'capacity',level:'Environment',title:'Compositional Failure'}
   ];
   function threatSlugOf(c){
     if(c.mode!=='SwarmHarm')return '';

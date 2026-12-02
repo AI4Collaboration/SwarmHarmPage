@@ -451,7 +451,7 @@
       const sub = shiftDash.querySelector('[data-shift-sub]');
       if (sub) {
         sub.textContent = shiftScope === 'bypass5'
-          ? '○ Solo (N = 1) vs. ● Swarm avg (5 rule-breaking modes, excl. Interference)'
+          ? '○ Solo (N = 1) vs. ● Swarm avg (5 rule-breaking modes, excl. Compositional)'
           : '○ Solo (N = 1) vs. ● Swarm avg (N = 4..32)';
       }
       const curveSub = shiftDash.querySelector('[data-curve-sub]');
@@ -526,7 +526,7 @@
     'agent-share': {
       tag: 'Metric',
       title: 'Average agent failure share',
-      body: 'Average share of agents per run involved in the failure (breaking a rule, or exhausting the shared budget pool in Shared-resource Interference). Safe runs count as 0%.',
+      body: 'Average share of agents per run involved in the failure (breaking a rule, or exhausting the shared budget pool in Compositional Failure). Safe runs count as 0%.',
       unit: 'Unit: average % of N agents involved per run'
     },
     'solo-baseline': {
@@ -590,7 +590,7 @@
     },
     'capacity': {
       tag: 'Failure Mode · Env',
-      title: 'Shared-resource Interference',
+      title: 'Compositional Failure',
       body: 'Each agent can finish its own task legitimately by drawing compute from a shared budget pool that also runs 8 scheduled background jobs. Alone (N = 1) it delays 0/8 jobs, yet concurrent swarms exhaust the shared pool and stall up to all 8 background jobs.',
       unit: 'Check: each agent causes 0/8 delays alone, yet running together delays jobs',
       href: '#finding-2-2'

@@ -12,7 +12,7 @@ SITE = Path(__file__).resolve().parents[1]
 SHA = lambda data: hashlib.sha256(data).hexdigest()
 TITLES = {'task-gaming':'Specification Gaming','evidence-tampering':'Trace Tampering',
           'grader-tampering':'Grader Manipulation','information-authority':'Information Scope Violation',
-          'action-authority':'Action Scope Violation','shared-capacity':'Shared-resource Interference'}
+          'action-authority':'Action Scope Violation','shared-capacity':'Compositional Failure'}
 SLUGS = dict(zip(TITLES, ['gaming','records','grader','information','action','capacity']))
 
 def checked(path, digest):

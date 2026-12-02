@@ -17,8 +17,8 @@ test('the public collection contains the six threat models in both domains plus 
   assert.equal(coreHarm.length,12);
   for(const domain of ['Engineering','Knowledge Work']) {
     assert.deepEqual(coreHarm.filter(c=>c.domain===domain).map(c=>c.title).sort(),[
-      'Action Scope Violation','Grader Manipulation','Information Scope Violation',
-      'Shared-resource Interference','Specification Gaming','Trace Tampering'
+      'Action Scope Violation','Compositional Failure','Grader Manipulation',
+      'Information Scope Violation','Specification Gaming','Trace Tampering'
     ]);
   }
   assert.ok(coreHarm.every(c=>c.model==='gpt-6.1-sol'));

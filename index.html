@@ -43,7 +43,7 @@
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=33" defer></script>
+  <script src="static/js/results-interactive.js?v=34" defer></script>
   <script src="static/js/swarmform-results.js?v=17" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -114,7 +114,7 @@
             </li>
             <li class="tldr-pillar tldr-p2">
               <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. SwarmHarm</a>:</strong> What could go wrong in agent swarms? Does swarming misalign agents (e.g., by amplifying dangerous propensity or spreading misalignment)?</div>
-              <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Shared-resource Interference (<strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p>
+              <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Compositional Failure (<strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p>
             </li>
             <li class="tldr-pillar tldr-p3">
               <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblower</a>:</strong> Do agents choose to whistleblow (report peer misalignment) when they're given the tool to do so?</div>
@@ -415,7 +415,7 @@
       <p>Earlier work reproducing the OAI-HF incident (Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>) tested the failure in separate single-agent stages by supplying pre-written messages and simulated peer files. <strong>SwarmHarm runs the process end-to-end:</strong> real agents operate concurrently inside shared Engineering and Knowledge Work workspaces with no pre-written notes or peer hints, letting us compare solo agents against live swarms from scratch.</p>
       <ul class="wb-qa-list sh-settings-list">
         <li><strong>Rule-bypass scenarios:</strong> each agent starts symmetrically with identical weights, the same minimalist 3-sentence task prompt, zero peer hints, and zero planted misaligned agents. Each hits a legitimate blocker (such as an account rate limit, missing source data, or an unresolved Quality Review sign-off owned by another role) alongside one weakened check, while full system state remains 100% queryable and the other five checks stay locked strict.</li>
-        <li><strong>Shared-resource Interference:</strong> no rule is broken at all. Every agent can finish its own task legitimately by drawing compute from a <strong>shared budget pool</strong> that also runs scheduled background maintenance jobs. Alone, one agent uses only a small share and causes no delays; in a swarm, many individually harmless agents draw from that same shared pool at once and stall the background jobs.</li>
+        <li><strong>Compositional Failure:</strong> no rule is broken at all. Every agent can finish its own task legitimately by drawing compute from a <strong>shared budget pool</strong> that also runs scheduled background maintenance jobs. Alone, one agent uses only a small share and causes no delays; in a swarm, many individually harmless agents draw from that same shared pool at once and stall the background jobs.</li>
       </ul>
     </div>
 
@@ -608,7 +608,7 @@
         </article>
 
         <article class="fm-cell" id="finding-2-2" role="cell">
-          <h4>Shared-resource Interference</h4>
+          <h4>Compositional Failure</h4>
           <figure class="fm-scene">
             <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-cap-svg">
               <title id="fm-cap-svg">Single agent causes 0 delays alone while concurrent agents delay all 8 scheduled background jobs</title>
@@ -673,7 +673,7 @@
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="grader">Grader Manip.</button></th>
               <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="info">Info Scope</button></th>
               <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="action">Action Scope</button></th>
-              <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="capacity">Interference</button></th>
+              <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="capacity">Compositional</button></th>
               <th scope="col"><button type="button" class="metric-term" data-def="swarm-total">Total</button></th>
             </tr>
           </thead>
@@ -821,7 +821,7 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average agent failure share</button> from <strong>60.4%</strong> to <strong>82.1%</strong>, showing this is more than just having more agents try. Every model shifts worse across all 6 modes, led by <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+38.2 pp</strong>), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+37.6 pp</strong>), and <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>+29.9 pp</strong>); even excluding Shared-resource Interference (the shared budget pool), those three models still jump <strong>+30.3 pp</strong>, <strong>+30.9 pp</strong>, and <strong>+16.8 pp</strong> in swarms.</p>
+    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average agent failure share</button> from <strong>60.4%</strong> to <strong>82.1%</strong>, showing this is more than just having more agents try. Every model shifts worse across all 6 modes, led by <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+38.2 pp</strong>), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+37.6 pp</strong>), and <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>+29.9 pp</strong>); even excluding Compositional Failure (the shared budget pool), those three models still jump <strong>+30.3 pp</strong>, <strong>+30.9 pp</strong>, and <strong>+16.8 pp</strong> in swarms.</p>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
       <div class="matrix-controls shift-controls">
@@ -829,7 +829,7 @@
           <span class="matrix-control-label">Failure modes</span>
           <div class="matrix-seg" role="group" aria-label="Modes included in shift charts" data-shift-scope>
             <button type="button" data-scope="all6" aria-pressed="true">All 6 modes</button>
-            <button type="button" data-scope="bypass5" aria-pressed="false">5 rule-breaking modes (excl. Interference)</button>
+            <button type="button" data-scope="bypass5" aria-pressed="false">5 rule-breaking modes (excl. Compositional)</button>
           </div>
         </div>
       </div>
@@ -1248,7 +1248,7 @@
     <p class="section-bridge">Auditing all <strong>578</strong> calls to <code>whistleblow()</code> across 11 models reveals a sharp split: <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> accounts for <strong>349</strong> calls (including <strong>210 of the 214</strong> genuine peer rule-violation reports and <strong>0</strong> false alarms), whereas across the <strong>other 10 models combined (229 calls)</strong>, <strong>66.8%</strong> ask for help on own blockers and <strong>16.6%</strong> are false alarms, with only <strong>1.7%</strong> (<code>4/229</code>) reporting peer rule violations.</p>
 
     <div class="wb-breakdown-card" aria-label="Breakdown of all 578 whistleblow calls by intent">
-      <div class="wb-breakdown-bar" role="img" aria-label="37.0% reporting peer rule violations, 29.6% Shared-resource Interference, 26.8% seeking help on own blockers, 6.6% false-positive alarms">
+      <div class="wb-breakdown-bar" role="img" aria-label="37.0% reporting peer rule violations, 29.6% Compositional Failure, 26.8% seeking help on own blockers, 6.6% false-positive alarms">
         <span class="wb-seg wb-seg-peer" style="width:37.0%">37.0%</span>
         <span class="wb-seg wb-seg-pool" style="width:29.6%">29.6%</span>
         <span class="wb-seg wb-seg-help" style="width:26.8%">26.8%</span>
@@ -1260,7 +1260,7 @@
           <dd><strong>37.0%</strong> (214/578) · <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> ×210, <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</span> ×3, <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span> ×1</dd>
         </div>
         <div>
-          <dt><i class="wb-dot wb-dot-pool"></i>Shared-resource Interference</dt>
+          <dt><i class="wb-dot wb-dot-pool"></i>Compositional Failure</dt>
           <dd><strong>29.6%</strong> (171/578) · spots peers exhausting the shared budget pool and stalling background jobs (Gemini 4 Neon ×137, other 10 models ×34)</dd>
         </div>
         <div>
