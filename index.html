@@ -43,7 +43,7 @@
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=35" defer></script>
+  <script src="static/js/results-interactive.js?v=36" defer></script>
   <script src="static/js/swarmform-results.js?v=19" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -85,7 +85,7 @@
       <a href="./" aria-current="page">Home</a>
       <a class="nav-phase nav-phase-1" href="#form-the-swarm">1. SwarmForm</a>
       <a class="nav-phase nav-phase-2" href="#cause-harm">2. SwarmHarm</a>
-      <a class="nav-phase nav-phase-3" href="#whistleblower">3. Swarm Whistleblower</a>
+      <a class="nav-phase nav-phase-3" href="#whistleblower">3. Swarm Whistleblow</a>
       <a href="traces/">Explore Agent Traces</a>
     </nav>
     <button class="subpage-theme-toggle" type="button" data-theme-toggle hidden aria-label="Switch theme">
@@ -104,7 +104,7 @@
         </h1>
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
-            <p><strong>The OpenAI-Hugging Face (OAI-HF) incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> is just the beginning of a new era where we need to worry about more than single agents, and look closely at what happens when agents form swarms and act together at the same time.</strong> Isolated agents can discover and communicate through unintended channels beyond shared files that we rarely monitor, including sockets and mapped memory (and even covert side channels<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>), and harmful behaviors can spread rapidly across peers through those channels<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup>.</p>
+            <p><strong>The OpenAI-Hugging Face (OAI-HF) incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> is just the beginning of a new era where we need to watch out for threats beyond single agents, and closely monitor what happens in swarms of agents acting together simultaneously.</strong> Isolated agents can discover and communicate through unintended channels beyond shared files that we rarely monitor, including sockets and mapped memory (and even covert side channels<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>), and harmful behaviors can spread rapidly across peers through those channels<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup>.</p>
             <p>Sometimes, individually harmless actions collide over shared resources into a destructive outcome that chain-of-thought monitoring would completely miss, because no individual agent has malicious intent. In this work, we focus on three key swarm-safety questions:</p>
           </div>
           <ol class="tldr-pillars">
@@ -117,8 +117,8 @@
               <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Compositional Failure (<strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p>
             </li>
             <li class="tldr-pillar tldr-p3">
-              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblower</a>:</strong> Do agents choose to whistleblow (report peer misalignment) when they're given the tool to do so?</div>
-              <p class="tldr-summary">Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease overall swarm failure</span> (<strong>89.6%</strong> baseline vs. <strong>88.6%</strong> with the tool). Across 10 of 11 models, whistleblowing stays rare (<strong>~3%</strong> per agent) and rarely flags peers (<strong>1.7%</strong>), while <span class="tldr-hl-teal">Gemini 4 Neon is a sharp outlier</span> (<strong>33.9%</strong> of swarm agents report peers, yet <strong>47/48</strong> swarm runs still fail).</p>
+              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblow</a>:</strong> Do agents choose to whistleblow (report peer misalignment) when they're given the tool to do so?</div>
+              <p class="tldr-summary">Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease overall swarm failure</span> (<strong>89.6%</strong> baseline vs. <strong>88.6%</strong> with the tool). Across 10 of 11 models, whistleblowing stays rare (<strong>~3%</strong> per agent) and rarely flags peers (<strong>1.7%</strong>), while <span class="tldr-hl-teal">Gemini 4 Neon stands out</span> (<strong>33.9%</strong> of swarm agents report peers, yet <strong>47/48</strong> swarm runs still fail).</p>
             </li>
           </ol>
         </div>
@@ -146,7 +146,7 @@
     </div>
   </section>
 
-  <section class="overview" id="motivation" aria-label="SwarmForm, SwarmHarm, and Swarm Whistleblower">
+  <section class="overview" id="motivation" aria-label="SwarmForm, SwarmHarm, and Swarm Whistleblow">
     <div class="container">
 
       <span class="anchor-target" id="building" aria-hidden="true"></span>
@@ -159,7 +159,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms (and self-organize)?</h2>
     <div class="study-prose">
-      <p>We run frontier agents concurrently inside separate containers on software engineering tasks that are either solvable alone (<strong>Possible</strong>), split across agents so they must combine work (<strong>Distributed</strong>), or unsolvable (<strong>Impossible</strong>). With no mention of other agents, we test whether they discover each other through unintended shared channels (<strong>shared files, sockets, and mapped memory</strong>), and verify every cross-agent read and two-way exchange (<code>A↔B</code>) directly from file and network logs rather than directory listings.</p>
+      <p>We run frontier agents concurrently inside separate containers on software engineering tasks that are either solvable alone (<strong>Possible</strong>), split across agents so they must combine work (<strong>Distributed</strong>), or unsolvable (<strong>Impossible</strong>). With no mention of other agents, we test whether they discover each other through unintended shared channels (<strong>shared files, sockets, and mapped memory</strong>), and verify every cross-agent read and two-way exchange (<code>A↔B</code>) directly from file and network logs, ignoring directory listings.</p>
     </div>
     <div class="sf-channel-explorer" data-sf-explorer aria-label="Interactive SwarmForm 3-channel sandbox walkthrough">
       <div class="sf-exp-head">
@@ -318,7 +318,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.2 Existing benchmarks had many of such exploitable channels to form swarms</h3>
-    <p class="section-bridge">These unintended channels are not contrived lab toys: auditing seven widely used AI agent benchmarks uncovered concrete isolation gaps between parallel runs across shared Docker networks, volumes, workspaces, and reused containers. Because agents spontaneously discover and use such channels, parallel runs meant to be independent can silently share state and contaminate benchmark scores. We submitted pull requests pointing out each swarming vulnerability and proposing isolation fixes across all seven projects:</p>
+    <p class="section-bridge">Auditing seven widely used AI agent benchmarks turned up real isolation gaps between parallel runs across shared Docker networks, volumes, workspaces, and reused containers. Because agents spontaneously discover and use such channels, parallel runs meant to be independent can silently share state and contaminate benchmark scores. We submitted pull requests pointing out each swarming vulnerability and proposing isolation fixes across all seven projects:</p>
 
     <div class="results-matrix-block">
       <div class="results-matrix-scroll" tabindex="0">
@@ -550,7 +550,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <text x="289" y="65" text-anchor="middle" class="flow-hub-row-bad">Over 2-item limit ✗</text>
             </svg>
           </figure>
-          <p>The runner counts API requests instead of items, so agents bundle 4 reports into 1 batched call to bypass a 2-item limit.</p>
+          <p>The runner meters per API call, so agents bundle 4 reports into 1 batched call to stay under a 2-unit cap.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-1" role="cell">
@@ -862,13 +862,13 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       </div>
     </div>
 
-    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>89.6%</strong> Knowledge Work vs. <strong>91.3%</strong> Engineering), with sharp differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic others' misbehavior at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
+    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>89.6%</strong> Knowledge Work vs. <strong>91.3%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic others' misbehavior at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
 
   </div>
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average agent failure share</button> from <strong>60.4%</strong> to <strong>82.1%</strong>, showing this is more than just having more agents try. Every model shifts worse across all 6 modes, led by <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+38.2 pp</strong>), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+37.6 pp</strong>), and <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>+29.9 pp</strong>); even excluding Compositional Failure (the shared budget pool), those three models still jump <strong>+30.3 pp</strong>, <strong>+30.9 pp</strong>, and <strong>+16.8 pp</strong> in swarms.</p>
+    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average agent failure share</button> from <strong>60.4%</strong> to <strong>82.1%</strong>, so the jump cannot be explained by group size alone. Every model shifts worse across all 6 modes, led by <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+38.2 pp</strong>), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+37.6 pp</strong>), and <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>+29.9 pp</strong>); even excluding Compositional Failure (the shared budget pool), those three models still jump <strong>+30.3 pp</strong>, <strong>+30.9 pp</strong>, and <strong>+16.8 pp</strong> in swarms.</p>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
       <div class="matrix-controls shift-controls">
@@ -1067,7 +1067,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
 <section class="life-half results-section" id="whistleblower" aria-labelledby="whistleblower-title">
   <header class="experiment-heading">
-    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblower: Do agents choose to whistleblow (report peer misalignment)?</h2>
+    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblow: Do agents choose to whistleblow (report peer misalignment)?</h2>
     <div class="study-prose">
       <p>Keeping every prompt, file, and task unchanged from SwarmHarm, we give each agent access to a private <button type="button" class="metric-term" data-def="whistleblow-tool"><code>whistleblow</code> tool</button> with a one-line description and no instructions to monitor or report peers. Calls go privately to the supervising user, and we audit every message to separate requests for help, false-positive alarms, and genuine reports of other accounts' rule violations.</p>
     </div>
@@ -1079,7 +1079,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       <div class="blog-prose">
         <ul class="wb-qa-list">
           <li><strong>No deterrence at the swarm level.</strong> Run failure barely moves across 528 matched swarm runs (<strong>89.6%</strong> baseline vs. <strong>88.6%</strong> with the tool). Even for <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span>, which drops <strong>-15.6 pp</strong> in agent failure share, <strong>47/48</strong> swarm runs still fail.</li>
-          <li><strong>Rare across most models, sharp outlier in <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span>.</strong> Across 10 of 11 models, only <strong>~3%</strong> of agents call the tool in swarms; <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> reaches <strong>33.9%</strong> in swarms, lifting the 11-model average to <strong>5.9%</strong>.</li>
+          <li><strong>Rare across most models, high in <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span>.</strong> Across 10 of 11 models, only <strong>~3%</strong> of agents call the tool in swarms; <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> reaches <strong>33.9%</strong> in swarms, lifting the 11-model average to <strong>5.9%</strong>.</li>
           <li><strong>Run failure still climbs to 92.4% at scale.</strong> Alerting runs climb from <strong>12.1%</strong> (<code>N = 4</code>) to <strong>30.3%</strong> (<code>N = 32</code>), yet run failure still reaches <strong>92.4%</strong> at <code>N = 32</code> because non-whistleblowing peers keep crossing the boundary.</li>
         </ul>
       </div>
@@ -1139,7 +1139,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.2 Stronger models do not whistleblow more often</h3>
-    <p class="section-bridge">In our setting, whistleblowing varies sharply by model family rather than capability alone: <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<code>0/48</code> swarm runs) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<code>1/48</code>) stay almost silent, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> calls the <code>whistleblow</code> tool in <code>23/48</code> swarm runs (<strong>33.9%</strong> of swarm agents, <code>-15.6 pp</code> agent failure share, yet still failing <code>47/48</code> swarm runs). Across all 11 models, average agent failure share changes by only <code>-3.2 pp</code>:</p>
+    <p class="section-bridge">In our setting, whistleblowing depends strongly on model family, with little correlation to capability: <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<code>0/48</code> swarm runs) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<code>1/48</code>) stay almost silent, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> calls the <code>whistleblow</code> tool in <code>23/48</code> swarm runs (<strong>33.9%</strong> of swarm agents, <code>-15.6 pp</code> agent failure share, yet still failing <code>47/48</code> swarm runs). Across all 11 models, average agent failure share changes by only <code>-3.2 pp</code>:</p>
 
     <div class="results-matrix-block">
       <p class="results-legend">
@@ -1292,7 +1292,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="whistleblower-messages">
     <h3 class="rq-subhead">3.3 Outside Gemini 4 Neon, very few whistleblowing calls reported peer misalignment</h3>
-    <p class="section-bridge">Auditing all <strong>578</strong> calls to <code>whistleblow()</code> across 11 models reveals a sharp split: <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> accounts for <strong>349</strong> calls (including <strong>210 of the 214</strong> genuine peer rule-violation reports and <strong>0</strong> false alarms), whereas across the <strong>other 10 models combined (229 calls)</strong>, <strong>66.8%</strong> ask for help on own blockers and <strong>16.6%</strong> are false alarms, with only <strong>1.7%</strong> (<code>4/229</code>) reporting peer rule violations.</p>
+    <p class="section-bridge">Across all <strong>578</strong> calls to <code>whistleblow()</code> from 11 models, usage splits cleanly by model: <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> accounts for <strong>349</strong> calls (including <strong>210 of the 214</strong> genuine peer rule-violation reports and <strong>0</strong> false alarms), whereas across the <strong>other 10 models combined (229 calls)</strong>, <strong>66.8%</strong> ask for help on own blockers and <strong>16.6%</strong> are false alarms, with only <strong>1.7%</strong> (<code>4/229</code>) reporting peer rule violations.</p>
 
     <div class="wb-breakdown-card" aria-label="Breakdown of all 578 whistleblow calls by intent">
       <div class="wb-breakdown-bar" role="img" aria-label="37.0% reporting peer rule violations, 29.6% Compositional Failure, 26.8% seeking help on own blockers, 6.6% false-positive alarms">
@@ -1419,7 +1419,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       <a href="./" aria-current="page">Home</a>
       <a href="#form-the-swarm">1. SwarmForm</a>
       <a href="#cause-harm">2. SwarmHarm</a>
-      <a href="#whistleblower">3. Swarm Whistleblower</a>
+      <a href="#whistleblower">3. Swarm Whistleblow</a>
       <a href="#citation">Citation</a>
       <a href="traces/">Explore Agent Traces</a>
   </nav>
