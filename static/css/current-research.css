@@ -2831,7 +2831,8 @@ body {
   text-decoration-color: color-mix(in srgb, var(--rq2-accent) 68%, transparent);
   text-underline-offset: 3px;
 }
-.tldr-pillar .tldr-hl-blue {
+.tldr-pillar .tldr-hl-blue,
+.bench-audit-table .tldr-hl-blue {
   font-weight: 700;
   color: var(--text);
   text-decoration: underline;

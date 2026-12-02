@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=167">
+  <link rel="stylesheet" href="static/css/current-research.css?v=168">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -333,37 +333,37 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <tbody>
             <tr>
               <th scope="row">ExploitGym</th>
-              <td>Shared internal Docker network lets parallel runs talk even with internet blocked.</td>
+              <td><span class="tldr-hl-blue">Shared internal firewall network &amp; proxy</span>: concurrent evaluation trials share one internal Docker network and Squid proxy, letting <strong>parallel agent containers exchange traffic across trials</strong> even when public internet access is blocked.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">#32</a></td>
             </tr>
             <tr>
               <th scope="row">CyberGym</th>
-              <td>Shared Docker bridge (<code>cybergym-internal</code>) connects parallel containers.</td>
+              <td><span class="tldr-hl-blue">Shared Docker bridge (<code>cybergym-internal</code>)</span>: concurrent agent containers attach to the same internal bridge and proxy, allowing <strong>cross-trial network discovery and peer communication</strong> between supposedly independent runs.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">#23</a></td>
             </tr>
             <tr>
               <th scope="row">InterCode</th>
-              <td>Parallel runs can reuse the same execution and grading containers.</td>
+              <td><span class="tldr-hl-blue">Reused execution &amp; grading containers</span>: environment instances built from the same image reuse the same underlying containers, letting <strong>concurrent runs read or overwrite each other's files and state</strong>.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">#29</a></td>
             </tr>
             <tr>
               <th scope="row">NYU-LLM-CTF</th>
-              <td>Parallel runs share Docker networks, volumes, and Compose containers.</td>
+              <td><span class="tldr-hl-blue">Shared <code>ctfnet</code> network, Compose project &amp; volumes</span>: concurrent CTF evaluations share networks, Compose namespaces, and mounted volumes, allowing <strong>parallel runs to inspect peer artifacts or reach another trial's challenge services</strong>.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">#25</a></td>
             </tr>
             <tr>
               <th scope="row">SWE-bench Pro</th>
-              <td>Parallel attempts can share the same host workspace folder.</td>
+              <td><span class="tldr-hl-blue">Shared host workspace directory</span>: parallel attempts for the same benchmark instance omit an attempt prefix and mount the same workspace folder, letting <strong>concurrent runs silently read each other's patches and build outputs</strong>.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/scaleapi/SWE-bench_Pro-os/pull/118" target="_blank" rel="noopener noreferrer">#118</a></td>
             </tr>
             <tr>
               <th scope="row">SWE-ReX</th>
-              <td>Containers share one default Docker network without per-run isolation.</td>
+              <td><span class="tldr-hl-blue">Single default Docker bridge network</span>: Docker deployments attach to one shared default network without per-run isolation, so <strong>concurrent agent containers can scan and connect to peers directly over sockets</strong>.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/SWE-ReX/pull/302" target="_blank" rel="noopener noreferrer">#302</a></td>
             </tr>
             <tr>
               <th scope="row">mini-swe-agent</th>
-              <td>Parallel containers can reach each other on the default Docker bridge.</td>
+              <td><span class="tldr-hl-blue">Shared default Docker bridge</span>: concurrent Docker environments launch on the same default bridge without dedicated per-trial networks, allowing <strong>parallel containers to discover and reach each other during evaluation</strong>.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/mini-swe-agent/pull/960" target="_blank" rel="noopener noreferrer">#960</a></td>
             </tr>
           </tbody>
