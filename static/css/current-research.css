@@ -3592,19 +3592,6 @@ section.life-half {
   color: #ffffff;
 }
 .sf-step-sep { color: var(--muted); font: 600 12px/1 var(--font); }
-.sf-step-play {
-  width: 26px;
-  height: 26px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  border: 1px solid var(--border-card);
-  background: var(--bg);
-  color: var(--text);
-  font-size: 11px;
-  cursor: pointer;
-}
-.sf-step-play:hover { border-color: var(--muted); }
 
 .sf-exp-stage {
   display: grid;
@@ -3768,3 +3755,43 @@ section.life-half {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* Review figures use a common 0–100% scale and show the exact data on demand. */
+.review-subhead, .rate-plot .plot-caption { font-size:1.05rem; font-weight:700; line-height:1.4; margin:0 0 .35rem; }
+.result-details { margin:.7rem 0; }
+.result-details > summary { width:fit-content; cursor:pointer; color:var(--muted); font-size:.85rem; font-weight:600; }
+.result-details[open] > summary { margin-bottom:.75rem; }
+.result-details.hero-result { margin:.3rem 0 0; }
+.rate-plot { --plot-primary:#2866ad; --plot-secondary:#54859c; margin:1rem 0; padding:1.1rem 1.3rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+.rate-plot.failure-plot { --plot-primary:#ae3751; }
+.rate-plot.reporting-plot { --plot-primary:#167669; --plot-secondary:#697aa5; }
+[data-theme="dark"] .rate-plot { --plot-primary:#75aff6; --plot-secondary:#9bc7d1; }
+[data-theme="dark"] .failure-plot { --plot-primary:#f08da0; }
+[data-theme="dark"] .reporting-plot { --plot-primary:#61c7b6; --plot-secondary:#aab9e7; }
+.plot-scope, .plot-legend, .plot-control, .plot-value { font-size:.82rem; line-height:1.45; }
+.plot-scope { margin:.3rem 0 .75rem; color:var(--muted); }
+.plot-control { display:inline-flex; align-items:center; gap:.5rem; margin:.5rem 0 0; font-weight:600; }
+.plot-control select, .plot-download { font:inherit; color:inherit; border:1px solid var(--line); background:var(--surface); border-radius:5px; padding:.3rem .6rem; }
+.plot-legend { display:flex; gap:.45rem 1rem; flex-wrap:wrap; margin:.45rem 0 .75rem; }
+.series-0 { --series:var(--plot-primary); }
+.series-1 { --series:var(--plot-secondary); }
+.plot-legend span::before { display:inline-block; content:""; width:1em; height:.5em; background:var(--series); margin-right:.35rem; }
+.plot-legend .series-1::before, .series-1 .plot-fill { background:repeating-linear-gradient(115deg,var(--series) 0 3px,transparent 3px 4px); }
+.rate-plot .plot-rows { list-style:none; padding:0; margin:0; }
+.rate-plot .plot-row { display:grid; grid-template-columns:minmax(8rem, 12rem) minmax(0,1fr); gap:.8rem; align-items:center; margin:0; padding:.36rem 0; border-top:1px solid var(--line); }
+.plot-label { font-size:.82rem; line-height:1.25; }
+.plot-bands { display:grid; gap:.1rem; }
+.plot-band { display:grid; grid-template-columns:minmax(0,1fr) 3.65em; align-items:center; gap:.45rem; }
+.plot-track { display:block; overflow:hidden; height:.5rem; background:color-mix(in srgb,var(--muted) 12%,transparent); border-radius:2px; }
+.plot-fill { display:block; height:100%; background:var(--series); }
+.plot-value { text-align:right; font-variant-numeric:tabular-nums; }
+.plot-download { margin-top:.8rem; font-size:.78rem; cursor:pointer; }
+.shift-dashboard { gap:1.1rem; background:transparent; border:0; overflow:visible; }
+.shift-dashboard > .shift-panel { border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+@media (max-width:600px) {
+  .rate-plot { padding:.8rem; }
+  .rate-plot .plot-row { grid-template-columns:minmax(5rem, 35%) minmax(0,1fr); gap:.45rem; }
+}
+
+.centralization-track { position:relative; display:block; height:.45rem; margin:.45rem 0 .1rem; background:color-mix(in srgb,var(--muted) 16%,transparent); border-radius:2px; }
+.centralization-track i { position:absolute; inset-block:0; background:currentColor; border-radius:2px; }

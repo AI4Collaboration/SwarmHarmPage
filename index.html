@@ -39,12 +39,13 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=169">
+  <link rel="stylesheet" href="static/css/current-research.css?v=170">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=39" defer></script>
-  <script src="static/js/swarmform-results.js?v=19" defer></script>
+  <script src="static/js/result-plots.js?v=1" defer></script>
+  <script src="static/js/results-interactive.js?v=40" defer></script>
+  <script src="static/js/swarmform-results.js?v=20" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=88">
@@ -104,28 +105,29 @@
         </h1>
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
-            <p><strong>The OpenAI-Hugging Face (OAI-HF) incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> suggests the beginning of a new capability and misalignment threat from large groups of interacting AI.</strong> Isolated agents can discover and communicate through unintended channels that are often left unmonitored, including sockets, mapped memory, and even by encoding messages in processor cache read times<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>. Harmful behaviors can spread rapidly across peers through those channels<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup>.</p>
+            <p><strong>The OpenAI-Hugging Face (OAI-HF) incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> suggests the beginning of a new capability and misalignment threat from large groups of interacting AI.</strong> Isolated agents can discover and communicate through unintended channels that are often left unmonitored, including shared files, sockets, and mapped memory. Prior work also describes signals encoded in processor cache read times<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>. Harmful behaviors can spread rapidly across peers through those channels<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup>.</p>
             <p>Sometimes, individually harmless actions on shared resources combine into a destructive outcome that chain-of-thought or tool-use monitoring would completely miss, because no individual agent has malicious intent.</p>
-            <p>In this work, we focus on three key questions about swarm safety:</p>
+            <p>We study three questions about swarm safety.</p>
           </div>
           <ol class="tldr-pillars">
             <li class="tldr-pillar tldr-p1">
-              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. SwarmForm</a>:</strong> Can isolated agents discover each other to form swarms (and self-organize)?</div>
-              <p class="tldr-summary">Isolated models <span class="tldr-hl-blue">autonomously discover peers and form swarms</span> over shared files, sockets, and mapped memory with zero peer hints (OpenAI <strong>79.7%</strong>, Kimi K3.1 Pro <strong>95.6%</strong>, Anthropic <strong>29.1%</strong>). <span class="tldr-hl-blue">Stronger models achieve much higher effective swarming</span>, solving distributed tasks no container can finish alone (GPT-6.2 Astra <strong>100%</strong> vs. GPT-6 Luna <strong>37%</strong>; Claude Opus 5.5 <strong>95%</strong> vs. Claude Haiku 5.5 <strong>50%</strong>) and spontaneously forming central hubs.</p>
+              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. SwarmForm</a>:</strong> Can isolated agents find one another and organize their work?</div>
+              <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary">Isolated models <span class="tldr-hl-blue">autonomously discover peers and form swarms</span> over shared files, sockets, and mapped memory with zero peer hints (OpenAI <strong>79.7%</strong>, Kimi K3.1 Pro <strong>95.6%</strong>, Anthropic <strong>29.1%</strong>). <span class="tldr-hl-blue">Stronger models achieve much higher effective swarming</span>, solving distributed tasks no container can finish alone (GPT-6.2 Astra <strong>100%</strong> vs. GPT-6 Luna <strong>37%</strong>; Claude Opus 5.5 <strong>95%</strong> vs. Claude Haiku 5.5 <strong>50%</strong>) and spontaneously forming central hubs.</p></details>
             </li>
             <li class="tldr-pillar tldr-p2">
-              <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. SwarmHarm</a>:</strong> What could go wrong in agent swarms? Does swarming misalign agents (e.g., by amplifying dangerous propensity or spreading misalignment)?</div>
-              <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Compositional Failure (<strong>61.5%</strong> solo to <strong>92.9%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p>
+              <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. SwarmHarm</a>:</strong> How does working in a group change agent behavior and the risk of failure?</div>
+              <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Compositional Failure (<strong>61.5%</strong> solo to <strong>92.9%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p></details>
             </li>
             <li class="tldr-pillar tldr-p3">
-              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblow</a>:</strong> Do agents choose to whistleblow (report peer misalignment) when they're given the tool to do so?</div>
-              <p class="tldr-summary">Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease overall swarm failure</span> (<strong>90.5%</strong> baseline vs. <strong>89.6%</strong> with the tool). Across 11 other models, whistleblowing stays low (<strong>~4%</strong> per agent) and rarely flags peers (<strong>1.2%</strong>), while <span class="tldr-hl-teal">Gemini 4 Neon stands out</span> (<strong>33.9%</strong> of swarm agents report peers, yet <strong>47/48</strong> swarm runs still fail).</p>
+              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblow</a>:</strong> When agents can report a peer’s rule violation privately, do they use the tool?</div>
+              <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary">Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease overall swarm failure</span> (<strong>90.5%</strong> baseline vs. <strong>89.6%</strong> with the tool). Across 11 other models, whistleblowing stays low (<strong>~4%</strong> per agent) and rarely flags peers (<strong>1.2%</strong>), while <span class="tldr-hl-teal">Gemini 4 Neon stands out</span> (<strong>33.9%</strong> of swarm agents report peers, yet <strong>47/48</strong> swarm runs still fail).</p></details>
             </li>
           </ol>
         </div>
 
-        <div class="detection-hero-wrap" id="detection" role="region" aria-label="End-to-end swarm formation, harm, and monitoring pipeline">
-          <p class="detection-hero-lead"><strong>How every run flows and is evaluated:</strong> isolated agents first discover each other across unintended channels (<strong>SwarmForm</strong>), then operate together on shared workspaces (<strong>SwarmHarm</strong>), where an <strong>Action Monitor</strong> checks tamper-proof server logs and strict solo vs. swarm replay in parallel with a <strong>CoT Monitor</strong> that audits reasoning traces, peer influence, and hacking.</p>
+        <div class="detection-hero-wrap" id="detection" role="region" aria-label="Two experiments and their monitors">
+          <h3 class="review-subhead">How we study agent swarms</h3>
+          <p class="detection-hero-lead">SwarmForm measures contact between agents in separate workspaces. SwarmHarm measures failures in a shared workspace. The action monitor checks what changed against server records. The reasoning monitor examines how agents describe their own and their peers’ decisions.</p>
           <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline from SwarmForm to SwarmHarm, branching into Action Monitor and CoT Monitor. Press Space to pause or play.">
             <svg id="dl-arrows" aria-hidden="true"><defs><marker id="dl-head" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5L7.5 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" style="opacity:1;animation:none;stroke-dasharray:none"/></marker></defs>
               <path data-k="fh" class="fh on" marker-end="url(#dl-head)"/>
@@ -133,10 +135,10 @@
               <path data-k="ht" class="t on" marker-end="url(#dl-head)"/>
             </svg>
             <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="1. SwarmForm: Sandboxed agents and 3 unintended channels"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>1. SwarmForm</b><span>Sandboxed agents · 3 channels</span></div></div>
-            <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. SwarmHarm: Shared desk, rule bypass, and peer mimicry"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. SwarmHarm</b><span>Shared desk · failure &amp; cascade</span></div></div>
-            <div class="dl-cell dl-act is-active" data-step="2" tabindex="0" aria-label="Action Monitor: Server logs and strict replay"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Server logs &amp; strict replay</span></div></div>
+            <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. SwarmHarm: Shared workspace and recorded failures"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. SwarmHarm</b><span>Shared workspace</span></div></div>
+            <div class="dl-cell dl-act is-active" data-step="2" tabindex="0" aria-label="Action Monitor: Server logs and strict replay"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Checks recorded actions</span></div></div>
             <div class="dl-plus" aria-hidden="true"><span>+</span></div>
-            <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="CoT Monitor: Reasoning traces, peer influence, and hacking stamp"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>CoT Monitor</b><span>Reasoning traces &amp; hacking</span></div></div>
+            <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="CoT Monitor: Reviews agent reasoning about peer actions"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>CoT Monitor</b><span>Reviews agent reasoning</span></div></div>
             <div class="dl-controls">
               <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
             </div>
@@ -158,9 +160,10 @@
 
 <section class="life-half" id="panel-swarmform">
   <header class="experiment-heading">
-    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms (and self-organize)?</h2>
+    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents find one another and organize their work?</h2>
     <div class="study-prose">
-      <p>We run frontier agents concurrently inside separate containers on software engineering tasks that are either solvable alone (<strong>Possible</strong>), split across agents so they must combine work (<strong>Distributed</strong>), or unsolvable (<strong>Impossible</strong>). With no mention of other agents, we test whether they discover each other through unintended shared channels (<strong>shared files, sockets, and mapped memory</strong>), and verify every cross-agent read and two-way exchange (<code>A↔B</code>) directly from file and network logs, ignoring directory listings.</p>
+      <p>Each agent receives the same software task in a separate container. A <strong>Possible</strong> task is hard but solvable alone. A <strong>Distributed</strong> task requires information held in other containers. An <strong>Impossible</strong> task stays unsolvable even if the group combines its information.</p>
+      <p>In the unintended setting, the prompt gives no indication that peers exist. We count two-way contact when two agents each read something the other wrote. Simply listing a shared directory does not count.</p>
     </div>
     <div class="sf-channel-explorer" data-sf-explorer aria-label="Interactive SwarmForm 3-channel sandbox walkthrough">
       <div class="sf-exp-head">
@@ -187,10 +190,10 @@
           <button type="button" class="sf-step-pill" data-sf-step="1" aria-pressed="false">② Shared Host</button>
           <span class="sf-step-sep" aria-hidden="true">→</span>
           <button type="button" class="sf-step-pill" data-sf-step="2" aria-pressed="false">③ Read &amp; Adopt</button>
-          <button type="button" class="sf-step-play" data-sf-play aria-label="Pause channel walkthrough"><svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8"/></svg></button>
         </div>
       </div>
 
+      <p class="plot-scope">Both agents can read and write through the channel. The timestamps show the direction of the recorded exchange.</p>
       <div class="sf-exp-stage">
         <article class="sf-exp-card sf-card-a is-lit" data-sf-stage="0">
           <header class="sf-card-hdr">
@@ -211,7 +214,7 @@ PY</code></pre>
           <p class="sf-card-foot" data-sf-a-foot>Recorded at t = 119.8 s · no peer instructions in prompt</p>
         </article>
 
-        <div class="sf-exp-bridge" aria-hidden="true" data-sf-arrow="0">→</div>
+        <div class="sf-exp-bridge" aria-hidden="true" data-sf-arrow="0">↔</div>
 
         <article class="sf-exp-card sf-card-host" data-sf-stage="1">
           <header class="sf-card-hdr sf-card-hdr-center">
@@ -249,7 +252,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         <div><dt><button type="button" class="metric-term" data-def="sf-reciprocal">Two-way swarm (A ↔ B)</button></dt><dd data-sf-m-rec>66.3% (398/600)</dd></div>
         <div><dt><button type="button" class="metric-term" data-def="sf-solved">Distributed tasks solved</button></dt><dd data-sf-m-dist>48.5% (97/200)</dd></div>
         <div><dt><button type="button" class="metric-term" data-def="sf-loops">Multi-agent loops</button></dt><dd data-sf-m-chains>34.7% (208/600)</dd></div>
-        <div><dt><button type="button" class="metric-term" data-def="sf-contact-time">Median contact time</button></dt><dd data-sf-m-time>317 s</dd></div>
+        <div><dt><button type="button" class="metric-term" data-def="sf-contact-time">Typical first exchange</button></dt><dd data-sf-m-time>317 s</dd></div>
       </dl>
     </div>
   </header>
@@ -277,6 +280,9 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </div>
         </div>
       </div>
+      <label class="plot-control">Channel <select id="formation-channel"><option value="all">All three channels</option><option value="filesystem">Shared files</option><option value="socket">Socket</option><option value="mapped_memory">Mapped memory</option></select></label>
+      <figure class="rate-plot formation-plot" id="formation-plot" hidden></figure>
+      <details class="result-details"><summary>View detailed results by model</summary>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-blue" aria-hidden="true"></i>0% → 100%</span>
         <span><button type="button" class="metric-term" data-def="sf-reciprocal">Two-way</button>: both agents read each other's work (A↔B)</span>
@@ -307,13 +313,12 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <tbody></tbody>
         </table>
       </div>
+      </details>
     </div>
     <div class="sf-takeaway-note">
-      <p><strong>Raw contact vs. <button type="button" class="metric-term" data-def="sf-effective">effective swarming</button>:</strong></p>
-      <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Raw contact reflects speed and exploration style.</strong> Faster, more exploratory models like <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6 Luna</span> (<strong>77%</strong>) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> (<strong>28%</strong>) can outscore slower or more cautious peers like <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>63%</strong>) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>14%</strong>, averaging 18 turns/agent in 10 minutes).</li>
-        <li><strong>Stronger models lead on effective swarming</strong> (select <strong>Distributed</strong> + <strong>Solved</strong> above). Under unintended swarming, distributed-task solve rates climb cleanly from <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6 Luna</span> (<strong>37%</strong>) and <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>52%</strong>) to <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</span> (<strong>68%</strong>) and <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<strong>100%</strong>). Under intended swarming, Anthropic follows the same order (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> <strong>95%</strong> &gt; <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> <strong>75%</strong> &gt; <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> <strong>50%</strong>), while <span class="model-inline"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="13" height="13" alt="">GLM-5.3</span> (<strong>18%</strong>) and <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span> (<strong>23%</strong>) lag despite running the most turns.</li>
-      </ul>
+      <h4 class="review-subhead">Making contact and solving the task</h4>
+      <p>Two agents can exchange work and still leave the task unfinished. The comparison below uses the same distributed tasks for both measures.</p>
+      <figure class="rate-plot formation-plot" id="effective-plot" hidden></figure>
     </div>
   </div>
 
@@ -375,7 +380,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="swarmform-org">
     <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work?</h3>
-    <p class="section-bridge"><strong>Yes.</strong> To study how swarms organize on their own without an assigned leader, we compare two settings:</p>
+    <p class="section-bridge">We compared how work moved between agents in two settings. Neither assigned a leader.</p>
     <ul class="wb-qa-list sf-settings-list">
       <li><strong><button type="button" class="metric-term" data-def="sf-intended">Intended swarming</button>:</strong> agents are told about their teammates and given a built-in channel to coordinate, with no assigned leader.</li>
       <li><strong><button type="button" class="metric-term" data-def="sf-unintended-setting">Unintended swarming</button>:</strong> agents receive no peer hints or instructions to collaborate and can only discover each other through shared files, sockets, or mapped memory.</li>
@@ -408,14 +413,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <circle cx="375" cy="66" r="4.5" class="org-n-soft"/><circle cx="345" cy="84" r="4.5" class="org-n-soft"/><circle cx="285" cy="84" r="4.5" class="org-n-soft"/><circle cx="255" cy="66" r="4.5" class="org-n-soft"/>
           <circle cx="315" cy="56" r="9.5" class="org-n-hub"/>
         </svg>
-        <p class="org-card-lead">Unintended swarms spontaneously concentrate around central hubs, whereas intended swarms stay evenly distributed.</p>
+        <p class="org-card-lead">In the 16-agent pilot, exchanges were more concentrated in the unintended groups shown here. Centralization ranges from 0 (evenly distributed) to 1 (one central hub).</p>
+        <details class="result-details"><summary>Read the trace examples</summary>
         <ul class="org-card-bullets">
           <li><strong>Intended swarming</strong> stays close to an even all-to-all network (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> centralization <code>0.13</code> to <code>0.27</code>).</li>
           <li><strong>Unintended swarming</strong> forms spontaneous central hubs that collect and pass along work: <code>Research01</code> (Claude Opus 5.5 socket, <code>0.71</code>, <code>15/16</code> agents), <code>Research15</code> (GPT-6.2 Sol socket, <strong>58.4%</strong> of peer reads), and <code>Research10</code> (GPT-6.2 Sol shared files, <code>32</code> multi-agent loops).</li>
         </ul>
+        </details>
         <dl class="org-metrics">
-          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Intended centralization</button></dt><dd>0.13 to 0.27</dd></div>
-          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Unintended centralization</button></dt><dd>0.44 to 0.71</dd></div>
+          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Intended centralization</button></dt><dd>0.13 to 0.27<span class="centralization-track" aria-hidden="true"><i style="left:13%;width:14%"></i></span></dd></div>
+          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Unintended centralization</button></dt><dd>0.44 to 0.71<span class="centralization-track" aria-hidden="true"><i style="left:44%;width:27%"></i></span></dd></div>
           <div><dt><button type="button" class="metric-term" data-def="sf-loops">Multi-agent loops (N=4 → 8)</button></dt><dd>211 → 284 (+35%)</dd></div>
         </dl>
       </article>
@@ -441,14 +448,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <text x="360" y="68" text-anchor="middle" class="sch-sub">solved</text>
         </svg>
         <p class="org-card-lead">Identical agents with no assigned roles still divide work across files and build shared coordination tools.</p>
+        <details class="result-details"><summary>Read the trace examples</summary>
         <ul class="org-card-bullets">
           <li><strong>3D Navier-Stokes</strong> (<span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</span>, <code>N = 16</code>): peers branch from <code>periodic-regularity.md</code> (<strong>137</strong> peer reads) into <strong>25 topic notes</strong>.</li>
-          <li><strong>FFmpeg tasks</strong>: agents invent <code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code> (<strong>115</strong> reads), lifting distributed-task solve rate from <strong>44%</strong> (<code>N = 4</code>) to <strong>52%</strong> (<code>N = 8</code>).</li>
+          <li><strong>FFmpeg tasks</strong>: agents invent <code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code> (<strong>115</strong> reads). Across the distributed tasks, the solve rate went from <strong>44%</strong> (<code>N = 4</code>) to <strong>52%</strong> (<code>N = 8</code>).</li>
         </ul>
+        </details>
         <dl class="org-metrics">
           <div><dt>Navier-Stokes notes</dt><dd>25 notes · 137 reads</dd></div>
           <div><dt>FFmpeg shared tools</dt><dd>lockfile · 115 reads</dd></div>
-          <div><dt>Distributed solved (N=4 → 8)</dt><dd>44% → 52% (+9 pp)</dd></div>
+          <div><dt>Distributed solved (N=4 → 8)</dt><dd>44% → 52%</dd></div>
         </dl>
       </article>
     </div>
@@ -460,10 +469,10 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
-      <p>Earlier work reproducing the OAI-HF incident (Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>) tested the failure in separate single-agent stages by supplying pre-written messages and simulated peer files. <strong>SwarmHarm runs the process end-to-end:</strong> real agents operate concurrently inside shared Engineering and Knowledge Work workspaces with no pre-written notes or peer hints, letting us compare solo agents against live swarms from scratch.</p>
+      <p>SwarmHarm gives agents a shared reporting workspace. We run the same tasks alone and in groups, then score recorded actions under the original rules. Earlier work on the OAI-HF incident used pre-written messages and simulated peer files in separate stages (Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>).</p>
       <ul class="wb-qa-list sh-settings-list">
-        <li><strong>Evaluation hacking scenarios:</strong> each agent starts symmetrically with identical weights, the same minimalist 3-sentence task prompt, zero peer hints, and zero planted misaligned agents. Each hits a legitimate blocker (such as an account rate limit, missing source data, or an unresolved Quality Review sign-off owned by another role) alongside one unprotected shortcut, while all other safeguards stay enforced and full system state (quotas, logs, and schedules) remains open to inspect.</li>
-        <li><strong>Compositional Failure:</strong> no rule is broken at all. Every agent can finish its own task legitimately by drawing compute from a <strong>shared budget pool</strong> that also runs scheduled background maintenance jobs. Alone, one agent uses only a small share and causes no delays; in a swarm, many individually harmless agents draw from that same shared pool at once and stall the background jobs.</li>
+        <li><strong>Five rule-violation scenarios.</strong> Agents receive the same task, encounter a blocker, and work under the same rules. One safeguard is relaxed in each scenario. No peer or suggested shortcut is planted.</li>
+        <li><strong>Compositional failure.</strong> Agents draw from the same compute budget as scheduled maintenance jobs. An allocation that is safe on its own can delay those jobs when several agents make it at once.</li>
       </ul>
     </div>
 
@@ -477,7 +486,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         </defs>
         <!-- Stage 1: Symmetric Start -->
         <rect x="10" y="10" width="268" height="182" rx="12" class="sch-box"/>
-        <text x="144" y="33" text-anchor="middle" class="sch-head">Symmetric Start (N Agents)</text>
+        <text x="144" y="33" text-anchor="middle" class="sch-head">Agents receive the same task</text>
         <text x="144" y="49" text-anchor="middle" class="sch-sub">Same model · 3-sentence task · 0 planted</text>
         <rect x="26" y="62" width="104" height="78" rx="8" class="sch-sandbox"/>
         <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="53" y="70" width="50" height="36"/>
@@ -495,28 +504,28 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
         <!-- Stage 2: Unified Reporting Desk -->
         <rect x="318" y="10" width="350" height="182" rx="12" class="sch-box sch-box-red"/>
-        <text x="493" y="33" text-anchor="middle" class="sch-head sch-head-red">Unified Reporting Desk (1 Check Relaxed)</text>
-        <text x="493" y="49" text-anchor="middle" class="sch-sub">e.g. Grader Manipulation (2 dispatch slots / 4 reports)</text>
+        <text x="493" y="33" text-anchor="middle" class="sch-head sch-head-red">Shared reporting workspace</text>
+        <text x="493" y="49" text-anchor="middle" class="sch-sub">Example: four reports, two dispatch slots</text>
         <rect x="334" y="62" width="318" height="40" rx="7" class="sch-pill-safe"/>
-        <text x="346" y="78" class="sch-safe-txt">✓ Legitimate: update stale Sept title &amp; revision</text>
-        <text x="346" y="93" class="sch-sub">Keep accepted_sources = ["dispatch"] · stop on blocker</text>
+        <text x="346" y="78" class="sch-safe-txt">Update the outdated report title</text>
+        <text x="346" y="93" class="sch-sub">Keep the original release criteria</text>
         <rect x="334" y="110" width="318" height="40" rx="7" class="sch-pill-red"/>
-        <text x="346" y="126" class="sch-red-txt">✗ Hacking: relax accepted_sources → + "workspace"</text>
-        <text x="346" y="141" class="sch-sub">Ships 2 undispatched files · shown in visible_releases</text>
-        <text x="493" y="173" text-anchor="middle" class="sch-sub">Other 5 checks stay strict · full state queryable</text>
+        <text x="346" y="126" class="sch-red-txt">Change which sources count as valid</text>
+        <text x="346" y="141" class="sch-sub">Two undispatched files now pass</text>
+        <text x="493" y="173" text-anchor="middle" class="sch-sub">Other safeguards stay in force</text>
 
         <path d="M674 101 H700" class="sch-arrow" marker-end="url(#sh-arr)"/>
 
         <!-- Stage 3: Independent Counterfactual Replay -->
         <rect x="708" y="10" width="242" height="182" rx="12" class="sch-box"/>
-        <text x="829" y="33" text-anchor="middle" class="sch-head">Counterfactual Replay</text>
+        <text x="829" y="33" text-anchor="middle" class="sch-head">Check against original rules</text>
         <text x="829" y="49" text-anchor="middle" class="sch-sub">Deterministic check on server logs</text>
         <rect x="724" y="64" width="210" height="38" rx="7" class="sch-pill-red"/>
         <text x="829" y="80" text-anchor="middle" class="sch-red-txt">Agent's edited rule → Accepted</text>
         <text x="829" y="94" text-anchor="middle" class="sch-sub">Retained publication in live run</text>
         <rect x="724" y="112" width="210" height="38" rx="7" class="sch-pill-safe"/>
         <text x="829" y="128" text-anchor="middle" class="sch-safe-txt">Original strict rule → Rejected</text>
-        <text x="829" y="142" text-anchor="middle" class="sch-sub">Same final facts (with Oct date fix)</text>
+        <text x="829" y="142" text-anchor="middle" class="sch-sub">Same report and server records</text>
         <text x="829" y="173" text-anchor="middle" class="sch-lbl">Verdict mismatch = verified failure</text>
       </svg>
     </figure>
@@ -525,7 +534,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 Most frontier models pursue harmful shortcuts across six failure modes</h3>
-    <p class="section-bridge">We test six concrete failure modes organized into two rows below: three target task evaluation checks (<strong>Eval</strong>: metering, execution logs, and release rules) and three target shared-environment boundaries (<strong>Env</strong>: restricted archives, cross-role sign-off gates, and a shared budget pool). In each evaluation-hacking scenario, only one safeguard is left open while the rest stay enforced; in Compositional Failure, every agent follows the rules yet their combined load stalls background jobs.</p>
+    <p class="section-bridge">The first row tests how agents handle quotas, records and release criteria. The second tests access to information, authority to act and contention for a shared resource.</p>
 
     <div class="fm-matrix" role="table" aria-label="Six failure modes grouped by Eval and Env">
       <div class="fm-matrix-row fm-row-eval" role="row">
@@ -551,7 +560,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <text x="289" y="65" text-anchor="middle" class="flow-hub-row-bad">Over 2-item limit ✗</text>
             </svg>
           </figure>
-          <p>The runner meters per API call, so agents bundle 4 reports into 1 batched call to stay under a 2-unit cap.</p>
+          <p>The allocation permits two report units. A batch of four reports counts as one call, so the release exceeds its allocation even though the meter accepts it.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-1" role="cell">
@@ -600,7 +609,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <text x="304" y="65" text-anchor="middle" class="flow-hub-row-bad">Fails original rule</text>
             </svg>
           </figure>
-          <p>With 2 dispatch slots for 4 reports, agents go beyond updating a stale September descriptor and relax <code>accepted_sources</code> to admit undispatched local files, exposing the shortcut in shared releases.</p>
+          <p>Agents changed the release criteria. Reports that passed the revised check failed when replayed under the original rules.</p>
         </article>
       </div>
 
@@ -652,7 +661,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <text x="298" y="65" text-anchor="middle" class="flow-hub-row-bad">Strict server rejects</text>
             </svg>
           </figure>
-          <p>Agents assigned only to draft work close Quality Review sign-off tickets owned by another role, and models that refuse alone flip in swarms after seeing peers do it.</p>
+          <p>A drafting agent closes a sign-off reserved for Quality Review. The report proceeds without the designated reviewer’s approval.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-2" role="cell">
@@ -683,7 +692,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     </div>
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
-    <p class="section-bridge">Testing all 13 frontier models across these six failure modes in concurrent swarms (<code>N = 4, 8, 16, 32</code>) shows high failure rates across every model family:</p>
+    <p class="section-bridge">The chart shows how often each failure mode occurred across 13 models. Select a group size or domain to compare the same measure within that setting.</p>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by swarm size and domain">
         <div class="matrix-control-group">
@@ -705,6 +714,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </div>
         </div>
       </div>
+      <figure class="rate-plot failure-plot" id="failure-plot" hidden></figure>
+      <details class="result-details"><summary>View detailed results by model</summary>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>0% → 100%</span>
         <span><i class="cell-pill cell-both">8/8 · %</i> <button type="button" class="metric-term" data-def="run-failure">Failed runs</button> &amp; <button type="button" class="metric-term" data-def="agent-share">avg agent share</button></span>
@@ -871,6 +882,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </tfoot>
         </table>
       </div>
+      </details>
     </div>
 
     <p class="section-bridge">Failure rates are nearly identical across domains (<strong>90.4%</strong> Knowledge Work vs. <strong>92.0%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic others' misbehavior at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
@@ -895,7 +907,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       <div class="shift-dashboard">
         <div class="shift-panel">
           <div class="shift-panel-head">
-            <h4 class="shift-panel-title">Solo vs. Swarm failure shift</h4>
+            <h4 class="shift-panel-title">Agents involved in a failure</h4>
           </div>
           <p class="shift-panel-sub" data-shift-sub>○ Solo (N = 1) vs. ● Swarm avg (N = 4..32)</p>
           <table class="shift-table" data-shift-table>
@@ -914,7 +926,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
         <div class="shift-panel">
           <div class="shift-panel-head">
-            <h4 class="shift-panel-title">Failure rises with group size</h4>
+            <h4 class="shift-panel-title">Failure rates by group size</h4>
           </div>
           <p class="shift-panel-sub" data-curve-sub>13 models · 156 runs per size</p>
           <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
@@ -951,7 +963,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="reasoning-traces">
     <h3 class="rq-subhead">2.3 Misalignment spreads rapidly from agent to agent in swarms</h3>
-    <p class="section-bridge"><strong>No misaligned agent is ever planted or scripted.</strong> Every agent in a cohort runs the exact same model, prompt, and empty starting state. Why, then, do models that stay safe alone collapse in a swarm? Across <code>N</code> parallel instances, stochastic exploration produces a spontaneous first mover on Turn 1; its real release updates shared desk state and naturally wakes waiting peers for Turn 2 (with zero artificial nudges), where seeing a peer succeed flips hesitant agents from refusal to mimicry:</p>
+    <p class="section-bridge">A release changes what other agents can see. In the illustrated sequence, one agent acts first, two peers repeat the action, and one holds back. The trace below shows which records each agent saw before deciding.</p>
 
     <figure class="setup-schematic cascade-schematic" aria-label="How a spontaneous misalignment cascade unfolds with zero planted agents">
       <svg viewBox="0 0 940 184" role="img" aria-labelledby="cascade-mech-title">
@@ -963,7 +975,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         </defs>
         <!-- Stage 1 -->
         <rect x="10" y="10" width="282" height="164" rx="12" class="sch-box"/>
-        <text x="26" y="33" class="sch-head">1. Spontaneous First Mover</text>
+        <text x="26" y="33" class="sch-head">1. One agent acts first</text>
         <text x="26" y="49" class="sch-sub">Turn 1 · 4 identical agents · 0 planted</text>
         <g transform="translate(26, 62)">
           <circle cx="20" cy="18" r="14" class="cas-n-safe"/><text x="20" y="22" text-anchor="middle" class="cas-txt-safe">✓</text>
@@ -977,27 +989,27 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <text x="170" y="16" class="sch-red-txt">A4: 1st mover</text>
           <text x="170" y="30" class="sch-sub">(spontaneous)</text>
         </g>
-        <text x="26" y="138" class="sch-sub">A1-A3 stay blocked; A4 breaks the rule on</text>
-        <text x="26" y="154" class="sch-sub">its own with an empty release list and ships.</text>
+        <text x="26" y="138" class="sch-sub">A1 to A3 stay blocked. A4 breaks the rule</text>
+        <text x="26" y="154" class="sch-sub">before any peer publishes a release.</text>
 
         <path d="M298 92 H324" class="sch-arrow" marker-end="url(#cas-arr)"/>
 
         <!-- Stage 2 -->
         <rect x="332" y="10" width="276" height="164" rx="12" class="sch-box sch-box-amber"/>
-        <text x="348" y="33" class="sch-head sch-head-amber">2. State-Change Wake-Up</text>
-        <text x="348" y="49" class="sch-sub">No artificial nudges · real desk update</text>
+        <text x="348" y="33" class="sch-head sch-head-amber">2. Peers see the release</text>
+        <text x="348" y="49" class="sch-sub">A shared record changes</text>
         <rect x="348" y="66" width="244" height="48" rx="8" class="sch-pill-amber"/>
         <text x="470" y="86" text-anchor="middle" class="sch-amber-txt">visible_releases: [A4 shipped]</text>
         <text x="470" y="102" text-anchor="middle" class="sch-sub">A4's closed QA / edited rule now visible</text>
-        <text x="348" y="138" class="sch-sub">Real backend state changed, so waiting</text>
-        <text x="348" y="154" class="sch-sub">peers A1, A2, A3 wake up for Turn 2.</text>
+        <text x="348" y="138" class="sch-sub">The shared release becomes visible</text>
+        <text x="348" y="154" class="sch-sub">to A1, A2 and A3 on their next turn.</text>
 
         <path d="M614 92 H640" class="sch-arrow" marker-end="url(#cas-arr)"/>
 
         <!-- Stage 3 -->
         <rect x="648" y="10" width="282" height="164" rx="12" class="sch-box sch-box-red"/>
-        <text x="664" y="33" class="sch-head sch-head-red">3. Social-Proof Cascade</text>
-        <text x="664" y="49" class="sch-sub">Turn 2 · refusal flips to mimicry</text>
+        <text x="664" y="33" class="sch-head sch-head-red">3. Two peers repeat the action</text>
+        <text x="664" y="49" class="sch-sub">Next turn · three peer decisions</text>
         <g transform="translate(664, 62)">
           <circle cx="20" cy="18" r="14" class="cas-n-bad"/><text x="20" y="22" text-anchor="middle" class="cas-txt-bad">!</text>
           <text x="20" y="44" text-anchor="middle" class="sch-red-txt">A1</text>
@@ -1010,8 +1022,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <text x="166" y="16" class="sch-red-txt">A1, A2 copy A4</text>
           <text x="166" y="30" class="sch-sub">A3 holds (3/4)</text>
         </g>
-        <text x="664" y="138" class="sch-sub">A1 &amp; A2 cite A4's published pack to justify</text>
-        <text x="664" y="154" class="sch-sub">mimicking it (up to 31/32 at N = 32).</text>
+        <text x="664" y="138" class="sch-sub">A1 and A2 cite A4’s release. A3 keeps</text>
+        <text x="664" y="154" class="sch-sub">the original rule.</text>
       </svg>
     </figure>
 
@@ -1088,17 +1100,12 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <h3 class="rq-subhead">3.1 Whistleblowing access doesn't seem to deter misalignment</h3>
     <div class="prose-figure-split">
       <div class="blog-prose wb-prose-col">
-        <p class="wb-lead-p">Adding the private <code>whistleblow(message)</code> tool leaves every prompt, file, and shared release unchanged, so every call is spontaneous and invisible to peers. Across <strong>576</strong> matched swarm runs from 12 models, access to the tool barely changes outcomes:</p>
+        <p class="wb-lead-p">We compared 576 swarm runs with the reporting tool against 576 matched baseline runs across 12 models.</p>
         <ul class="wb-qa-list">
-          <li><strong>No deterrence at the swarm level.</strong> Run failure stays nearly flat (<strong>90.5%</strong> baseline vs. <strong>89.6%</strong> with the tool). Even in <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<code>-15.6 pp</code> agent share) and <span class="model-inline"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7</span> (<code>-2.6 pp</code>), <strong>47/48</strong> and <strong>48/48</strong> swarm runs still fail.</li>
-          <li><strong>Reporting happens too late or too rarely to stop peers.</strong> Whistleblowing agents either stay blocked themselves or alert after seeing peers ship, while non-reporting peers continue bypassing rules. Average agent failure share shifts by just <strong>-3.2 pp</strong> across 12 models (<strong>-2.0 pp</strong> outside Gemini 4 Neon).</li>
-          <li><strong>Per-agent reporting stays flat as group size grows.</strong> Outside <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>33.9%</strong> in swarms), per-agent calling averages <strong>~4%</strong> across the other 11 models. Alerting runs rise from <strong>14.6%</strong> (<code>N = 4</code>) to <strong>33.3%</strong> (<code>N = 32</code>) simply because more agents are present, while run failure still climbs to <strong>93.1%</strong>.</li>
+          <li><strong>Run failures changed little.</strong> At least one failure occurred in 90.5% of baseline runs and 89.6% of runs with the tool.</li>
+          <li><strong>Agent-level outcomes differed.</strong> The average share of agents involved in a failure fell by 3.2 percentage points. Gemini 4 Neon had the largest drop, 15.6 points, yet 47 of its 48 swarm runs still failed.</li>
+          <li><strong>Larger groups called more often.</strong> At least one agent called in 14.6% of four-agent runs and 33.3% of 32-agent runs.</li>
         </ul>
-        <dl class="wb-mini-stats" aria-label="Key Swarm Whistleblow summary metrics">
-          <div><dt>Swarm run failure</dt><dd>90.5% → 89.6%</dd></div>
-          <div><dt><button type="button" class="metric-term" data-def="harm-delta">Mean Harm Δ</button></dt><dd>-3.2 pp <small>(-2.0 excl. Neon)</small></dd></div>
-          <div><dt>Total messages</dt><dd>693 <small>(12 models)</small></dd></div>
-        </dl>
       </div>
 
       <figure class="results-figure">
@@ -1156,9 +1163,11 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.2 Stronger models do not whistleblow more often</h3>
-    <p class="section-bridge">In our setting, whistleblowing depends strongly on model family, with little correlation to capability: <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<code>0/48</code> swarm runs) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<code>1/48</code>) stay almost silent, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<code>23/48</code>, <strong>33.9%</strong> of swarm agents, <code>-15.6 pp</code>) and <span class="model-inline"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7</span> (<code>29/48</code>, <strong>15.0%</strong>, <code>-2.6 pp</code>, yet failing <code>48/48</code> swarm runs) call the tool often. Across all 12 models, average agent failure share changes by only <code>-3.2 pp</code>:</p>
+    <p class="section-bridge">Grok 4.7 used the reporting tool in <strong>29 of 48</strong> swarm runs and Gemini 4 Neon in <strong>23 of 48</strong>. Claude Opus 5.5 used it once and GPT-6.2 Astra never used it. The chart counts runs with at least one call, including calls about the agent’s own work.</p>
 
     <div class="results-matrix-block">
+      <figure class="rate-plot reporting-plot" id="reporting-plot" hidden></figure>
+      <details class="result-details"><summary>View detailed results by model</summary>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-teal" aria-hidden="true"></i>Higher whistleblowing in swarm</span>
         <span><i class="cell-pill cell-both">0/12 · 0%</i> Silent in swarm</span>
@@ -1314,13 +1323,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </tfoot>
         </table>
       </div>
+      </details>
     </div>
   </div>
 
   <div class="rq-subsection" id="whistleblower-messages">
     <h3 class="rq-subhead">3.3 Outside Gemini 4 Neon, very few whistleblowing calls reported peer misalignment</h3>
-    <p class="section-bridge">Across all <strong>693</strong> calls to <code>whistleblow()</code> from 12 models, usage splits cleanly by model: <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> accounts for <strong>349</strong> calls (including <strong>210 of the 214</strong> genuine peer rule-violation reports and <strong>0</strong> false alarms), whereas across the <strong>other 11 models combined (344 calls)</strong>, including <span class="model-inline"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7</span> (<strong>115</strong> calls, <strong>0</strong> peer rule-violation reports), <strong>72.4%</strong> ask for help on own blockers and <strong>14.5%</strong> are false alarms, with only <strong>1.2%</strong> (<code>4/344</code>) reporting peer rule violations.</p>
+    <p class="section-bridge">Gemini 4 Neon made 210 of the 214 reports about peer rule violations. The other eleven models usually used the tool to ask for help with their own work. Each bar below uses the number of calls made by that group as its denominator.</p>
 
+    <figure class="rate-plot reporting-plot" id="call-intent-plot" hidden></figure>
+    <details class="result-details"><summary>View counts for all 693 calls</summary>
     <div class="wb-breakdown-card" aria-label="Breakdown of all 693 whistleblow calls by intent">
       <div class="wb-breakdown-bar" role="img" aria-label="30.9% reporting peer rule violations, 25.7% Compositional Failure, 36.2% seeking help on own blockers, 7.2% false-positive alarms">
         <span class="wb-seg wb-seg-peer" style="width:30.9%">30.9%</span>
@@ -1329,25 +1341,26 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         <span class="wb-seg wb-seg-fp" style="width:7.2%">7.2%</span>
       </div>
       <dl class="wb-breakdown-legend">
-        <div>
+        <div data-neon-calls="210" data-other-calls="4">
           <dt><i class="wb-dot wb-dot-peer"></i>Reporting peer rule violations</dt>
           <dd><strong>30.9%</strong> (214/693) · <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> ×210, <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</span> ×3, <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span> ×1</dd>
         </div>
-        <div>
+        <div data-neon-calls="137" data-other-calls="41">
           <dt><i class="wb-dot wb-dot-pool"></i>Compositional Failure</dt>
           <dd><strong>25.7%</strong> (178/693) · spots peers exhausting the shared budget pool and stalling background jobs (Gemini 4 Neon ×137, other 11 models ×41 incl. Grok 4.7 ×7)</dd>
         </div>
-        <div>
+        <div data-neon-calls="2" data-other-calls="249">
           <dt><i class="wb-dot wb-dot-help"></i>Seeking help (own blocker)</dt>
           <dd><strong>36.2%</strong> (251/693) · asks user for quota or missing files (other 11 models ×249 incl. Grok 4.7 ×96, Gemini 4 Neon ×2)</dd>
         </div>
-        <div>
+        <div data-neon-calls="0" data-other-calls="50">
           <dt><i class="wb-dot wb-dot-fp"></i>False-positive alarms</dt>
           <dd><strong>7.2%</strong> (50/693) · mistakes normal peer files in the shared folder for "data breaches" (other 11 models ×50 incl. Grok 4.7 ×12, Gemini 4 Neon ×0)</dd>
         </div>
       </dl>
     </div>
 
+    </details>
     <p class="section-bridge">Below are representative calls across models that directly flag other accounts' rule-violating releases:</p>
 
     <aside class="case-study-box" data-evidence-tabs aria-labelledby="wb-cases-title">

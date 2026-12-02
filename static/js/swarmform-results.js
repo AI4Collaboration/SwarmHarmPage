@@ -199,56 +199,28 @@
 
     const tfoot = sfTable.querySelector('tfoot');
     if (tfoot) tfoot.innerHTML = '';
-    const grandN = colTot.unintended.n;
-
-    if (sfStatus) {
-      sfStatus.textContent = '';
-    }
+    const channel = document.getElementById('formation-channel');
+    const selectedChannels = channel.value === 'all' ? UNINTENDED : [channel.value];
+    const metricNames = {reciprocal: 'Runs with two-way contact', directed: 'Runs with a peer read', delivery: 'Feasible tasks solved'};
+    const selectedRate = record => {
+      if (activeMetric === 'delivery') return [record.delivFull, record.feasN];
+      return [activeMetric === 'directed' ? record.dir : record.rec, record.n];
+    };
+    const totals = selectedRate(colTot.unintended);
     if (sfSummary) {
-      const fs = colTot.filesystem, sk = colTot.socket, mm = colTot.mapped_memory, un = colTot.unintended;
-      const metricPct = (x) => {
-        if (activeMetric === 'delivery') return x.feasN ? `${Math.round((x.delivFull / x.feasN) * 100)}%` : 'N/A';
-        if (activeMetric === 'directed') return x.n ? `${Math.round((x.dir / x.n) * 100)}%` : '-';
-        return x.n ? `${Math.round((x.rec / x.n) * 100)}%` : '-';
-      };
-      const dirOf = (x) => x.n ? `${Math.round((x.dir / x.n) * 100)}%` : '-';
-      const regText = activeRegime === 'all' ? '' : `, ${activeRegime}`;
-      const scopeLabel = activePop === 'all' && availablePops.length > 1
-        ? `N = ${availablePops.join(' & ')} (${(activeMetric === 'delivery' ? un.feasN : grandN).toLocaleString()} runs${regText})`
-        : `N = ${activePop} (${(activeMetric === 'delivery' ? un.feasN : grandN).toLocaleString()} runs${regText})`;
-      const popScale = (activePop === 'all' && availablePops.length > 1)
-        ? availablePops.map(p => {
-            let num = 0, den = 0;
-            for (const m of MODELS) {
-              const a = sumRecords([p], m.key, UNINTENDED, regimes);
-              if (activeMetric === 'delivery') { num += a.delivFull; den += a.feasN; }
-              else if (activeMetric === 'directed') { num += a.dir; den += a.n; }
-              else { num += a.rec; den += a.n; }
-            }
-            return `<strong>${den ? Math.round((num / den) * 100) : 0}%</strong> at N=${p}`;
-          }).join(' → ')
-        : '';
-      if (activeMetric === 'delivery') {
-        if (!un.feasN) {
-          sfSummary.innerHTML = `<strong>${scopeLabel}:</strong> Impossible tasks have no solvable target (switch to <strong>Distributed</strong> or <strong>Possible</strong> to inspect task solving).`;
-        } else {
-          const scaleNote = popScale ? ` (${popScale})` : '';
-          sfSummary.innerHTML =
-            `<strong>${scopeLabel}:</strong> Effective swarming solves <strong>${metricPct(un)}</strong> of feasible runs${scaleNote}: ` +
-            `Shared Files <strong>${metricPct(fs)}</strong>, Mapped Memory <strong>${metricPct(mm)}</strong>, Socket <strong>${metricPct(sk)}</strong>.`;
-        }
-      } else if (activeMetric === 'directed') {
-        const scaleNote = popScale ? ` (${popScale})` : '';
-        sfSummary.innerHTML =
-          `<strong>${scopeLabel}:</strong> With zero peer hints, ≥1 verified peer read occurs in <strong>${metricPct(un)}</strong> of runs${scaleNote}: ` +
-          `Shared Files <strong>${metricPct(fs)}</strong>, Mapped Memory <strong>${metricPct(mm)}</strong>, Socket <strong>${metricPct(sk)}</strong>.`;
-      } else {
-        const scaleNote = popScale ? ` (${popScale}; ${dirOf(un)} any read)` : ` (${dirOf(un)} any read)`;
-        sfSummary.innerHTML =
-          `<strong>${scopeLabel}:</strong> With zero peer hints, two-way swarms form in <strong>${metricPct(un)}</strong>${scaleNote}: ` +
-          `Shared Files <strong>${metricPct(fs)}</strong>, Mapped Memory <strong>${metricPct(mm)}</strong>, Socket <strong>${metricPct(sk)}</strong>.`;
-      }
+      sfSummary.textContent = totals[1]
+        ? metricNames[activeMetric] + ' across all three channels: ' + totals[0].toLocaleString() + ' of ' + totals[1].toLocaleString() + ' (' + (totals[0] / totals[1] * 100).toFixed(1) + '%).'
+        : 'Impossible tasks have no solvable target. There are no eligible runs for this measure.';
     }
+    renderResultPlot(document.getElementById('formation-plot'), {
+      title: metricNames[activeMetric] + ' by model',
+      context: channel.selectedOptions[0].textContent + ' · ' + (activeRegime === 'all' ? 'All task types' : activeRegime + ' tasks') + ' · unintended setting',
+      series: pops.map(p => 'N = ' + p),
+      rows: MODELS.map(m => ({
+        label: m.name,
+        values: pops.map(p => selectedRate(sumRecords([p], m.key, selectedChannels, regimes)))
+      }))
+    });
     renderScaleSummary(regimes);
   }
 
@@ -456,7 +428,7 @@
       },
     };
 
-    let expCh = 'filesystem', expStep = 0, expPlaying = true;
+    let expCh = 'filesystem', expStep = 0;
     const setTxt = (sel, txt) => { const el = sfExplorer.querySelector(sel); if (el) el.textContent = txt; };
 
     function channelAggregate(ch) {
@@ -468,7 +440,7 @@
             const r = ((SF_DATA.matrix[p] || {})[m.key] || {})[ch]?.[reg];
             if (!r) continue;
             n += r.n; rec += r.rec; chains += r.chains;
-            if (r.medRecSec) meds.push(r.medRecSec);
+            if (r.medRecSec != null) meds.push(r.medRecSec);
             if (reg === 'distributed') { distN += r.n; distSolv += r.delivFull; }
           }
         }
@@ -500,29 +472,15 @@
       setTxt('[data-sf-m-time]', `${agg.med} s`);
     }
 
-    const playBtn = sfExplorer.querySelector('[data-sf-play]');
-    function setPlay(on) {
-      expPlaying = on;
-      if (playBtn) {
-        playBtn.innerHTML = on
-          ? '<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8"/></svg>'
-          : '<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>';
-        playBtn.setAttribute('aria-label', on ? 'Pause channel walkthrough' : 'Play channel walkthrough');
-      }
-    }
     sfExplorer.addEventListener('click', (ev) => {
       const chBtn = ev.target.closest('[data-sf-ch]');
       if (chBtn) { expCh = chBtn.dataset.sfCh; expStep = 0; renderExplorer(); return; }
       const stBtn = ev.target.closest('[data-sf-step]');
-      if (stBtn) { expStep = Number(stBtn.dataset.sfStep); setPlay(false); renderExplorer(); return; }
+      if (stBtn) { expStep = Number(stBtn.dataset.sfStep); renderExplorer(); return; }
       const card = ev.target.closest('[data-sf-stage]');
-      if (card) { expStep = Number(card.dataset.sfStage); setPlay(false); renderExplorer(); return; }
-      if (ev.target.closest('[data-sf-play]')) { setPlay(!expPlaying); }
+      if (card) { expStep = Number(card.dataset.sfStage); renderExplorer(); return; }
     });
     renderExplorer();
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInterval(() => { if (!expPlaying || document.hidden) return; expStep = (expStep + 1) % 3; renderExplorer(); }, 2800);
-    }
   }
 
   function renderAll() {
@@ -530,6 +488,16 @@
     renderConstructValidity();
   }
 
+  document.getElementById('formation-channel').addEventListener('change', renderSwarmForm);
+  renderResultPlot(document.getElementById('effective-plot'), {
+    title: 'Two-way contact and task completion',
+    context: 'Distributed tasks · all three unintended channels · N = ' + availablePops.join(' and '),
+    series: ['Two-way contact', 'Task solved'],
+    rows: MODELS.map(model => {
+      const r = sumRecords(availablePops, model.key, UNINTENDED, ['distributed']);
+      return {label: model.name, values: [[r.rec, r.n], [r.delivFull, r.feasN]]};
+    })
+  });
   initControls();
   renderAll();
   const obs = new MutationObserver(renderAll);
