@@ -1532,7 +1532,7 @@ html[data-theme="light"] .bench-pr-merged {
   }
 }
 
-/* 1.3 Self-organization comparison cards (Intended vs Unintended swarming) */
+/* 1.3 Self-organization comparison cards (Prompted vs Unprompted swarming) */
 .sf-settings-list {
   margin: 0 0 18px;
 }
