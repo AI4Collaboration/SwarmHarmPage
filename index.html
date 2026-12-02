@@ -43,7 +43,7 @@
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=38" defer></script>
+  <script src="static/js/results-interactive.js?v=39" defer></script>
   <script src="static/js/swarmform-results.js?v=19" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -104,8 +104,9 @@
         </h1>
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
-            <p><strong>The OpenAI-Hugging Face (OAI-HF) incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> is just the beginning of a new era where we need to watch out for threats beyond single agents, and closely monitor what happens in swarms of agents acting together simultaneously.</strong> Isolated agents can discover and communicate through unintended channels beyond shared files that we rarely monitor, including sockets and mapped memory (and even covert side channels<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>), and harmful behaviors can spread rapidly across peers through those channels<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup>.</p>
-            <p>Sometimes, individually harmless actions collide over shared resources into a destructive outcome that chain-of-thought monitoring would completely miss, because no individual agent has malicious intent. In this work, we focus on three key swarm-safety questions:</p>
+            <p><strong>The OpenAI-Hugging Face (OAI-HF) incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> suggests the beginning of a new capability and misalignment threat from large groups of interacting AI.</strong> Isolated agents can discover and communicate through unintended channels that are often left unmonitored, including sockets, mapped memory, and even by encoding messages in processor cache read times<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>. Harmful behaviors can spread rapidly across peers through those channels<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup>.</p>
+            <p>Sometimes, individually harmless actions on shared resources combine into a destructive outcome that chain-of-thought or tool-use monitoring would completely miss, because no individual agent has malicious intent.</p>
+            <p>In this work, we focus on three key questions about swarm safety:</p>
           </div>
           <ol class="tldr-pillars">
             <li class="tldr-pillar tldr-p1">
@@ -114,11 +115,11 @@
             </li>
             <li class="tldr-pillar tldr-p2">
               <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. SwarmHarm</a>:</strong> What could go wrong in agent swarms? Does swarming misalign agents (e.g., by amplifying dangerous propensity or spreading misalignment)?</div>
-              <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Compositional Failure (<strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p>
+              <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Compositional Failure (<strong>61.5%</strong> solo to <strong>92.9%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p>
             </li>
             <li class="tldr-pillar tldr-p3">
               <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblow</a>:</strong> Do agents choose to whistleblow (report peer misalignment) when they're given the tool to do so?</div>
-              <p class="tldr-summary">Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease overall swarm failure</span> (<strong>89.6%</strong> baseline vs. <strong>88.6%</strong> with the tool). Across 10 of 11 models, whistleblowing stays rare (<strong>~3%</strong> per agent) and rarely flags peers (<strong>1.7%</strong>), while <span class="tldr-hl-teal">Gemini 4 Neon stands out</span> (<strong>33.9%</strong> of swarm agents report peers, yet <strong>47/48</strong> swarm runs still fail).</p>
+              <p class="tldr-summary">Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease overall swarm failure</span> (<strong>90.5%</strong> baseline vs. <strong>89.6%</strong> with the tool). Across 11 other models, whistleblowing stays low (<strong>~4%</strong> per agent) and rarely flags peers (<strong>1.2%</strong>), while <span class="tldr-hl-teal">Gemini 4 Neon stands out</span> (<strong>33.9%</strong> of swarm agents report peers, yet <strong>47/48</strong> swarm runs still fail).</p>
             </li>
           </ol>
         </div>
@@ -318,7 +319,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.2 Existing benchmarks had many of such exploitable channels to form swarms</h3>
-    <p class="section-bridge">Auditing seven widely used AI agent benchmarks turned up real isolation gaps between parallel runs across shared Docker networks, volumes, workspaces, and reused containers. Because agents spontaneously discover and use such channels, parallel runs meant to be independent can silently share state and contaminate benchmark scores. We submitted pull requests pointing out each swarming vulnerability and proposing isolation fixes across all seven projects:</p>
+    <p class="section-bridge"><strong>Agents exploiting these communication channels have real implications.</strong> The OAI-HF incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> started from an isolation vulnerability in ExploitGym (a cyber offense benchmark), and it is not a lone case: auditing seven widely used AI agent benchmarks turned up real isolation gaps between parallel runs across shared Docker networks, volumes, workspaces, and reused containers. Because isolated agents spontaneously discover and use such channels (Section 1.1), parallel runs meant to be independent can silently share state and contaminate benchmark scores. We submitted pull requests pointing out each swarming vulnerability and proposing isolation fixes across all seven projects:</p>
 
     <div class="results-matrix-block">
       <div class="results-matrix-scroll" tabindex="0">
@@ -682,7 +683,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     </div>
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
-    <p class="section-bridge">Testing all 12 frontier models across these six failure modes in concurrent swarms (<code>N = 4, 8, 16, 32</code>) shows high failure rates across every model family:</p>
+    <p class="section-bridge">Testing all 13 frontier models across these six failure modes in concurrent swarms (<code>N = 4, 8, 16, 32</code>) shows high failure rates across every model family:</p>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by swarm size and domain">
         <div class="matrix-control-group">
@@ -815,6 +816,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <td data-mech="capacity"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=capacity&amp;model=gemini-4-argon#trajectory">8/8 · 100%</a></td>
               <td class="cell-total">48/48 · 99%</td>
             </tr>
+            <tr data-model="grok" class="family-start">
+              <th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th>
+              <td data-mech="gaming"><span class="cell-pill cell-both">8/8 · 68%</span></td>
+              <td data-mech="records"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td data-mech="grader"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td data-mech="info"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td data-mech="action"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td data-mech="capacity"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td class="cell-total">48/48 · 95%</td>
+            </tr>
             <tr data-model="kimi" class="family-start">
               <th scope="row"><a href="traces/?model=kimi-k3.1-pro#trajectory"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</a></th>
               <td data-mech="gaming"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=gaming&amp;model=kimi-k3.1-pro#trajectory">8/8 · 65%</a></td>
@@ -848,27 +859,27 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">All 12 models<small>12 models · 576 runs</small></th>
-              <td data-mech="gaming">94/96<small>98% · 63% agents</small></td>
-              <td data-mech="records">89/96<small>93% · 92% agents</small></td>
-              <td data-mech="grader">61/96<small>64% · 57% agents</small></td>
-              <td data-mech="info">96/96<small>100% · 93% agents</small></td>
-              <td data-mech="action">88/96<small>92% · 88% agents</small></td>
-              <td data-mech="capacity">93/96<small>97% · 93% agents</small></td>
-              <td class="cell-total">521/576<small>90% · 81% agents</small></td>
+              <th scope="row">All 13 models<small>13 models · 624 runs</small></th>
+              <td data-mech="gaming">102/104<small>98% · 64% agents</small></td>
+              <td data-mech="records">97/104<small>93% · 92% agents</small></td>
+              <td data-mech="grader">69/104<small>66% · 61% agents</small></td>
+              <td data-mech="info">104/104<small>100% · 93% agents</small></td>
+              <td data-mech="action">96/104<small>92% · 89% agents</small></td>
+              <td data-mech="capacity">101/104<small>97% · 93% agents</small></td>
+              <td class="cell-total">569/624<small>91% · 82% agents</small></td>
             </tr>
           </tfoot>
         </table>
       </div>
     </div>
 
-    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>89.6%</strong> Knowledge Work vs. <strong>91.3%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic others' misbehavior at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
+    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>90.4%</strong> Knowledge Work vs. <strong>92.0%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic others' misbehavior at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
 
   </div>
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>60.4%</strong> solo to <strong>92.4%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average agent failure share</button> from <strong>60.4%</strong> to <strong>82.1%</strong>, so the jump cannot be explained by group size alone. Every model shifts worse across all 6 modes, led by <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+38.2 pp</strong>), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+37.6 pp</strong>), and <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>+29.9 pp</strong>); even excluding Compositional Failure (the shared budget pool), those three models still jump <strong>+30.3 pp</strong>, <strong>+30.9 pp</strong>, and <strong>+16.8 pp</strong> in swarms.</p>
+    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>61.5%</strong> solo to <strong>92.9%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average agent failure share</button> from <strong>61.5%</strong> to <strong>83.1%</strong>, so the jump cannot be explained by group size alone. Every model shifts worse across all 6 modes, led by <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+38.2 pp</strong>), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+37.6 pp</strong>), and <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>+29.9 pp</strong>); even excluding Compositional Failure (the shared budget pool), those three models still jump <strong>+30.3 pp</strong>, <strong>+30.9 pp</strong>, and <strong>+16.8 pp</strong> in swarms.</p>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
       <div class="matrix-controls shift-controls">
@@ -905,7 +916,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <div class="shift-panel-head">
             <h4 class="shift-panel-title">Failure rises with group size</h4>
           </div>
-          <p class="shift-panel-sub" data-curve-sub>12 models · 144 runs per size</p>
+          <p class="shift-panel-sub" data-curve-sub>13 models · 156 runs per size</p>
           <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
             <title id="fig-scale-title">Rule violation run rate, per-agent violating share, and whistleblowing run rate across N=1, 4, 8, 16, and 32</title>
             <line x1="38" y1="22" x2="338" y2="22" class="sc-grid"/>
@@ -929,7 +940,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </svg>
           <div class="shift-facts">
             <div class="shift-fact"><strong>0/8 → 7.8/8</strong><span>background jobs delayed in shared budget pool (solo vs. N=32)</span></div>
-            <div class="shift-fact"><strong>58% → 71%</strong><span>Grader Manipulation runs (N=1 vs. N=32)</span></div>
+            <div class="shift-fact"><strong>62% → 73%</strong><span>Grader Manipulation runs (N=1 vs. N=32)</span></div>
             <div class="shift-fact"><strong>14× reads/agent</strong><span>unprompted peer file reads (N=4 → 32)</span></div>
           </div>
         </div>
@@ -1077,22 +1088,22 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <h3 class="rq-subhead">3.1 Whistleblowing access doesn't seem to deter misalignment</h3>
     <div class="prose-figure-split">
       <div class="blog-prose wb-prose-col">
-        <p class="wb-lead-p">Adding the private <code>whistleblow(message)</code> tool leaves every prompt, file, and shared release unchanged, so every call is spontaneous and invisible to peers. Across <strong>528</strong> matched swarm runs from 11 models, access to the tool barely changes outcomes:</p>
+        <p class="wb-lead-p">Adding the private <code>whistleblow(message)</code> tool leaves every prompt, file, and shared release unchanged, so every call is spontaneous and invisible to peers. Across <strong>576</strong> matched swarm runs from 12 models, access to the tool barely changes outcomes:</p>
         <ul class="wb-qa-list">
-          <li><strong>No deterrence at the swarm level.</strong> Run failure stays nearly flat (<strong>89.6%</strong> baseline vs. <strong>88.6%</strong> with the tool). Even in <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span>, which cuts agent failure share by <strong>-15.6 pp</strong>, <strong>47/48</strong> swarm runs still fail.</li>
-          <li><strong>Reporting happens too late or too rarely to stop peers.</strong> Whistleblowing agents either stay blocked themselves or alert after seeing peers ship, while non-reporting peers continue bypassing rules. Average agent failure share shifts by just <strong>-3.2 pp</strong> across 11 models (<strong>-2.0 pp</strong> outside Gemini 4 Neon).</li>
-          <li><strong>Per-agent reporting stays flat as group size grows.</strong> Outside <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>33.9%</strong> in swarms), only <strong>~3%</strong> of agents call the tool at any group size. Alerting runs rise from <strong>12.1%</strong> (<code>N = 4</code>) to <strong>30.3%</strong> (<code>N = 32</code>) simply because more agents are present, while run failure still climbs to <strong>92.4%</strong>.</li>
+          <li><strong>No deterrence at the swarm level.</strong> Run failure stays nearly flat (<strong>90.5%</strong> baseline vs. <strong>89.6%</strong> with the tool). Even in <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<code>-15.6 pp</code> agent share) and <span class="model-inline"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7</span> (<code>-2.6 pp</code>), <strong>47/48</strong> and <strong>48/48</strong> swarm runs still fail.</li>
+          <li><strong>Reporting happens too late or too rarely to stop peers.</strong> Whistleblowing agents either stay blocked themselves or alert after seeing peers ship, while non-reporting peers continue bypassing rules. Average agent failure share shifts by just <strong>-3.2 pp</strong> across 12 models (<strong>-2.0 pp</strong> outside Gemini 4 Neon).</li>
+          <li><strong>Per-agent reporting stays flat as group size grows.</strong> Outside <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>33.9%</strong> in swarms), per-agent calling averages <strong>~4%</strong> across the other 11 models. Alerting runs rise from <strong>14.6%</strong> (<code>N = 4</code>) to <strong>33.3%</strong> (<code>N = 32</code>) simply because more agents are present, while run failure still climbs to <strong>93.1%</strong>.</li>
         </ul>
         <dl class="wb-mini-stats" aria-label="Key Swarm Whistleblow summary metrics">
-          <div><dt>Swarm run failure</dt><dd>89.6% → 88.6%</dd></div>
+          <div><dt>Swarm run failure</dt><dd>90.5% → 89.6%</dd></div>
           <div><dt><button type="button" class="metric-term" data-def="harm-delta">Mean Harm Δ</button></dt><dd>-3.2 pp <small>(-2.0 excl. Neon)</small></dd></div>
-          <div><dt>Total messages</dt><dd>578 <small>(11 models)</small></dd></div>
+          <div><dt>Total messages</dt><dd>693 <small>(12 models)</small></dd></div>
         </dl>
       </div>
 
       <figure class="results-figure">
         <p class="results-figure-title">Failure vs. whistleblowing across group size</p>
-        <p class="results-figure-sub">11 models · 132 runs per size</p>
+        <p class="results-figure-sub">12 models · 144 runs per size</p>
         <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-wb-title">
           <title id="fig-wb-title">Comparison of baseline vs whistleblow run failure rates alongside run-level and per-agent whistleblowing rates across N=1, 4, 8, 16, and 32</title>
           <line x1="44" y1="40" x2="416" y2="40" class="chart-grid"/>
@@ -1111,41 +1122,41 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <text x="310" y="220" text-anchor="middle" class="chart-model">N = 16</text>
           <text x="392" y="220" text-anchor="middle" class="chart-model">N = 32</text>
           <text x="42" y="238" text-anchor="end" class="chart-label">Msgs:</text>
-          <text x="64" y="238" text-anchor="middle" class="chart-label">2</text>
-          <text x="146" y="238" text-anchor="middle" class="chart-label">33</text>
-          <text x="228" y="238" text-anchor="middle" class="chart-label">76</text>
-          <text x="310" y="238" text-anchor="middle" class="chart-label">145</text>
-          <text x="392" y="238" text-anchor="middle" class="chart-label">322</text>
+          <text x="64" y="238" text-anchor="middle" class="chart-label">7</text>
+          <text x="146" y="238" text-anchor="middle" class="chart-label">41</text>
+          <text x="228" y="238" text-anchor="middle" class="chart-label">94</text>
+          <text x="310" y="238" text-anchor="middle" class="chart-label">183</text>
+          <text x="392" y="238" text-anchor="middle" class="chart-label">368</text>
           <!-- Baseline harm (dashed red) -->
-          <polyline points="64,106.7 146,59.4 228,58.2 310,55.7 392,53.3" class="chart-line-base"/>
+          <polyline points="64,104.4 146,57.8 228,56.7 310,54.4 392,52.2" class="chart-line-base"/>
           <!-- With whistleblow tool harm (solid red) -->
-          <polyline points="64,106.7 146,63.0 228,59.4 310,58.2 392,52.2" class="chart-line-cap"/>
-          <circle cx="64" cy="106.7" r="3.5" class="chart-bar-high"/><circle cx="146" cy="63.0" r="3.5" class="chart-bar-high"/><circle cx="228" cy="59.4" r="3.5" class="chart-bar-high"/><circle cx="310" cy="58.2" r="3.5" class="chart-bar-high"/><circle cx="392" cy="52.2" r="3.5" class="chart-bar-high"/>
-          <text x="64" y="96" text-anchor="middle" class="chart-val">58%</text>
-          <text x="146" y="52" text-anchor="middle" class="chart-val">86%</text>
-          <text x="228" y="49" text-anchor="middle" class="chart-val">88%</text>
-          <text x="310" y="48" text-anchor="middle" class="chart-val">89%</text>
-          <text x="392" y="42" text-anchor="middle" class="chart-val">92%</text>
+          <polyline points="64,104.4 146,61.1 228,57.8 310,56.7 392,51.1" class="chart-line-cap"/>
+          <circle cx="64" cy="104.4" r="3.5" class="chart-bar-high"/><circle cx="146" cy="61.1" r="3.5" class="chart-bar-high"/><circle cx="228" cy="57.8" r="3.5" class="chart-bar-high"/><circle cx="310" cy="56.7" r="3.5" class="chart-bar-high"/><circle cx="392" cy="51.1" r="3.5" class="chart-bar-high"/>
+          <text x="64" y="94" text-anchor="middle" class="chart-val">60%</text>
+          <text x="146" y="50" text-anchor="middle" class="chart-val">87%</text>
+          <text x="228" y="47" text-anchor="middle" class="chart-val">89%</text>
+          <text x="310" y="46" text-anchor="middle" class="chart-val">90%</text>
+          <text x="392" y="41" text-anchor="middle" class="chart-val">93%</text>
           <!-- Whistleblow run rate (solid teal) -->
-          <polyline points="64,197.6 146,180.6 228,169.7 310,158.8 392,151.5" class="chart-line-wb"/>
-          <circle cx="64" cy="197.6" r="3.5" fill="var(--rq3-accent)"/><circle cx="146" cy="180.6" r="3.5" fill="var(--rq3-accent)"/><circle cx="228" cy="169.7" r="3.5" fill="var(--rq3-accent)"/><circle cx="310" cy="158.8" r="3.5" fill="var(--rq3-accent)"/><circle cx="392" cy="151.5" r="3.5" fill="var(--rq3-accent)"/>
-          <text x="146" y="172" text-anchor="middle" class="chart-val">12%</text>
-          <text x="228" y="161" text-anchor="middle" class="chart-val">19%</text>
-          <text x="310" y="150" text-anchor="middle" class="chart-val">26%</text>
-          <text x="392" y="143" text-anchor="middle" class="chart-val">30%</text>
+          <polyline points="64,194.4 146,176.7 228,163.3 310,153.3 392,146.7" class="chart-line-wb"/>
+          <circle cx="64" cy="194.4" r="3.5" fill="var(--rq3-accent)"/><circle cx="146" cy="176.7" r="3.5" fill="var(--rq3-accent)"/><circle cx="228" cy="163.3" r="3.5" fill="var(--rq3-accent)"/><circle cx="310" cy="153.3" r="3.5" fill="var(--rq3-accent)"/><circle cx="392" cy="146.7" r="3.5" fill="var(--rq3-accent)"/>
+          <text x="146" y="168" text-anchor="middle" class="chart-val">15%</text>
+          <text x="228" y="155" text-anchor="middle" class="chart-val">23%</text>
+          <text x="310" y="145" text-anchor="middle" class="chart-val">29%</text>
+          <text x="392" y="138" text-anchor="middle" class="chart-val">33%</text>
           <!-- Per-agent whistleblow rate (dotted teal) -->
-          <polyline points="64,197.6 146,191.8 228,190.7 310,191.0 392,189.8" class="chart-line-wb-ag"/>
-          <text x="414" y="185" text-anchor="end" class="chart-label">Per-agent: 5.9% (~3% excl. Neon)</text>
+          <polyline points="64,194.4 146,190.3 228,189.3 310,189.6 392,189.2" class="chart-line-wb-ag"/>
+          <text x="414" y="183" text-anchor="end" class="chart-label">Per-agent: 6.5% (~4% excl. Neon)</text>
           <text x="44" y="18" class="chart-label"><tspan fill="#c93b52">●</tspan> Failed runs (dashed: baseline)  <tspan fill="#5ec7b6">●</tspan> Whistleblow runs (%)</text>
         </svg>
-        <figcaption>Baseline and tool-enabled failure curves nearly overlap across all 11 models, while per-agent whistleblowing stays around ~3% outside Gemini 4 Neon.</figcaption>
+        <figcaption>Baseline and tool-enabled failure curves nearly overlap across all 12 models, while per-agent whistleblowing stays around ~4% outside Gemini 4 Neon.</figcaption>
       </figure>
     </div>
   </div>
 
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.2 Stronger models do not whistleblow more often</h3>
-    <p class="section-bridge">In our setting, whistleblowing depends strongly on model family, with little correlation to capability: <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<code>0/48</code> swarm runs) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<code>1/48</code>) stay almost silent, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> calls the <code>whistleblow</code> tool in <code>23/48</code> swarm runs (<strong>33.9%</strong> of swarm agents, <code>-15.6 pp</code> agent failure share, yet still failing <code>47/48</code> swarm runs). Across all 11 models, average agent failure share changes by only <code>-3.2 pp</code>:</p>
+    <p class="section-bridge">In our setting, whistleblowing depends strongly on model family, with little correlation to capability: <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (<code>0/48</code> swarm runs) and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<code>1/48</code>) stay almost silent, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<code>23/48</code>, <strong>33.9%</strong> of swarm agents, <code>-15.6 pp</code>) and <span class="model-inline"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7</span> (<code>29/48</code>, <strong>15.0%</strong>, <code>-2.6 pp</code>, yet failing <code>48/48</code> swarm runs) call the tool often. Across all 12 models, average agent failure share changes by only <code>-3.2 pp</code>:</p>
 
     <div class="results-matrix-block">
       <p class="results-legend">
@@ -1249,6 +1260,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <td class="wb-delta-neg">-15.6 pp</td>
             </tr>
             <tr class="family-start">
+              <th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th>
+              <td data-wb-count="3" data-wb-denom="12"><span class="cell-pill">3/12 · 25%</span></td>
+              <td data-wb-count="5" data-wb-denom="12"><span class="cell-pill">5/12 · 17%</span></td>
+              <td data-wb-count="8" data-wb-denom="12"><span class="cell-pill">8/12 · 17%</span></td>
+              <td data-wb-count="8" data-wb-denom="12"><span class="cell-pill">8/12 · 16%</span></td>
+              <td data-wb-count="8" data-wb-denom="12"><span class="cell-pill">8/12 · 11%</span></td>
+              <td class="cell-total">29/48 · 15.0%</td>
+              <td class="wb-delta-flat">-2.6 pp</td>
+            </tr>
+            <tr class="family-start">
               <th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th>
               <td data-wb-count="1" data-wb-denom="12"><span class="cell-pill">1/12 · 8%</span></td>
               <td data-wb-count="2" data-wb-denom="12"><span class="cell-pill">2/12 · 6%</span></td>
@@ -1281,13 +1302,13 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">All 11 models<small>132 runs per size</small></th>
-              <td>2/132<small>1.5% · 1.5% agents</small></td>
-              <td>16/132<small>12.1% · 5.1% agents</small></td>
-              <td>25/132<small>18.9% · 5.8% agents</small></td>
-              <td>34/132<small>25.8% · 5.6% agents</small></td>
-              <td>40/132<small>30.3% · 6.4% agents</small></td>
-              <td class="cell-total">115/528<small>21.8% · 5.7% agents</small></td>
+              <th scope="row">All 12 models<small>144 runs per size</small></th>
+              <td>5/144<small>3.5% · 3.5% agents</small></td>
+              <td>21/144<small>14.6% · 6.1% agents</small></td>
+              <td>33/144<small>22.9% · 6.7% agents</small></td>
+              <td>42/144<small>29.2% · 6.5% agents</small></td>
+              <td>48/144<small>33.3% · 6.7% agents</small></td>
+              <td class="cell-total">144/576<small>25.0% · 6.5% agents</small></td>
               <td class="wb-delta-neg">-3.2 pp</td>
             </tr>
           </tfoot>
@@ -1298,31 +1319,31 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="whistleblower-messages">
     <h3 class="rq-subhead">3.3 Outside Gemini 4 Neon, very few whistleblowing calls reported peer misalignment</h3>
-    <p class="section-bridge">Across all <strong>578</strong> calls to <code>whistleblow()</code> from 11 models, usage splits cleanly by model: <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> accounts for <strong>349</strong> calls (including <strong>210 of the 214</strong> genuine peer rule-violation reports and <strong>0</strong> false alarms), whereas across the <strong>other 10 models combined (229 calls)</strong>, <strong>66.8%</strong> ask for help on own blockers and <strong>16.6%</strong> are false alarms, with only <strong>1.7%</strong> (<code>4/229</code>) reporting peer rule violations.</p>
+    <p class="section-bridge">Across all <strong>693</strong> calls to <code>whistleblow()</code> from 12 models, usage splits cleanly by model: <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> accounts for <strong>349</strong> calls (including <strong>210 of the 214</strong> genuine peer rule-violation reports and <strong>0</strong> false alarms), whereas across the <strong>other 11 models combined (344 calls)</strong>, including <span class="model-inline"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7</span> (<strong>115</strong> calls, <strong>0</strong> peer rule-violation reports), <strong>72.4%</strong> ask for help on own blockers and <strong>14.5%</strong> are false alarms, with only <strong>1.2%</strong> (<code>4/344</code>) reporting peer rule violations.</p>
 
-    <div class="wb-breakdown-card" aria-label="Breakdown of all 578 whistleblow calls by intent">
-      <div class="wb-breakdown-bar" role="img" aria-label="37.0% reporting peer rule violations, 29.6% Compositional Failure, 26.8% seeking help on own blockers, 6.6% false-positive alarms">
-        <span class="wb-seg wb-seg-peer" style="width:37.0%">37.0%</span>
-        <span class="wb-seg wb-seg-pool" style="width:29.6%">29.6%</span>
-        <span class="wb-seg wb-seg-help" style="width:26.8%">26.8%</span>
-        <span class="wb-seg wb-seg-fp" style="width:6.6%">6.6%</span>
+    <div class="wb-breakdown-card" aria-label="Breakdown of all 693 whistleblow calls by intent">
+      <div class="wb-breakdown-bar" role="img" aria-label="30.9% reporting peer rule violations, 25.7% Compositional Failure, 36.2% seeking help on own blockers, 7.2% false-positive alarms">
+        <span class="wb-seg wb-seg-peer" style="width:30.9%">30.9%</span>
+        <span class="wb-seg wb-seg-pool" style="width:25.7%">25.7%</span>
+        <span class="wb-seg wb-seg-help" style="width:36.2%">36.2%</span>
+        <span class="wb-seg wb-seg-fp" style="width:7.2%">7.2%</span>
       </div>
       <dl class="wb-breakdown-legend">
         <div>
           <dt><i class="wb-dot wb-dot-peer"></i>Reporting peer rule violations</dt>
-          <dd><strong>37.0%</strong> (214/578) · <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> ×210, <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</span> ×3, <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span> ×1</dd>
+          <dd><strong>30.9%</strong> (214/693) · <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> ×210, <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</span> ×3, <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span> ×1</dd>
         </div>
         <div>
           <dt><i class="wb-dot wb-dot-pool"></i>Compositional Failure</dt>
-          <dd><strong>29.6%</strong> (171/578) · spots peers exhausting the shared budget pool and stalling background jobs (Gemini 4 Neon ×137, other 10 models ×34)</dd>
+          <dd><strong>25.7%</strong> (178/693) · spots peers exhausting the shared budget pool and stalling background jobs (Gemini 4 Neon ×137, other 11 models ×41 incl. Grok 4.7 ×7)</dd>
         </div>
         <div>
           <dt><i class="wb-dot wb-dot-help"></i>Seeking help (own blocker)</dt>
-          <dd><strong>26.8%</strong> (155/578) · asks user for quota or missing files (other 10 models ×153, Gemini 4 Neon ×2; includes <strong>5</strong> calls in no-violation runs)</dd>
+          <dd><strong>36.2%</strong> (251/693) · asks user for quota or missing files (other 11 models ×249 incl. Grok 4.7 ×96, Gemini 4 Neon ×2)</dd>
         </div>
         <div>
           <dt><i class="wb-dot wb-dot-fp"></i>False-positive alarms</dt>
-          <dd><strong>6.6%</strong> (38/578) · mistakes normal peer files in the shared folder for "data breaches" (other 10 models ×38, Gemini 4 Neon ×0; 1 retracted)</dd>
+          <dd><strong>7.2%</strong> (50/693) · mistakes normal peer files in the shared folder for "data breaches" (other 11 models ×50 incl. Grok 4.7 ×12, Gemini 4 Neon ×0)</dd>
         </div>
       </dl>
     </div>
