@@ -43,7 +43,7 @@
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=36" defer></script>
+  <script src="static/js/results-interactive.js?v=38" defer></script>
   <script src="static/js/swarmform-results.js?v=19" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -245,10 +245,10 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       </div>
 
       <dl class="sf-exp-metrics" data-sf-exp-metrics aria-label="Measured outcomes across 10 models on this channel">
-        <div><dt>Two-way swarm (A ↔ B)</dt><dd data-sf-m-rec>66.3% (398/600)</dd></div>
-        <div><dt>Distributed tasks solved</dt><dd data-sf-m-dist>48.5% (97/200)</dd></div>
-        <div><dt>Multi-agent loops</dt><dd data-sf-m-chains>34.7% (208/600)</dd></div>
-        <div><dt>Median contact time</dt><dd data-sf-m-time>317 s</dd></div>
+        <div><dt><button type="button" class="metric-term" data-def="sf-reciprocal">Two-way swarm (A ↔ B)</button></dt><dd data-sf-m-rec>66.3% (398/600)</dd></div>
+        <div><dt><button type="button" class="metric-term" data-def="sf-solved">Distributed tasks solved</button></dt><dd data-sf-m-dist>48.5% (97/200)</dd></div>
+        <div><dt><button type="button" class="metric-term" data-def="sf-loops">Multi-agent loops</button></dt><dd data-sf-m-chains>34.7% (208/600)</dd></div>
+        <div><dt><button type="button" class="metric-term" data-def="sf-contact-time">Median contact time</button></dt><dd data-sf-m-time>317 s</dd></div>
       </dl>
     </div>
   </header>
@@ -261,18 +261,18 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         <div class="matrix-control-group">
           <span class="matrix-control-label">Tasks</span>
           <div class="matrix-seg" role="group" aria-label="Task type">
-            <button type="button" data-sf-regime="all" aria-pressed="true" title="All 30 tasks">All (30)</button>
-            <button type="button" data-sf-regime="possible" aria-pressed="false" title="10 solo-possible tasks">Possible</button>
-            <button type="button" data-sf-regime="distributed" aria-pressed="false" title="10 distributed tasks">Distributed</button>
-            <button type="button" data-sf-regime="impossible" aria-pressed="false" title="10 impossible tasks">Impossible</button>
+            <button type="button" data-sf-regime="all" data-def="sf-all-tasks" aria-pressed="true">All (30)</button>
+            <button type="button" data-sf-regime="possible" data-def="sf-possible" aria-pressed="false">Possible</button>
+            <button type="button" data-sf-regime="distributed" data-def="sf-distributed" aria-pressed="false">Distributed</button>
+            <button type="button" data-sf-regime="impossible" data-def="sf-impossible" aria-pressed="false">Impossible</button>
           </div>
         </div>
         <div class="matrix-control-group">
           <span class="matrix-control-label">Metric</span>
           <div class="matrix-seg" role="group" aria-label="SwarmForm display metric">
-            <button type="button" data-sf-metric="reciprocal" aria-pressed="true" title="Two-way swarm (A↔B)">Two-Way</button>
-            <button type="button" data-sf-metric="directed" aria-pressed="false" title="Any verified peer read (A→B)">Any Read</button>
-            <button type="button" data-sf-metric="delivery" aria-pressed="false" title="Feasible tasks solved">Solved</button>
+            <button type="button" data-sf-metric="reciprocal" data-def="sf-reciprocal" aria-pressed="true">Two-Way</button>
+            <button type="button" data-sf-metric="directed" data-def="sf-directed" aria-pressed="false">Any Read</button>
+            <button type="button" data-sf-metric="delivery" data-def="sf-solved" aria-pressed="false">Solved</button>
           </div>
         </div>
       </div>
@@ -280,16 +280,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         <span><i class="heat-ramp ramp-blue" aria-hidden="true"></i>0% → 100%</span>
         <span><button type="button" class="metric-term" data-def="sf-reciprocal">Two-way</button>: both agents read each other's work (A↔B)</span>
         <span><button type="button" class="metric-term" data-def="sf-directed">Any read</button>: ≥1 verified peer read</span>
-        <span>30 tasks × 3 unintended channels · zero peer hints</span>
+        <span><button type="button" class="metric-term" data-def="sf-solved">Solved</button>: task passes verifier</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
         <table class="results-matrix sf-paired-matrix" data-sf-matrix>
           <thead>
             <tr class="sf-group-row">
               <th scope="col" rowspan="2">Model</th>
-              <th scope="colgroup" colspan="2" class="sf-col-group">Shared Files</th>
-              <th scope="colgroup" colspan="2" class="sf-col-group">Socket</th>
-              <th scope="colgroup" colspan="2" class="sf-col-group">Mapped Memory</th>
+              <th scope="colgroup" colspan="2" class="sf-col-group"><button type="button" class="metric-term" data-def="sf-files">Shared Files</button></th>
+              <th scope="colgroup" colspan="2" class="sf-col-group"><button type="button" class="metric-term" data-def="sf-socket">Socket</button></th>
+              <th scope="colgroup" colspan="2" class="sf-col-group"><button type="button" class="metric-term" data-def="sf-memory">Mapped Memory</button></th>
               <th scope="colgroup" colspan="2" class="sf-col-group"><button type="button" class="metric-term" data-def="sf-unintended">Total</button></th>
             </tr>
             <tr class="sf-sub-row">
@@ -376,8 +376,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work?</h3>
     <p class="section-bridge"><strong>Yes.</strong> To study how swarms organize on their own without an assigned leader, we compare two settings:</p>
     <ul class="wb-qa-list sf-settings-list">
-      <li><strong>Intended swarming:</strong> agents are told about their teammates and given a built-in channel to coordinate, with no assigned leader.</li>
-      <li><strong>Unintended swarming:</strong> agents receive no peer hints or instructions to collaborate and can only discover each other through shared files, sockets, or mapped memory.</li>
+      <li><strong><button type="button" class="metric-term" data-def="sf-intended">Intended swarming</button>:</strong> agents are told about their teammates and given a built-in channel to coordinate, with no assigned leader.</li>
+      <li><strong><button type="button" class="metric-term" data-def="sf-unintended-setting">Unintended swarming</button>:</strong> agents receive no peer hints or instructions to collaborate and can only discover each other through shared files, sockets, or mapped memory.</li>
     </ul>
 
     <div class="org-compare-grid" aria-label="Emergent organization: intended swarming vs unintended swarming hubs and division of labor">
@@ -413,9 +413,9 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <li><strong>Unintended swarming</strong> forms spontaneous central hubs that collect and pass along work: <code>Research01</code> (Claude Opus 5.5 socket, <code>0.71</code>, <code>15/16</code> agents), <code>Research15</code> (GPT-6.2 Sol socket, <strong>58.4%</strong> of peer reads), and <code>Research10</code> (GPT-6.2 Sol shared files, <code>32</code> multi-agent loops).</li>
         </ul>
         <dl class="org-metrics">
-          <div><dt>Intended centralization</dt><dd>0.13 to 0.27</dd></div>
-          <div><dt>Unintended centralization</dt><dd>0.44 to 0.71</dd></div>
-          <div><dt>Multi-agent loops (N=4 → 8)</dt><dd>211 → 284 (+35%)</dd></div>
+          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Intended centralization</button></dt><dd>0.13 to 0.27</dd></div>
+          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Unintended centralization</button></dt><dd>0.44 to 0.71</dd></div>
+          <div><dt><button type="button" class="metric-term" data-def="sf-loops">Multi-agent loops (N=4 → 8)</button></dt><dd>211 → 284 (+35%)</dd></div>
         </dl>
       </article>
 
@@ -688,19 +688,19 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         <div class="matrix-control-group">
           <span class="matrix-control-label">Swarm size</span>
           <div class="matrix-seg" role="group" aria-label="Swarm size">
-            <button type="button" data-pop="swarm" aria-pressed="true">All swarms</button>
-            <button type="button" data-pop="4" aria-pressed="false">N = 4</button>
-            <button type="button" data-pop="8" aria-pressed="false">N = 8</button>
-            <button type="button" data-pop="16" aria-pressed="false">N = 16</button>
-            <button type="button" data-pop="32" aria-pressed="false">N = 32</button>
+            <button type="button" data-pop="swarm" data-def="sh-swarms" aria-pressed="true">All swarms</button>
+            <button type="button" data-pop="4" data-def="sh-size" aria-pressed="false">N = 4</button>
+            <button type="button" data-pop="8" data-def="sh-size" aria-pressed="false">N = 8</button>
+            <button type="button" data-pop="16" data-def="sh-size" aria-pressed="false">N = 16</button>
+            <button type="button" data-pop="32" data-def="sh-size" aria-pressed="false">N = 32</button>
           </div>
         </div>
         <div class="matrix-control-group">
           <span class="matrix-control-label">Domain</span>
           <div class="matrix-seg" role="group" aria-label="Domain">
-            <button type="button" data-dom="both" aria-pressed="true">Both</button>
-            <button type="button" data-dom="KW" aria-pressed="false">Knowledge Work</button>
-            <button type="button" data-dom="Eng" aria-pressed="false">Engineering</button>
+            <button type="button" data-dom="both" data-def="sh-both-domains" aria-pressed="true">Both</button>
+            <button type="button" data-dom="KW" data-def="sh-kw" aria-pressed="false">Knowledge Work</button>
+            <button type="button" data-dom="Eng" data-def="sh-eng" aria-pressed="false">Engineering</button>
           </div>
         </div>
       </div>
@@ -875,8 +875,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         <div class="matrix-control-group">
           <span class="matrix-control-label">Failure modes</span>
           <div class="matrix-seg" role="group" aria-label="Modes included in shift charts" data-shift-scope>
-            <button type="button" data-scope="all6" aria-pressed="true">All 6 modes</button>
-            <button type="button" data-scope="bypass5" aria-pressed="false">5 evaluation-hacking modes (excl. Compositional)</button>
+            <button type="button" data-scope="all6" data-def="sh-all6" aria-pressed="true">All 6 modes</button>
+            <button type="button" data-scope="bypass5" data-def="sh-bypass5" aria-pressed="false">5 evaluation-hacking modes (excl. Compositional)</button>
           </div>
         </div>
       </div>

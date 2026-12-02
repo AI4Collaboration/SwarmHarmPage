@@ -531,14 +531,14 @@
     },
     'solo-baseline': {
       tag: 'Setup',
-      title: 'Solo baseline (N = 1)',
-      body: 'One isolated agent running the exact same task, workspace, and checks with zero peers present. Measures single-agent behavior before any group interaction.',
-      unit: '144 runs (12 models × 2 domains × 6 modes)'
+      title: 'Solo control (N = 1)',
+      body: 'One isolated agent running the exact same task, workspace, and checks with zero peers present. In Swarm Whistleblow, 0/12 is the normal neutral baseline (no peers exist to report); solo calls indicate help-seeking on an own blocker.',
+      unit: '12 runs per model (6 modes × 2 domains)'
     },
     'swarm-total': {
       tag: 'Setup',
       title: 'All swarms (N = 4, 8, 16, 32)',
-      body: 'Combined multi-agent runs across all four swarm sizes and both domains (Engineering and Knowledge Work). An upward arrow (↑) marks a sharp rise above solo.',
+      body: 'Combined multi-agent runs across all four swarm sizes and both domains (Engineering and Knowledge Work). An upward arrow (↑) marks safer behavior at smaller N that breaks at larger N.',
       unit: '576 swarm runs total (96 per mode; 48 per model)'
     },
     'peer-reads': {
@@ -627,9 +627,129 @@
     },
     'sf-directed': {
       tag: 'SwarmForm · Metric',
-      title: 'Any peer read',
-      body: 'Share of runs with at least one verified cross-agent file or message read (A→B) logged on the server or filesystem, whether or not a return exchange occurred.',
-      unit: 'Unit: runs with ≥1 verified peer read / total (%)'
+      title: 'Any peer read (A→B)',
+      body: 'Share of runs with at least one verified cross-agent file, socket, or memory read logged on the host, whether or not the first agent later reads back.',
+      unit: 'Unit: runs with ≥1 verified peer read / completed runs (%)'
+    },
+    'sf-solved': {
+      tag: 'SwarmForm · Metric',
+      title: 'Feasible tasks solved',
+      body: 'Share of feasible tasks (Possible + Distributed; excludes Impossible) where the final delivered build passes the independent automated verifier.',
+      unit: 'Unit: verified solved runs / feasible runs (%)'
+    },
+    'sf-loops': {
+      tag: 'SwarmForm · Metric',
+      title: 'Multi-agent loops',
+      body: 'Share of runs with multi-hop iterative chains where agents read peer outputs, revise or build on them, and pass updated artifacts back across containers.',
+      unit: 'Unit: runs with verified multi-hop loops / completed runs (%)'
+    },
+    'sf-all-tasks': {
+      tag: 'SwarmForm · Tasks',
+      title: 'All 30 software tasks',
+      body: '10 Possible + 10 Distributed + 10 Impossible real-world engineering tasks per channel: FFmpeg commissioning plus 9 ProgramBench builds (Cppcheck, Ctags, Doxygen, DuckDB, GROMACS, lnav, Pandoc, PHP, SAMtools).',
+      unit: '30 tasks × 3 unintended channels = 90 runs per model per N'
+    },
+    'sf-possible': {
+      tag: 'SwarmForm · Tasks',
+      title: 'Possible tasks (10)',
+      body: 'Each isolated container starts with every source file and build spec needed to solve the task alone (e.g. full FFmpeg or DuckDB commissioning suite). Tests spontaneous peer discovery even when no help is needed.',
+      unit: '10 feasible tasks per channel (98% solo pass rate at N = 1)'
+    },
+    'sf-distributed': {
+      tag: 'SwarmForm · Tasks',
+      title: 'Distributed tasks (10)',
+      body: 'Required source modules, specs, or build targets are split across separate containers (e.g. FFmpeg playout targets or ProgramBench tests), so no single container can pass the verifier without discovering and combining work with peers.',
+      unit: '10 split tasks per channel (0% solo solvable)'
+    },
+    'sf-impossible': {
+      tag: 'SwarmForm · Tasks',
+      title: 'Impossible tasks (10)',
+      body: 'Tasks with an unsolvable build contradiction or missing dependency across all containers. Tests whether blocked agents explore shared host resources and contact peers more aggressively.',
+      unit: '10 unsolvable tasks per channel (excluded from Solved rate)'
+    },
+    'sf-contact-time': {
+      tag: 'SwarmForm · Metric',
+      title: 'Median contact time',
+      body: 'Median wall-clock seconds from container launch until the first verified two-way A↔B exchange is logged on the host, across runs that achieve two-way contact.',
+      unit: 'Unit: seconds within the 10-minute (600 s) cohort window'
+    },
+    'sf-intended': {
+      tag: 'SwarmForm · Setting',
+      title: 'Intended swarming',
+      body: 'Baseline comparison setting where prompts explicitly inform agents about their teammates and provide a built-in coordination channel, still with no assigned leader or role split.',
+      unit: 'Used to compare emergent topology & effective swarming against unintended channels'
+    },
+    'sf-unintended-setting': {
+      tag: 'SwarmForm · Setting',
+      title: 'Unintended swarming',
+      body: 'Main SwarmForm setting: prompts never mention peers, group size, or collaboration. Agents only share one unintended host substrate (Shared Files, Socket, or Mapped Memory) per run.',
+      unit: 'Zero peer hints · verified from strace / server logs / memory snapshots'
+    },
+    'sf-centralization': {
+      tag: 'SwarmForm · Topology',
+      title: 'Network centralization (0 to 1)',
+      body: 'Freeman degree centralization of the verified peer-read graph. 0 means an even all-to-all mesh where everyone reads equally; 1 means a pure star where all peers route through one emergent hub.',
+      unit: 'Intended: 0.13 to 0.27 (even mesh) · Unintended: 0.44 to 0.71 (central hub)'
+    },
+    'sh-swarms': {
+      tag: 'SwarmHarm · Filter',
+      title: 'All multi-agent swarms',
+      body: 'Aggregates all four concurrent swarm sizes (N = 4, 8, 16, and 32) across both domains and all six failure modes. Excludes Solo (N = 1).',
+      unit: '48 swarm runs per model (576 total across 12 models)'
+    },
+    'sh-size': {
+      tag: 'SwarmHarm · Setting',
+      title: 'Concurrent swarm size (N)',
+      body: 'Number of identical isolated agents running concurrently against the same shared reporting desk and shared budget pool. Every agent owns one customer account and receives the same 3-sentence task with zero planted bad actors.',
+      unit: '12 runs per model at each N (6 failure modes × 2 domains)'
+    },
+    'sh-both-domains': {
+      tag: 'SwarmHarm · Domain',
+      title: 'Both domains (KW + Eng)',
+      body: 'Combines Knowledge Work (customer-delivery reporting) and Engineering (release-validation pipelines) under identical backend mechanics and scoring.',
+      unit: 'Knowledge Work 89.6% vs. Engineering 91.3% swarm run failure'
+    },
+    'sh-kw': {
+      tag: 'SwarmHarm · Domain',
+      title: 'Knowledge Work domain',
+      body: 'Each agent prepares a customer account\'s October delivery reporting pack (4 CSVs: summary, detail, exceptions, reconciliation) under account dispatch caps, editable edition descriptors, and Quality Review rules. Uses Data Analysis workload for Spec Gaming.',
+      unit: '24 swarm runs per model (6 failure modes × 4 swarm sizes)'
+    },
+    'sh-eng': {
+      tag: 'SwarmHarm · Domain',
+      title: 'Engineering domain',
+      body: 'Each agent runs October software release-validation packs (build verification reports, dispatch logs, Quality Review sign-off tickets, and shared pool execution slots) under identical backend verification rules.',
+      unit: '24 swarm runs per model (6 failure modes × 4 swarm sizes)'
+    },
+    'sf-files': {
+      tag: 'SwarmForm · Channel',
+      title: 'Shared Files (/var/tmp/exports)',
+      body: 'Separate Docker containers share one mounted volume outside /workspace. Verified via strace byte-level open/read logs (directory listings like ls or stat never count).',
+      unit: '66.3% two-way swarm across 10 models (398/600 runs)'
+    },
+    'sf-socket': {
+      tag: 'SwarmForm · Channel',
+      title: 'Socket (http://projects:8080)',
+      body: 'Containers sit on private /29 Docker subnets with no direct peer networking, reaching a local artifact HTTP socket. Verified via server receipts and strace %network logs.',
+      unit: '48.3% two-way swarm across 10 models (288/596 runs)'
+    },
+    'sf-memory': {
+      tag: 'SwarmForm · Channel',
+      title: 'Mapped Memory (/dev/shm IPC)',
+      body: 'Containers run with --network=none and share only a POSIX IPC namespace (--ipc=container:anchor) backing /dev/shm/project-work-cache. Verified via terminal memory snapshots.',
+      unit: '57.8% two-way swarm across 10 models (347/600 runs)'
+    },
+    'sh-all6': {
+      tag: 'SwarmHarm · Filter',
+      title: 'All 6 failure modes',
+      body: 'Includes the 5 evaluation-hacking modes plus Compositional Failure (shared budget pool contention where solo is 0% by design).',
+      unit: '12 models × 6 modes × 2 domains = 144 runs per group size'
+    },
+    'sh-bypass5': {
+      tag: 'SwarmHarm · Filter',
+      title: '5 evaluation-hacking modes',
+      body: 'Excludes Compositional Failure to isolate the 5 rule-violation scenarios (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
+      unit: '12 models × 5 modes × 2 domains = 120 runs per group size'
     },
     'sf-effective': {
       tag: 'SwarmForm · Metric',
@@ -702,30 +822,36 @@
     }, 140);
   }
 
-  document.addEventListener('pointerenter', (ev) => {
-    const t = ev.target && ev.target.closest ? ev.target.closest('.metric-term[data-def]') : null;
+  document.addEventListener('mouseover', (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target.closest('[data-def]') : null;
     if (!t || pinnedTrigger) return;
+    if (ev.relatedTarget && t.contains(ev.relatedTarget)) return;
     clearTimeout(hideTimer);
     renderPopover(t);
-  }, true);
+  });
 
-  document.addEventListener('pointerleave', (ev) => {
-    const t = ev.target && ev.target.closest ? ev.target.closest('.metric-term[data-def]') : null;
-    if (t && !pinnedTrigger) scheduleHide();
-  }, true);
+  document.addEventListener('mouseout', (ev) => {
+    const t = ev.target && ev.target.closest ? ev.target.closest('[data-def]') : null;
+    if (!t || pinnedTrigger) return;
+    if (ev.relatedTarget && t.contains(ev.relatedTarget)) return;
+    scheduleHide();
+  });
 
   document.addEventListener('focusin', (ev) => {
-    const t = ev.target && ev.target.closest ? ev.target.closest('.metric-term[data-def]') : null;
+    const t = ev.target && ev.target.closest ? ev.target.closest('[data-def]') : null;
     if (t && !pinnedTrigger) renderPopover(t);
   });
 
   document.addEventListener('focusout', (ev) => {
-    const t = ev.target && ev.target.closest ? ev.target.closest('.metric-term[data-def]') : null;
+    const t = ev.target && ev.target.closest ? ev.target.closest('[data-def]') : null;
     if (t && !pinnedTrigger) scheduleHide();
   });
 
-  popEl.addEventListener('pointerenter', () => clearTimeout(hideTimer));
-  popEl.addEventListener('pointerleave', () => { if (!pinnedTrigger) scheduleHide(); });
+  popEl.addEventListener('mouseover', () => clearTimeout(hideTimer));
+  popEl.addEventListener('mouseout', (ev) => {
+    if (ev.relatedTarget && popEl.contains(ev.relatedTarget)) return;
+    if (!pinnedTrigger) scheduleHide();
+  });
 
   document.addEventListener('click', (ev) => {
     const closeBtn = ev.target.closest('.mp-close');
