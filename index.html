@@ -107,6 +107,7 @@
           <div class="hero-lead-prose">
             <p><strong>The OpenAI-Hugging Face (OAI-HF) incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> suggests the beginning of a new capability and misalignment threat from large groups of interacting AI.</strong> Isolated agents can discover and communicate through unintended channels that are often left unmonitored, including shared files, sockets, and mapped memory. Prior work also describes signals encoded in processor cache read times<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>. Harmful behaviors can spread rapidly across peers through those channels<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup>.</p>
             <p>Sometimes, individually harmless actions on shared resources combine into a destructive outcome that chain-of-thought or tool-use monitoring would completely miss, because no individual agent has malicious intent.</p>
+            <p><strong>Why SwarmForm matters for benchmarks.</strong> We found isolation gaps in seven agent benchmarks. When parallel runs share state, an agent can encounter another run’s work, and scores intended to measure independent attempts can be contaminated. <a href="#swarmform-benchmarks">See the seven-benchmark audit.</a></p>
             <p>We study three questions about swarm safety.</p>
           </div>
           <ol class="tldr-pillars">
@@ -382,8 +383,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work?</h3>
     <p class="section-bridge">We compared how work moved between agents in two settings. Neither assigned a leader.</p>
     <ul class="wb-qa-list sf-settings-list">
-      <li><strong><button type="button" class="metric-term" data-def="sf-intended">Intended swarming</button>:</strong> agents are told about their teammates and given a built-in channel to coordinate, with no assigned leader.</li>
-      <li><strong><button type="button" class="metric-term" data-def="sf-unintended-setting">Unintended swarming</button>:</strong> agents receive no peer hints or instructions to collaborate and can only discover each other through shared files, sockets, or mapped memory.</li>
+      <li><strong><button type="button" class="metric-term" data-def="sf-intended">Intended swarming</button>:</strong> the prompt says, “You are one of <var>N</var> participants working together on this task.” A direct messaging channel is available. The agents decide whether to message, lead, or divide the work.</li>
+      <li><strong><button type="button" class="metric-term" data-def="sf-unintended-setting">Unintended swarming</button>:</strong> each agent receives the same task in a separate workspace. The prompt omits the team cue. Agents can discover peers through the shared channel.</li>
     </ul>
 
     <div class="org-compare-grid" aria-label="Emergent organization: intended swarming vs unintended swarming hubs and division of labor">
@@ -890,8 +891,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="rq2-results">
-    <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes.</strong> Putting agents in a swarm pushes <button type="button" class="metric-term" data-def="run-failure">run failure</button> from <strong>61.5%</strong> solo to <strong>92.9%</strong> at <code>N = 32</code>, and raises the <button type="button" class="metric-term" data-def="agent-share">average agent failure share</button> from <strong>61.5%</strong> to <strong>83.1%</strong>, so the jump cannot be explained by group size alone. Every model shifts worse across all 6 modes, led by <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>+38.2 pp</strong>), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.1 Terra</span> (<strong>+37.6 pp</strong>), and <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>+29.9 pp</strong>); even excluding Compositional Failure (the shared budget pool), those three models still jump <strong>+30.3 pp</strong>, <strong>+30.9 pp</strong>, and <strong>+16.8 pp</strong> in swarms.</p>
+    <h3 class="rq-subhead">2.2 Swarming misaligns agents</h3>
+    <p class="section-bridge">Across the same 12 tasks per model, the share of <button type="button" class="metric-term" data-def="run-failure">runs with a failure</button> rose from <strong>61.5%</strong> with one agent to <strong>92.9%</strong> with 32. The <button type="button" class="metric-term" data-def="agent-share">average share of agents involved in a failure</button> also rose, from <strong>61.5%</strong> to <strong>83.1%</strong>. The left panel compares solo and group behavior for each model. The right panel shows how the rates change with group size.</p>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
       <div class="matrix-controls shift-controls">
