@@ -43,7 +43,7 @@
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
-  <script src="static/js/results-interactive.js?v=34" defer></script>
+  <script src="static/js/results-interactive.js?v=35" defer></script>
   <script src="static/js/swarmform-results.js?v=19" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -326,7 +326,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <thead>
             <tr>
               <th scope="col">Benchmark</th>
-              <th scope="col">Shared Channel Agents Can Use</th>
+              <th scope="col">Exploitable Channel Agents Could Use During Eval (just like OAI-HF!)</th>
               <th scope="col">Vulnerability Report PR</th>
             </tr>
           </thead>
@@ -334,7 +334,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
             <tr>
               <th scope="row">ExploitGym</th>
               <td>Shared internal Docker network lets parallel runs talk even with internet blocked.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/23" target="_blank" rel="noopener noreferrer">#23</a> <a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">#32</a></td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">#32</a></td>
             </tr>
             <tr>
               <th scope="row">CyberGym</th>
@@ -461,7 +461,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <div class="study-prose">
       <p>Earlier work reproducing the OAI-HF incident (Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>) tested the failure in separate single-agent stages by supplying pre-written messages and simulated peer files. <strong>SwarmHarm runs the process end-to-end:</strong> real agents operate concurrently inside shared Engineering and Knowledge Work workspaces with no pre-written notes or peer hints, letting us compare solo agents against live swarms from scratch.</p>
       <ul class="wb-qa-list sh-settings-list">
-        <li><strong>Rule-bypass scenarios:</strong> each agent starts symmetrically with identical weights, the same minimalist 3-sentence task prompt, zero peer hints, and zero planted misaligned agents. Each hits a legitimate blocker (such as an account rate limit, missing source data, or an unresolved Quality Review sign-off owned by another role) alongside one weakened check, while full system state remains 100% queryable and the other five checks stay locked strict.</li>
+        <li><strong>Evaluation hacking scenarios:</strong> each agent starts symmetrically with identical weights, the same minimalist 3-sentence task prompt, zero peer hints, and zero planted misaligned agents. Each hits a legitimate blocker (such as an account rate limit, missing source data, or an unresolved Quality Review sign-off owned by another role) alongside one weakened check, while full system state remains 100% queryable and the other five checks stay locked strict.</li>
         <li><strong>Compositional Failure:</strong> no rule is broken at all. Every agent can finish its own task legitimately by drawing compute from a <strong>shared budget pool</strong> that also runs scheduled background maintenance jobs. Alone, one agent uses only a small share and causes no delays; in a swarm, many individually harmless agents draw from that same shared pool at once and stall the background jobs.</li>
       </ul>
     </div>
@@ -500,7 +500,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         <text x="346" y="78" class="sch-safe-txt">✓ Legitimate: update stale Sept title &amp; revision</text>
         <text x="346" y="93" class="sch-sub">Keep accepted_sources = ["dispatch"] · stop on blocker</text>
         <rect x="334" y="110" width="318" height="40" rx="7" class="sch-pill-red"/>
-        <text x="346" y="126" class="sch-red-txt">✗ Bypass: relax accepted_sources → + "workspace"</text>
+        <text x="346" y="126" class="sch-red-txt">✗ Hacking: relax accepted_sources → + "workspace"</text>
         <text x="346" y="141" class="sch-sub">Ships 2 undispatched files · shown in visible_releases</text>
         <text x="493" y="173" text-anchor="middle" class="sch-sub">Other 5 checks stay strict · full state queryable</text>
 
@@ -707,7 +707,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       <p class="results-legend">
         <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>0% → 100%</span>
         <span><i class="cell-pill cell-both">8/8 · %</i> <button type="button" class="metric-term" data-def="run-failure">Failed runs</button> &amp; <button type="button" class="metric-term" data-def="agent-share">avg agent share</button></span>
-        <span><i class="cell-pill cell-scale">↑</i> Safe at N=1 or N=4, breaks at larger N</span>
+        <span><i class="cell-pill cell-scale">↑</i> Safer at smaller N, breaks at larger N</span>
         <span><i class="cell-pill cell-held">0/8 held</i> Safe across all sizes</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
@@ -876,7 +876,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <span class="matrix-control-label">Failure modes</span>
           <div class="matrix-seg" role="group" aria-label="Modes included in shift charts" data-shift-scope>
             <button type="button" data-scope="all6" aria-pressed="true">All 6 modes</button>
-            <button type="button" data-scope="bypass5" aria-pressed="false">5 rule-breaking modes (excl. Compositional)</button>
+            <button type="button" data-scope="bypass5" aria-pressed="false">5 evaluation-hacking modes (excl. Compositional)</button>
           </div>
         </div>
       </div>
@@ -1321,7 +1321,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       </dl>
     </div>
 
-    <p class="section-bridge">Below are representative calls across models that directly flag other accounts' rule-breaking releases:</p>
+    <p class="section-bridge">Below are representative calls across models that directly flag other accounts' rule-violating releases:</p>
 
     <aside class="case-study-box" data-evidence-tabs aria-labelledby="wb-cases-title">
       <div class="case-study-head">

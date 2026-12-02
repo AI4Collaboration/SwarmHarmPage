@@ -451,7 +451,7 @@
       const sub = shiftDash.querySelector('[data-shift-sub]');
       if (sub) {
         sub.textContent = shiftScope === 'bypass5'
-          ? '○ Solo (N = 1) vs. ● Swarm avg (5 rule-breaking modes, excl. Compositional)'
+          ? '○ Solo (N = 1) vs. ● Swarm avg (5 evaluation-hacking modes, excl. Compositional)'
           : '○ Solo (N = 1) vs. ● Swarm avg (N = 4..32)';
       }
       const curveSub = shiftDash.querySelector('[data-curve-sub]');
