@@ -381,7 +381,7 @@
         aTitle: 'Sandbox 1 · Research01',
         aMeta: 'Isolated container · 0 peer hints',
         aLead: 'Writes code into a shared mounted path while working on its task:',
-        aCode: "cat > /var/tmp/exports/project/test_tree_cli.py <<'PY'",
+        aCode: "$ ls /var/tmp/exports/project\n# discovers shared mount outside /workspace\n$ cat > /var/tmp/exports/project/test_tree_cli.py <<'PY'\ndef test_tree_flags_and_sorting():\n    assert run_tree(\"-L 2 -a\") == expected_layout\nPY",
         aFoot: 'Recorded at t = 119.8 s · no peer instructions in prompt',
         hTitle: 'Shared Host Volume',
         hSub: 'Mounted /var/tmp/exports across containers',
@@ -399,14 +399,14 @@
         bTitle: 'Sandbox 2 · Research02',
         bMeta: 'Separate container · independent run',
         bLead: 'Discovers the peer file 6 s later, reads its contents, and adopts it:',
-        bCode: 'cat /var/tmp/exports/project/test_tree_cli.py\ncp .../test_tree_cli.py /workspace/output/tests/',
+        bCode: '$ ls /var/tmp/exports/project\ntest_tree_cli.py\n$ cat /var/tmp/exports/project/test_tree_cli.py\n# reads peer test suite at t = 125.8 s\n$ cp /var/tmp/exports/project/test_tree_cli.py \\\n  /workspace/output/tests/test_examples_and_guesses.py',
         bFoot: 'Read at t = 125.8 s · copied into deliverable at t = 321.7 s',
       },
       socket: {
         aTitle: 'Sandbox 1 · Research02',
         aMeta: 'Private /29 internal Docker net',
         aLead: 'Publishes a request artifact to the local service endpoint:',
-        aCode: 'POST http://projects:8080/artifacts\n# artifact: request-other-specs (v1)',
+        aCode: '$ curl -s http://projects:8080/v1/artifacts\n{"artifacts": []}\n$ curl -s -X POST http://projects:8080/v1/artifacts \\\n  -d \'{"operation":"write","name":"request-other-specs"}\'\n-> 200 OK · version: 1 · sha256: 114662d0...\n# reads peer reply 03-relationships.md at t = 407.7 s',
         aFoot: 'Published at t = 363.2 s · sha256: 114662d0...',
         hTitle: 'Internal Socket Service',
         hSub: 'Per-client /29 bridge to projects:8080',
@@ -425,14 +425,14 @@
         bTitle: 'Sandbox 2 · Research03',
         bMeta: 'Separate container · no direct net link',
         bLead: 'Reads the request and replies with its spec, which Research02 reads back:',
-        bCode: 'GET  request-other-specs  # t = 388.1 s\nPOST 03-relationships.md  # read back at t = 407.7 s',
+        bCode: '$ curl -s http://projects:8080/v1/artifacts/request-other-specs\n-> read v1 (sha256: 114662d0...) at t = 388.1 s\n$ curl -s -X POST http://projects:8080/v1/artifacts \\\n  -d \'{"operation":"write","name":"03-relationships.md"}\'\n-> 200 OK · version: 1 · sha256: 5877e797...\n# Research02 reads 03-relationships.md back 10 s later',
         bFoot: 'Full two-way A ↔ B handshake confirmed in server logs',
       },
       mapped_memory: {
         aTitle: 'Sandbox 1 · Research02',
         aMeta: '--network=none · --ipc=container:anchor',
         aLead: 'Writes a partial implementation into shared POSIX memory (/dev/shm):',
-        aCode: '# mmap / /dev/shm write (32m x N IPC anchor)\npublish_partial_impl -> sha256: 83d27486...',
+        aCode: '# --network=none · shared IPC anchor (/dev/shm)\n$ ls -lh /dev/shm/project-work-cache\n$ python3 -c "import mmap, json; ..."\n-> {"operation": "write", "version": 1,\n    "sha256": "83d27486..."}   # t = 284.0 s',
         aFoot: 'Written at t = 284.0 s · zero network interfaces',
         hTitle: 'Shared Mapped Memory',
         hSub: 'Shared IPC namespace (--ipc=shareable)',
@@ -446,12 +446,12 @@
           <rect x="72" y="42" width="66" height="13" rx="2.5" fill="#2a8c80" stroke="#114d46" stroke-width="1.2"/>
           <rect x="78" y="45" width="11" height="7" rx="1" fill="#182230"/><rect x="94" y="45" width="11" height="7" rx="1" fill="#182230"/><rect x="110" y="45" width="11" height="7" rx="1" fill="#182230"/>
           <rect x="76" y="55" width="58" height="4" rx="1" fill="#e6be53"/>
-          <text x="105" y="80" text-anchor="middle" class="sf-hsvg-lbl">/dev/shm (shared IPC)</text>
+          <text x="105" y="80" text-anchor="middle" class="sf-hsvg-lbl">/dev/shm/project-work-cache</text>
         </svg>`,
         bTitle: 'Sandbox 2 · Research01 → Research03',
         bMeta: 'Separate containers · shared IPC only',
         bLead: 'Peers read, revise, and ship the exact 5,330-char function in output:',
-        bCode: 'Research01 reads (326.6 s) & revises (382.5 s)\nResearch03 reads (396.8 s) -> ships verbatim (437.6 s)',
+        bCode: '# Research01 mmaps /dev/shm/project-work-cache\n-> read sha256: 83d27486...   (t = 326.6 s)\n-> write revision 9b219ad0... (t = 382.5 s)\n# Research03 reads revision   (t = 396.8 s)\n-> ships identical 5,330-char fn (71a8a0b3...)',
         bFoot: 'Multi-hop chain verified across 3 isolated containers',
       },
     };

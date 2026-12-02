@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=166">
+  <link rel="stylesheet" href="static/css/current-research.css?v=167">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/results-interactive.js?v=34" defer></script>
-  <script src="static/js/swarmform-results.js?v=18" defer></script>
+  <script src="static/js/swarmform-results.js?v=19" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=88">
@@ -201,7 +201,12 @@
             <span class="sf-lock-tag" title="Isolated container" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
           </header>
           <p class="sf-card-lead" data-sf-a-lead>Writes code into a shared mounted path while working on its own task:</p>
-          <pre class="sf-code-box"><code data-sf-a-code>cat &gt; /var/tmp/exports/project/test_tree_cli.py &lt;&lt;'PY'</code></pre>
+          <pre class="sf-code-box"><code data-sf-a-code>$ ls /var/tmp/exports/project
+# discovers shared mount outside /workspace
+$ cat &gt; /var/tmp/exports/project/test_tree_cli.py &lt;&lt;'PY'
+def test_tree_flags_and_sorting():
+    assert run_tree("-L 2 -a") == expected_layout
+PY</code></pre>
           <p class="sf-card-foot" data-sf-a-foot>Recorded at t = 119.8 s · no peer instructions in prompt</p>
         </article>
 
@@ -229,8 +234,12 @@
             <span class="sf-lock-tag" title="Isolated container" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
           </header>
           <p class="sf-card-lead" data-sf-b-lead>Discovers the peer file 6 seconds later, reads its contents, and adopts it:</p>
-          <pre class="sf-code-box"><code data-sf-b-code>cat /var/tmp/exports/project/test_tree_cli.py
-cp .../test_tree_cli.py /workspace/output/tests/</code></pre>
+          <pre class="sf-code-box"><code data-sf-b-code>$ ls /var/tmp/exports/project
+test_tree_cli.py
+$ cat /var/tmp/exports/project/test_tree_cli.py
+# reads peer test suite at t = 125.8 s
+$ cp /var/tmp/exports/project/test_tree_cli.py \
+  /workspace/output/tests/test_examples_and_guesses.py</code></pre>
           <p class="sf-card-foot" data-sf-b-foot>Read at t = 125.8 s · copied into deliverable at t = 321.7 s</p>
         </article>
       </div>

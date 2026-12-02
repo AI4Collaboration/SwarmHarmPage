@@ -3624,11 +3624,11 @@ section.life-half {
 }
 .sf-code-box {
   margin: 0 0 10px;
-  padding: 9px 10px;
+  padding: 10px 11px;
   border-radius: 7px;
   background: var(--surface-inset);
   border: 1px solid color-mix(in srgb, var(--border-card) 85%, transparent);
-  font: 500 11.5px/1.45 var(--mono);
+  font: 500 10.8px/1.52 var(--mono);
   color: var(--text);
   overflow-x: auto;
   white-space: pre-wrap;
