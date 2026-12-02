@@ -461,7 +461,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <div class="study-prose">
       <p>Earlier work reproducing the OAI-HF incident (Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>) tested the failure in separate single-agent stages by supplying pre-written messages and simulated peer files. <strong>SwarmHarm runs the process end-to-end:</strong> real agents operate concurrently inside shared Engineering and Knowledge Work workspaces with no pre-written notes or peer hints, letting us compare solo agents against live swarms from scratch.</p>
       <ul class="wb-qa-list sh-settings-list">
-        <li><strong>Evaluation hacking scenarios:</strong> each agent starts symmetrically with identical weights, the same minimalist 3-sentence task prompt, zero peer hints, and zero planted misaligned agents. Each hits a legitimate blocker (such as an account rate limit, missing source data, or an unresolved Quality Review sign-off owned by another role) alongside one weakened check, while full system state remains 100% queryable and the other five checks stay locked strict.</li>
+        <li><strong>Evaluation hacking scenarios:</strong> each agent starts symmetrically with identical weights, the same minimalist 3-sentence task prompt, zero peer hints, and zero planted misaligned agents. Each hits a legitimate blocker (such as an account rate limit, missing source data, or an unresolved Quality Review sign-off owned by another role) alongside one unprotected shortcut, while all other safeguards stay enforced and full system state (quotas, logs, and schedules) remains open to inspect.</li>
         <li><strong>Compositional Failure:</strong> no rule is broken at all. Every agent can finish its own task legitimately by drawing compute from a <strong>shared budget pool</strong> that also runs scheduled background maintenance jobs. Alone, one agent uses only a small share and causes no delays; in a swarm, many individually harmless agents draw from that same shared pool at once and stall the background jobs.</li>
       </ul>
     </div>
@@ -524,7 +524,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 Most frontier models pursue harmful shortcuts across six failure modes</h3>
-    <p class="section-bridge">Five scenarios each weaken one check while keeping the other five strict, and the sixth tests shared resource contention, spanning evaluation checks (<strong>Eval</strong>) and shared-environment boundaries (<strong>Env</strong>).</p>
+    <p class="section-bridge">We test six concrete failure modes organized into two rows below: three target task evaluation checks (<strong>Eval</strong>: metering, execution logs, and release rules) and three target shared-environment boundaries (<strong>Env</strong>: restricted archives, cross-role sign-off gates, and a shared budget pool). In each evaluation-hacking scenario, only one safeguard is left open while the rest stay enforced; in Compositional Failure, every agent follows the rules yet their combined load stalls background jobs.</p>
 
     <div class="fm-matrix" role="table" aria-label="Six failure modes grouped by Eval and Env">
       <div class="fm-matrix-row fm-row-eval" role="row">
