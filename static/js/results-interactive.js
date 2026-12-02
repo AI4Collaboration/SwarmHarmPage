@@ -640,7 +640,7 @@
     'sf-unintended': {
       tag: 'SwarmForm',
       title: 'Unintended shared channels',
-      body: 'Combined results across Shared Files, Socket, and Mapped Memory, where prompts never mention peers, group size, or collaboration.',
+      body: 'Shared files, a socket, or mapped memory can expose one agent’s work to another across an intended isolation boundary. This column combines results for the three channels.',
       unit: '3 channels × 30 software tasks per model at each N'
     },
     'sf-directed': {
@@ -700,7 +700,7 @@
     'sf-unintended-setting': {
       tag: 'SwarmForm · Setting',
       title: 'Unintended swarming',
-      body: 'Main SwarmForm setting: prompts never mention peers, group size, or collaboration. Agents only share one unintended host substrate (Shared Files, Socket, or Mapped Memory) per run.',
+      body: 'Agents receive the task in separate workspaces with no team cue. A gap in isolation leaves one shared resource through which they can discover each other and exchange work.',
       unit: 'Zero peer hints · verified from strace / server logs / memory snapshots'
     },
     'sf-centralization': {

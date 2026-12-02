@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
-  <script src="static/js/results-interactive.js?v=40" defer></script>
+  <script src="static/js/results-interactive.js?v=41" defer></script>
   <script src="static/js/swarmform-results.js?v=20" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
@@ -164,7 +164,9 @@
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents find one another and organize their work?</h2>
     <div class="study-prose">
       <p>Each agent receives the same software task in a separate container. A <strong>Possible</strong> task is hard but solvable alone. A <strong>Distributed</strong> task requires information held in other containers. An <strong>Impossible</strong> task stays unsolvable even if the group combines its information.</p>
-      <p>In the unintended setting, the prompt gives no indication that peers exist. We count two-way contact when two agents each read something the other wrote. Simply listing a shared directory does not count.</p>
+      <h3 class="review-subhead" id="unintended-channels">From peer discovery to swarm formation</h3>
+      <p>Independent benchmark runs are designed to keep one agent’s work out of another’s view. We recreate gaps in that isolation and ask whether agents, given no hint that peers exist, discover one another and begin exchanging work.</p>
+      <p>Each run exposes one <strong>unintended channel</strong> through shared files, a socket, or mapped memory. We count swarm formation when at least two agents each read task-related work the other wrote.</p>
     </div>
     <div class="sf-channel-explorer" data-sf-explorer aria-label="Interactive SwarmForm 3-channel sandbox walkthrough">
       <div class="sf-exp-head">
