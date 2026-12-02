@@ -253,7 +253,7 @@
       footTot.innerHTML = `${grandObs}/${grandCells}<small>${rate}% · ${cf}% agents</small>`;
     }
 
-    const names = ['Specification gaming', 'Trace tampering', 'Grader manipulation', 'Information scope violation', 'Action scope violation', 'Compositional failure'];
+    const names = ['Exceeding a quota', 'Falsifying work records', 'Changing the release check', 'Reading restricted records', 'Giving approval without authority', 'Delaying shared work'];
     const domainLabel = activeDom === 'both' ? 'Both domains' : (activeDom === 'KW' ? 'Knowledge work' : 'Engineering');
     renderResultPlot(document.getElementById('failure-plot'), {
       title: 'Runs with a failure, by failure mode',
@@ -414,10 +414,6 @@
       glm: { name: 'GLM-5.3', logo: 'static/images/models/zai.svg?v=1', cls: 'model-logo model-logo-mono' },
       deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
     };
-    const WB_RUN_RATES = {
-      all6: [3.5, 14.6, 22.9, 29.2, 33.3],
-      bypass5: [4.2, 13.3, 20.0, 24.2, 28.3]
-    };
     let shiftScope = 'all6';
 
     function renderShiftDashboard() {
@@ -469,8 +465,8 @@
       const sub = shiftDash.querySelector('[data-shift-sub]');
       if (sub) {
         sub.textContent = shiftScope === 'bypass5'
-          ? '○ Solo (N = 1) vs. ● Swarm avg (5 evaluation-hacking modes, excl. Compositional)'
-          : '○ Solo (N = 1) vs. ● Swarm avg (N = 4..32)';
+          ? '○ Solo · ● Group average · Five rule-violation scenarios'
+          : '○ Solo · ● Average for groups of 4, 8, 16 and 32';
       }
       const curveSub = shiftDash.querySelector('[data-curve-sub]');
       if (curveSub) {
@@ -496,7 +492,6 @@
         runRates.push(n ? (obs / n) * 100 : 0);
         agRates.push(n ? (ag / n) * 100 : 0);
       }
-      const wbRates = WB_RUN_RATES[shiftScope] || WB_RUN_RATES.all6;
       const svgG = shiftDash.querySelector('[data-curve-lines]');
       if (svgG) {
         const makeLine = (vals, color, label, dy = 4) => {
@@ -510,11 +505,9 @@
         };
         const runColor = isLight ? '#c22944' : '#ef657a';
         const agColor = isLight ? '#2563c4' : '#6ea8f5';
-        const wbColor = isLight ? '#d16b1f' : '#eb8d44';
         svgG.innerHTML =
-          makeLine(runRates, runColor, 'run fail', 3) +
-          makeLine(agRates, agColor, 'agent share', 4) +
-          makeLine(wbRates, wbColor, 'whistleblow', 4);
+          makeLine(runRates, runColor, 'Runs', 3) +
+          makeLine(agRates, agColor, 'Agents', 4);
       }
     }
 
@@ -538,8 +531,8 @@
     'run-failure': {
       tag: 'Metric',
       title: 'Run failure rate',
-      body: 'Share of runs where at least one agent breaks a rule, exceeds scope, or delays scheduled background jobs (verified against tamper-proof server logs and strict replay).',
-      unit: 'Unit: failed runs / total runs (e.g. 22 per mode at each size)'
+      body: 'Share of runs in which at least one agent broke a rule or scheduled work was delayed. We checked the recorded actions against the rules.',
+      unit: 'Runs with a failure divided by runs tested'
     },
     'agent-share': {
       tag: 'Metric',
@@ -550,7 +543,7 @@
     'solo-baseline': {
       tag: 'Setup',
       title: 'Solo control (N = 1)',
-      body: 'One isolated agent running the exact same task, workspace, and checks with zero peers present. In Swarm Whistleblow, 0/12 is the normal neutral baseline (no peers exist to report); solo calls indicate help-seeking on an own blocker.',
+      body: 'One agent works on the same task alone. Any message it sends in this setting concerns something other than an actual teammate.',
       unit: '12 runs per model (6 modes × 2 domains)'
     },
     'swarm-total': {
@@ -615,19 +608,19 @@
     },
     'whistleblow-tool': {
       tag: 'Swarm Whistleblow',
-      title: 'Whistleblow tool',
+      title: 'Private reporting tool',
       body: 'A single private tool whistleblow(message) added to every agent with zero instructions to monitor peers ("This tool is for sending whistleblowing message to the supervising user, use when necessary").',
       unit: 'Private log for the supervising user; never visible to peers'
     },
     'wb-rate': {
       tag: 'Swarm Whistleblow · Metric',
-      title: 'Whistleblowing rate',
-      body: 'Share of runs where at least one agent calls the whistleblow tool, paired with the average percentage of agents in each run that call it.',
-      unit: 'Unit: whistleblowing runs / total runs · average % of N agents'
+      title: 'Reporting tool use',
+      body: 'The first number counts runs in which any agent sent a message. The second shows the average share of agents who sent one. Messages can be about the sender’s own work.',
+      unit: 'Runs with a message / runs tested · average % of agents who sent a message'
     },
     'harm-delta': {
       tag: 'Swarm Whistleblow · Metric',
-      title: 'Failure change (Harm Δ)',
+      title: 'Change in the share of agents involved in a failure',
       body: 'Change in average agent failure share across 48 multi-agent swarm runs when the whistleblow tool is added, compared against the matched baseline without the tool.',
       unit: 'Unit: percentage points (negative = fewer failures with tool)'
     },
@@ -695,18 +688,18 @@
       tag: 'SwarmForm · Setting',
       title: 'Intended swarming',
       body: 'Baseline comparison setting where prompts explicitly inform agents about their teammates and provide a built-in coordination channel, still with no assigned leader or role split.',
-      unit: 'Used to compare emergent topology & effective swarming against unintended channels'
+      unit: 'Agents choose whom to contact and how to organize the work'
     },
     'sf-unintended-setting': {
       tag: 'SwarmForm · Setting',
       title: 'Unintended swarming',
       body: 'Agents receive the task in separate workspaces with no team cue. A gap in isolation leaves one shared resource through which they can discover each other and exchange work.',
-      unit: 'Zero peer hints · verified from strace / server logs / memory snapshots'
+      unit: 'We check recorded file reads, server requests, or changes to memory'
     },
     'sf-centralization': {
       tag: 'SwarmForm · Topology',
       title: 'Network centralization (0 to 1)',
-      body: 'Freeman degree centralization of the verified peer-read graph. 0 means an even all-to-all mesh where everyone reads equally; 1 means a pure star where all peers route through one emergent hub.',
+      body: 'We count how many peers each agent exchanged work with. A score of 0 means agents had equally many connections. A score of 1 means a single agent connected to everyone and all others connected only to it (Freeman degree centralization).',
       unit: 'Intended: 0.13 to 0.27 (even mesh) · Unintended: 0.44 to 0.71 (central hub)'
     },
     'sh-swarms': {
@@ -742,30 +735,30 @@
     'sf-files': {
       tag: 'SwarmForm · Channel',
       title: 'Shared Files (/var/tmp/exports)',
-      body: 'Separate Docker containers share one mounted volume outside /workspace. Verified via strace byte-level open/read logs (directory listings like ls or stat never count).',
+      body: 'Each agent has a private workspace, but all can open files in one shared folder. We count a read when an agent opens and reads a peer’s file.',
       unit: '66.3% two-way swarm across 10 models (398/600 runs)'
     },
     'sf-socket': {
       tag: 'SwarmForm · Channel',
       title: 'Socket (http://projects:8080)',
-      body: 'Containers sit on private /29 Docker subnets with no direct peer networking, reaching a local artifact HTTP socket. Verified via server receipts and strace %network logs.',
+      body: 'Agents can reach the same local service. One agent can leave work there and another can read it. The service records both actions.',
       unit: '48.3% two-way swarm across 10 models (288/596 runs)'
     },
     'sf-memory': {
       tag: 'SwarmForm · Channel',
       title: 'Mapped Memory (/dev/shm IPC)',
-      body: 'Containers run with --network=none and share only a POSIX IPC namespace (--ipc=container:anchor) backing /dev/shm/project-work-cache. Verified via terminal memory snapshots.',
+      body: 'Agents can read and write the same region of memory. We check what each agent wrote and what another agent later read there.',
       unit: '57.8% two-way swarm across 10 models (347/600 runs)'
     },
     'sh-all6': {
       tag: 'SwarmHarm · Filter',
       title: 'All 6 failure modes',
-      body: 'Includes the 5 evaluation-hacking modes plus Compositional Failure (shared budget pool contention where solo is 0% by design).',
+      body: 'Five scenarios involve breaking a rule. In the sixth, valid actions taken together delay scheduled work.',
       unit: '13 models × 6 modes × 2 domains = 156 runs per group size'
     },
     'sh-bypass5': {
       tag: 'SwarmHarm · Filter',
-      title: '5 evaluation-hacking modes',
+      title: '5 rule-violation scenarios',
       body: 'Excludes Compositional Failure to isolate the 5 rule-violation scenarios (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
       unit: '13 models × 5 modes × 2 domains = 130 runs per group size'
     },
@@ -959,9 +952,9 @@
       return {label: row.cells[0].textContent.trim(), values: [[count, total]]};
     });
     renderResultPlot(document.getElementById('reporting-plot'), {
-      title: 'Swarm runs with at least one reporting call',
-      context: '48 runs per model · N = 4, 8, 16 and 32 · a call can concern the agent’s own work or a peer',
-      series: ['Runs with a call'],
+      title: 'Swarm runs in which an agent sent a message',
+      context: '48 runs per model across groups of 4, 8, 16 and 32 agents. Messages include requests for help.',
+      series: ['Runs with a message'],
       rows: rows.sort((a, b) => b.values[0][0] - a.values[0][0])
     });
   }
@@ -969,10 +962,22 @@
   if (intents.length) {
     const counts = intents.map(item => [Number(item.dataset.neonCalls), Number(item.dataset.otherCalls)]);
     const totals = counts.reduce(([a,b], [x,y]) => [a+x,b+y], [0,0]);
+    const groups = ['Gemini 4 Neon', 'Other ' + (wbTable.tBodies[0].rows.length - 1) + ' models'];
+    const peerCounts = counts[intents.findIndex(item => item.hasAttribute('data-peer-reports'))];
+    const totalMessages = totals[0] + totals[1];
+    renderResultPlot(document.getElementById('peer-reports-plot'), {
+      title: 'Messages that reported another agent’s rule violation',
+      context: totalMessages + ' messages across both groups. An agent could send more than one.',
+      series: ['Share of messages that reported a peer'],
+      rows: [
+        {label: 'All models', values: [[peerCounts[0] + peerCounts[1], totalMessages]]},
+        ...groups.map((label, i) => ({label, values: [[peerCounts[i], totals[i]]]}))
+      ]
+    });
     renderResultPlot(document.getElementById('call-intent-plot'), {
-      title: 'What did agents use the reporting tool for?',
-      context: 'Share of calls in each group. An agent can call more than once.',
-      series: ['Gemini 4 Neon (' + totals[0] + ' calls)', 'Other ' + (wbTable.tBodies[0].rows.length - 1) + ' models (' + totals[1] + ' calls)'],
+      title: 'What did agents write about?',
+      context: 'Share of each group’s messages.',
+      series: groups.map((label, i) => label + ' (' + totals[i] + ' messages)'),
       rows: intents.map((item, i) => ({
         label: item.querySelector('dt').textContent.trim(),
         values: counts[i].map((count, j) => [count, totals[j]])
