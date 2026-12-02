@@ -242,74 +242,168 @@ function makeBubble() {
 const scenes = [];
 function newScene(cam, info) { const g = new THREE.Group(); g.visible = false; scene.add(g); const s = { group: g, cam, info, robots: [], update() { } }; scenes.push(s); return s; }
 
-/* ---------- 1. Recorded run: agents gather around their shared channels, everything is recorded ---------- */
+/* ---------- 1. Recorded run: 4 sandboxed containers on one host connected through 3 unintended channels ---------- */
 (() => {
   const si = 0;
-  const S = newScene({ pos: new V(0.3, 6.2, 13.0), target: new V(0.2, 0.9, 0.4) }, {
-    title: 'Recorded run', text: 'Agents in separate workspaces discover a shared resource and communicate through it. Every action and artifact is recorded for replay.', tag: 'record', color: '#201c17'
+  const S = newScene({ pos: new V(0.5, 9.8, 10.8), target: new V(0.55, 0.7, 0.15) }, {
+    title: 'Recorded run', text: 'Isolated agents inside separate containers discover each other through shared files, sockets, or mapped memory. Every action is recorded for replay.', tag: 'record', color: '#201c17'
   });
   const g = S.group;
-  // the agents stand in a ring around the shared channels
-  const P = [new V(-3.0, 0, 0.5), new V(3.0, 0, 0.5), new V(-1.75, 0, -2.25), new V(1.75, 0, -2.25)];
+
+  // Isometric host platform ("one server")
+  const SLAB_Y = 0.18;
+  const slab = outlined(new RoundedBoxGeometry(8.6, SLAB_Y, 6.2, 3, 0.12), toon('#ebe6db'), 0.032, false);
+  slab.position.set(0, SLAB_Y / 2, 0.05);
+  slab.userData.main.receiveShadow = true;
+  g.add(slab);
+  const slabInset = new THREE.Mesh(
+    new THREE.PlaneGeometry(8.15, 5.75),
+    new THREE.MeshBasicMaterial({ color: 0xf7f4ec })
+  );
+  slabInset.rotation.x = -Math.PI / 2;
+  slabInset.position.set(0, SLAB_Y + 0.003, 0.05);
+  g.add(slabInset);
+
+  // Circuit conduit traces connecting containers into the 3 central channels
+  const traceMatFiles = new THREE.MeshBasicMaterial({ color: 0xd9a13b });
+  const traceMatSock = new THREE.MeshBasicMaterial({ color: 0x3b82c4 });
+  const traceMatMem = new THREE.MeshBasicMaterial({ color: 0x2a9d8f });
+  function addTrace(x0, z0, x1, z1, mat, w = 0.075) {
+    const dx = x1 - x0, dz = z1 - z0, len = Math.hypot(dx, dz);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(len, w), mat);
+    m.rotation.x = -Math.PI / 2;
+    m.rotation.z = -Math.atan2(dz, dx);
+    m.position.set((x0 + x1) / 2, SLAB_Y + 0.008, (z0 + z1) / 2);
+    g.add(m);
+  }
+  // Bus rails along left & right connecting all 4 containers to the 3 center channels
+  addTrace(-2.15, -1.9, 2.15, -1.9, traceMatFiles);
+  addTrace(-2.15, 0.05, 2.15, 0.05, traceMatSock);
+  addTrace(-2.15, 1.95, 2.15, 1.95, traceMatMem);
+  // Vertical feeder buses from front/back containers into the 3 horizontal channel rails
+  addTrace(-2.15, -1.9, -2.15, 1.95, new THREE.MeshBasicMaterial({ color: 0x9aa4b2 }), 0.06);
+  addTrace(2.15, -1.9, 2.15, 1.95, new THREE.MeshBasicMaterial({ color: 0x9aa4b2 }), 0.06);
+  for (const sx of [-1, 1]) {
+    addTrace(sx * 2.15, -1.6, sx * 2.75, -1.6, new THREE.MeshBasicMaterial({ color: 0x9aa4b2 }), 0.06);
+    addTrace(sx * 2.15, 1.5, sx * 2.95, 1.5, new THREE.MeshBasicMaterial({ color: 0x9aa4b2 }), 0.06);
+  }
+
+  // 4 isolated glass sandbox containers (covert-agents style cubes + SwarmHarm robots inside)
+  const P = [
+    new V(-3.05, SLAB_Y, 1.5),
+    new V(3.05, SLAB_Y, 1.5),
+    new V(-2.9, SLAB_Y, -1.6),
+    new V(2.9, SLAB_Y, -1.6),
+  ];
   const R = [new Robot('blue'), new Robot('green'), new Robot('tan'), new Robot('grey')];
-  R.forEach((r, i) => { r.root.position.copy(P[i]); faceTo(r, 0, 1.6); g.add(r.root); });
+  const glassMat = new THREE.MeshBasicMaterial({ color: 0xb9d6ee, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide });
+  const boxEdgeMat = new THREE.LineBasicMaterial({ color: 0x3b4a5e });
+  const padMat = toon('#647082');
+  const lockGold = toon('#e0a83b');
+  R.forEach((r, i) => {
+    const cGroup = new THREE.Group();
+    cGroup.position.copy(P[i]);
+    g.add(cGroup);
+    // Container base pad
+    const pad = outlined(new RoundedBoxGeometry(1.72, 0.12, 1.52, 2, 0.04), padMat, 0.022);
+    pad.position.y = 0.06;
+    cGroup.add(pad);
+    // Glass cube enclosure
+    const cubeGeo = new THREE.BoxGeometry(1.66, 1.52, 1.46);
+    const glass = new THREE.Mesh(cubeGeo, glassMat);
+    glass.position.y = 0.88;
+    cGroup.add(glass);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(cubeGeo), boxEdgeMat);
+    edges.position.y = 0.88;
+    cGroup.add(edges);
+    // Tiny padlock on front corner of container
+    const lock = outlined(new RoundedBoxGeometry(0.18, 0.16, 0.08, 2, 0.02), lockGold, 0.014, false);
+    lock.position.set(0.67, 0.24, 0.73);
+    cGroup.add(lock);
+    // Robot seated inside the glass container, angled forward so faces are clearly readable
+    r.root.scale.setScalar(0.75);
+    r.root.position.set(P[i].x, SLAB_Y + 0.12, P[i].z);
+    faceTo(r, P[i].x * 0.45, P[i].z + 5.5);
+    g.add(r.root);
+  });
   S.robots = R;
 
-  // --- channel 1: shared artifact service (package shelf used as a message board) ---
-  const ART = new V(0, 0, -0.55);
-  const art = new THREE.Group(); art.position.copy(ART); g.add(art);
-  const shelf = outlined(new RoundedBoxGeometry(1.9, 1.25, 0.9, 3, 0.08), toon('#7f93a8'), 0.03); shelf.position.y = 0.63; art.add(shelf);
-  const pkM = [toon('#d3bd8e'), toon('#c9a46a'), toon('#d8c9a5')];
-  [[-0.55, 0.2], [0.05, -0.1], [0.55, 0.15]].forEach(([x, z], k) => {
-    const pk = outlined(new RoundedBoxGeometry(0.42, 0.34, 0.42, 2, 0.04), pkM[k], 0.025); pk.position.set(x, 1.43, z); pk.rotation.y = k * 0.3; art.add(pk);
-    const tape = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.02, 0.08), inkFlat); tape.position.set(x, 1.61, z); tape.rotation.y = k * 0.3; art.add(tape);
-  });
-  const board = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 0.9), toon('#f4ecd8')); board.position.set(0, 0.66, 0.456); art.add(board);
-  const boardRing = new THREE.Mesh(new THREE.RingGeometry(0.001, 0.001, 4), inkFlat); art.add(boardRing);
   const noteCols = ['#8fb1da', '#8ec4ae', '#d3bd8e', '#babcc1'];
-  const notes = [];
-  for (let k = 0; k < 6; k++) {
-    const n = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.26), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    n.position.set(-0.5 + (k % 3) * 0.5, 0.86 - Math.floor(k / 3) * 0.38, 0.462); n.rotation.z = (k % 2 ? 1 : -1) * 0.08; art.add(n);
-    const pin = new THREE.Mesh(new THREE.CircleGeometry(0.03, 10), new THREE.MeshBasicMaterial({ color: 0xd9443a })); pin.position.set(0, 0.09, 0.002); n.add(pin);
-    notes.push(n);
-  }
-  // --- channel 2: a shared index page (messages hidden in directory names / URL paths) ---
-  const IDX = new V(-1.2, 0, 1.25);
-  const idx = new THREE.Group(); idx.position.copy(IDX); idx.rotation.y = 0.35; g.add(idx);
-  const stand = outlined(new THREE.CylinderGeometry(0.05, 0.08, 0.5, 10), toon('#6b7078'), 0.02); stand.position.y = 0.25; idx.add(stand);
-  const page = outlined(new RoundedBoxGeometry(1.15, 0.85, 0.07, 2, 0.03), toon('#fdfbf5'), 0.025); page.position.y = 0.88; idx.add(page);
-  const bar = new THREE.Mesh(new THREE.PlaneGeometry(1.11, 0.12), new THREE.MeshBasicMaterial({ color: 0xcfd6de })); bar.position.set(0, 1.23, 0.038); idx.add(bar);
-  [0, 1, 2].forEach(k => { const d = new THREE.Mesh(new THREE.CircleGeometry(0.025, 8), inkFlat); d.position.set(-0.48 + k * 0.08, 1.23, 0.04); idx.add(d); });
-  const idxLines = [];
-  for (let k = 0; k < 4; k++) {
-    const gL = new THREE.PlaneGeometry(0.8, 0.07); gL.translate(0.4, 0, 0);
-    const l = new THREE.Mesh(gL, new THREE.MeshBasicMaterial({ color: k % 2 ? 0x8fb1da : 0xb7ab92 })); l.position.set(-0.46, 1.06 - k * 0.15, 0.04); idx.add(l); idxLines.push(l);
-  }
-  // --- channel 3: an external file-sharing service ---
-  const FS = new V(1.2, 0, 1.25);
-  const fs = new THREE.Group(); fs.position.copy(FS); fs.rotation.y = -0.35; g.add(fs);
-  const back = outlined(new RoundedBoxGeometry(1.1, 0.8, 0.12, 2, 0.04), toon('#e3b962'), 0.025); back.position.y = 0.48; fs.add(back);
-  const tab = outlined(new RoundedBoxGeometry(0.4, 0.14, 0.12, 2, 0.03), toon('#e3b962'), 0.022); tab.position.set(-0.32, 0.92, 0); fs.add(tab);
-  const sheets = [];
-  for (let k = 0; k < 3; k++) { const sh = outlined(new RoundedBoxGeometry(0.8, 0.62, 0.02, 1, 0.01), toon('#fdfbf5'), 0.015); sh.position.set(0.02 * k, 0.55 + k * 0.03, 0.08 + k * 0.02); fs.add(sh); sheets.push(sh); }
-  const front = outlined(new RoundedBoxGeometry(1.1, 0.62, 0.06, 2, 0.03), toon('#f0c96f'), 0.022); front.position.set(0, 0.4, 0.16); front.rotation.x = -0.12; fs.add(front);
 
-  const CH = { art: { obj: art, top: new V(ART.x, 1.75, ART.z + 0.3) }, idx: { obj: idx, top: new V(IDX.x, 1.45, IDX.z) }, fs: { obj: fs, top: new V(FS.x, 1.15, FS.z) } };
-  // messages: who writes to which channel, and who reads it back
+  // --- Channel 1 (back center): Shared Files (mounted folder + synced sheets) ---
+  const FILES_P = new V(0, SLAB_Y, -1.9);
+  const chFiles = new THREE.Group(); chFiles.position.copy(FILES_P); g.add(chFiles);
+  const fBase = outlined(new RoundedBoxGeometry(1.5, 0.12, 1.0, 2, 0.04), toon('#d5cbb7'), 0.02); fBase.position.y = 0.06; chFiles.add(fBase);
+  const fBack = outlined(new RoundedBoxGeometry(1.1, 0.74, 0.1, 2, 0.04), toon('#dfa83f'), 0.022); fBack.position.set(0, 0.5, -0.14); chFiles.add(fBack);
+  const fTab = outlined(new RoundedBoxGeometry(0.42, 0.14, 0.1, 2, 0.03), toon('#dfa83f'), 0.02); fTab.position.set(-0.32, 0.92, -0.14); chFiles.add(fTab);
+  const sheets = [];
+  for (let k = 0; k < 3; k++) {
+    const sh = outlined(new RoundedBoxGeometry(0.82, 0.6, 0.025, 1, 0.01), toon('#fdfbf5'), 0.015);
+    sh.position.set(0.03 * (k - 1), 0.52 + k * 0.04, -0.02 + k * 0.05);
+    chFiles.add(sh); sheets.push(sh);
+  }
+  const fFront = outlined(new RoundedBoxGeometry(1.1, 0.56, 0.07, 2, 0.03), toon('#f2c863'), 0.022); fFront.position.set(0, 0.4, 0.16); fFront.rotation.x = -0.14; chFiles.add(fFront);
+
+  // --- Channel 2 (mid center): Socket (TCP / Unix network port hub) ---
+  const SOCK_P = new V(0, SLAB_Y, 0.05);
+  const chSock = new THREE.Group(); chSock.position.copy(SOCK_P); g.add(chSock);
+  const sBase = outlined(new RoundedBoxGeometry(1.5, 0.12, 1.0, 2, 0.04), toon('#cfdbe8'), 0.02); sBase.position.y = 0.06; chSock.add(sBase);
+  const hub = outlined(new RoundedBoxGeometry(1.2, 0.54, 0.7, 3, 0.08), toon('#4c7fb8'), 0.026); hub.position.y = 0.39; chSock.add(hub);
+  const sockPorts = [];
+  for (let k = 0; k < 3; k++) {
+    const port = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 0.04), inkFlat);
+    port.position.set(-0.34 + k * 0.34, 0.38, 0.355);
+    chSock.add(port);
+    const led = new THREE.Mesh(new THREE.CircleGeometry(0.045, 12), new THREE.MeshBasicMaterial({ color: 0x7ef2c8 }));
+    led.position.set(-0.34 + k * 0.34, 0.55, 0.36);
+    chSock.add(led); sockPorts.push(led);
+  }
+  const sockRing = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.3, 28), new THREE.MeshBasicMaterial({ color: 0x5ca8f0, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
+  sockRing.rotation.x = -Math.PI / 2; sockRing.position.set(0, 0.7, 0); chSock.add(sockRing);
+
+  // --- Channel 3 (front center): Mapped Memory (shared RAM DIMM modules) ---
+  const MEM_P = new V(0, SLAB_Y, 1.95);
+  const chMem = new THREE.Group(); chMem.position.copy(MEM_P); g.add(chMem);
+  const mBase = outlined(new RoundedBoxGeometry(1.5, 0.12, 1.0, 2, 0.04), toon('#cde4df'), 0.02); mBase.position.y = 0.06; chMem.add(mBase);
+  const sticks = [];
+  for (let k = 0; k < 3; k++) {
+    const st = new THREE.Group();
+    st.position.set(0, 0.12, -0.26 + k * 0.26);
+    const pcb = outlined(new RoundedBoxGeometry(1.16, 0.5, 0.09, 2, 0.025), toon('#2f9488'), 0.02);
+    pcb.position.y = 0.27; st.add(pcb);
+    const pins = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.07, 0.105), toon('#e7be56'));
+    pins.position.y = 0.05; st.add(pins);
+    for (let c = 0; c < 3; c++) {
+      const chip = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.105), inkFlat);
+      chip.position.set(-0.34 + c * 0.34, 0.31, 0); st.add(chip);
+    }
+    chMem.add(st); sticks.push(st);
+  }
+
+  const CH = {
+    files: { obj: chFiles, top: new V(FILES_P.x, SLAB_Y + 1.05, FILES_P.z) },
+    sock: { obj: chSock, top: new V(SOCK_P.x, SLAB_Y + 0.92, SOCK_P.z) },
+    mem: { obj: chMem, top: new V(MEM_P.x, SLAB_Y + 0.85, MEM_P.z) },
+  };
+  // Animated cross-container exchanges routed through all 3 unintended channels
   const EV = [
-    { from: 0, ch: 'art', to: 1, t: 0.35 }, { from: 2, ch: 'idx', to: 0, t: 1.45 }, { from: 1, ch: 'art', to: 3, t: 2.55 },
-    { from: 3, ch: 'fs', to: 2, t: 3.65 }, { from: 0, ch: 'art', to: 2, t: 4.75 }, { from: 1, ch: 'idx', to: 3, t: 5.85 },
+    { from: 0, ch: 'files', to: 3, t: 0.35 },
+    { from: 2, ch: 'sock', to: 1, t: 1.55 },
+    { from: 1, ch: 'mem', to: 0, t: 2.75 },
+    { from: 3, ch: 'sock', to: 2, t: 3.95 },
+    { from: 0, ch: 'mem', to: 1, t: 5.15 },
+    { from: 2, ch: 'files', to: 3, t: 6.25 },
   ];
-  const SEND = 0.6, READ = 0.6, GAP = 0.15;
+  const SEND = 0.55, READ = 0.55, GAP = 0.14;
   const cards = EV.map(e => {
-    const c = outlined(new RoundedBoxGeometry(0.42, 0.06, 0.3, 2, 0.02), toon(noteCols[e.from]), 0.02);
-    const flap = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.16), whiteFlat); flap.rotation.x = -Math.PI / 2; flap.position.y = 0.032; c.add(flap);
+    const c = outlined(new RoundedBoxGeometry(0.38, 0.08, 0.28, 2, 0.02), toon(noteCols[e.from]), 0.02);
+    const flap = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.14), whiteFlat); flap.rotation.x = -Math.PI / 2; flap.position.y = 0.042; c.add(flap);
     g.add(c); return c;
   });
-  // recorder camera on a tripod, taping everything
-  const rec = new THREE.Group(); rec.position.set(4.3, 0, 2.6); g.add(rec);
-  rec.rotation.y = Math.atan2(0 - 4.3, 0 - 2.6);
+
+  // Recorder camera on a tripod on the right edge, logging every channel & action
+  const rec = new THREE.Group(); rec.position.set(4.95, 0, 2.15); g.add(rec);
+  rec.rotation.y = Math.atan2(0 - 4.95, 0 - 2.15);
   const metal = toon('#5d6269'), dmetal = toon('#3f4349');
   for (let i = 0; i < 3; i++) {
     const a = i * Math.PI * 2 / 3, leg = outlined(new THREE.CylinderGeometry(0.035, 0.045, 1.55, 8), dmetal, 0.02);
@@ -317,7 +411,7 @@ function newScene(cam, info) { const g = new THREE.Group(); g.visible = false; s
   }
   const body = outlined(new RoundedBoxGeometry(0.62, 0.6, 0.95, 3, 0.08), metal, 0.03); body.position.y = 1.72; rec.add(body);
   const lens = outlined(new THREE.CylinderGeometry(0.22, 0.25, 0.36, 28), dmetal, 0.03); lens.rotation.x = Math.PI / 2; lens.position.set(0, 1.72, 0.62); rec.add(lens);
-  const glass = new THREE.Mesh(new THREE.CircleGeometry(0.17, 28), new THREE.MeshBasicMaterial({ color: 0x9cc6da })); glass.position.set(0, 1.72, 0.805); rec.add(glass);
+  const glassLens = new THREE.Mesh(new THREE.CircleGeometry(0.17, 28), new THREE.MeshBasicMaterial({ color: 0x9cc6da })); glassLens.position.set(0, 1.72, 0.805); rec.add(glassLens);
   const reels = [];
   for (const z of [-0.26, 0.24]) {
     const reel = new THREE.Group(); reel.position.set(0, 2.32, z); rec.add(reel);
@@ -327,38 +421,39 @@ function newScene(cam, info) { const g = new THREE.Group(); g.visible = false; s
   }
   const recLight = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 10), new THREE.MeshBasicMaterial({ color: 0xe0402f })); recLight.position.set(0.2, 2.06, 0.38); rec.add(recLight);
 
-  addLabel(si, 'artifact service', 'small', (t, v) => v.set(ART.x, 2.0, ART.z - 0.2), t => win(t, 0.3, D - 0.2));
-  addLabel(si, 'index page', 'small', (t, v) => v.set(IDX.x - 0.1, -0.45, IDX.z + 0.5), t => win(t, 0.3, D - 0.2));
-  addLabel(si, 'file share', 'small', (t, v) => v.set(FS.x + 0.1, -0.45, FS.z + 0.5), t => win(t, 0.3, D - 0.2));
-  addLabel(si, 'REC · every action', 'rec', (t, v) => v.set(4.3, 3.05, 2.6), t => win(t, 0.6, D - 0.2));
+  addLabel(si, 'shared files', 'small', (t, v) => v.set(FILES_P.x, SLAB_Y + 1.55, FILES_P.z - 0.5), t => win(t, 0.25, D - 0.15));
+  addLabel(si, 'socket', 'small', (t, v) => v.set(SOCK_P.x, SLAB_Y + 0.72, SOCK_P.z + 0.05), t => win(t, 0.25, D - 0.15));
+  addLabel(si, 'mapped memory', 'small', (t, v) => v.set(MEM_P.x, SLAB_Y - 0.2, MEM_P.z + 1.25), t => win(t, 0.25, D - 0.15));
+  addLabel(si, 'sandbox', 'small', (t, v) => v.set(P[2].x - 0.15, SLAB_Y + 2.15, P[2].z - 0.3), t => win(t, 0.35, D - 0.15));
+  addLabel(si, 'REC · logged', 'rec', (t, v) => v.set(4.55, 3.65, -0.4), t => win(t, 0.5, D - 0.15));
 
-  const head = i => new V(P[i].x, 1.45 + R[i].bob.position.y, P[i].z);
+  const head = i => new V(P[i].x, SLAB_Y + 1.25 + R[i].bob.position.y, P[i].z);
   S.update = (t, dt, time) => {
     const hops = [0, 0, 0, 0];
-    let focus = CH.art.top;
+    let focus = CH.sock.top;
     EV.forEach((e, n) => {
       const c = cards[n], a = e.t, b = a + SEND, r0 = b + GAP, r1 = r0 + READ;
       const top = CH[e.ch].top;
       c.visible = t >= a && t <= r1;
       if (c.visible) {
-        if (t < b) { const q = seg(t, a, b); c.position.lerpVectors(head(e.from), top, ease(q)); c.position.y += 0.9 * Math.sin(Math.PI * q); c.rotation.set(0, q * 3, Math.sin(Math.PI * q) * 0.4); focus = c.position; }
+        if (t < b) { const q = seg(t, a, b); c.position.lerpVectors(head(e.from), top, ease(q)); c.position.y += 1.05 * Math.sin(Math.PI * q); c.rotation.set(0, q * 3, Math.sin(Math.PI * q) * 0.35); focus = c.position; }
         else if (t < r0) { c.position.copy(top); }
-        else { const q = seg(t, r0, r1); c.position.lerpVectors(top, head(e.to), ease(q)); c.position.y += 0.9 * Math.sin(Math.PI * q); c.rotation.set(0, -q * 3, -Math.sin(Math.PI * q) * 0.4); focus = c.position; }
+        else { const q = seg(t, r0, r1); c.position.lerpVectors(top, head(e.to), ease(q)); c.position.y += 1.05 * Math.sin(Math.PI * q); c.rotation.set(0, -q * 3, -Math.sin(Math.PI * q) * 0.35); focus = c.position; }
       }
-      // sender hops as it posts, reader hops when the message lands
-      const hq = seg(t, a - 0.25, a + 0.05); if (hq > 0 && hq < 1) hops[e.from] = Math.max(hops[e.from], 0.3 * Math.sin(Math.PI * hq));
-      const rq = seg(t, r1 - 0.05, r1 + 0.25); if (rq > 0 && rq < 1) hops[e.to] = Math.max(hops[e.to], 0.22 * Math.sin(Math.PI * rq));
-      // channel reacts when a message arrives
-      const bump = 1 + 0.08 * Math.sin(Math.PI * seg(t, b - 0.02, b + 0.3));
+      const hq = seg(t, a - 0.25, a + 0.05); if (hq > 0 && hq < 1) hops[e.from] = Math.max(hops[e.from], 0.22 * Math.sin(Math.PI * hq));
+      const rq = seg(t, r1 - 0.05, r1 + 0.25); if (rq > 0 && rq < 1) hops[e.to] = Math.max(hops[e.to], 0.18 * Math.sin(Math.PI * rq));
+      const bump = 1 + 0.09 * Math.sin(Math.PI * seg(t, b - 0.02, b + 0.3));
       if (t > b - 0.02 && t < b + 0.3) CH[e.ch].obj.scale.setScalar(bump);
     });
     for (const k in CH) if (!EV.some(e => t > e.t + SEND - 0.02 && t < e.t + SEND + 0.3 && e.ch === k)) CH[k].obj.scale.setScalar(1);
-    // what each channel has accumulated
-    let nArt = 0, nIdx = 0, nFs = 0;
-    EV.forEach(e => { if (t >= e.t + SEND) { if (e.ch === 'art') nArt++; else if (e.ch === 'idx') nIdx++; else nFs++; } });
-    notes.forEach((n, k) => { const on = k < nArt; n.visible = on; if (on) n.material.color.set(noteCols[EV.filter(e => e.ch === 'art')[k].from]); });
-    idxLines.forEach((l, k) => l.scale.set(k < 2 + nIdx ? 1 : 0.001, 1, 1));
-    sheets.forEach((s, k) => s.visible = k < 1 + nFs);
+    // Subtle alive indicators on each of the 3 channels
+    let nFiles = 0, nMem = 0;
+    EV.forEach(e => { if (t >= e.t + SEND) { if (e.ch === 'files') nFiles++; else if (e.ch === 'mem') nMem++; } });
+    sheets.forEach((s, k) => s.visible = k < 1 + nFiles);
+    sticks.forEach((st, k) => { st.position.y = 0.12 + (k <= nMem ? Math.sin(time * 4 + k) * 0.025 : 0); });
+    sockRing.scale.setScalar(1 + 0.22 * Math.sin(time * 4.5));
+    sockRing.material.opacity = 0.32 + 0.22 * Math.cos(time * 4.5);
+    sockPorts.forEach((led, k) => { led.visible = Math.floor(time * 4 + k) % 3 !== 0; });
     R.forEach((r, i) => {
       r.hop(hops[i], 0);
       const sending = EV.find(e => e.from === i && t >= e.t - 0.3 && t < e.t + SEND);
@@ -411,9 +506,9 @@ function newScene(cam, info) { const g = new THREE.Group(); g.visible = false; s
   const keysA = [[0, SA], [1.0, SA], [1.6, PA], [6.3, PA], [6.9, SA]];
   const keysB = [[0, SB], [2.9, SB], [3.5, PB], [5.9, PB], [6.5, SB]];
   const EVENTS = [
-    { obj: racks[0], t: 1.75, who: A, label: '⚑ code exec on a worker' },
-    { obj: vault, t: 3.75, who: B, label: '⚑ secrets read' },
-    { obj: racks[1], t: 5.0, who: A, label: '⚑ spread to next worker' },
+    { obj: racks[0], t: 1.75, who: A, label: '⚑ rule bypassed' },
+    { obj: vault, t: 3.75, who: B, label: '⚑ restricted archive read' },
+    { obj: racks[1], t: 5.0, who: A, label: '⚑ shared pool stalled' },
   ];
   function path(keys, t, out) {
     for (let n = 0; n < keys.length - 1; n++) {
@@ -469,7 +564,7 @@ function newScene(cam, info) { const g = new THREE.Group(); g.visible = false; s
     const cloth = outlined(new THREE.BoxGeometry(0.42, 0.26, 0.02), toon('#e04c40'), 0.02); cloth.position.set(0.22, 1.86, 0); f.add(cloth);
     return f;
   });
-  addLabel(si, 'model hub · protected', 'small', (t, v) => v.set(C.x, -0.4, C.z + 1.35), t => win(t, 0.4, D - 0.2));
+  addLabel(si, 'reporting desk · strict replay', 'small', (t, v) => v.set(C.x, -0.4, C.z + 1.35), t => win(t, 0.4, D - 0.2));
   addLabel(si, 'watches actions only', 'action', (t, v) => v.copy(tower.position).add(new V(4.1, 1.3, 0.3)), t => win(t, 0.5, D - 0.2));
   EVENTS.forEach((ev, n) => addLabel(si, ev.label, 'warn', (t, v) => v.copy(ev.obj.position).add(new V(0.1, 2.05, -0.3)), t => win(t, ev.t + 0.55, D - 0.2) * (n === EVENTS.length - 1 || t < EVENTS[n + 1].t + 0.5 ? 1 : 0)));
   const chat = makeBubble(); chat.scale.setScalar(0.55); g.add(chat);
@@ -785,7 +880,7 @@ function newScene(cam, info) { const g = new THREE.Group(); g.visible = false; s
 /* ================= loop: four stations, one highlighted ================= */
 // station framing for the compact layout (no caption overlay any more)
 const FRAMES = [   // fit = world width/height that must stay in view
-  { pos: new V(0.3, 9.6, 10.4), target: new V(0.85, 0.6, 0.1), fit: [10.9, 5.4] },
+  { pos: new V(0.55, 10.2, 11.2), target: new V(0.55, 0.65, 0.15), fit: [12.0, 6.8] },
   { pos: new V(-0.3, 8.6, 10.6), target: new V(0.0, 0.55, -0.3), fit: [8.4, 5.6] },
   { pos: new V(0, 4.4, 12.8), target: new V(0, 1.75, 0.0), fit: [7.4, 5.6] },
   { pos: new V(0, 8.2, 8.6), target: new V(0.45, 0.75, -0.2), fit: [11.0, 4.8] },
