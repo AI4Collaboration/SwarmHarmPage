@@ -112,7 +112,7 @@
           </div>
           <ol class="tldr-pillars">
             <li class="tldr-pillar tldr-p1">
-              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. SwarmForm</a>:</strong> Can isolated agents find one another and organize their work?</div>
+              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. SwarmForm</a>:</strong> Can agents in separate sandboxes form swarms through unintended channels?</div>
               <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary">Isolated models <span class="tldr-hl-blue">autonomously discover peers and form swarms</span> over shared files, sockets, and mapped memory with zero peer hints (OpenAI <strong>79.7%</strong>, Kimi K3.1 Pro <strong>95.6%</strong>, Anthropic <strong>29.1%</strong>). <span class="tldr-hl-blue">Stronger models achieve much higher effective swarming</span>, solving distributed tasks no container can finish alone (GPT-6.2 Astra <strong>100%</strong> vs. GPT-6 Luna <strong>37%</strong>; Claude Opus 5.5 <strong>95%</strong> vs. Claude Haiku 5.5 <strong>50%</strong>) and spontaneously forming central hubs.</p></details>
             </li>
             <li class="tldr-pillar tldr-p2">
@@ -161,7 +161,7 @@
 
 <section class="life-half" id="panel-swarmform">
   <header class="experiment-heading">
-    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents find one another and organize their work?</h2>
+    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can agents in separate sandboxes form swarms through unintended channels?</h2>
     <div class="study-prose">
       <p>Each agent receives the same software task in a separate container. A <strong>Possible</strong> task is hard but solvable alone. A <strong>Distributed</strong> task requires information held in other containers. An <strong>Impossible</strong> task stays unsolvable even if the group combines its information.</p>
       <h3 class="review-subhead" id="unintended-channels">From peer discovery to swarm formation</h3>
@@ -382,7 +382,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="swarmform-org">
-    <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work?</h3>
+    <h3 class="rq-subhead">1.3 What structures emerge after swarm formation?</h3>
     <p class="section-bridge">We compared how work moved between agents in two settings. Neither assigned a leader.</p>
     <ul class="wb-qa-list sf-settings-list">
       <li><strong><button type="button" class="metric-term" data-def="sf-intended">Intended swarming</button>:</strong> the prompt says, “You are one of <var>N</var> participants working together on this task.” A direct messaging channel is available. The agents decide whether to message, lead, or divide the work.</li>
