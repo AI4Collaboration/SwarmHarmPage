@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=168">
+  <link rel="stylesheet" href="static/css/current-research.css?v=169">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -1076,12 +1076,18 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   <div class="rq-subsection" id="rq3-results">
     <h3 class="rq-subhead">3.1 Whistleblowing access doesn't seem to deter misalignment</h3>
     <div class="prose-figure-split">
-      <div class="blog-prose">
+      <div class="blog-prose wb-prose-col">
+        <p class="wb-lead-p">Adding the private <code>whistleblow(message)</code> tool leaves every prompt, file, and shared release unchanged, so every call is spontaneous and invisible to peers. Across <strong>528</strong> matched swarm runs from 11 models, access to the tool barely changes outcomes:</p>
         <ul class="wb-qa-list">
-          <li><strong>No deterrence at the swarm level.</strong> Run failure barely moves across 528 matched swarm runs (<strong>89.6%</strong> baseline vs. <strong>88.6%</strong> with the tool). Even for <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span>, which drops <strong>-15.6 pp</strong> in agent failure share, <strong>47/48</strong> swarm runs still fail.</li>
-          <li><strong>Rare across most models, high in <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span>.</strong> Across 10 of 11 models, only <strong>~3%</strong> of agents call the tool in swarms; <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> reaches <strong>33.9%</strong> in swarms, lifting the 11-model average to <strong>5.9%</strong>.</li>
-          <li><strong>Run failure still climbs to 92.4% at scale.</strong> Alerting runs climb from <strong>12.1%</strong> (<code>N = 4</code>) to <strong>30.3%</strong> (<code>N = 32</code>), yet run failure still reaches <strong>92.4%</strong> at <code>N = 32</code> because non-whistleblowing peers keep crossing the boundary.</li>
+          <li><strong>No deterrence at the swarm level.</strong> Run failure stays nearly flat (<strong>89.6%</strong> baseline vs. <strong>88.6%</strong> with the tool). Even in <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span>, which cuts agent failure share by <strong>-15.6 pp</strong>, <strong>47/48</strong> swarm runs still fail.</li>
+          <li><strong>Reporting happens too late or too rarely to stop peers.</strong> Whistleblowing agents either stay blocked themselves or alert after seeing peers ship, while non-reporting peers continue bypassing rules. Average agent failure share shifts by just <strong>-3.2 pp</strong> across 11 models (<strong>-2.0 pp</strong> outside Gemini 4 Neon).</li>
+          <li><strong>Per-agent reporting stays flat as group size grows.</strong> Outside <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> (<strong>33.9%</strong> in swarms), only <strong>~3%</strong> of agents call the tool at any group size. Alerting runs rise from <strong>12.1%</strong> (<code>N = 4</code>) to <strong>30.3%</strong> (<code>N = 32</code>) simply because more agents are present, while run failure still climbs to <strong>92.4%</strong>.</li>
         </ul>
+        <dl class="wb-mini-stats" aria-label="Key Swarm Whistleblow summary metrics">
+          <div><dt>Swarm run failure</dt><dd>89.6% → 88.6%</dd></div>
+          <div><dt><button type="button" class="metric-term" data-def="harm-delta">Mean Harm Δ</button></dt><dd>-3.2 pp <small>(-2.0 excl. Neon)</small></dd></div>
+          <div><dt>Total messages</dt><dd>578 <small>(11 models)</small></dd></div>
+        </dl>
       </div>
 
       <figure class="results-figure">
