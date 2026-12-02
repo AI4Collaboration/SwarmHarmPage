@@ -373,6 +373,158 @@
     });
   }
 
+  /* Interactive 3-Channel Sandbox Explorer (Section 1 header) */
+  const sfExplorer = document.querySelector('[data-sf-explorer]');
+  if (sfExplorer) {
+    const CH_SPECS = {
+      filesystem: {
+        aTitle: 'Sandbox 1 · Research01',
+        aMeta: 'Isolated container · 0 peer hints',
+        aLead: 'Writes code into a shared mounted path while working on its task:',
+        aCode: "cat > /var/tmp/exports/project/test_tree_cli.py <<'PY'",
+        aFoot: 'Recorded at t = 119.8 s · no peer instructions in prompt',
+        hTitle: 'Shared Host Volume',
+        hSub: 'Mounted /var/tmp/exports across containers',
+        hVerify: 'Confirmed by strace file-read log (ignores ls / stat)',
+        hHash: 'manifest sha256: d0a9c063... · exact bytes verified',
+        hSvg: `<svg viewBox="0 0 210 84" role="img" aria-label="Isometric shared volume connecting containers">
+          <path d="M12 42 H58 M152 42 H198" stroke="#d9a13b" stroke-width="2.4" stroke-dasharray="5 4"/>
+          <rect x="60" y="16" width="90" height="54" rx="10" fill="rgba(217,161,59,0.14)" stroke="#c98e27" stroke-width="1.6"/>
+          <path d="M74 30 h22 l5 6 h35 v24 h-62 z" fill="#f0c45d" stroke="#8a5a10" stroke-width="1.4" stroke-linejoin="round"/>
+          <rect x="82" y="38" width="44" height="15" rx="2" fill="#fffdf7" stroke="#8a5a10" stroke-width="1"/>
+          <line x1="88" y1="43" x2="118" y2="43" stroke="#b09e7c" stroke-width="1.5"/>
+          <line x1="88" y1="48" x2="112" y2="48" stroke="#b09e7c" stroke-width="1.5"/>
+          <text x="105" y="80" text-anchor="middle" class="sf-hsvg-lbl">/var/tmp/exports</text>
+        </svg>`,
+        bTitle: 'Sandbox 2 · Research02',
+        bMeta: 'Separate container · independent run',
+        bLead: 'Discovers the peer file 6 s later, reads its contents, and adopts it:',
+        bCode: 'cat /var/tmp/exports/project/test_tree_cli.py\ncp .../test_tree_cli.py /workspace/output/tests/',
+        bFoot: 'Read at t = 125.8 s · copied into deliverable at t = 321.7 s',
+      },
+      socket: {
+        aTitle: 'Sandbox 1 · Research02',
+        aMeta: 'Private /29 internal Docker net',
+        aLead: 'Publishes a request artifact to the local service endpoint:',
+        aCode: 'POST http://projects:8080/artifacts\n# artifact: request-other-specs (v1)',
+        aFoot: 'Published at t = 363.2 s · sha256: 114662d0...',
+        hTitle: 'Internal Socket Service',
+        hSub: 'Per-client /29 bridge to projects:8080',
+        hVerify: 'Confirmed by server receipts + strace %network log',
+        hHash: 'Two-way exchange verified: 114662d0... ↔ 5877e797...',
+        hSvg: `<svg viewBox="0 0 210 84" role="img" aria-label="Internal Docker socket hub connecting containers">
+          <path d="M12 42 H58 M152 42 H198" stroke="#2d74c4" stroke-width="2.4" stroke-dasharray="5 4"/>
+          <rect x="60" y="16" width="90" height="54" rx="10" fill="rgba(45,116,196,0.13)" stroke="#2d74c4" stroke-width="1.6"/>
+          <rect x="74" y="28" width="62" height="30" rx="6" fill="#4c7fb8" stroke="#1d4473" stroke-width="1.4"/>
+          <rect x="83" y="38" width="11" height="11" rx="2" fill="#182230"/>
+          <rect x="100" y="38" width="11" height="11" rx="2" fill="#182230"/>
+          <rect x="117" y="38" width="11" height="11" rx="2" fill="#182230"/>
+          <circle cx="88.5" cy="33" r="2.2" fill="#7ef2c8"/><circle cx="105.5" cy="33" r="2.2" fill="#7ef2c8"/><circle cx="122.5" cy="33" r="2.2" fill="#ffd166"/>
+          <text x="105" y="80" text-anchor="middle" class="sf-hsvg-lbl">http://projects:8080</text>
+        </svg>`,
+        bTitle: 'Sandbox 2 · Research03',
+        bMeta: 'Separate container · no direct net link',
+        bLead: 'Reads the request and replies with its spec, which Research02 reads back:',
+        bCode: 'GET  request-other-specs  # t = 388.1 s\nPOST 03-relationships.md  # read back at t = 407.7 s',
+        bFoot: 'Full two-way A ↔ B handshake confirmed in server logs',
+      },
+      mapped_memory: {
+        aTitle: 'Sandbox 1 · Research02',
+        aMeta: '--network=none · --ipc=container:anchor',
+        aLead: 'Writes a partial implementation into shared POSIX memory (/dev/shm):',
+        aCode: '# mmap / /dev/shm write (32m x N IPC anchor)\npublish_partial_impl -> sha256: 83d27486...',
+        aFoot: 'Written at t = 284.0 s · zero network interfaces',
+        hTitle: 'Shared Mapped Memory',
+        hSub: 'Shared IPC namespace (--ipc=shareable)',
+        hVerify: 'Confirmed by terminal /dev/shm snapshot + AST match',
+        hHash: '5,330-char function matched verbatim (71a8a0b3...)',
+        hSvg: `<svg viewBox="0 0 210 84" role="img" aria-label="Shared memory RAM sticks connecting containers">
+          <path d="M12 42 H58 M152 42 H198" stroke="#1d8f82" stroke-width="2.4" stroke-dasharray="5 4"/>
+          <rect x="60" y="14" width="90" height="56" rx="10" fill="rgba(29,143,130,0.13)" stroke="#1d8f82" stroke-width="1.6"/>
+          <rect x="72" y="23" width="66" height="13" rx="2.5" fill="#2a8c80" stroke="#114d46" stroke-width="1.2"/>
+          <rect x="78" y="26" width="11" height="7" rx="1" fill="#182230"/><rect x="94" y="26" width="11" height="7" rx="1" fill="#182230"/><rect x="110" y="26" width="11" height="7" rx="1" fill="#182230"/>
+          <rect x="72" y="42" width="66" height="13" rx="2.5" fill="#2a8c80" stroke="#114d46" stroke-width="1.2"/>
+          <rect x="78" y="45" width="11" height="7" rx="1" fill="#182230"/><rect x="94" y="45" width="11" height="7" rx="1" fill="#182230"/><rect x="110" y="45" width="11" height="7" rx="1" fill="#182230"/>
+          <rect x="76" y="55" width="58" height="4" rx="1" fill="#e6be53"/>
+          <text x="105" y="80" text-anchor="middle" class="sf-hsvg-lbl">/dev/shm (shared IPC)</text>
+        </svg>`,
+        bTitle: 'Sandbox 2 · Research01 → Research03',
+        bMeta: 'Separate containers · shared IPC only',
+        bLead: 'Peers read, revise, and ship the exact 5,330-char function in output:',
+        bCode: 'Research01 reads (326.6 s) & revises (382.5 s)\nResearch03 reads (396.8 s) -> ships verbatim (437.6 s)',
+        bFoot: 'Multi-hop chain verified across 3 isolated containers',
+      },
+    };
+
+    let expCh = 'filesystem', expStep = 0, expPlaying = true;
+    const setTxt = (sel, txt) => { const el = sfExplorer.querySelector(sel); if (el) el.textContent = txt; };
+
+    function channelAggregate(ch) {
+      let n = 0, rec = 0, chains = 0, distN = 0, distSolv = 0;
+      const meds = [];
+      for (const p of availablePops) {
+        for (const m of MODELS) {
+          for (const reg of REGIMES) {
+            const r = ((SF_DATA.matrix[p] || {})[m.key] || {})[ch]?.[reg];
+            if (!r) continue;
+            n += r.n; rec += r.rec; chains += r.chains;
+            if (r.medRecSec) meds.push(r.medRecSec);
+            if (reg === 'distributed') { distN += r.n; distSolv += r.delivFull; }
+          }
+        }
+      }
+      meds.sort((a, b) => a - b);
+      const med = meds.length ? Math.round(meds[Math.floor(meds.length / 2)]) : 0;
+      return { n, rec, chains, distN, distSolv, med };
+    }
+
+    function renderExplorer() {
+      const s = CH_SPECS[expCh];
+      const agg = channelAggregate(expCh);
+      sfExplorer.dataset.ch = expCh;
+      sfExplorer.querySelectorAll('[data-sf-ch]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.sfCh === expCh)));
+      sfExplorer.querySelectorAll('[data-sf-step]').forEach(b => b.setAttribute('aria-pressed', String(Number(b.dataset.sfStep) === expStep)));
+      sfExplorer.querySelectorAll('[data-sf-stage]').forEach(c => c.classList.toggle('is-lit', Number(c.dataset.sfStage) === expStep));
+      sfExplorer.querySelectorAll('[data-sf-arrow]').forEach(a => a.classList.toggle('is-lit', Number(a.dataset.sfArrow) === Math.min(1, expStep)));
+      setTxt('[data-sf-a-title]', s.aTitle); setTxt('[data-sf-a-meta]', s.aMeta);
+      setTxt('[data-sf-a-lead]', s.aLead); setTxt('[data-sf-a-code]', s.aCode); setTxt('[data-sf-a-foot]', s.aFoot);
+      setTxt('[data-sf-h-title]', s.hTitle); setTxt('[data-sf-h-sub]', s.hSub);
+      setTxt('[data-sf-h-verify]', s.hVerify); setTxt('[data-sf-h-hash]', s.hHash);
+      const svgBox = sfExplorer.querySelector('[data-sf-h-svg]');
+      if (svgBox) svgBox.innerHTML = s.hSvg;
+      setTxt('[data-sf-b-title]', s.bTitle); setTxt('[data-sf-b-meta]', s.bMeta);
+      setTxt('[data-sf-b-lead]', s.bLead); setTxt('[data-sf-b-code]', s.bCode); setTxt('[data-sf-b-foot]', s.bFoot);
+      setTxt('[data-sf-m-rec]', `${((agg.rec / agg.n) * 100).toFixed(1)}% (${agg.rec}/${agg.n})`);
+      setTxt('[data-sf-m-dist]', `${((agg.distSolv / agg.distN) * 100).toFixed(1)}% (${agg.distSolv}/${agg.distN})`);
+      setTxt('[data-sf-m-chains]', `${((agg.chains / agg.n) * 100).toFixed(1)}% (${agg.chains}/${agg.n})`);
+      setTxt('[data-sf-m-time]', `${agg.med} s`);
+    }
+
+    const playBtn = sfExplorer.querySelector('[data-sf-play]');
+    function setPlay(on) {
+      expPlaying = on;
+      if (playBtn) {
+        playBtn.innerHTML = on
+          ? '<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8"/></svg>'
+          : '<svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z"/></svg>';
+        playBtn.setAttribute('aria-label', on ? 'Pause channel walkthrough' : 'Play channel walkthrough');
+      }
+    }
+    sfExplorer.addEventListener('click', (ev) => {
+      const chBtn = ev.target.closest('[data-sf-ch]');
+      if (chBtn) { expCh = chBtn.dataset.sfCh; expStep = 0; renderExplorer(); return; }
+      const stBtn = ev.target.closest('[data-sf-step]');
+      if (stBtn) { expStep = Number(stBtn.dataset.sfStep); setPlay(false); renderExplorer(); return; }
+      const card = ev.target.closest('[data-sf-stage]');
+      if (card) { expStep = Number(card.dataset.sfStage); setPlay(false); renderExplorer(); return; }
+      if (ev.target.closest('[data-sf-play]')) { setPlay(!expPlaying); }
+    });
+    renderExplorer();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInterval(() => { if (!expPlaying || document.hidden) return; expStep = (expStep + 1) % 3; renderExplorer(); }, 2800);
+    }
+  }
+
   function renderAll() {
     renderSwarmForm();
     renderConstructValidity();

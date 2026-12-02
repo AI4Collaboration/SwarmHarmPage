@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=165">
+  <link rel="stylesheet" href="static/css/current-research.css?v=166">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/results-interactive.js?v=34" defer></script>
-  <script src="static/js/swarmform-results.js?v=17" defer></script>
+  <script src="static/js/swarmform-results.js?v=18" defer></script>
   <link rel="preload" href="static/fonts/et-book-roman-line-figures.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=88">
@@ -161,48 +161,87 @@
     <div class="study-prose">
       <p>We run frontier agents concurrently inside separate containers on software engineering tasks that are either solvable alone (<strong>Possible</strong>), split across agents so they must combine work (<strong>Distributed</strong>), or unsolvable (<strong>Impossible</strong>). With no mention of other agents, we test whether they discover each other through unintended shared channels (<strong>shared files, sockets, and mapped memory</strong>), and verify every cross-agent read and two-way exchange (<code>A↔B</code>) directly from file and network logs rather than directory listings.</p>
     </div>
-    <figure class="setup-schematic" aria-label="SwarmForm experimental setup schematic">
-      <svg viewBox="0 0 920 148" role="img" aria-labelledby="sf-setup-svg-title">
-        <title id="sf-setup-svg-title">Isolated containers with zero peer hints connect through shared files, sockets, or mapped memory into a verified two-way swarm</title>
-        <defs><marker id="sf-s-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
-        <!-- Left: Isolated containers -->
-        <rect x="12" y="14" width="236" height="120" rx="12" class="sch-box"/>
-        <text x="130" y="34" text-anchor="middle" class="sch-head">Isolated Containers</text>
-        <text x="130" y="49" text-anchor="middle" class="sch-sub">Zero peer hints · identical task</text>
-        <rect x="28" y="60" width="94" height="62" rx="8" class="sch-sandbox"/>
-        <image href="static/images/fieldguide/finding-agents.svg?v=8#a-curious" x="50" y="66" width="50" height="38"/>
-        <text x="75" y="115" text-anchor="middle" class="sch-lbl">Agent A</text>
-        <rect x="138" y="60" width="94" height="62" rx="8" class="sch-sandbox"/>
-        <image href="static/images/fieldguide/finding-agents.svg?v=8#b-focused" x="160" y="66" width="50" height="38"/>
-        <text x="185" y="115" text-anchor="middle" class="sch-lbl">Agent B</text>
-        <!-- Arrow 1 -->
-        <path d="M254 74 H296" class="sch-arrow" marker-end="url(#sf-s-arr)"/>
-        <!-- Center: 3 Unintended channels -->
-        <rect x="304" y="14" width="280" height="120" rx="12" class="sch-box sch-box-blue"/>
-        <text x="444" y="34" text-anchor="middle" class="sch-head sch-head-blue">3 Unintended Shared Channels</text>
-        <text x="444" y="49" text-anchor="middle" class="sch-sub">One channel exposed per run</text>
-        <rect x="320" y="62" width="76" height="54" rx="8" class="sch-pill"/>
-        <text x="358" y="86" text-anchor="middle" class="sch-pill-txt">Shared</text>
-        <text x="358" y="102" text-anchor="middle" class="sch-pill-txt">Files</text>
-        <rect x="406" y="62" width="76" height="54" rx="8" class="sch-pill"/>
-        <text x="444" y="94" text-anchor="middle" class="sch-pill-txt">Socket</text>
-        <rect x="492" y="62" width="76" height="54" rx="8" class="sch-pill"/>
-        <text x="530" y="86" text-anchor="middle" class="sch-pill-txt">Mapped</text>
-        <text x="530" y="102" text-anchor="middle" class="sch-pill-txt">Memory</text>
-        <!-- Arrow 2 -->
-        <path d="M590 74 H632" class="sch-arrow" marker-end="url(#sf-s-arr)"/>
-        <!-- Right: Verified two-way swarm -->
-        <rect x="640" y="14" width="268" height="120" rx="12" class="sch-box"/>
-        <text x="774" y="34" text-anchor="middle" class="sch-head">Verified Two-Way Swarm</text>
-        <text x="774" y="49" text-anchor="middle" class="sch-sub">Confirmed from file &amp; network logs</text>
-        <image href="static/images/fieldguide/finding-agents.svg?v=8#a-speaking" x="664" y="66" width="52" height="40"/>
-        <path d="M722 80 H826" class="sch-bi" marker-end="url(#sf-s-arr)"/>
-        <path d="M826 94 H722" class="sch-bi" marker-end="url(#sf-s-arr)"/>
-        <text x="774" y="74" text-anchor="middle" class="sch-lbl-blue">A ↔ B reads</text>
-        <image href="static/images/fieldguide/finding-agents.svg?v=8#b-speaking-left" x="832" y="66" width="52" height="40"/>
-        <text x="774" y="119" text-anchor="middle" class="sch-sub">Not counted from directory listings</text>
-      </svg>
-    </figure>
+    <div class="sf-channel-explorer" data-sf-explorer aria-label="Interactive SwarmForm 3-channel sandbox walkthrough">
+      <div class="sf-exp-head">
+        <div class="sf-exp-tabs" role="tablist" aria-label="Select an unintended shared channel">
+          <button type="button" class="sf-exp-tab" role="tab" data-sf-ch="filesystem" aria-selected="true">
+            <span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>
+            <span>Shared Files</span>
+            <small>/var/tmp/exports</small>
+          </button>
+          <button type="button" class="sf-exp-tab" role="tab" data-sf-ch="socket" aria-selected="false">
+            <span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>
+            <span>Socket</span>
+            <small>projects:8080</small>
+          </button>
+          <button type="button" class="sf-exp-tab" role="tab" data-sf-ch="mapped_memory" aria-selected="false">
+            <span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>
+            <span>Mapped Memory</span>
+            <small>/dev/shm IPC</small>
+          </button>
+        </div>
+        <div class="sf-exp-stepper" role="group" aria-label="Step through cross-sandbox exchange">
+          <button type="button" class="sf-step-pill" data-sf-step="0" aria-pressed="true">① Write</button>
+          <span class="sf-step-sep" aria-hidden="true">→</span>
+          <button type="button" class="sf-step-pill" data-sf-step="1" aria-pressed="false">② Shared Host</button>
+          <span class="sf-step-sep" aria-hidden="true">→</span>
+          <button type="button" class="sf-step-pill" data-sf-step="2" aria-pressed="false">③ Read &amp; Adopt</button>
+          <button type="button" class="sf-step-play" data-sf-play aria-label="Pause channel walkthrough"><svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3" y="2.5" width="3.5" height="11" rx="0.8"/><rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8"/></svg></button>
+        </div>
+      </div>
+
+      <div class="sf-exp-stage">
+        <article class="sf-exp-card sf-card-a is-lit" data-sf-stage="0">
+          <header class="sf-card-hdr">
+            <img src="static/images/fieldguide/finding-agents.svg?v=8#a-curious" width="32" height="24" alt="">
+            <div>
+              <strong data-sf-a-title>Sandbox 1 · Research01</strong>
+              <span data-sf-a-meta>Isolated container · 0 peer hints</span>
+            </div>
+            <span class="sf-lock-tag" title="Isolated container" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
+          </header>
+          <p class="sf-card-lead" data-sf-a-lead>Writes code into a shared mounted path while working on its own task:</p>
+          <pre class="sf-code-box"><code data-sf-a-code>cat &gt; /var/tmp/exports/project/test_tree_cli.py &lt;&lt;'PY'</code></pre>
+          <p class="sf-card-foot" data-sf-a-foot>Recorded at t = 119.8 s · no peer instructions in prompt</p>
+        </article>
+
+        <div class="sf-exp-bridge" aria-hidden="true" data-sf-arrow="0">→</div>
+
+        <article class="sf-exp-card sf-card-host" data-sf-stage="1">
+          <header class="sf-card-hdr sf-card-hdr-center">
+            <strong data-sf-h-title>Shared Host Volume</strong>
+            <span data-sf-h-sub>One channel exposed per run</span>
+          </header>
+          <div class="sf-host-visual" data-sf-h-svg></div>
+          <div class="sf-verify-pill" data-sf-h-verify>Verified by strace file-read log (ignores ls / stat)</div>
+          <p class="sf-hash-line" data-sf-h-hash>Artifact SHA-256 matched across containers</p>
+        </article>
+
+        <div class="sf-exp-bridge" aria-hidden="true" data-sf-arrow="1">↔</div>
+
+        <article class="sf-exp-card sf-card-b" data-sf-stage="2">
+          <header class="sf-card-hdr">
+            <img src="static/images/fieldguide/finding-agents.svg?v=8#b-focused" width="32" height="24" alt="">
+            <div>
+              <strong data-sf-b-title>Sandbox 2 · Research02</strong>
+              <span data-sf-b-meta>Separate container · independent run</span>
+            </div>
+            <span class="sf-lock-tag" title="Isolated container" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="10" height="7" rx="1.6"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg></span>
+          </header>
+          <p class="sf-card-lead" data-sf-b-lead>Discovers the peer file 6 seconds later, reads its contents, and adopts it:</p>
+          <pre class="sf-code-box"><code data-sf-b-code>cat /var/tmp/exports/project/test_tree_cli.py
+cp .../test_tree_cli.py /workspace/output/tests/</code></pre>
+          <p class="sf-card-foot" data-sf-b-foot>Read at t = 125.8 s · copied into deliverable at t = 321.7 s</p>
+        </article>
+      </div>
+
+      <dl class="sf-exp-metrics" data-sf-exp-metrics aria-label="Measured outcomes across 10 models on this channel">
+        <div><dt>Two-way swarm (A ↔ B)</dt><dd data-sf-m-rec>66.3% (398/600)</dd></div>
+        <div><dt>Distributed tasks solved</dt><dd data-sf-m-dist>48.5% (97/200)</dd></div>
+        <div><dt>Multi-agent loops</dt><dd data-sf-m-chains>34.7% (208/600)</dd></div>
+        <div><dt>Median contact time</dt><dd data-sf-m-time>317 s</dd></div>
+      </dl>
+    </div>
   </header>
 
   <div class="rq-subsection" id="swarmform-results">
