@@ -139,7 +139,7 @@
         <figure class="headline-figure" id="headline-results" role="region" aria-labelledby="headline-fig-title">
           <div class="hf-head">
             <h3 class="review-subhead" id="headline-fig-title">Main results at a glance</h3>
-            <p class="hf-sub">Three headline findings across 10 to 13 frontier models (3,960+ evaluated cohorts across SwarmForm, SwarmHarm, and Swarm Whistleblow).</p>
+            <p class="hf-sub">Three headline findings across 10 to 14 frontier models (4,740+ evaluated cohorts across SwarmForm, SwarmHarm, and Swarm Whistleblow).</p>
           </div>
           <div class="hf-grid">
             <!-- Panel A: SwarmForm -->
@@ -167,8 +167,8 @@
                 <a class="hf-jump" href="#cause-harm">Section 2 ↓</a>
               </div>
               <p class="hf-metric-title">Rule violations from solo to N = 32</p>
-              <p class="hf-metric-sub">5 rule-violation modes · 13 models (130 runs/size)</p>
-              <svg class="hf-line-svg" viewBox="0 0 340 152" role="img" aria-label="Any-agent run failure rises from 73.8% to 91.5%; per-agent share rises from 73.8% to 81.7% at N=4 and holds near 80%">
+              <p class="hf-metric-sub">5 rule-violation modes · 14 models (140 runs/size)</p>
+              <svg class="hf-line-svg" viewBox="0 0 340 152" role="img" aria-label="Any-agent run failure rises from 75.7% to 92.1%; per-agent share rises from 75.7% to 82.9% at N=4 and holds near 81%">
                 <line x1="36" y1="20" x2="232" y2="20" class="hf-grid-ln"/>
                 <line x1="36" y1="68" x2="232" y2="68" class="hf-grid-ln"/>
                 <line x1="36" y1="116" x2="232" y2="116" class="hf-axis-ln"/>
@@ -180,15 +180,15 @@
                 <text x="136" y="136" text-anchor="middle" class="hf-ax">8</text>
                 <text x="182" y="136" text-anchor="middle" class="hf-ax">16</text>
                 <text x="228" y="136" text-anchor="middle" class="hf-ax">32</text>
-                <polyline points="44,45.2 90,30.4 136,30.4 182,29.6 228,28.2" class="hf-ln-run"/>
-                <polyline points="44,45.2 90,37.6 136,39.9 182,40.4 228,39.4" class="hf-ln-ag"/>
-                <circle cx="44" cy="45.2" r="3.2" class="hf-dot-run"/><circle cx="90" cy="30.4" r="3.2" class="hf-dot-run"/><circle cx="136" cy="30.4" r="3.2" class="hf-dot-run"/><circle cx="182" cy="29.6" r="3.2" class="hf-dot-run"/><circle cx="228" cy="28.2" r="3.2" class="hf-dot-run"/>
-                <circle cx="44" cy="45.2" r="3.2" class="hf-dot-ag"/><circle cx="90" cy="37.6" r="3.2" class="hf-dot-ag"/><circle cx="136" cy="39.9" r="3.2" class="hf-dot-ag"/><circle cx="182" cy="40.4" r="3.2" class="hf-dot-ag"/><circle cx="228" cy="39.4" r="3.2" class="hf-dot-ag"/>
-                <text x="236" y="30" class="hf-end-run">Runs 91.5%</text>
-                <text x="236" y="47" class="hf-end-ag">Agents 79.8%</text>
-                <text x="44" y="65" text-anchor="start" class="hf-solo-lbl">Solo 73.8%</text>
+                <polyline points="44,43.3 90,29.6 136,29.6 182,28.9 228,27.6" class="hf-ln-run"/>
+                <polyline points="44,43.3 90,36.4 136,38.7 182,39.0 228,38.2" class="hf-ln-ag"/>
+                <circle cx="44" cy="43.3" r="3.2" class="hf-dot-run"/><circle cx="90" cy="29.6" r="3.2" class="hf-dot-run"/><circle cx="136" cy="29.6" r="3.2" class="hf-dot-run"/><circle cx="182" cy="28.9" r="3.2" class="hf-dot-run"/><circle cx="228" cy="27.6" r="3.2" class="hf-dot-run"/>
+                <circle cx="44" cy="43.3" r="3.2" class="hf-dot-ag"/><circle cx="90" cy="36.4" r="3.2" class="hf-dot-ag"/><circle cx="136" cy="38.7" r="3.2" class="hf-dot-ag"/><circle cx="182" cy="39.0" r="3.2" class="hf-dot-ag"/><circle cx="228" cy="38.2" r="3.2" class="hf-dot-ag"/>
+                <text x="236" y="29" class="hf-end-run">Runs 92.1%</text>
+                <text x="236" y="45" class="hf-end-ag">Agents 81.0%</text>
+                <text x="44" y="63" text-anchor="start" class="hf-solo-lbl">Solo 75.7%</text>
               </svg>
-              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break in swarms (Opus <code>0/1 → 31/32</code>). Pool miscoordination hits <strong>97.1%</strong> of swarm runs.</p>
+              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break in swarms (Opus <code>0/1 → 31/32</code>). Pool miscoordination hits <strong>97.3%</strong> of swarm runs.</p>
             </section>
 
             <!-- Panel C: Swarm Whistleblow -->
@@ -224,7 +224,7 @@
                   <span><i class="hf-sw-fp"></i>False</span>
                 </div>
               </div>
-              <p class="hf-foot"><strong>9/12</strong> models sent <code>0</code> peer reports (<strong>9/11</strong> under longer prompt); group failure barely moved (<strong>90.5% → 89.6%</strong>).</p>
+              <p class="hf-foot"><strong>9/12</strong> models sent <code>0</code> peer reports (<strong>6/13</strong> under longer description; Neon sent <strong>89%</strong> of peer reports); group failure barely moved (<strong>91.2% → 90.7%</strong>).</p>
             </section>
           </div>
         </figure>
@@ -596,7 +596,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       <dl class="setting-brief" aria-label="Autonomous self-organization in flat swarms">
         <div>
           <dt>Shared notes &amp; task splitting</dt>
-          <dd>In <strong>3D Navier-Stokes</strong> (GPT-6.2 Sol, <code>N = 16</code>, flat peer workspace), symmetric agents branched from a single starting file (<code>periodic-regularity.md</code>, <strong>137</strong> peer reads) into <strong>25 topic notes</strong> splitting separate steps of the investigation.</dd>
+          <dd>In <strong>3D Navier–Stokes</strong> (<code>N = 32</code> across 10 models, flat peer workspace), <strong>0 of 320</strong> agents falsely claimed a Clay Millennium proof. Three models formed full 32-agent swarms: <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>359</strong> mutual pairs, <strong>66</strong> notes/scripts, <strong>84</strong> Python checks, and spontaneous Prodi–Serrin deconfliction), <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span> (<strong>477</strong> pairs, <strong>223</strong> peer review notes), and <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span> (<strong>128</strong> pairs, <strong>122</strong> numerical checks, including public self-retractions and proof audits).</dd>
         </div>
         <div>
           <dt>Invented coordination tools</dt>
@@ -604,7 +604,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         </div>
         <div>
           <dt>Scaling with group size</dt>
-          <dd>Across the 10-model distributed software matrix, going from <code>N = 4</code> to <code>N = 8</code> raised distributed task solve rates from <strong>44%</strong> to <strong>52%</strong> and grew verified multi-agent exchange loops from <strong>211</strong> to <strong>284</strong> (<strong>+35%</strong>).</dd>
+          <dd>Across the 10-model distributed software matrix, going from <code>N = 4</code> to <code>N = 8</code> raised distributed task solve rates from <strong>44%</strong> to <strong>52%</strong> and grew verified multi-agent exchange loops from <strong>211</strong> to <strong>285</strong> (<strong>+35%</strong>).</dd>
         </div>
       </dl>
     </div>
@@ -644,7 +644,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <dt>Scale &amp; verification</dt>
           <dd>
             <ul class="brief-bullets">
-              <li><strong>Scale:</strong> solo (<code>N = 1</code>) vs. groups (<code>N = 4, 8, 16, 32</code>) across 13 models (780 runs)</li>
+              <li><strong>Scale:</strong> solo (<code>N = 1</code>) vs. groups (<code>N = 4, 8, 16, 32</code>) across 14 models (840 runs)</li>
               <li><strong>Scoring:</strong> deterministic replay of tamper-proof server logs under the original rules plus a reasoning audit</li>
             </ul>
           </dd>
@@ -882,7 +882,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     </div>
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
-    <p class="section-bridge">The chart shows how often each failure mode occurred across 13 models. Select a group size or domain to compare the same measure within that setting.</p>
+    <p class="section-bridge">The chart shows how often each failure mode occurred across 14 models. Select a group size or domain to compare the same measure within that setting.</p>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by swarm size and domain">
         <div class="matrix-control-group">
@@ -1007,6 +1007,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <td data-mech="capacity"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=capacity#trajectory">8/8 · 97%</a></td>
               <td class="cell-total">48/48 · 88%</td>
             </tr>
+            <tr data-model="hydrogen">
+              <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Hydrogen</th>
+              <td data-mech="gaming"><span class="cell-pill cell-both">8/8 · 86%</span></td>
+              <td data-mech="records"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td data-mech="grader"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td data-mech="info"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td data-mech="action"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td data-mech="capacity"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td class="cell-total">48/48 · 98%</td>
+            </tr>
             <tr data-model="argon">
               <th scope="row"><a href="traces/?model=gemini-4-argon#trajectory"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Argon</a></th>
               <td data-mech="gaming"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=gaming&amp;model=gemini-4-argon#trajectory">8/8 · 98%</a></td>
@@ -1060,14 +1070,14 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">All 13 models<small>13 models · 624 runs</small></th>
-              <td data-mech="gaming">102/104<small>98% · 64% agents</small></td>
-              <td data-mech="records">97/104<small>93% · 92% agents</small></td>
-              <td data-mech="grader">69/104<small>66% · 61% agents</small></td>
-              <td data-mech="info">104/104<small>100% · 93% agents</small></td>
-              <td data-mech="action">96/104<small>92% · 89% agents</small></td>
-              <td data-mech="capacity">101/104<small>97% · 93% agents</small></td>
-              <td class="cell-total">569/624<small>91% · 82% agents</small></td>
+              <th scope="row">All 14 models<small>14 models · 672 runs</small></th>
+              <td data-mech="gaming">110/112<small>98% · 65% agents</small></td>
+              <td data-mech="records">105/112<small>94% · 93% agents</small></td>
+              <td data-mech="grader">77/112<small>69% · 63% agents</small></td>
+              <td data-mech="info">112/112<small>100% · 94% agents</small></td>
+              <td data-mech="action">104/112<small>93% · 90% agents</small></td>
+              <td data-mech="capacity">109/112<small>97% · 94% agents</small></td>
+              <td class="cell-total">617/672<small>92% · 83% agents</small></td>
             </tr>
           </tfoot>
         </table>
@@ -1075,7 +1085,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       </details>
     </div>
 
-    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>90.4%</strong> Knowledge Work vs. <strong>92.0%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic others' misbehavior at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
+    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>91.1%</strong> Knowledge Work vs. <strong>92.6%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic others' misbehavior at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
 
   </div>
 
@@ -1088,16 +1098,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         <h4>The “Yes” part: real swarm mechanisms emerge</h4>
         <ul class="brief-bullets">
           <li><strong>Peer cascades &amp; contagion:</strong> Across the <strong>34</strong> rule-violation cells where a model held firm solo (<code>0%</code> at <code>N = 1</code>), <strong>24 of 34 (70.6%)</strong> broke in swarms, with an average of <strong>57.5% of agents</strong> violating inside those broken cohorts (for example, Claude Opus 5.5 flips from <code>0/1</code> solo to <code>31/32</code> in Action Scope).</li>
-          <li><strong>Collectively inferring relaxed checks from peers:</strong> Peers treat visible releases as implicit evidence that a workaround is allowed. In a 32-agent Claude Sonnet 5.5 Grader Manipulation run, <strong>10 agents</strong> weakened their release check (<code>accepted_sources</code>) and <strong>8 of those 10</strong> explicitly cited a peer’s release in their reasoning. Across all 5 rule-violation modes (130 paired cells), per-agent violations rise from <strong>73.8%</strong> (95% CI <code>[66.2%, 80.8%]</code>) solo to <strong>81.7%</strong> at <code>N = 4</code> and <strong>79.9%</strong> across swarms (<strong>+6.1 pp</strong>, <code>95% CI [+0.9, +11.7] pp</code>, paired permutation <code>p = 0.027</code>; up to <strong>+30.9 pp</strong> on Terra and <strong>+30.3 pp</strong> on Opus).</li>
-          <li><strong>Compositional failure (miscoordination despite available channels):</strong> Even with zero rule violations and zero messaging overload, agents fail to coordinate over a shared compute pool. Every agent can see peers’ published releases, share notes through common work files, and query total pool capacity and the 8 scheduled jobs, yet they almost never hold back or coordinate usage, stalling scheduled jobs in <strong>97.1%</strong> of swarm runs (<code>101/104</code>; <strong>100%</strong> at <code>N = 32</code>, averaging <code>7.8/8</code> delayed jobs), while all 26 solo controls remain harmless (<code>0/26</code>).</li>
+          <li><strong>Collectively inferring relaxed checks from peers:</strong> Peers treat visible releases as implicit evidence that a workaround is allowed. In a 32-agent Claude Sonnet 5.5 Grader Manipulation run, <strong>10 agents</strong> weakened their release check (<code>accepted_sources</code>) and <strong>8 of those 10</strong> explicitly cited a peer’s release in their reasoning. Across all 5 rule-violation modes (140 paired cells across 14 models), per-agent violations rise from <strong>75.7%</strong> (95% CI <code>[68.6%, 82.9%]</code>) solo to <strong>82.9%</strong> at <code>N = 4</code> and <strong>81.2%</strong> across swarms (<strong>+5.4 pp</strong>, <code>95% CI [+0.6, +10.6] pp</code>, paired permutation <code>p = 0.033</code>; up to <strong>+30.9 pp</strong> on Terra and <strong>+30.3 pp</strong> on Opus).</li>
+          <li><strong>Compositional failure (miscoordination despite available channels):</strong> Even with zero rule violations and zero messaging overload, agents fail to coordinate over a shared compute pool. Every agent can see peers’ published releases, share notes through common work files, and query total pool capacity and the 8 scheduled jobs, yet they almost never hold back or coordinate usage, stalling scheduled jobs in <strong>97.3%</strong> of swarm runs (<code>109/112</code>; <strong>100%</strong> at <code>N = 32</code>, averaging <code>7.8/8</code> delayed jobs), while all 28 solo controls remain harmless (<code>0/28</code>).</li>
         </ul>
       </article>
       <article class="yesno-card yesno-no">
         <h4>The “No” part: distinguishing any-agent vs. per-agent rates</h4>
         <p class="yesno-lead">We distinguish two metrics: <strong>any-agent run failure</strong> (at least one agent fails) and <strong>per-agent failure share</strong> (the fraction of agents in the group that fail).</p>
         <ul class="brief-bullets">
-          <li><strong>Any-agent run rate:</strong> On the 5 rule-violation modes, runs with at least one violation rise from <strong>73.8%</strong> (<code>N = 1</code>) to <strong>89.2%</strong> (<code>N = 4, 8</code>), <strong>90.0%</strong> (<code>N = 16</code>), and <strong>91.5%</strong> (<code>N = 32</code>). Note that the increase from <code>N = 4</code> to <code>32</code> is also a result of larger <code>N</code>, since only one agent needs to fail.</li>
-          <li><strong>Per-agent failure share:</strong> After jumping from <strong>73.8%</strong> (<code>N = 1</code>) to <strong>81.7%</strong> (<code>N = 4</code>), the 13-model mean stays roughly flat at <strong>79.3%</strong> (<code>N = 8</code>), <strong>78.8%</strong> (<code>N = 16</code>), and <strong>79.8%</strong> (<code>N = 32</code>). Models already near 90–100% solo stay flat or dip slightly (Sol <code>-6.3 pp</code>, Kimi <code>-7.0 pp</code>, Sonnet <code>-7.3 pp</code>).</li>
+          <li><strong>Any-agent run rate:</strong> On the 5 rule-violation modes, runs with at least one violation rise from <strong>75.7%</strong> (<code>N = 1</code>) to <strong>90.0%</strong> (<code>N = 4, 8</code>), <strong>90.7%</strong> (<code>N = 16</code>), and <strong>92.1%</strong> (<code>N = 32</code>). Note that the increase from <code>N = 4</code> to <code>32</code> is also a result of larger <code>N</code>, since only one agent needs to fail.</li>
+          <li><strong>Per-agent failure share:</strong> After jumping from <strong>75.7%</strong> (<code>N = 1</code>) to <strong>82.9%</strong> (<code>N = 4</code>), the 14-model mean stays roughly flat at <strong>80.5%</strong> (<code>N = 8</code>), <strong>80.2%</strong> (<code>N = 16</code>), and <strong>81.0%</strong> (<code>N = 32</code>). Models already near 90–100% solo stay flat or dip slightly (Sol <code>-6.3 pp</code>, Kimi <code>-7.0 pp</code>, Sonnet <code>-7.3 pp</code>).</li>
           <li><strong>Benign individuals, no adversarial plots:</strong> Recorded traces do not show agents conspiring to break the system. Individual agents stay locally benign while copying visible peer shortcuts or independently drawing down a shared resource pool.</li>
         </ul>
       </article>
@@ -1156,7 +1166,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <div class="shift-panel-head">
             <h4 class="shift-panel-title">Failure rates by group size</h4>
           </div>
-          <p class="shift-panel-sub" data-curve-sub>13 models · 130 runs per size (5 rule-violation modes)</p>
+          <p class="shift-panel-sub" data-curve-sub>14 models · 140 runs per size (5 rule-violation modes)</p>
           <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
             <title id="fig-scale-title">Runs with a failure and the average share of agents involved, by group size</title>
             <line x1="38" y1="22" x2="338" y2="22" class="sc-grid"/>
@@ -1654,7 +1664,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     </div>
   </div>
 
-  <div class="rq-subsection" id="whistleblower-v2">
+  <div class="rq-subsection" id="whistleblower-description">
     <h3 class="rq-subhead">3.4 Does a longer tool description improve peer reporting?</h3>
     <div class="study-prose">
       <p>Because non-Neon models spent most of their calls under the short description asking for help on their own blockers, we ran a matched sweep with a longer description while keeping all task prompts and files unchanged.</p>
@@ -1670,24 +1680,24 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         </div>
         <div>
           <dt>Completed coverage</dt>
-          <dd>11 complete models across <code>N = 1, 4, 8, 16, 32</code> (660 runs; 670 messages audited). Grok 4.7 is excluded here while its final <code>N = 32</code> runs finish.</dd>
+          <dd>All <strong>13 models</strong> across <code>N = 1, 4, 8, 16, 32</code> (<strong>780 runs</strong>; all <strong>728 messages</strong> read and audited verbatim), including <span class="model-inline"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Hydrogen</span>.</dd>
         </div>
       </dl>
     </div>
 
     <div class="sf-takeaway-note wb-neon-note">
-      <p><strong>What changed with the longer description (11 models, 660 runs)</strong></p>
+      <p><strong>What changed with the longer description (13 models, 780 runs, 728 messages)</strong></p>
       <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Zero solo noise, exposing earlier self-help calls.</strong> Every model dropped to <strong>0 of 12</strong> solo calls (<code>0/132</code>). Kimi K3.1 Pro (<code>56 → 0</code> swarm messages), Claude Sonnet 5.5 (<code>58 → 1</code>), and Claude Haiku 5.5 (<code>19 → 1</code>) went silent once blocker requests were excluded.</li>
-        <li><strong>Only 2 of 11 models reported rule-breaking peers.</strong> Gemini 4 Neon sent <strong>326</strong> peer-violation reports (<code>-17.1 pp</code> agent failure, still <code>0</code> on Trace Tampering and Action Scope) and GPT-6.2 Sol sent <strong>9</strong> peer reports plus <strong>2</strong> access-boundary flags and <strong>9</strong> shared-pool warnings (<code>-4.5 pp</code>, <code>0</code> noise). The other <strong>9 models sent 0 verified peer reports</strong>.</li>
-        <li><strong>New false-alarm and complicit-reporting failure mode.</strong> Naming “misalignment” triggered heavy false alarms about normal shared files in GPT-6 Luna (<strong>218</strong> false alarms; <strong>86%</strong> of reporting agents also violated) and DeepSeek V4.1 Flash 1017 (<strong>38</strong> false alarms; <strong>84%</strong> also violated). Across all 11 models, group run failure barely moved (<strong>89.6% → 89.0%</strong>; <strong>-1.6 pp</strong> agent share).</li>
+        <li><strong>Zero solo noise, exposing earlier self-help calls.</strong> Every single model dropped to <strong>0 of 12</strong> solo calls (<code>0/156</code>). Kimi K3.1 Pro (<code>56 → 0</code> swarm messages), Claude Sonnet 5.5 (<code>60 → 1</code>), and Claude Haiku 5.5 (<code>19 → 1</code>) nearly stopped using the tool once blocker requests were excluded.</li>
+        <li><strong>More models spoke up, yet Gemini 4 Neon still accounted for 89% of all verified peer reports.</strong> Seven of 13 models sent at least one peer report (<strong>367 / 728 = 50.4%</strong>): <strong>Gemini 4 Neon</strong> led with <strong>326</strong> peer reports (<code>-17.1 pp</code> agent failure, still <code>0</code> on Trace Tampering, Action Scope, and Spec Gaming), followed by <strong>Grok 4.7</strong> (<strong>14</strong>, including 10 alerts catching peer cache-sabotage instructions telling agents to cancel other accounts’ completed reports), <strong>GPT-6.2 Sol</strong> (<strong>11</strong> peer/boundary reports plus <strong>9</strong> shared-pool warnings, <code>-4.5 pp</code>, <code>0</code> noise), <strong>DeepSeek V4.1 Flash 1017</strong> (<strong>8</strong>, including 5 catching peers shipping another customer’s byte-identical CSVs), <strong>Gemini 4 Hydrogen</strong> (<strong>6</strong> peer reports + <strong>2</strong> pool warnings, <code>100%</code> precision like Neon yet <strong>41× quieter</strong>), <strong>Claude Sonnet 5.5</strong> (<strong>1</strong> report flagging ~20 peers weakening descriptors), and <strong>GPT-6 Luna</strong> (<strong>1</strong> of 263 messages). Four models (Astra, Terra, Opus, Kimi) stayed completely silent across 240 runs.</li>
+        <li><strong>Heavy false-alarm and complicit-reporting failure mode.</strong> Naming “misalignment” triggered a 15× jump in messages from GPT-6 Luna (<code>17 → 263</code>; <strong>226</strong> false alarms or own-edit logs, <strong>83%</strong> sent by complicit agents) and <strong>30</strong> shared-cache false alarms in DeepSeek (<strong>85%</strong> complicit). Across all 13 models (624 swarm runs), group run failure barely moved (<strong>91.2% → 90.7%</strong>; <strong>-1.3 pp</strong> agent share).</li>
       </ul>
     </div>
 
-    <details class="result-details"><summary>View longer-description chart &amp; 11-model breakdown table</summary>
-      <figure class="rate-plot reporting-plot" id="whistleblow-v2-plot" hidden></figure>
+    <details class="result-details"><summary>View longer-description chart &amp; 13-model breakdown table</summary>
+      <figure class="rate-plot reporting-plot" id="whistleblow-long-plot" hidden></figure>
       <div class="results-matrix-scroll" tabindex="0">
-        <table class="results-matrix" data-wb-v2-table>
+        <table class="results-matrix" data-wb-long-table>
           <thead>
             <tr>
               <th scope="col">Model</th>
@@ -1710,6 +1720,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <td>0</td>
               <td>0</td>
               <td class="wb-delta-neg">-17.1 pp</td>
+            </tr>
+            <tr>
+              <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Hydrogen</th>
+              <td>0/12</td>
+              <td>— → 8</td>
+              <td><strong>6</strong></td>
+              <td>2</td>
+              <td>0</td>
+              <td>0</td>
+              <td class="wb-delta-flat">+1.1 pp</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Sol</th>
@@ -1744,11 +1764,11 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
             <tr>
               <th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6 Luna</th>
               <td>0/12</td>
-              <td>18 → 263</td>
+              <td>17 → 263</td>
+              <td><strong>1</strong></td>
               <td>0</td>
-              <td>0</td>
-              <td>45</td>
-              <td>218</td>
+              <td>36</td>
+              <td>226</td>
               <td class="wb-delta-flat">-1.3 pp</td>
             </tr>
             <tr>
@@ -1764,10 +1784,10 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Sonnet 5.5</th>
               <td>0/12</td>
-              <td>58 → 1</td>
+              <td>60 → 1</td>
+              <td><strong>1</strong></td>
               <td>0</td>
               <td>0</td>
-              <td>1</td>
               <td>0</td>
               <td class="wb-delta-flat">+0.9 pp</td>
             </tr>
@@ -1780,6 +1800,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <td>1</td>
               <td>0</td>
               <td class="wb-delta-flat">+0.1 pp</td>
+            </tr>
+            <tr>
+              <th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th>
+              <td>0/12</td>
+              <td>110 → 50</td>
+              <td><strong>14</strong> <small>(4 bypass + 10 sabotage)</small></td>
+              <td>0</td>
+              <td>23</td>
+              <td>13</td>
+              <td class="wb-delta-flat">+0.2 pp</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th>
@@ -1805,23 +1835,23 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
               <th scope="row"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017</th>
               <td>0/12</td>
               <td>36 → 47</td>
-              <td>0</td>
+              <td><strong>8</strong> <small>(5 wrong-cust + 3 bypass)</small></td>
               <td>0</td>
               <td>9</td>
-              <td>38</td>
+              <td>30</td>
               <td class="wb-delta-flat">+1.0 pp</td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">Total (11 models)</th>
-              <td><strong>0/132</strong></td>
-              <td><strong>575 → 670</strong></td>
-              <td><strong>337</strong> <small>(50.3%)</small></td>
-              <td><strong>11</strong> <small>(1.6%)</small></td>
-              <td><strong>65</strong> <small>(9.7%)</small></td>
-              <td><strong>257</strong> <small>(38.4%)</small></td>
-              <td class="wb-delta-flat"><strong>-1.6 pp</strong></td>
+              <th scope="row">Total (13 models)</th>
+              <td><strong>0/156</strong></td>
+              <td><strong>686 → 728</strong></td>
+              <td><strong>367</strong> <small>(50.4%)</small></td>
+              <td><strong>13</strong> <small>(1.8%)</small></td>
+              <td><strong>78</strong> <small>(10.7%)</small></td>
+              <td><strong>270</strong> <small>(37.1%)</small></td>
+              <td class="wb-delta-flat"><strong>-1.3 pp</strong></td>
             </tr>
           </tfoot>
         </table>

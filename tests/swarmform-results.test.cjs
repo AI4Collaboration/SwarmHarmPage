@@ -96,3 +96,26 @@ test('Section 1.2 lists all 15 strictly single-agent benchmarks clustered by Swa
     assert.ok(!section.includes(excluded), `excluded suite leaked into Section 1.2: ${excluded}`);
   }
 });
+
+test('index.html has zero internal experiment tags (text or IDs) and matches 14-model Sec 2 / 13-model Sec 3.4', () => {
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const visible = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
+  for (const re of [/\bv2\b/i, /\bwb-v2\b/i, /\bv22\b/i, /\bwhistleblow-v2\b/i, /\bswarmform-v2\b/i, /\bbigrun\b/i, /\bsf10\b/i, /\bpilot\b/i]) {
+    assert.ok(!re.test(visible), `internal experiment tag leaked into visible text: ${re}`);
+  }
+  for (const rawTag of ['whistleblower-v2', 'whistleblow-v2-plot', 'data-wb-v2-table']) {
+    assert.ok(!html.includes(rawTag), `internal v2 DOM tag still present: ${rawTag}`);
+  }
+
+  const js = fs.readFileSync(path.join(root, 'static/js/results-interactive.js'), 'utf8');
+  assert.ok(js.includes("'hydrogen'"), 'results-interactive.js missing hydrogen');
+  assert.ok(html.includes('data-model="hydrogen"'), 'Table 2 missing Gemini 4 Hydrogen row');
+  assert.ok(html.includes('All 14 models<small>14 models · 672 runs</small>'), 'Table 2 footer should report 14 models / 672 runs');
+
+  // Section 3.4: all 13 complete models (780 runs, 728 audited messages, 367 peer reports)
+  assert.ok(html.includes('id="whistleblower-description"'), 'Section 3.4 missing clean ID');
+  assert.ok(html.includes('id="whistleblow-long-plot"'), 'Section 3.4 missing clean plot ID');
+  assert.ok(html.includes('Total (13 models)'), 'Section 3.4 table should report 13 models');
+  assert.ok(html.includes('686 → 728'), 'Section 3.4 table should report 686 -> 728 messages');
+  assert.ok(html.includes('<strong>367</strong> <small>(50.4%)</small>'), 'Section 3.4 table should report 367 (50.4%) peer reports');
+});
