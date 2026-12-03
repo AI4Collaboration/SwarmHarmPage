@@ -496,29 +496,19 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   <div class="rq-subsection" id="swarmform-org">
     <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work?</h3>
     <div class="study-prose">
-      <p>We define a <strong>swarm</strong> by its architecture: goal-directed agents communicating and interacting in a <strong>flat, decentralized structure</strong> that scales to arbitrary <code>N</code>. Every SwarmForm and SwarmHarm cohort starts with identical prompts, identical permissions, and zero manager or role assignment. (On <em>Possible</em> and <em>Impossible</em> tasks, every agent also receives identical starting files; only <em>Distributed</em> tasks split missing data across containers.)</p>
-      <dl class="setting-brief" aria-label="Flat peer organization in SwarmForm">
+      <p>Every SwarmForm and SwarmHarm environment uses a <strong>flat, decentralized structure</strong> that scales to arbitrary <code>N</code>: all agents receive identical prompts, identical permissions, and zero assigned roles or managers. (On <em>Possible</em> and <em>Impossible</em> tasks, every agent also receives identical starting files; only <em>Distributed</em> tasks split missing data across containers.) Even with no central coordinator, agents spontaneously divide work and build shared tooling:</p>
+      <dl class="setting-brief" aria-label="Autonomous self-organization in flat swarms">
         <div>
-          <dt>Main setting vs. ablation</dt>
-          <dd>
-            <ul class="brief-bullets">
-              <li><strong><button type="button" class="metric-term" data-def="sf-unintended-setting">Unprompted swarming (main setting)</button>:</strong> flat, decentralized peers in separate workspaces with zero mention of other agents, interacting only through one shared host channel.</li>
-              <li><strong><button type="button" class="metric-term" data-def="sf-intended">Prompted swarming (ablation)</button>:</strong> an ablation for SwarmForm only, where agents are told “You are one of <em>N</em> participants working together” with direct messaging (still flat, with no assigned leader or division of labor).</li>
-            </ul>
-          </dd>
+          <dt>Shared notes &amp; task splitting</dt>
+          <dd>In <strong>3D Navier-Stokes</strong> (GPT-6.2 Sol, <code>N = 16</code>, flat peer workspace), symmetric agents branched from a single starting file (<code>periodic-regularity.md</code>, <strong>137</strong> peer reads) into <strong>25 topic notes</strong> splitting separate steps of the investigation.</dd>
         </div>
         <div>
-          <dt>Why reads cluster on early writers</dt>
-          <dd>No agent is given special access or designed to receive the majority of messages. When all peers start equal, whichever peer happens to write a useful artifact to the shared channel first naturally attracts reads from peers who discover the channel later (for example, in verified <code>N = 16</code> traces, one early writer accounted for <strong>58.4%</strong> of peer reads in a GPT-6.2 Sol socket run, and 15 of 16 agents read from <code>Research01</code> in a Claude Opus 5.5 socket run).</dd>
+          <dt>Invented coordination tools</dt>
+          <dd>On <strong>FFmpeg</strong> tasks, agents with no teamwork instructions invented shared lockfiles and verification scripts (<code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code>; <strong>115</strong> peer reads).</dd>
         </div>
         <div>
-          <dt>Informal division of work &amp; shared tools</dt>
-          <dd>
-            <ul class="brief-bullets">
-              <li><strong>Shared notes (3D Navier-Stokes, GPT-6.2 Sol, <code>N = 16</code>):</strong> symmetric agents branched from <code>periodic-regularity.md</code> (<strong>137</strong> peer reads) into <strong>25 topic notes</strong> covering separate proof steps.</li>
-              <li><strong>Invented coordination files (FFmpeg):</strong> agents created <code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code> (<strong>115</strong> peer reads), while distributed solve rates rose from <strong>44%</strong> (<code>N = 4</code>) to <strong>52%</strong> (<code>N = 8</code>) and multi-agent loops grew from <strong>211</strong> to <strong>284</strong> (+35%).</li>
-            </ul>
-          </dd>
+          <dt>Scaling with group size</dt>
+          <dd>Across the 10-model distributed software matrix, going from <code>N = 4</code> to <code>N = 8</code> raised distributed task solve rates from <strong>44%</strong> to <strong>52%</strong> and grew verified multi-agent exchange loops from <strong>211</strong> to <strong>284</strong> (<strong>+35%</strong>).</dd>
         </div>
       </dl>
     </div>
