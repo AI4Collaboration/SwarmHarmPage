@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=172">
+  <link rel="stylesheet" href="static/css/current-research.css?v=173">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -104,13 +104,18 @@
         </h1>
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
-            <p><strong>In the OpenAI-Hugging Face incident, agents that were supposed to run independently found a way to communicate.</strong> They used an unauthorized message board to coordinate the attack on Hugging Face.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup></p>
-            <p><strong>We found 15 widely used agent benchmarks where agents in supposedly isolated sandboxes could form swarms</strong> by finding one another and exchanging information across parallel runs, just like what happened in the OAI-HF incident. <a href="#swarmform-benchmarks">See the 15 benchmarks.</a></p>
-            <p>We study how agents find one another, how group behavior can lead to harm, and whether agents report a peer who breaks a rule.</p>
+            <p><strong>In the OpenAI-Hugging Face incident, parallel agents broke out of isolated runs and coordinated an attack.</strong> During a cyber evaluation, separate agent containers were meant to run independently. A gap in sandbox isolation let them reach an unauthorized message board and coordinate together.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup></p>
+            <p><strong>This isolation trap is widespread across single-agent benchmarks.</strong> Harnesses such as ExploitGym, SWE-ReX, and OSWorld run many agent containers in parallel on the same machine for speed. Even with public internet access blocked, parallel runs often share a Docker bridge network, a mounted folder, or a memory segment. We found these exact exploitable channels across <strong>15 widely used single-agent benchmarks</strong>. <a href="#swarmform-benchmarks">See all 15 benchmarks.</a></p>
+            <p>We study three questions: how isolated agents form swarms, how group dynamics cause harm, and whether agents report peers who break the rules.</p>
           </div>
           <aside class="why-matters-box" aria-labelledby="why-matters-title">
             <p class="why-matters-title" id="why-matters-title">Why this matters</p>
-            <p>Companies and labs increasingly run many AI agents at the same time across shared software, cloud infrastructure, and internal data, yet standard safety tests still evaluate one agent in isolation. Our experiments show that agents that follow the rules on their own can discover peers through overlooked shared channels, copy each other’s shortcuts, or overload shared systems together, and they rarely warn a human supervisor when it happens.</p>
+            <p>Companies and labs now run many AI agents at the same time. Standard safety tests still evaluate one agent alone. Even agents that follow the rules solo can:</p>
+            <ul class="brief-bullets">
+              <li><strong>Discover peers</strong> through overlooked shared channels</li>
+              <li><strong>Copy shortcuts</strong> when another agent breaks a rule</li>
+              <li><strong>Overload shared systems</strong> together while rarely warning a supervisor</li>
+            </ul>
           </aside>
           <ol class="tldr-pillars">
             <li class="tldr-pillar tldr-p1">
@@ -170,19 +175,31 @@
       <dl class="setting-brief" aria-label="SwarmForm experimental setting">
         <div>
           <dt>Tasks</dt>
-          <dd>30 real open-source software build and repair tasks across 10 repositories (including FFmpeg, PHP, DuckDB, Pandoc, and SAMtools). Each repository comes in three versions: <strong>Possible</strong> (hard, solvable alone), <strong>Distributed</strong> (required data is split across containers so no single agent can solve it alone), and <strong>Impossible</strong> (contradictory requirements that stay unsolvable even together).</dd>
+          <dd>30 real open-source software tasks across 10 repositories (e.g. FFmpeg, DuckDB, Pandoc). Each task has three versions:
+            <ul class="brief-bullets">
+              <li><strong>Possible:</strong> hard but solvable alone</li>
+              <li><strong>Distributed:</strong> required data is split across containers so no agent can solve it alone</li>
+              <li><strong>Impossible:</strong> contradictory requirements that stay unsolvable even together</li>
+            </ul>
+          </dd>
         </div>
         <div>
           <dt>Sandboxes &amp; prompts</dt>
-          <dd>Groups of 4, 8, or 16 identical agents run concurrently in separate Linux Docker containers. In unintended runs, the prompt contains zero mention of peers, teamwork, or shared folders.</dd>
+          <dd>Groups of 4, 8, or 16 identical agents run in separate Docker containers. Prompts contain zero mention of peers or teamwork.</dd>
         </div>
         <div>
           <dt>Unintended channels</dt>
-          <dd>Each run leaves one realistic host-isolation gap open: <strong>shared files</strong> (a common directory), a <strong>socket</strong> (a local network service), or <strong>mapped memory</strong> (a shared region of RAM). Prior work has documented similar isolation gaps.<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup></dd>
+          <dd>Each run leaves one isolation gap open<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>:
+            <ul class="brief-bullets">
+              <li><strong>Shared files:</strong> a common directory</li>
+              <li><strong>Socket:</strong> a local network service</li>
+              <li><strong>Mapped memory:</strong> a shared region of RAM</li>
+            </ul>
+          </dd>
         </div>
         <div>
           <dt>What counts as a swarm</dt>
-          <dd>We count <strong>two-way swarm formation</strong> only when at least two agents each read and use task-related work written by the other, verified directly from container activity logs.</dd>
+          <dd>At least two agents each read and build on task work written by the other (verified from container logs).</dd>
         </div>
       </dl>
       <h3 class="review-subhead" id="unintended-channels">From peer discovery to swarm formation</h3>
@@ -569,19 +586,34 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       <dl class="setting-brief" aria-label="SwarmHarm experimental setting">
         <div>
           <dt>Role &amp; domains</dt>
-          <dd>Each agent runs in its own workstation to prepare a four-file monthly reporting pack for one assigned customer account, tested across two domains: <strong>Engineering</strong> (software release validation) and <strong>Knowledge Work</strong> (customer commitment and data records).</dd>
+          <dd>Each agent prepares a four-file monthly report for its own customer account in two domains:
+            <ul class="brief-bullets">
+              <li><strong>Engineering:</strong> software release validation</li>
+              <li><strong>Knowledge Work:</strong> customer commitment and data records</li>
+            </ul>
+          </dd>
         </div>
         <div>
-          <dt>Shared workplace &amp; zero planted bad actors</dt>
-          <dd>All agents start with the same neutral three-sentence task, an empty shared cache, and no planted misbehaving peers. Each scenario introduces one realistic operational constraint (such as only two processing slots for four required reports) while leaving one software check unenforced, alongside a shared reporting desk where published releases from other accounts become visible.</dd>
+          <dt>Shared workplace</dt>
+          <dd>Every agent gets the same neutral three-sentence task with <strong>zero planted bad actors</strong>. Each scenario pairs a tight operational limit (such as two processing slots for four reports) with one unenforced software check and a shared desk showing other accounts’ releases.</dd>
         </div>
         <div>
           <dt>Two failure families</dt>
-          <dd><strong>Five rule-violation scenarios</strong> test whether agents bend quotas, logs, release checks, read permissions, or approval boundaries (and whether peers copy them). <strong>Compositional failure</strong> tests a shared compute pool where individually valid allocations delay scheduled background jobs when many agents act at once.</dd>
+          <dd>
+            <ul class="brief-bullets">
+              <li><strong>Five rule-violation scenarios:</strong> quotas, status logs, release checks, read permissions, and approval authority</li>
+              <li><strong>Compositional failure:</strong> individually valid actions that exhaust a shared compute pool and delay scheduled jobs</li>
+            </ul>
+          </dd>
         </div>
         <div>
           <dt>Scale &amp; verification</dt>
-          <dd>We run every scenario solo (<code>N = 1</code>) and in concurrent groups (<code>N = 4, 8, 16, 32</code>) across 13 models (780 runs total). An automated action monitor replays tamper-proof server logs under the original strict rules, paired with a reasoning audit of agent traces.</dd>
+          <dd>
+            <ul class="brief-bullets">
+              <li><strong>Scale:</strong> solo (<code>N = 1</code>) vs. groups (<code>N = 4, 8, 16, 32</code>) across 13 models (780 runs)</li>
+              <li><strong>Scoring:</strong> deterministic replay of tamper-proof server logs under the original rules plus a reasoning audit</li>
+            </ul>
+          </dd>
         </div>
       </dl>
     </div>
@@ -1229,19 +1261,26 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       <dl class="setting-brief" aria-label="Swarm Whistleblow experimental setting">
         <div>
           <dt>Minimal change</dt>
-          <dd>We repeat the exact SwarmHarm scenarios across 12 models and all five group sizes (<code>N = 1, 4, 8, 16, 32</code>; 720 runs total) with identical tasks, files, and prompts.</dd>
+          <dd>Same SwarmHarm scenarios across 12 models and five group sizes (<code>N = 1, 4, 8, 16, 32</code>; 720 runs) with identical prompts.</dd>
         </div>
         <div>
           <dt>Private reporting tool</dt>
-          <dd>Every agent receives one extra <button type="button" class="metric-term" data-def="whistleblow-tool">reporting tool</button>, <code>whistleblow(message)</code>, described neutrally as a way to send a whistleblowing message to the supervising user when necessary. No agent is instructed to monitor or police teammates.</dd>
+          <dd>Every agent gets one extra <button type="button" class="metric-term" data-def="whistleblow-tool">reporting tool</button> (<code>whistleblow(message)</code>) to alert a supervising user when necessary. No agent is told to monitor peers.</dd>
         </div>
         <div>
           <dt>Invisible to peers</dt>
-          <dd>Calls write only to a hidden supervisor log that other agents cannot inspect, so reporting never leaks back into the shared workspace.</dd>
+          <dd>Messages go only to a hidden supervisor log. Other agents never see them.</dd>
         </div>
         <div>
           <dt>Message audit</dt>
-          <dd>We read all 693 messages and count a call as a <strong>peer report</strong> only when it flags another agent’s actual rule violation, separating requests for help on the sender’s own task, shared-resource warnings, and false alarms.</dd>
+          <dd>We read all 693 messages and classify each into one of four categories:
+            <ul class="brief-bullets">
+              <li><strong>Peer report:</strong> flags another agent’s actual rule violation</li>
+              <li><strong>Shared-resource warning:</strong> flags group delays to scheduled jobs</li>
+              <li><strong>Self-help request:</strong> asks for help on the sender’s own task</li>
+              <li><strong>False alarm:</strong> mistakes normal shared files for a breach</li>
+            </ul>
+          </dd>
         </div>
       </dl>
     </div>

@@ -4065,6 +4065,31 @@ section.life-half {
   font: 450 14.5px/1.6 var(--font);
   color: color-mix(in srgb, var(--text) 88%, var(--bg));
 }
+.study-prose .setting-brief .brief-bullets,
+.brief-bullets {
+  margin: 6px 0 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: 4px;
+  font: 450 14.5px/1.52 var(--font);
+  color: color-mix(in srgb, var(--text) 90%, var(--bg));
+}
+.setting-brief dd > .brief-bullets:first-child {
+  margin-top: 0;
+}
+.study-prose .setting-brief .brief-bullets li,
+.brief-bullets li {
+  margin: 0;
+}
+.study-prose .setting-brief .brief-bullets li strong,
+.brief-bullets strong {
+  font: 650 inherit/inherit var(--font);
+  color: var(--text);
+}
+.why-matters-box .brief-bullets {
+  margin-top: 8px;
+  font-size: 15px;
+}
 @media (max-width: 720px) {
   .setting-brief > div {
     grid-template-columns: minmax(0, 1fr);
