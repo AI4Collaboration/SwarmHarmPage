@@ -3563,6 +3563,7 @@ section.life-half {
 .sch-head-red { fill: var(--rq2-accent); }
 .sch-head-amber { fill: #9a5508; }
 :root[data-theme="dark"] .sch-head-amber { fill: #f2bd76; }
+:root[data-theme="dark"] .sch-head-white { fill: #fff; }
 .sch-sub {
   fill: var(--muted);
   font: 450 11px/1.2 var(--font);
