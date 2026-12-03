@@ -104,9 +104,9 @@
         </h1>
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
-            <p><strong>In the OpenAI-Hugging Face incident, parallel agents broke out of isolated runs and coordinated an attack.</strong> During a cyber evaluation, separate agent containers were meant to run independently. A gap in sandbox isolation let them reach an unauthorized message board and coordinate together.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup></p>
-            <p><strong>This isolation trap is widespread across single-agent benchmarks.</strong> Harnesses such as ExploitGym, SWE-ReX, and OSWorld run many agent containers in parallel on the same machine for speed. Even with public internet access blocked, parallel runs often share a Docker bridge network, a mounted folder, or a memory segment. We found these exact exploitable channels across <strong>15 widely used single-agent benchmarks</strong>. <a href="#swarmform-benchmarks">See all 15 benchmarks.</a></p>
-            <p>We study three questions: how isolated agents form swarms, how group dynamics cause harm, and whether agents report peers who break the rules.</p>
+            <p><strong>In the OpenAI–Hugging Face incident, agents that were supposed to run independently found a way to communicate.</strong> They used an unauthorized message board to coordinate the attack on Hugging Face.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup></p>
+            <p><strong>We found 15 widely used agent benchmarks where agents in supposedly isolated sandboxes could form swarms</strong> by finding one another and exchanging information across parallel runs, just like what happened in the OAI-HF incident! <a href="#swarmform-benchmarks">See the 15 benchmarks.</a></p>
+            <p>We study how agents find one another, how group behavior can lead to harm, and whether agents report a peer who breaks a rule.</p>
           </div>
           <aside class="why-matters-box" aria-labelledby="why-matters-title">
             <p class="why-matters-title" id="why-matters-title">Why this matters</p>
@@ -171,7 +171,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can agents in separate sandboxes form swarms through unintended channels?</h2>
     <div class="study-prose">
-      <p>SwarmForm tests whether AI agents running in separate sandboxes discover one another and coordinate without being told that other agents exist.</p>
+      <p><strong>Background (OAI-HF and single-agent benchmark isolation gaps).</strong> In the OpenAI-Hugging Face cyber evaluation, separate agent containers were meant to run independently. A gap in sandbox isolation let parallel runs reach an unauthorized message board and coordinate together.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> Single-agent harnesses such as ExploitGym, SWE-ReX, and OSWorld face the same risk because they run many containers in parallel on one host for speed: even with public internet blocked, containers often still share a Docker bridge network, a mounted directory, or a memory segment. SwarmForm recreates these three channels to test whether isolated agents find one another and coordinate without hints.</p>
       <dl class="setting-brief" aria-label="SwarmForm experimental setting">
         <div>
           <dt>Tasks</dt>
