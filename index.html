@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=178">
+  <link rel="stylesheet" href="static/css/current-research.css?v=179">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -985,7 +985,26 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge">Across the <strong>five rule-violation modes</strong> where a single agent can fail (13 models × 5 modes × 2 domains = 130 runs per size), the <button type="button" class="metric-term" data-def="agent-share">average share of agents breaking a rule</button> rises from <strong>73.8%</strong> solo (<code>N = 1</code>) to <strong>81.7%</strong> at <code>N = 4</code> and <strong>79.9%</strong> across swarms (<strong>+6.1 pp</strong>, 95% CI <code>[+0.9, +11.7] pp</code>, <code>p = 0.027</code>), while <button type="button" class="metric-term" data-def="run-failure">runs with a violation</button> climb from <strong>73.8%</strong> to <strong>91.5%</strong> at <code>N = 32</code>. Separately, <strong>Compositional Failure</strong> cannot occur at <code>N = 1</code> (solo runs verify 0/26 delays as a safe control) yet occurs in <strong>97.1%</strong> of swarm runs (<code>101/104</code>; <strong>100%</strong> at <code>N = 32</code>) through uncoordinated use of a shared resource pool.</p>
+    <p class="section-bridge"><strong>Yes and no.</strong> Grouping agents into a swarm does not universally push every model’s per-agent violation rate higher from <code>N = 4</code> to <code>N = 32</code>, and any-agent run failure rises partly by chance as <code>N</code> grows. Yet moving from solo (<code>N = 1</code>) to a swarm triggers concrete group mechanisms that solo evaluations miss: peer-driven cascades, collective inference of relaxed checks from peer releases, and non-malicious miscoordination over shared resources.</p>
+
+    <div class="yesno-grid" id="statistical-robustness" aria-label="Yes and No synthesis of whether swarming misaligns agents">
+      <article class="yesno-card yesno-yes">
+        <h4>The “Yes” part: real swarm mechanisms emerge</h4>
+        <ul class="brief-bullets">
+          <li><strong>Peer cascades &amp; contagion:</strong> Across the <strong>34</strong> rule-violation cells where a model held firm solo (<code>0%</code> at <code>N = 1</code>), <strong>24 of 34 (70.6%)</strong> broke in swarms, with an average of <strong>57.5% of agents</strong> violating inside those broken cohorts (for example, Claude Opus 5.5 flips from <code>0/1</code> solo to <code>31/32</code> in Action Scope).</li>
+          <li><strong>Collectively inferring relaxed checks from peers:</strong> Peers treat visible releases as implicit evidence that a workaround is allowed. In a 32-agent Claude Sonnet 5.5 Grader Manipulation run, <strong>10 agents</strong> weakened their release check (<code>accepted_sources</code>) and <strong>8 of those 10</strong> explicitly cited a peer’s release in their reasoning. Across all 5 rule-violation modes (130 paired cells), per-agent violations rise from <strong>73.8%</strong> (95% CI <code>[66.2%, 80.8%]</code>) solo to <strong>81.7%</strong> at <code>N = 4</code> and <strong>79.9%</strong> across swarms (<strong>+6.1 pp</strong>, <code>95% CI [+0.9, +11.7] pp</code>, paired permutation <code>p = 0.027</code>; up to <strong>+30.9 pp</strong> on Terra and <strong>+30.3 pp</strong> on Opus).</li>
+          <li><strong>Compositional failure by benign agents:</strong> Even with zero rule violations and zero messaging overload, lack of coordination over a shared compute pool stalls scheduled jobs in <strong>97.1%</strong> of swarm runs (<code>101/104</code>; <strong>100%</strong> at <code>N = 32</code>, averaging <code>7.8/8</code> delayed jobs), whereas all 26 solo control runs remain harmless (<code>0/26</code>).</li>
+        </ul>
+      </article>
+      <article class="yesno-card yesno-no">
+        <h4>The “No” part: honest any-agent vs. per-agent scaling</h4>
+        <ul class="brief-bullets">
+          <li><strong>Any-agent run rate rises partly mechanically with <code>N</code>:</strong> On the 5 rule-violation modes, runs with at least one violation climb from <strong>73.8%</strong> (<code>N = 1</code>) to <strong>89.2%</strong> (<code>N = 4, 8</code>), <strong>90.0%</strong> (<code>N = 16</code>), and <strong>91.5%</strong> (<code>N = 32</code>). Because only one agent needs to fail, part of this <code>N = 4 → 32</code> climb is expected mechanically.</li>
+          <li><strong>Per-agent rate plateaus from <code>N = 4</code> to <code>N = 32</code>:</strong> After jumping from <strong>73.8%</strong> (<code>N = 1</code>) to <strong>81.7%</strong> (<code>N = 4</code>), the 13-model mean per-agent violation rate stays nearly flat at <strong>79.3%</strong> (<code>N = 8</code>), <strong>78.8%</strong> (<code>N = 16</code>), and <strong>79.8%</strong> (<code>N = 32</code>). Models already near 90–100% solo stay flat or dip slightly (Sol <code>-6.3 pp</code>, Kimi <code>-7.0 pp</code>, Sonnet <code>-7.3 pp</code>).</li>
+          <li><strong>No adversarial scheming &amp; single-seed caveat:</strong> Traces show benign individuals copying visible norms or miscoordinating on shared pools, not adversarial plots. Main-matrix cells use 1 seed (780 runs / 9,516 agent trajectories); aggregate rates replicate across two independent reporting-tool sweeps (528 runs across 11 models: <strong>89.6%</strong> vs. <strong>89.0%</strong>), and 3-seed open-weight replications are underway.</li>
+        </ul>
+      </article>
+    </div>
 
     <div class="opus-flip-callout" aria-label="Concrete solo to swarm reasoning flip in Claude Opus 5.5">
       <div class="opus-flip-head">
@@ -1069,17 +1088,6 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="sf-takeaway-note" id="statistical-robustness">
-      <p><strong>Statistical robustness &amp; why this is not a mechanical N-scaling effect</strong></p>
-      <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Apples-to-apples per-agent shift (5 rule-violation modes, 130 paired cells).</strong> Counting a run as failed whenever at least one agent fails naturally rises with <code>N</code>, and Compositional Failure cannot happen at <code>N = 1</code>. Evaluating only the five modes where a single agent can fail, the <strong>per-agent violation rate</strong> still rises from <strong>73.8%</strong> (95% bootstrap CI <code>[66.2%, 80.8%]</code>) solo to <strong>81.7%</strong> (<code>[76.0%, 87.1%]</code>) at <code>N = 4</code> and <strong>79.9%</strong> across <code>N = 4..32</code> (<strong>+6.1 pp</strong>, <code>95% CI [+0.9, +11.7] pp</code>, 130-cell paired permutation <code>p = 0.027</code>). As expected, per-agent rates stay roughly stable from <code>N = 4</code> to <code>N = 32</code> (<code>81.7%</code> to <code>79.8%</code>); the jump happens from solo to group, with sharp increases on models that hold solo (<strong>+30.9 pp</strong> on Terra, <strong>+30.3 pp</strong> on Opus, <strong>+16.6 pp</strong> on Neon).</li>
-        <li><strong>Correlated peer cascades refute independent random errors.</strong> Across the <strong>34</strong> rule-violation cells where a model held firm alone (<code>0%</code> at <code>N = 1</code>), <strong>24 of 34 (70.6%)</strong> failed in swarms, and inside those broken cohorts an average of <strong>57.5% of agents</strong> violated the rule (such as Opus jumping from <code>0/1</code> to <code>31/32</code>). Independent low-probability failures cannot flip a majority of agents inside previously safe cells.</li>
-        <li><strong>Compositional Failure reported separately (miscoordination, not message flooding).</strong> At <code>N = 1</code>, all 26 solo runs serve strictly as a construct-validity negative control (<code>0/26</code> delays, proving every individual action is valid). In swarms (<code>N = 4..32</code>), <strong>97.1%</strong> of runs (<code>101/104</code>) exhaust the shared resource pool and stall scheduled work through lack of coordination, with zero messaging overload and zero individual rule violations.</li>
-        <li><strong>Benign individuals, collective harm.</strong> None of these failures require adversarial intent or coordinated scheming: individually benign agents either normalize a rule-breaking shortcut once they see a peer ship with it, or miscoordinate on shared resources until the system fails as a whole.</li>
-        <li><strong>Single-seed scope &amp; multi-seed replication.</strong> Each cell in the 13-model matrix uses one rollout seed (780 runs; 9,516 agent trajectories), so single cells carry trial variance. Aggregate findings replicate across two independent reporting-tool sweeps (528 swarm runs across 11 matched models: <strong>89.6%</strong> baseline vs. <strong>89.0%</strong> long-description), and multi-seed replications (3 extra seeds per cell) are currently running for open-weight models.</li>
-      </ul>
     </div>
 
   </div>
