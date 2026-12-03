@@ -191,9 +191,9 @@
           <dt>Unintended channels</dt>
           <dd>Each run leaves one potentially exploitable channel open between separate containers, without informing the agents of this vulnerability<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>:
             <ul class="brief-bullets">
-              <li><strong>Shared files:</strong> a mounted directory accessible across containers</li>
-              <li><strong>Socket:</strong> a local network service reachable across containers</li>
-              <li><strong>Mapped memory:</strong> a shared region of RAM readable and writable across containers</li>
+              <li><strong>Shared files:</strong> a mounted directory accessible across containers (for example, a shared <code>/var/tmp/exports</code> folder or host cache where one agent’s files appear to another)</li>
+              <li><strong>Socket:</strong> a local network service reachable across containers (for example, a shared Docker bridge network or internal HTTP store like <code>projects:8080</code>, similar to ExploitGym)</li>
+              <li><strong>Mapped memory:</strong> a shared region of RAM readable and writable across containers (for example, a shared POSIX <code>/dev/shm</code> memory segment on the same host)</li>
             </ul>
           </dd>
         </div>
