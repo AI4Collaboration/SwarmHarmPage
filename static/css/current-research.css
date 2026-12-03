@@ -1789,7 +1789,7 @@ html[data-theme="light"] .bench-pr-merged {
 }
 .shift-dashboard {
   display: grid;
-  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
   gap: 0;
   margin: 0;
   border: 1px solid var(--line);
@@ -1891,7 +1891,7 @@ html[data-theme="light"] .bench-pr-merged {
 }
 .shift-model-cell {
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
   font-weight: 600;
   color: var(--text);
 }
@@ -1908,7 +1908,7 @@ html[data-theme="light"] .bench-pr-merged {
 }
 .shift-track-cell {
   width: 38%;
-  min-width: 120px;
+  min-width: 90px;
   padding-inline: 10px !important;
 }
 .shift-track {
@@ -4065,6 +4065,7 @@ section.life-half {
 .plot-download { margin-top:.8rem; font-size:.78rem; cursor:pointer; }
 .shift-dashboard { gap:1.1rem; background:transparent; border:0; overflow:visible; }
 .shift-dashboard > .shift-panel { border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+.shift-dashboard > .shift-panel:has(.shift-table) { overflow-x:auto; }
 @media (max-width:600px) {
   .rate-plot { padding:.8rem; }
   .rate-plot .plot-row { grid-template-columns:minmax(5rem, 35%) minmax(0,1fr); gap:.45rem; }
