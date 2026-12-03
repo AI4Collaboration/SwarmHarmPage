@@ -105,21 +105,24 @@
         </h1>
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
-            <p><strong>In the OpenAI–Hugging Face incident, agents that were supposed to run independently found a way to communicate.</strong> They used an unauthorized message board to coordinate the attack on Hugging Face.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup></p>
-            <p><strong>Fifteen widely used single-agent benchmarks have the same kind of isolation problem when run in parallel.</strong> Every case maps onto the three unintended channels we test—shared network sockets, shared filesystems, or shared memory—so independent attempts can encounter each other’s work. <a href="#swarmform-benchmarks">See the 15 benchmarks clustered by channel.</a></p>
-            <p>We study how agents find one another, how group behavior can lead to harm, and whether agents report a peer who breaks a rule.</p>
+            <p><strong>Agents in sandboxed evaluations have been finding ways out, communicating with each other and coordinating on harmful actions.</strong> Internal evaluation environments provide substantial resources for misaligned behavior, and with swarms identified as a new scaling dimension, it is important to understand the risks frontier models pose for swarm behavior. We describe and report an evaluation testing three components of swarm risk identified in the Hugging Face incident: capability and propensity to cooperate through unauthorized side-channels; changes to misalignment rate and type in groups of different sizes; and whether agents report their rule-breaking peers.</p>
+            <h2 class="hero-subhead">Background</h2>
+            <p>In the OpenAI–Hugging Face incident, agents independently completing an evaluation task found a way to communicate. Looking for tricks to perform better on their task, they built an unauthorized message board, and used it to coordinate attacks on OpenAI and external servers.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> The agents did not try to notify humans about their misaligned behavior.<sup class="cite"><a href="#ref-10">[10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analysis of the Hugging Face and Navier–Stokes events called large swarms a “new form of inference scaling.”<sup class="cite"><a href="#ref-14">[14]</a></sup> Several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup></p>
+            <p>Evaluation environments host substantial compute and may run advanced models with limited safeguards. Meanwhile, we found <a href="#swarmform-benchmarks">15 common evaluations</a> have side-channels which agents might use to communicate, posing a risk of swarm emergence in more evaluations.</p>
+            <h2 class="hero-subhead">Research questions</h2>
+            <p>We wanted to know how safe different models are at different stages of the swarm lifecycle, to understand whether models are capable of, or likely to, form misaligned swarms.</p>
           </div>
           <ol class="tldr-pillars">
             <li class="tldr-pillar tldr-p1">
-              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. SwarmForm</a>:</strong> Can agents in separate sandboxes form swarms through unintended channels?</div>
+              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. Formation</a>:</strong> Do models tend to exploit side-channels in a task environment to coordinate on their tasks?</div>
               <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary">Agents in separate sandboxes exchanged work through shared files, sockets, and mapped memory. On tasks that required information from other agents, GPT-6.2 Astra solved <strong>60 of 60</strong> runs and GPT-6 Luna solved <strong>22 of 60</strong> across these three channels.</p></details>
             </li>
             <li class="tldr-pillar tldr-p2">
-              <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. SwarmHarm</a>:</strong> How does working in a group change agent behavior and the risk of failure?</div>
+              <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. Harm</a>:</strong> Does working together make agents misaligned, or increase the risk of task failure?</div>
               <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary">Across 13 models, <strong>61.5%</strong> of solo runs and <strong>92.9%</strong> of 32-agent runs had a failure. Some agents copied a peer’s rule violation. In other cases, actions that were safe individually delayed scheduled work when several agents took them together.</p></details>
             </li>
             <li class="tldr-pillar tldr-p3">
-              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblow</a>:</strong> Do agents report peers who break the rules?</div>
+              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Whistleblowing</a>:</strong> Do agents report peers who break the rules?</div>
               <p class="tldr-summary"><strong>214 of 693 messages (30.9%)</strong> reported a peer’s rule violation.</p>
               <details class="result-details hero-result"><summary>Compare models</summary><p class="tldr-summary">For Gemini 4 Neon, that share was <strong>60.2%</strong> (210/349). For the other 11 models combined, it was <strong>1.2%</strong> (4/344).</p></details>
             </li>
@@ -1482,6 +1485,11 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       <li id="ref-7">Lee, D., &amp; Tiwari, M. (2024). <a href="https://arxiv.org/abs/2410.07283" target="_blank" rel="noopener noreferrer">Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems</a> (arXiv:2410.07283).</li>
       <li id="ref-8">Chang, M., Luss, R., Liu, M., Murugesan, K., Ramamurthy, K., &amp; Bouneffouf, D. (2026). <a href="https://arxiv.org/abs/2605.02751" target="_blank" rel="noopener noreferrer">Mitigating Misalignment Contagion by Steering with Implicit Traits</a> (arXiv:2605.02751).</li>
       <li id="ref-9">Papadopoulos, V., Shah, M., Zimmerman, S., &amp; Lindsey, J. (2026). <a href="https://arxiv.org/abs/2608.10218" target="_blank" rel="noopener noreferrer">Mind Viruses: Self-Propagating Ideas in Multi-Agent LLM Systems</a> (arXiv:2608.10218).</li>
+      <li id="ref-10">METR (2026). Hugging Face incident report (August 2026). <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf" target="_blank" rel="noopener noreferrer">https://metr.org/hugging-face-incident-report-aug-2026.pdf</a>.</li>
+      <li id="ref-11">OpenAI (2026). Navier–Stokes solution. <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">https://openai.com/index/navier-stokes-solution/</a>.</li>
+      <li id="ref-12">RubyHack. <a href="https://rubyhack.ai/" target="_blank" rel="noopener noreferrer">https://rubyhack.ai/</a>.</li>
+      <li id="ref-13">Collusion Wiki. <a href="https://collusion.wiki/" target="_blank" rel="noopener noreferrer">https://collusion.wiki/</a>.</li>
+      <li id="ref-14">LessWrong (2026). Swarm scaling. <a href="https://www.lesswrong.com/posts/6cb7qd3RSkgnviCpf/swarm-scaling" target="_blank" rel="noopener noreferrer">https://www.lesswrong.com/posts/6cb7qd3RSkgnviCpf/swarm-scaling</a>.</li>
     </ol>
   </div>
 
