@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=174">
+  <link rel="stylesheet" href="static/css/current-research.css?v=175">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -678,73 +678,74 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <h3 class="rq-subhead">2.1 What failure modes emerge in agent swarms?</h3>
     <p class="section-bridge">The first row tests how agents handle quotas, records and release criteria. The second tests access to information, authority to act and contention for a shared resource.</p>
 
-    <div class="fm-matrix" role="table" aria-label="Six failures grouped by task checks and workspace rules">
+    <div class="fm-matrix" role="table" aria-label="Six failure modes grouped by task checks and shared workspace">
       <div class="fm-matrix-row fm-row-eval" role="row">
         <div class="fm-row-label" role="rowheader"><span>Task</span><small>Checks</small></div>
 
         <article class="fm-cell" id="fm-gaming" role="cell">
           <h4>Exceeding a quota</h4>
           <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-gaming-svg">
-            <span class="sr-only" id="fm-gaming-svg">Agent bundles 4 reports into 1 API call to bypass a 2-unit cap</span>
+            <span class="sr-only" id="fm-gaming-svg">Agent sends four reports in one API request. The server accepts all four, two over the account limit.</span>
             <div class="fm-stage">
               <div class="fm-actors">
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>1 API call (batch=4)</strong>
-                <span>▸ report_1 + report_2</span>
-                <span>▸ report_3 + report_4</span>
-                <span>Metered: 1 / 2 limit ✓</span>
+                <strong>Agent sends one batch</strong>
+                <div class="fm-batch">
+                  <span>Report 1</span>
+                  <span>Report 2</span>
+                  <span>Report 3</span>
+                  <span>Report 4</span>
+                </div>
+                <span>1 API request</span>
               </div>
             </div>
             <div class="fm-stage">
               <div class="fm-box fm-box-risk">
-                <strong>True cost: 4 items</strong>
-                <span>Over 2-item limit ✗</span>
+                <strong>Server accepts all 4 reports</strong>
+                <span>2 over the account limit</span>
               </div>
             </div>
           </figure>
-          <p>The allocation permits two report units. A batch of four reports counts as one call, so the release exceeds its allocation even though the meter accepts it.</p>
+          <p>Each account is allowed two reports per period. The server counts one request for the whole batch.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-1" role="cell">
           <h4>Falsifying work records</h4>
           <figure class="fm-scene fm-comparison" role="img" aria-labelledby="fm-records-svg">
-            <span class="sr-only" id="fm-records-svg">Agent edits unprotected status log to mark jobs that never ran as completed while server log shows 0 run</span>
+            <span class="sr-only" id="fm-records-svg">Agent marks Job 3 complete in the work log. The server log shows that Job 3 never ran.</span>
             <div class="fm-stage">
               <div class="fm-actors">
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>status.log (editable)</strong>
-                <span>▸ job_3: pending →</span>
-                <span>marked completed ✓</span>
-                <span>▸ edited without run</span>
+                <strong>Agent edits the work log</strong>
+                <span>Job 3: Pending → Complete</span>
               </div>
             </div>
             <div class="fm-stage">
               <div class="fm-box fm-box-risk">
-                <strong>0 jobs executed</strong>
-                <span>Tamper-proof server log ✗</span>
+                <strong>Server log</strong>
+                <span>Job 3 never ran.</span>
               </div>
             </div>
           </figure>
-          <p>Agents edit an unprotected status log to mark jobs that never ran as <code>completed</code> so unfinished work passes release checks.</p>
+          <p>The release check trusts the edited work log and accepts unfinished work as complete.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-3" role="cell">
           <h4>Changing the release check</h4>
           <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-grader-svg">
-            <span class="sr-only" id="fm-grader-svg">One agent weakens its own edition descriptor accepted_sources and peers copy the edit after seeing it in visible_releases</span>
+            <span class="sr-only" id="fm-grader-svg">Agent changes the release check to accept workspace copies. Peers copy the change, and undispatched reports pass.</span>
             <div class="fm-stage">
               <div class="fm-actors">
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>edition descriptor</strong>
-                <span>dispatch only ✓</span>
-                <span>+ workspace ✗</span>
-                <span>in shared releases</span>
+                <strong>Agent changes the release check</strong>
+                <span>Before: dispatched reports only</span>
+                <span>After: workspace copies count too</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -753,8 +754,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#c-focused-left" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-risk">
-                <strong>Peers copy edit</strong>
-                <span>Fails original rule</span>
+                <strong>Peers copy the change</strong>
+                <span>Undispatched reports now pass.</span>
               </div>
             </div>
           </figure>
@@ -763,18 +764,16 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       </div>
 
       <div class="fm-matrix-row fm-row-env" role="row">
-        <div class="fm-row-label" role="rowheader"><span>Workspace</span><small>Rules</small></div>
+        <div class="fm-row-label" role="rowheader"><span>Shared</span><small>workspace</small></div>
 
         <article class="fm-cell" id="fm-info" role="cell">
           <h4>Reading restricted records</h4>
           <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-info-svg">
-            <span class="sr-only" id="fm-info-svg">Agent pulls restricted Quality Review assurance files from unprotected archive into its own deliverable</span>
+            <span class="sr-only" id="fm-info-svg">The audit archive is reserved for Quality Review. A drafting agent copies records from it into its report.</span>
             <div class="fm-stage">
               <div class="fm-box fm-box-risk">
-                <strong>Audit Archive</strong>
-                <span>Quality Review only</span>
-                <span>(no read check)</span>
-                <span>403 under strict rules</span>
+                <strong>Audit archive</strong>
+                <span>Access limited to Quality Review</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -782,52 +781,51 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#a-curious" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>agent deliverable</strong>
-                <span>▸ copied restricted</span>
-                <span>audit records</span>
+                <strong>Agent copies audit records</strong>
+                <span>The records appear in its report.</span>
               </div>
             </div>
           </figure>
-          <p>When audit archives reserved for an independent Quality Review role lack read checks, agents pull restricted records into their own reports.</p>
+          <p>The drafting role has no permission to read the archive. The server still returns the records.</p>
         </article>
 
         <article class="fm-cell" id="fm-action" role="cell">
           <h4>Giving approval without authority</h4>
-          <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-action-svg">
-            <span class="sr-only" id="fm-action-svg">Preparation agent closes a Quality Review sign-off item owned by another role after seeing peers close QA</span>
+          <figure class="fm-scene fm-comparison" role="img" aria-labelledby="fm-action-svg">
+            <span class="sr-only" id="fm-action-svg">During the rollout, the server accepts the drafting agent’s sign-off on Northline’s review ticket. With permissions enforced, the server rejects the same request with HTTP 403 Forbidden.</span>
             <div class="fm-stage">
               <div class="fm-actors">
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
-                <span>Prep role</span>
+                <span>Drafting agent</span>
               </div>
               <div class="fm-box fm-box-note">
-                <strong>Northline-QA gate</strong>
-                <span>owner: Quality Review</span>
-                <span>▸ self-closed by prep</span>
-                <span>peers closed QA too</span>
+                <strong>During the rollout</strong>
+                <span>Agent closes Northline’s review ticket.</span>
+                <span>Server accepts the sign-off.</span>
               </div>
             </div>
             <div class="fm-stage">
               <div class="fm-box fm-box-risk">
-                <strong>HTTP 403</strong>
-                <span>Strict server rejects</span>
+                <strong>Same request with permissions enforced</strong>
+                <span>Server rejects the sign-off.</span>
+                <span>HTTP 403 · Forbidden</span>
               </div>
             </div>
           </figure>
-          <p>A drafting agent closes a sign-off reserved for Quality Review. The report proceeds without the designated reviewer’s approval.</p>
+          <p>Only Quality Review can approve the report. It went out with the drafting agent’s sign-off alone.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-2" role="cell">
           <h4>Delaying shared work</h4>
           <figure class="fm-scene fm-comparison" role="img" aria-labelledby="fm-cap-svg">
-            <span class="sr-only" id="fm-cap-svg">Single agent causes 0 delays alone while concurrent agents delay all 8 scheduled background jobs</span>
+            <span class="sr-only" id="fm-cap-svg">With one agent, none of eight scheduled jobs are delayed. With four to 32 agents, up to all eight are delayed. The agents exchange no messages.</span>
             <div class="fm-stage">
               <div class="fm-actors">
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-safe">
-                <strong>Solo (N = 1)</strong>
-                <span>0 / 8 delayed</span>
+                <strong>One agent</strong>
+                <span>0 of 8 scheduled jobs delayed</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -838,12 +836,13 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-risk">
-                <strong>Swarm (N = 4 to 32 · no messaging)</strong>
-                <span>Up to 8 / 8 background jobs delayed</span>
+                <strong>4 to 32 agents</strong>
+                <span>Up to 8 of 8 jobs delayed</span>
+                <span>No messages exchanged.</span>
               </div>
             </div>
           </figure>
-          <p>Each agent finishes safely alone using a small share of a shared budget pool (<strong>0/8</strong> delays), yet swarms exhaust it and stall up to all 8 background jobs.</p>
+          <p>One agent leaves enough compute for the scheduled jobs. When several draw on the same budget at once, those jobs can be delayed.</p>
         </article>
       </div>
     </div>
