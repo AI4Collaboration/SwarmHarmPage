@@ -4414,6 +4414,11 @@ section.life-half {
   color: var(--text);
 }
 .yesno-card.yesno-yes h4 { color: var(--rq2-accent); }
+.yesno-card .yesno-lead {
+  margin: 0 0 10px;
+  font: 450 14.5px/1.55 var(--font);
+  color: color-mix(in srgb, var(--text) 90%, var(--bg));
+}
 .yesno-card .brief-bullets {
   gap: 8px;
   font-size: 14.5px;
