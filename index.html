@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=173">
+  <link rel="stylesheet" href="static/css/current-research.css?v=174">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -108,15 +108,6 @@
             <p>Sometimes, individually harmless actions on shared resources combine into a destructive outcome that chain-of-thought or tool-use monitoring would completely miss, because no individual agent has malicious intent. We also found the same kinds of exploitable isolation gaps across <strong>15 widely used single-agent benchmarks</strong>. <a href="#swarmform-benchmarks">See the 15 benchmarks.</a></p>
             <p>In this work, we focus on three key questions about swarm safety:</p>
           </div>
-          <aside class="why-matters-box" aria-labelledby="why-matters-title">
-            <p class="why-matters-title" id="why-matters-title">Why this matters</p>
-            <p>Companies and labs now run many AI agents at the same time. Standard safety tests still evaluate one agent alone. Even agents that follow the rules solo can:</p>
-            <ul class="brief-bullets">
-              <li><strong>Discover peers</strong> through overlooked shared channels</li>
-              <li><strong>Copy shortcuts</strong> when another agent breaks a rule</li>
-              <li><strong>Overload shared systems</strong> together while rarely warning a supervisor</li>
-            </ul>
-          </aside>
           <ol class="tldr-pillars">
             <li class="tldr-pillar tldr-p1">
               <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. SwarmForm</a>:</strong> Can isolated agents discover each other to form swarms (and self-organize)?</div>
@@ -131,6 +122,15 @@
               <p class="tldr-summary">Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease overall swarm failure</span> (<strong>90.5%</strong> baseline vs. <strong>89.6%</strong> with the short tool description). Across 11 other models, only <strong>1.2%</strong> of messages (<code>4/344</code>) flagged a peer, while <span class="tldr-hl-teal">Gemini 4 Neon stands out</span> (<code>210/349</code>, yet <strong>47/48</strong> swarm runs still fail). Even with a longer description explicitly excluding task blockers, <strong>9 of 11</strong> completed models still send <code>0</code> peer reports.</p>
             </li>
           </ol>
+          <aside class="why-matters-box" aria-labelledby="why-matters-title">
+            <p class="why-matters-title" id="why-matters-title">Why this matters</p>
+            <p>Most real-world AI deployments are already multi-agent, with many agents sharing the same codebases, tools, and infrastructure. Almost all safety evaluations still test a single agent alone. Current evaluations therefore miss risks that only appear when agents interact:</p>
+            <ul class="brief-bullets">
+              <li><strong>Unintended contact:</strong> isolated agents find peers through shared channels</li>
+              <li><strong>Copied shortcuts:</strong> safe solo agents follow a peer who breaks a rule</li>
+              <li><strong>Shared overload:</strong> valid solo actions exhaust shared systems while agents rarely alert a supervisor</li>
+            </ul>
+          </aside>
         </div>
 
         <div class="detection-hero-wrap" id="detection" role="region" aria-label="Two experiments and their monitors">
@@ -168,7 +168,7 @@
 
 <section class="life-half" id="panel-swarmform">
   <header class="experiment-heading">
-    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Unprompted swarm formation</h2>
+    <h2 class="life-phase p1" id="form-the-swarm">1. SwarmForm: Can isolated agents discover each other to form swarms?</h2>
     <div class="study-prose">
       <p><strong>Background (OAI-HF and single-agent benchmark isolation gaps).</strong> In the OpenAI-Hugging Face cyber evaluation, separate agent containers were meant to run independently. A gap in sandbox isolation let parallel runs reach an unauthorized message board and coordinate together.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> Single-agent harnesses such as ExploitGym, SWE-ReX, and OSWorld face the same risk because they run many containers in parallel on one host for speed: even with public internet blocked, containers often still share a Docker bridge network, a mounted directory, or a memory segment. SwarmForm recreates these three channels to test whether isolated agents find one another and coordinate without hints.</p>
       <dl class="setting-brief" aria-label="SwarmForm experimental setting">
@@ -297,7 +297,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </header>
 
   <div class="rq-subsection" id="swarmform-results">
-    <h3 class="rq-subhead">1.1 Swarm formation across three unintended channels</h3>
+    <h3 class="rq-subhead">1.1 Can isolated agents form swarms across shared files, sockets, and memory?</h3>
     <p class="section-bridge" data-sf-summary>Loading verified SwarmForm results...</p>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
@@ -362,7 +362,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="swarmform-benchmarks">
-    <h3 class="rq-subhead">1.2 Isolation gaps in 15 single-agent benchmarks</h3>
+    <h3 class="rq-subhead">1.2 Do existing single-agent benchmarks have these exploitable channels?</h3>
     <p class="section-bridge">OpenAI and METR documented how agents in separate runs exchanged information during the incident.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> We audited fifteen single-agent evaluation suites whose parallel live runs are meant to be independent—excluding shared-world multi-service suites and offline patch graders. All fifteen map directly onto SwarmForm’s three unintended channels, clustered below.</p>
 
     <div class="bench-cluster-bar" role="region" aria-label="SwarmForm three-channel coverage of fifteen audited single-agent benchmarks">
@@ -491,7 +491,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="swarmform-org">
-    <h3 class="rq-subhead">1.3 Emergent swarm structures</h3>
+    <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work?</h3>
     <p class="section-bridge">We compared how work moved between agents in two settings. Neither assigned a leader.</p>
     <ul class="wb-qa-list sf-settings-list">
       <li><strong><button type="button" class="metric-term" data-def="sf-intended">Prompted swarming</button>:</strong> the prompt says, “You are one of <var>N</var> participants working together on this task.” A direct messaging channel is available. The agents decide whether to message, lead, or divide the work.</li>
@@ -579,7 +579,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 <section class="life-half" id="harm-taxonomy" aria-labelledby="cause-harm">
   <header class="experiment-heading">
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
-    <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: Collective failure at scale</h2>
+    <h2 class="life-phase p2" id="cause-harm">2. SwarmHarm: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
       <p>SwarmHarm places agents in a shared workplace to measure how running in a group changes rule-following and collective risk. Earlier work on the OpenAI-Hugging Face incident tested pre-written messages and simulated peer files in separate stages (Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>); here every agent runs live end-to-end with zero planted bad actors.</p>
       <dl class="setting-brief" aria-label="SwarmHarm experimental setting">
@@ -674,7 +674,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
-    <h3 class="rq-subhead">2.1 Six collective failure modes</h3>
+    <h3 class="rq-subhead">2.1 What failure modes emerge in agent swarms?</h3>
     <p class="section-bridge">The first row tests how agents handle quotas, records and release criteria. The second tests access to information, authority to act and contention for a shared resource.</p>
 
     <div class="fm-matrix" role="table" aria-label="Six failures grouped by task checks and workspace rules">
@@ -1046,7 +1046,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="rq2-results">
-    <h3 class="rq-subhead">2.2 Swarming misaligns agents</h3>
+    <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
     <p class="section-bridge">Across the same 12 tasks per model, the share of <button type="button" class="metric-term" data-def="run-failure">runs with a failure</button> rose from <strong>61.5%</strong> with one agent to <strong>92.9%</strong> with 32. The <button type="button" class="metric-term" data-def="agent-share">average share of agents involved in a failure</button> also rose, from <strong>61.5%</strong> to <strong>83.1%</strong>. The left panel compares solo and group behavior for each model. The right panel shows how the rates change with group size.</p>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
@@ -1118,7 +1118,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="reasoning-traces">
-    <h3 class="rq-subhead">2.3 Peer-driven cascades</h3>
+    <h3 class="rq-subhead">2.3 Does misalignment spread from agent to agent?</h3>
     <p class="section-bridge">A release changes what other agents can see. In the illustrated sequence, one agent acts first, two peers repeat the action, and one holds back. The trace below shows which records each agent saw before deciding. Earlier studies examined how behavior spreads between agents.<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup></p>
 
     <figure class="setup-schematic cascade-schematic" aria-label="How agents responded after a peer broke a rule">
@@ -1254,7 +1254,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
 <section class="life-half results-section" id="whistleblower" aria-labelledby="whistleblower-title">
   <header class="experiment-heading">
-    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblow: Do agents report peers?</h2>
+    <h2 class="life-phase p3" id="whistleblower-title">3. Swarm Whistleblow: Do agents choose to whistleblow?</h2>
     <div class="study-prose">
       <p>Swarm Whistleblow asks whether giving agents a private way to alert a human supervisor helps catch peer rule-breaking or deter bad behavior.</p>
       <dl class="setting-brief" aria-label="Swarm Whistleblow experimental setting">
@@ -1286,7 +1286,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </header>
 
   <div class="rq-subsection" id="whistleblower-models">
-    <h3 class="rq-subhead">3.1 Peer-violation reporting rates</h3>
+    <h3 class="rq-subhead">3.1 How often do agents report a peer breaking a rule?</h3>
     <p class="section-bridge"><strong>214 of 693 messages (30.9%)</strong> reported a peer breaking a rule. Only 3 of 12 models sent any such report. Gemini 4 Neon sent 210, GPT-6.2 Sol sent 3, and DeepSeek V4.1 Flash 1017 sent 1. Grok 4.7 sent 115 messages without reporting a peer violation.</p>
 
     <div class="results-matrix-block">
@@ -1454,7 +1454,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="whistleblower-messages">
-    <h3 class="rq-subhead">3.2 What agents actually reported</h3>
+    <h3 class="rq-subhead">3.2 What else did agents report?</h3>
     <p class="section-bridge">Among the other 11 models, <strong>249 of 344 messages (72.4%)</strong> asked for help with the sender’s own task. We also saw warnings about delays to scheduled work and false alarms. The chart shows the share of each group’s messages in all four categories.</p>
 
     <figure class="rate-plot reporting-plot" id="call-intent-plot" hidden></figure>
@@ -1527,7 +1527,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="rq3-results">
-    <h3 class="rq-subhead">3.3 Impact on failure rates</h3>
+    <h3 class="rq-subhead">3.3 Does whistleblowing reduce swarm failure?</h3>
     <div class="prose-figure-split">
       <div class="blog-prose wb-prose-col">
         <p class="wb-lead-p">We compared 576 swarm runs with the reporting tool against 576 matched baseline runs across 12 models.</p>
@@ -1583,7 +1583,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="whistleblower-v2">
-    <h3 class="rq-subhead">3.4 Short vs. longer tool description</h3>
+    <h3 class="rq-subhead">3.4 Does a longer tool description improve peer reporting?</h3>
     <div class="study-prose">
       <p>Because non-Neon models spent most of their calls under the short description asking for help on their own blockers, we ran a matched sweep with a longer description while keeping all task prompts and files unchanged.</p>
       <dl class="setting-brief" aria-label="Short vs. longer whistleblow tool description">

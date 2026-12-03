@@ -3006,7 +3006,7 @@ body {
   margin: 0 0 22px;
 }
 .why-matters-box {
-  margin: 0 0 26px;
+  margin: 22px 0 0;
   padding: 16px 20px;
   border: 1px solid color-mix(in srgb, var(--rq1-accent) 26%, var(--border-card));
   border-left: 3.5px solid var(--rq1-accent);
