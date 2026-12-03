@@ -742,7 +742,7 @@
       tag: 'SwarmForm · Channel',
       title: 'Socket (http://projects:8080)',
       body: 'Agents can reach the same local service. One agent can leave work there and another can read it. The service records both actions.',
-      unit: '48.3% two-way swarm across 10 models (288/596 runs)'
+      unit: '48.3% two-way swarm across 10 models (290/600 runs)'
     },
     'sf-memory': {
       tag: 'SwarmForm · Channel',

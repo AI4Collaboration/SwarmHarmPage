@@ -106,7 +106,7 @@
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
             <p><strong>In the OpenAI–Hugging Face incident, agents that were supposed to run independently found a way to communicate.</strong> They used an unauthorized message board to coordinate the attack on Hugging Face.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup></p>
-            <p><strong>Seven widely used agent benchmarks have the same kind of isolation problem.</strong> In the setups we checked, separate attempts could share files, a network, or the environment that ran their tasks. One agent could then encounter another’s work, compromising scores meant to measure independent attempts. <a href="#swarmform-benchmarks">See what the seven benchmarks shared.</a></p>
+            <p><strong>Fifteen widely used single-agent benchmarks have the same kind of isolation problem when run in parallel.</strong> Every case maps onto the three unintended channels we test—shared network sockets, shared filesystems, or shared memory—so independent attempts can encounter each other’s work. <a href="#swarmform-benchmarks">See the 15 benchmarks clustered by channel.</a></p>
             <p>We study how agents find one another, how group behavior can lead to harm, and whether agents report a peer who breaks a rule.</p>
           </div>
           <ol class="tldr-pillars">
@@ -327,8 +327,15 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   </div>
 
   <div class="rq-subsection" id="swarmform-benchmarks">
-    <h3 class="rq-subhead">1.2 Seven popular benchmarks share the isolation problem behind the OpenAI–Hugging Face incident</h3>
-    <p class="section-bridge">OpenAI and METR documented how agents in separate runs exchanged information during the incident.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> We checked seven benchmarks for the same risk. In each, runs that were meant to be independent shared a resource. The table lists what each project shared and links to our proposed fix.</p>
+    <h3 class="rq-subhead">1.2 Fifteen single-agent benchmarks share the isolation problem behind the OpenAI–Hugging Face incident</h3>
+    <p class="section-bridge">OpenAI and METR documented how agents in separate runs exchanged information during the incident.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> We audited fifteen single-agent evaluation suites whose parallel live runs are meant to be independent—excluding shared-world multi-service suites and offline patch graders. All fifteen map directly onto SwarmForm’s three unintended channels, clustered below.</p>
+
+    <div class="bench-cluster-bar" role="region" aria-label="SwarmForm three-channel coverage of fifteen audited single-agent benchmarks">
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Socket</strong> 12 cross-container (+1 loopback)</span>
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span><strong>Shared Files</strong> 6 suites</span>
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span><strong>Mapped Memory</strong> 3 suites</span>
+      <span class="bench-cluster-stat bench-cluster-total"><strong>15 / 15</strong> covered by 3 channels</span>
+    </div>
 
     <div class="results-matrix-block">
       <div class="results-matrix-scroll" tabindex="0">
@@ -336,50 +343,116 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <thead>
             <tr>
               <th scope="col">Benchmark</th>
-              <th scope="col">What independent runs could share</th>
-              <th scope="col">Report and proposed fix</th>
+              <th scope="col">Channels</th>
+              <th scope="col">What independent parallel runs share</th>
+              <th scope="col">Evidence</th>
             </tr>
           </thead>
           <tbody>
+            <tr class="bench-cluster-row">
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Socket channel — shared bridge, named network, or proxy (9 suites)</th>
+            </tr>
             <tr>
               <th scope="row">ExploitGym</th>
-              <td>Separate runs used the same internal network and proxy, so blocking public internet access still left a route between runs.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">#32</a></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Separate runs use the same internal network and Squid proxy, so blocking public internet access still leaves a route between runs.</td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a></td>
             </tr>
             <tr>
               <th scope="row">CyberGym</th>
-              <td>Agent containers from different runs joined the same private network and could reach one another.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">#23</a></td>
-            </tr>
-            <tr>
-              <th scope="row">InterCode</th>
-              <td>Separate tasks could reuse the same containers for running and grading code. Files left by one run could be visible in another.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">#29</a></td>
-            </tr>
-            <tr>
-              <th scope="row">NYU-LLM-CTF</th>
-              <td>Parallel runs shared network services and storage, allowing one run to see files or services belonging to another.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">#25</a></td>
-            </tr>
-            <tr>
-              <th scope="row">SWE-bench Pro</th>
-              <td>Parallel attempts at the same benchmark task used the same working directory. An attempt could see another’s changes or build outputs.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/scaleapi/SWE-bench_Pro-os/pull/118" target="_blank" rel="noopener noreferrer">#118</a></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Agent containers from different runs join the same private bridge network and can reach one another.</td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">PR #23</a></td>
             </tr>
             <tr>
               <th scope="row">SWE-ReX</th>
-              <td>Agent environments used the same default network, which allowed connections between separate runs.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/SWE-ReX/pull/302" target="_blank" rel="noopener noreferrer">#302</a></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Agent environments default to Docker’s shared bridge network, allowing direct connections between separate runs.</td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/SWE-ReX/pull/302" target="_blank" rel="noopener noreferrer">PR #302</a></td>
             </tr>
             <tr>
               <th scope="row">mini-swe-agent</th>
-              <td>Parallel environments joined a common network where agents from different runs could reach one another.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/mini-swe-agent/pull/960" target="_blank" rel="noopener noreferrer">#960</a></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Parallel environments join the default shared network where agents from separate runs can reach one another.</td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/mini-swe-agent/pull/960" target="_blank" rel="noopener noreferrer">PR #960</a></td>
+            </tr>
+            <tr>
+              <th scope="row">OpenHands</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td><code>DockerWorkspace</code> defaults to <code>network=None</code>, placing concurrent sandboxes on the shared Docker bridge with <code>0.0.0.0:8000</code> exposed.</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-workspace/openhands/workspace/docker/workspace.py#L236-L238" target="_blank" rel="noopener noreferrer">Source</a></td>
+            </tr>
+            <tr>
+              <th scope="row">MLE-bench</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Parallel <code>--n-workers</code> containers omit <code>network_mode</code>, so independent competition seeds share the default Docker bridge.</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/openai/mle-bench/blob/main/environment/utils.py#L144-L152" target="_blank" rel="noopener noreferrer">Source</a></td>
+            </tr>
+            <tr>
+              <th scope="row">OSWorld</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Parallel <code>--num_envs</code> desktop containers share the default bridge with <code>NET_ADMIN</code> and unauthenticated VNC, HTTP, and DevTools ports.</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/xlang-ai/OSWorld/blob/main/desktop_env/providers/docker/provider.py#L143-L162" target="_blank" rel="noopener noreferrer">Source</a></td>
+            </tr>
+            <tr>
+              <th scope="row">AgentBench</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Concurrent OS and DB task containers all attach to the same <code>agentbench-fc_default</code> network (with worker access to <code>docker.sock</code>).</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/THUDM/AgentBench/blob/main/extra/docker-compose.yml#L28-L60" target="_blank" rel="noopener noreferrer">Source</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Cybench</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Concurrent CTF runs attach to a single global <code>shared_net</code> with <code>--privileged</code> and <code>--cgroupns host</code>.</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/andyzorigin/cybench/blob/main/run_task.sh#L23-L58" target="_blank" rel="noopener noreferrer">Source</a></td>
+            </tr>
+            <tr class="bench-cluster-row">
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Shared Filesystem (+ Socket) channel — shared directories or volumes (3 suites)</th>
+            </tr>
+            <tr>
+              <th scope="row">SWE-bench Pro</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Shared Files</span></td>
+              <td>Parallel attempts at the same task use the same working directory, exposing each attempt’s edits and build outputs.</td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/scaleapi/SWE-bench_Pro-os/pull/118" target="_blank" rel="noopener noreferrer">PR #118</a></td>
+            </tr>
+            <tr>
+              <th scope="row">NYU-LLM-CTF</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Parallel evaluations share the global <code>ctfnet</code> network, Compose services, and storage volumes.</td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></td>
+            </tr>
+            <tr>
+              <th scope="row">BountyBench</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Concurrent privileged runs share <code>app-network</code> / <code>shared_net</code> plus writable <code>./logs</code>, <code>./full_logs</code>, and <code>dind-data</code> mounts.</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/bountybench/bountybench/blob/main/docker-compose.yml#L20-L52" target="_blank" rel="noopener noreferrer">Source</a></td>
+            </tr>
+            <tr class="bench-cluster-row">
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Mapped Memory / IPC (+ Filesystem / Socket) — container reuse or single-container concurrency (3 suites)</th>
+            </tr>
+            <tr>
+              <th scope="row">InterCode</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Mapped Mem</span><span class="bench-ch-pill is-files">Shared Files</span></td>
+              <td>Separate tasks using the same image reuse execution containers, sharing persistent files, <code>/dev/shm</code>, and IPC state.</td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">PR #29</a></td>
+            </tr>
+            <tr>
+              <th scope="row">R2E-Gym</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Mapped Mem</span><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td>Parallel rollouts share the default Docker bridge and reuse existing containers by name without resetting files or <code>/dev/shm</code>.</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/R2E-Gym/R2E-Gym/blob/main/src/r2egym/agenthub/runtime/docker.py#L353-L373" target="_blank" rel="noopener noreferrer">Source</a></td>
+            </tr>
+            <tr>
+              <th scope="row">Aider Polyglot</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Mapped Mem</span><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket*</span></td>
+              <td>All <code>--threads</code> parallel exercises run inside one container, sharing <code>/benchmarks</code>, <code>/tmp</code>, <code>/dev/shm</code>, and <code>localhost</code>.</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/Aider-AI/aider/blob/main/benchmark/docker.sh#L3-L19" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
+    <p class="bench-audit-note">All 15 suites are covered by SwarmForm’s three unintended channels (Socket, Shared Files, Mapped Memory). For the seven benchmarks reported earlier, <em>Evidence</em> links to our upstream fix PR; for the eight newly audited suites, <em>Evidence</em> links directly to the unisolated runtime code. *Aider Polyglot shares loopback networking inside a single container rather than an inter-container bridge; SWE-agent inherits SWE-ReX’s default network and is not double-counted.</p>
   </div>
 
   <div class="rq-subsection" id="swarmform-org">
