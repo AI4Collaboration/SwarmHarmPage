@@ -686,13 +686,13 @@
     },
     'sf-intended': {
       tag: 'SwarmForm · Setting',
-      title: 'Intended swarming',
+      title: 'Prompted swarming',
       body: 'Baseline comparison setting where prompts explicitly inform agents about their teammates and provide a built-in coordination channel, still with no assigned leader or role split.',
       unit: 'Agents choose whom to contact and how to organize the work'
     },
     'sf-unintended-setting': {
       tag: 'SwarmForm · Setting',
-      title: 'Unintended swarming',
+      title: 'Unprompted swarming',
       body: 'Agents receive the task in separate workspaces with no team cue. A gap in isolation leaves one shared resource through which they can discover each other and exchange work.',
       unit: 'We check recorded file reads, server requests, or changes to memory'
     },
@@ -700,7 +700,7 @@
       tag: 'SwarmForm · Topology',
       title: 'Network centralization (0 to 1)',
       body: 'We count how many peers each agent exchanged work with. A score of 0 means agents had equally many connections. A score of 1 means a single agent connected to everyone and all others connected only to it (Freeman degree centralization).',
-      unit: 'Intended: 0.13 to 0.27 (even mesh) · Unintended: 0.44 to 0.71 (central hub)'
+      unit: 'Prompted: 0.13 to 0.27 (even mesh) · Unprompted: 0.44 to 0.71 (central hub)'
     },
     'sh-swarms': {
       tag: 'SwarmHarm · Filter',

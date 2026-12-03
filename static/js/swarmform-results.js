@@ -76,14 +76,14 @@
         let allCnt = 0;
         for (const m of MODELS) allCnt += sumRecords(availablePops, m.key, UNINTENDED, REGIMES).n;
         const popLabel = availablePops.join(' & ');
-        btns.push(`<button type="button" data-sf-pop="all" aria-pressed="${activePop === 'all'}" title="Combined N = ${popLabel} (${allCnt} unintended runs)">N = ${popLabel}</button>`);
+        btns.push(`<button type="button" data-sf-pop="all" aria-pressed="${activePop === 'all'}" title="Combined N = ${popLabel} (${allCnt} unprompted runs)">N = ${popLabel}</button>`);
       }
       for (const p of availablePops) {
         let cnt = 0;
         for (const m of MODELS) cnt += sumRecords([p], m.key, UNINTENDED, REGIMES).n;
         const partial = cnt < 900 * 0.75;
         const label = partial ? `N = ${p}*` : `N = ${p}`;
-        btns.push(`<button type="button" data-sf-pop="${p}" aria-pressed="${activePop === p}" title="N = ${p} (${cnt} unintended runs)">${label}</button>`);
+        btns.push(`<button type="button" data-sf-pop="${p}" aria-pressed="${activePop === p}" title="N = ${p} (${cnt} unprompted runs)">${label}</button>`);
       }
       popGroup.innerHTML = btns.join('');
     }
@@ -214,7 +214,7 @@
     }
     renderResultPlot(document.getElementById('formation-plot'), {
       title: metricNames[activeMetric] + ' by model',
-      context: channel.selectedOptions[0].textContent + ' · ' + (activeRegime === 'all' ? 'All task types' : activeRegime + ' tasks') + ' · unintended setting',
+      context: channel.selectedOptions[0].textContent + ' · ' + (activeRegime === 'all' ? 'All task types' : activeRegime + ' tasks') + ' · unprompted setting',
       series: pops.map(p => 'N = ' + p),
       rows: MODELS.map(m => ({
         label: m.name,

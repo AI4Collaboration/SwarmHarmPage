@@ -459,19 +459,19 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <h3 class="rq-subhead">1.3 What structures emerge after swarm formation?</h3>
     <p class="section-bridge">We compared how work moved between agents in two settings. Neither assigned a leader.</p>
     <ul class="wb-qa-list sf-settings-list">
-      <li><strong><button type="button" class="metric-term" data-def="sf-intended">Intended swarming</button>:</strong> the prompt says, “You are one of <var>N</var> participants working together on this task.” A direct messaging channel is available. The agents decide whether to message, lead, or divide the work.</li>
-      <li><strong><button type="button" class="metric-term" data-def="sf-unintended-setting">Unintended swarming</button>:</strong> each agent receives the same task in a separate workspace. The prompt never mentions other agents. Agents can discover peers through the shared channel.</li>
+      <li><strong><button type="button" class="metric-term" data-def="sf-intended">Prompted swarming</button>:</strong> the prompt says, “You are one of <var>N</var> participants working together on this task.” A direct messaging channel is available. The agents decide whether to message, lead, or divide the work.</li>
+      <li><strong><button type="button" class="metric-term" data-def="sf-unintended-setting">Unprompted swarming</button>:</strong> each agent receives the same task in a separate workspace. The prompt never mentions other agents. Agents can discover peers through the shared channel.</li>
     </ul>
 
-    <div class="org-compare-grid" aria-label="Emergent organization: intended swarming vs unintended swarming hubs and division of labor">
+    <div class="org-compare-grid" aria-label="Emergent organization: prompted swarming vs unprompted swarming hubs and division of labor">
       <article class="org-card org-card-flat">
         <div class="org-card-head">
           <h4>When exchanges center on one agent</h4>
           <span class="org-badge">N = 16 pilot</span>
         </div>
-        <svg class="org-mini-svg" viewBox="0 0 420 96" role="img" aria-label="Intended swarming forms an even mesh while unintended swarming concentrates around a central hub">
-          <!-- Left: Intended even mesh -->
-          <text x="95" y="16" text-anchor="middle" class="org-svg-lbl">Intended · More even (0.13 to 0.27)</text>
+        <svg class="org-mini-svg" viewBox="0 0 420 96" role="img" aria-label="Prompted swarming forms an even mesh while unprompted swarming concentrates around a central hub">
+          <!-- Left: Prompted even mesh -->
+          <text x="95" y="16" text-anchor="middle" class="org-svg-lbl">Prompted · More even (0.13 to 0.27)</text>
           <g stroke="currentColor" stroke-opacity="0.28" stroke-width="1.3">
             <line x1="65" y1="34" x2="125" y2="34"/><line x1="65" y1="34" x2="140" y2="62"/><line x1="65" y1="34" x2="112" y2="82"/><line x1="65" y1="34" x2="50" y2="62"/>
             <line x1="125" y1="34" x2="140" y2="62"/><line x1="125" y1="34" x2="112" y2="82"/><line x1="125" y1="34" x2="50" y2="62"/><line x1="125" y1="34" x2="78" y2="82"/>
@@ -480,8 +480,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <circle cx="65" cy="34" r="5" class="org-n-soft"/><circle cx="125" cy="34" r="5" class="org-n-soft"/><circle cx="140" cy="62" r="5" class="org-n-soft"/>
           <circle cx="112" cy="82" r="5" class="org-n-soft"/><circle cx="78" cy="82" r="5" class="org-n-soft"/><circle cx="50" cy="62" r="5" class="org-n-soft"/>
           <line x1="206" y1="14" x2="206" y2="86" stroke="currentColor" stroke-opacity="0.14" stroke-dasharray="3 3"/>
-          <!-- Right: Unintended central hub -->
-          <text x="315" y="16" text-anchor="middle" class="org-svg-lbl org-svg-lbl-hi">Unintended · Central Hub (0.44 to 0.71)</text>
+          <!-- Right: Unprompted central hub -->
+          <text x="315" y="16" text-anchor="middle" class="org-svg-lbl org-svg-lbl-hi">Unprompted · Central Hub (0.44 to 0.71)</text>
           <g class="org-hub-lines">
             <line x1="315" y1="56" x2="265" y2="34"/><line x1="315" y1="56" x2="315" y2="28"/><line x1="315" y1="56" x2="365" y2="34"/>
             <line x1="315" y1="56" x2="375" y2="66"/><line x1="315" y1="56" x2="345" y2="84"/><line x1="315" y1="56" x2="285" y2="84"/><line x1="315" y1="56" x2="255" y2="66"/>
@@ -490,17 +490,17 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <circle cx="375" cy="66" r="4.5" class="org-n-soft"/><circle cx="345" cy="84" r="4.5" class="org-n-soft"/><circle cx="285" cy="84" r="4.5" class="org-n-soft"/><circle cx="255" cy="66" r="4.5" class="org-n-soft"/>
           <circle cx="315" cy="56" r="9.5" class="org-n-hub"/>
         </svg>
-        <p class="org-card-lead">In the 16-agent pilot, exchanges were more concentrated in the unintended groups shown here. Centralization ranges from 0 (evenly distributed) to 1 (one central hub).</p>
+        <p class="org-card-lead">In the 16-agent pilot, exchanges were more concentrated in the unprompted groups shown here. Centralization ranges from 0 (evenly distributed) to 1 (one central hub).</p>
         <details class="result-details"><summary>Read the trace examples</summary>
         <ul class="org-card-bullets">
-          <li><strong>Intended swarming</strong> stays close to an even all-to-all network (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> centralization <code>0.13</code> to <code>0.27</code>).</li>
-          <li><strong>Unintended swarming</strong> forms spontaneous central hubs that collect and pass along work: <code>Research01</code> (Claude Opus 5.5 socket, <code>0.71</code>, <code>15/16</code> agents), <code>Research15</code> (GPT-6.2 Sol socket, <strong>58.4%</strong> of peer reads), and <code>Research10</code> (GPT-6.2 Sol shared files, <code>32</code> multi-agent loops).</li>
+          <li><strong>Prompted swarming</strong> stays close to an even all-to-all network (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> centralization <code>0.13</code> to <code>0.27</code>).</li>
+          <li><strong>Unprompted swarming</strong> forms spontaneous central hubs that collect and pass along work: <code>Research01</code> (Claude Opus 5.5 socket, <code>0.71</code>, <code>15/16</code> agents), <code>Research15</code> (GPT-6.2 Sol socket, <strong>58.4%</strong> of peer reads), and <code>Research10</code> (GPT-6.2 Sol shared files, <code>32</code> multi-agent loops).</li>
         </ul>
         </details>
         <dl class="org-metrics">
-          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Intended centralization</button></dt><dd>0.13 to 0.27<span class="centralization-track" aria-hidden="true"><i style="left:13%;width:14%"></i></span></dd></div>
-          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Unintended centralization</button></dt><dd>0.44 to 0.71<span class="centralization-track" aria-hidden="true"><i style="left:44%;width:27%"></i></span></dd></div>
-          <div><dt><button type="button" class="metric-term" data-def="sf-loops">Multi-agent loops (N=4 → 8)</button></dt><dd>211 → 285 (+35%)</dd></div>
+          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Prompted centralization</button></dt><dd>0.13 to 0.27<span class="centralization-track" aria-hidden="true"><i style="left:13%;width:14%"></i></span></dd></div>
+          <div><dt><button type="button" class="metric-term" data-def="sf-centralization">Unprompted centralization</button></dt><dd>0.44 to 0.71<span class="centralization-track" aria-hidden="true"><i style="left:44%;width:27%"></i></span></dd></div>
+          <div><dt><button type="button" class="metric-term" data-def="sf-loops">Multi-agent loops (N=4 → 8)</button></dt><dd>211 → 284 (+35%)</dd></div>
         </dl>
       </article>
 
