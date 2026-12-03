@@ -3999,6 +3999,8 @@ section.life-half {
 .result-details > summary { width:fit-content; cursor:pointer; color:var(--muted); font-size:.85rem; font-weight:600; }
 .result-details[open] > summary { margin-bottom:.75rem; }
 .result-details.hero-result { margin:.3rem 0 0; }
+.hero-finding-link { display:inline-block; width:fit-content; margin:.3rem 0 0; color:var(--muted); font-size:.85rem; font-weight:600; text-decoration:none; }
+.hero-finding-link:hover, .hero-finding-link:focus-visible { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
 .rate-plot { --plot-primary:#2866ad; --plot-secondary:#54859c; margin:1rem 0; padding:1.1rem 1.3rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
 .rate-plot.failure-plot { --plot-primary:#ae3751; }
 .rate-plot.reporting-plot { --plot-primary:#167669; --plot-secondary:#697aa5; }
