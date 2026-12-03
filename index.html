@@ -104,9 +104,9 @@
         </h1>
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
-            <p><strong>In the OpenAI–Hugging Face incident, agents that were supposed to run independently found a way to communicate.</strong> They used an unauthorized message board to coordinate the attack on Hugging Face.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup></p>
-            <p><strong>We found 15 widely used agent benchmarks where agents in supposedly isolated sandboxes could form swarms</strong> by finding one another and exchanging information across parallel runs, just like what happened in the OAI-HF incident! <a href="#swarmform-benchmarks">See the 15 benchmarks.</a></p>
-            <p>We study how agents find one another, how group behavior can lead to harm, and whether agents report a peer who breaks a rule.</p>
+            <p><strong>The OpenAI-Hugging Face (OAI-HF) incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-3">3]</a></sup> suggests the beginning of a new capability and misalignment threat from large groups of interacting AI.</strong> Isolated agents can discover and communicate through unintended channels that are often left unmonitored, including shared files, sockets, mapped memory, and even signals encoded in processor cache read times<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>. Harmful behaviors can spread rapidly across peers through those channels<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup>.</p>
+            <p>Sometimes, individually harmless actions on shared resources combine into a destructive outcome that chain-of-thought or tool-use monitoring would completely miss, because no individual agent has malicious intent. We also found the same kinds of exploitable isolation gaps across <strong>15 widely used single-agent benchmarks</strong>. <a href="#swarmform-benchmarks">See the 15 benchmarks.</a></p>
+            <p>In this work, we focus on three key questions about swarm safety:</p>
           </div>
           <aside class="why-matters-box" aria-labelledby="why-matters-title">
             <p class="why-matters-title" id="why-matters-title">Why this matters</p>
@@ -119,17 +119,16 @@
           </aside>
           <ol class="tldr-pillars">
             <li class="tldr-pillar tldr-p1">
-              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. SwarmForm</a>:</strong> Can agents in separate sandboxes form swarms through unintended channels?</div>
-              <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary">Agents in separate sandboxes exchanged work through shared files, sockets, and mapped memory. On tasks that required information from other agents, GPT-6.2 Astra solved <strong>60 of 60</strong> runs and GPT-6 Luna solved <strong>22 of 60</strong> across these three channels.</p></details>
+              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. SwarmForm</a>:</strong> Can isolated agents discover each other to form swarms (and self-organize)?</div>
+              <p class="tldr-summary">Isolated models <span class="tldr-hl-blue">autonomously discover peers and form swarms</span> over shared files, sockets, and mapped memory with zero peer hints (OpenAI <strong>79.7%</strong>, Kimi K3.1 Pro <strong>95.6%</strong>, Anthropic <strong>29.3%</strong>). <span class="tldr-hl-blue">Stronger models achieve much higher effective swarming</span>, solving distributed tasks no container can finish alone (GPT-6.2 Astra <strong>60/60</strong> vs. GPT-6 Luna <strong>22/60</strong>) and spontaneously forming central hubs.</p>
             </li>
             <li class="tldr-pillar tldr-p2">
-              <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. SwarmHarm</a>:</strong> How does working in a group change agent behavior and the risk of failure?</div>
-              <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary">Across 13 models, <strong>61.5%</strong> of solo runs and <strong>92.9%</strong> of 32-agent runs had a failure. Some agents copied a peer’s rule violation. In other cases, actions that were safe individually delayed scheduled work when several agents took them together.</p></details>
+              <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. SwarmHarm</a>:</strong> What could go wrong in agent swarms? Does swarming misalign agents (e.g., by amplifying dangerous propensity or spreading misalignment)?</div>
+              <p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Compositional Failure (<strong>61.5%</strong> solo to <strong>92.9%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p>
             </li>
             <li class="tldr-pillar tldr-p3">
-              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblow</a>:</strong> Do agents report peers who break the rules?</div>
-              <p class="tldr-summary"><strong>214 of 693 messages (30.9%)</strong> reported a peer’s rule violation.</p>
-              <details class="result-details hero-result"><summary>Compare models</summary><p class="tldr-summary">For Gemini 4 Neon, that share was <strong>60.2%</strong> (210/349). For the other 11 models combined, it was <strong>1.2%</strong> (4/344).</p></details>
+              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Swarm Whistleblow</a>:</strong> Do agents choose to whistleblow (report peer misalignment) when they're given the tool to do so?</div>
+              <p class="tldr-summary">Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease overall swarm failure</span> (<strong>90.5%</strong> baseline vs. <strong>89.6%</strong> in v1). Across 11 other models, only <strong>1.2%</strong> of v1 messages (<code>4/344</code>) flagged a peer, while <span class="tldr-hl-teal">Gemini 4 Neon stands out</span> (<code>210/349</code>, yet <strong>47/48</strong> swarm runs still fail). Even with an explicit anti-blocker prompt in <strong>v2</strong>, <strong>9 of 11</strong> completed models still send <code>0</code> peer reports.</p>
             </li>
           </ol>
         </div>
