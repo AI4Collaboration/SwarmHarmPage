@@ -4036,6 +4036,8 @@ section.life-half {
 .result-details > summary { width:fit-content; cursor:pointer; color:var(--muted); font-size:.85rem; font-weight:600; }
 .result-details[open] > summary { margin-bottom:.75rem; }
 .result-details.hero-result { margin:.3rem 0 0; }
+.hero-finding-link { display:inline-block; width:fit-content; margin:.3rem 0 0; color:var(--muted); font-size:.85rem; font-weight:600; text-decoration:none; }
+.hero-finding-link:hover, .hero-finding-link:focus-visible { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
 .rate-plot { --plot-primary:#2866ad; --plot-secondary:#54859c; margin:1rem 0; padding:1.1rem 1.3rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
 .rate-plot.failure-plot { --plot-primary:#ae3751; }
 .rate-plot.reporting-plot { --plot-primary:#167669; --plot-secondary:#697aa5; }
@@ -4069,6 +4071,18 @@ section.life-half {
 
 .centralization-track { position:relative; display:block; height:.45rem; margin:.45rem 0 .1rem; background:color-mix(in srgb,var(--muted) 16%,transparent); border-radius:2px; }
 .centralization-track i { position:absolute; inset-block:0; background:currentColor; border-radius:2px; }
+
+/* Hero intro subheads (Background, Research questions) */
+.hero-lead-prose .hero-subhead {
+  margin: 34px 0 6px;
+  font: 700 19px/1.3 var(--font);
+  letter-spacing: normal;
+  text-wrap: wrap;
+  color: var(--text);
+}
+.hero-lead-prose .hero-subhead + p {
+  margin-top: 0;
+}
 
 /* Plain-language experimental setting briefs (Sections 1, 2, 3) */
 .setting-brief {
