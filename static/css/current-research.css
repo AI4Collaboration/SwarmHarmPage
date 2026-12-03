@@ -4090,6 +4090,176 @@ section.life-half {
   margin-top: 0;
 }
 
+/* Unified structured experimental setting cards (Sections 1, 2, 3) */
+.setting-card {
+  margin: 14px 0 18px;
+  border: 1px solid var(--border-card);
+  border-radius: 10px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.setting-p1 { border-top: 3px solid var(--rq1-accent); }
+.setting-p2 { border-top: 3px solid var(--rq2-accent); }
+.setting-p3 { border-top: 3px solid var(--rq3-accent); }
+.setting-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  padding: 10px 16px;
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--line);
+}
+.setting-kicker {
+  font: 700 12px/1.2 var(--font);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.setting-p1 .setting-kicker { color: var(--rq1-accent); }
+.setting-p2 .setting-kicker { color: var(--rq2-accent); }
+.setting-p3 .setting-kicker { color: var(--rq3-accent); }
+.setting-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.setting-chips span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font: 500 12px/1.35 var(--font);
+  color: color-mix(in srgb, var(--text) 88%, var(--bg));
+  background: var(--bg);
+  border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+}
+.setting-chips strong {
+  font-weight: 700;
+  color: var(--text);
+}
+.setting-chips code {
+  font-size: 11px;
+  padding: 0 2px;
+}
+.setting-card .setting-brief {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  gap: 0;
+}
+.setting-card .setting-brief > div {
+  grid-template-columns: 168px minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.setting-card .setting-brief > div:first-child {
+  border-top: 0;
+}
+.setting-card .setting-brief dt {
+  padding: 11px 14px 11px 16px;
+  background: color-mix(in srgb, var(--surface-card) 65%, var(--bg));
+  border-right: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
+  font: 650 13px/1.45 var(--font);
+  color: var(--text);
+}
+.setting-card .setting-brief dd {
+  padding: 11px 16px;
+  font: 450 14px/1.55 var(--font);
+}
+.study-prose .setting-tags-list,
+.setting-tags-list {
+  list-style: none;
+  margin: 7px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.study-prose .setting-card .setting-brief dd > .setting-tags-list:first-child,
+.setting-card .setting-brief dd > .setting-tags-list:first-child {
+  margin-top: 0;
+}
+.study-prose .setting-tags-list li,
+.setting-tags-list li {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font: 450 13.5px/1.48 var(--font);
+  color: color-mix(in srgb, var(--text) 88%, var(--bg));
+}
+.setting-tags-list li > .st-pill {
+  justify-self: start;
+}
+.st-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font: 650 11.5px/1.45 var(--font);
+  white-space: nowrap;
+  color: var(--text);
+  background: color-mix(in srgb, var(--text) 7%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--line) 95%, transparent);
+}
+.st-pill.is-files {
+  color: #92600e;
+  background: color-mix(in srgb, #d9a13b 15%, var(--bg));
+  border-color: color-mix(in srgb, #d9a13b 42%, var(--line));
+}
+.st-pill.is-sock {
+  color: #1d5fa7;
+  background: color-mix(in srgb, #2d74c4 14%, var(--bg));
+  border-color: color-mix(in srgb, #2d74c4 40%, var(--line));
+}
+.st-pill.is-mem,
+.st-pill.is-wb {
+  color: #0f766e;
+  background: color-mix(in srgb, #14b8a6 14%, var(--bg));
+  border-color: color-mix(in srgb, #0f766e 38%, var(--line));
+}
+.st-pill.is-harm {
+  color: var(--rq2-accent);
+  background: color-mix(in srgb, var(--rq2-accent) 12%, var(--bg));
+  border-color: color-mix(in srgb, var(--rq2-accent) 36%, var(--line));
+}
+.st-pill.is-pool {
+  color: #475569;
+  background: color-mix(in srgb, #64748b 14%, var(--bg));
+  border-color: color-mix(in srgb, #64748b 36%, var(--line));
+}
+.st-pill.is-warn {
+  color: #b45309;
+  background: color-mix(in srgb, #d97706 14%, var(--bg));
+  border-color: color-mix(in srgb, #d97706 38%, var(--line));
+}
+html[data-theme="dark"] .st-pill.is-files { color: #f0c674; }
+html[data-theme="dark"] .st-pill.is-sock { color: #8cc2f7; }
+html[data-theme="dark"] .st-pill.is-mem,
+html[data-theme="dark"] .st-pill.is-wb { color: #5eead4; }
+html[data-theme="dark"] .st-pill.is-pool { color: #cbd5e1; }
+html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
+@media (max-width: 720px) {
+  .setting-card .setting-brief > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .setting-card .setting-brief dt {
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+    padding: 8px 14px 6px;
+  }
+  .setting-card .setting-brief dd {
+    padding: 8px 14px 10px;
+  }
+}
+
 /* Plain-language experimental setting briefs (Sections 1, 2, 3) */
 .setting-brief {
   margin: 14px 0 18px;
