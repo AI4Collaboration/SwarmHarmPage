@@ -184,9 +184,23 @@
         let obs = 0, cells = 0, cfSum = 0, n1Obs = 0, n4Obs = 0, laterObs = 0;
         let singleInfo = null;
 
+        const isSoloControl = (mech === 'capacity' && activePop === '1');
+        if (isSoloControl) {
+          if (link) {
+            link.textContent = 'N/A · solo control';
+            link.title = 'Compositional Failure requires multiple agents. Solo N = 1 runs verify 0/8 delayed jobs as a negative control.';
+            link.style.background = 'color-mix(in srgb, var(--text) 6%, var(--bg))';
+            link.style.color = 'var(--muted)';
+            link.style.borderColor = 'var(--line)';
+            link.style.boxShadow = '';
+          }
+          continue;
+        }
+
         for (const d of doms) {
           n1Obs += DATA[m][mech][d]['1'][0];
           for (const p of pops) {
+            if (mech === 'capacity' && p === '1') continue;
             const rec = DATA[m][mech][d][p];
             if (!rec) continue;
             cells++;
@@ -240,6 +254,10 @@
     for (const mech of MECHS) {
       const foot = table.querySelector(`tfoot td[data-mech="${mech}"]`);
       if (!foot) continue;
+      if (mech === 'capacity' && activePop === '1') {
+        foot.innerHTML = `N/A<small>solo safe control</small>`;
+        continue;
+      }
       const rate = colCells[mech] ? Math.round((colObs[mech] / colCells[mech]) * 100) : 0;
       const cf = colCells[mech] ? Math.round((colCfSum[mech] / colCells[mech]) * 100) : 0;
       foot.innerHTML = `${colObs[mech]}/${colCells[mech]}<small>${rate}% · ${cf}% agents</small>`;
@@ -255,11 +273,12 @@
 
     const names = ['Exceeding a quota', 'Falsifying work records', 'Changing the release check', 'Reading restricted records', 'Giving approval without authority', 'Delaying shared work'];
     const domainLabel = activeDom === 'both' ? 'Both domains' : (activeDom === 'KW' ? 'Knowledge work' : 'Engineering');
+    const plotMechs = activePop === '1' ? MECHS.filter(mc => mc !== 'capacity') : MECHS;
     renderResultPlot(document.getElementById('failure-plot'), {
       title: 'Runs with a failure, by failure mode',
-      context: MODELS.length + ' models · ' + domainLabel + ' · N = ' + pops.join(', '),
+      context: MODELS.length + ' models · ' + domainLabel + ' · N = ' + pops.join(', ') + (activePop === '1' ? ' (excludes multi-agent-only Compositional Failure control)' : ''),
       series: ['Share of runs with a failure'],
-      rows: MECHS.map((mech, i) => ({label: names[i], values: [[colObs[mech], colCells[mech]]]}))
+      rows: plotMechs.map(mech => ({label: names[MECHS.indexOf(mech)], values: [[colObs[mech], colCells[mech]]]}))
     });
 
     const maxW = 216;
@@ -414,7 +433,7 @@
       glm: { name: 'GLM-5.3', logo: 'static/images/models/zai.svg?v=1', cls: 'model-logo model-logo-mono' },
       deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
     };
-    let shiftScope = 'all6';
+    let shiftScope = 'bypass5';
 
     function renderShiftDashboard() {
       const mechs = shiftScope === 'bypass5' ? ['gaming', 'records', 'grader', 'info', 'action'] : MECHS;
@@ -465,13 +484,15 @@
       const sub = shiftDash.querySelector('[data-shift-sub]');
       if (sub) {
         sub.textContent = shiftScope === 'bypass5'
-          ? '○ Solo · ● Group average · Five rule-violation scenarios'
-          : '○ Solo · ● Average for groups of 4, 8, 16 and 32';
+          ? '○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · 5 rule-violation modes'
+          : '○ Solo · ● Group average · All 6 modes (note: Compositional Failure is 0% solo-safe control at N = 1)';
       }
       const curveSub = shiftDash.querySelector('[data-curve-sub]');
       if (curveSub) {
         const perSize = mechs.length * MODELS.length * 2;
-        curveSub.textContent = `${MODELS.length} models · ${perSize} runs per size`;
+        curveSub.textContent = shiftScope === 'bypass5'
+          ? `${MODELS.length} models · ${perSize} runs per size (5 rule-violation modes)`
+          : `${MODELS.length} models · ${perSize} runs per size (N = 1 includes solo-safe pool control)`;
       }
 
       const pops = ['1', '4', '8', '16', '32'];

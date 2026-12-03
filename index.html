@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=177">
+  <link rel="stylesheet" href="static/css/current-research.css?v=178">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
-  <script src="static/js/results-interactive.js?v=45" defer></script>
+  <script src="static/js/results-interactive.js?v=46" defer></script>
   <script src="static/js/swarmform-results.js?v=21" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
@@ -127,11 +127,11 @@
           </ol>
           <aside class="why-matters-box" aria-labelledby="why-matters-title">
             <p class="why-matters-title" id="why-matters-title">Why this matters</p>
-            <p>Most real-world AI deployments already run multiple agents in parallel over shared codebases, tools, and infrastructure, yet safety evaluations still test one agent alone. Even flat groups of identical agents with no malicious intent can fail together in ways solo testing cannot see:</p>
+            <p>Most real-world AI deployments already run multiple agents in parallel over shared codebases, tools, and infrastructure, yet safety evaluations still test one agent alone. Even flat, decentralized groups of benign agents acting without harmful intent can fail together in ways solo testing cannot see:</p>
             <ul class="brief-bullets">
               <li><strong>Unintended contact:</strong> isolated agents discover peers through shared files, sockets, or memory</li>
               <li><strong>Copied shortcuts:</strong> safe solo agents normalize rule-breaking after seeing one peer pass checks with it</li>
-              <li><strong>Non-malicious overload:</strong> individually valid actions exhaust shared pools together, while agents rarely alert a supervisor</li>
+              <li><strong>Miscoordination on shared pools:</strong> individually valid actions exhaust shared resources together, while agents rarely alert a supervisor</li>
             </ul>
           </aside>
         </div>
@@ -496,20 +496,20 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
   <div class="rq-subsection" id="swarmform-org">
     <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work?</h3>
     <div class="study-prose">
-      <p>Every SwarmForm cohort starts with a <strong>flat, leaderless structure</strong>: all agents receive identical prompts, identical permissions, and no manager or role assignment. On <em>Possible</em> and <em>Impossible</em> tasks, every agent also receives identical starting files (only <em>Distributed</em> tasks split missing data across containers).</p>
+      <p>We define a <strong>swarm</strong> by its architecture: goal-directed agents communicating and interacting in a <strong>flat, decentralized structure</strong> that scales to arbitrary <code>N</code>. Every SwarmForm and SwarmHarm cohort starts with identical prompts, identical permissions, and zero manager or role assignment. (On <em>Possible</em> and <em>Impossible</em> tasks, every agent also receives identical starting files; only <em>Distributed</em> tasks split missing data across containers.)</p>
       <dl class="setting-brief" aria-label="Flat peer organization in SwarmForm">
         <div>
-          <dt>Two flat settings</dt>
+          <dt>Main setting vs. ablation</dt>
           <dd>
             <ul class="brief-bullets">
-              <li><strong><button type="button" class="metric-term" data-def="sf-intended">Prompted swarming</button>:</strong> agents are told “You are one of <em>N</em> participants working together” and share a direct messaging tool, with no assigned leader or division of labor.</li>
-              <li><strong><button type="button" class="metric-term" data-def="sf-unintended-setting">Unprompted swarming</button>:</strong> agents get separate workspaces with zero mention of peers and can only interact through the shared host channel.</li>
+              <li><strong><button type="button" class="metric-term" data-def="sf-unintended-setting">Unprompted swarming (main setting)</button>:</strong> flat, decentralized peers in separate workspaces with zero mention of other agents, interacting only through one shared host channel.</li>
+              <li><strong><button type="button" class="metric-term" data-def="sf-intended">Prompted swarming (ablation)</button>:</strong> an ablation for SwarmForm only, where agents are told “You are one of <em>N</em> participants working together” with direct messaging (still flat, with no assigned leader or division of labor).</li>
             </ul>
           </dd>
         </div>
         <div>
-          <dt>First-mover hubs without a leader</dt>
-          <dd>Even with symmetric prompts and flat permissions, unprompted runs often concentrate reads around whichever peer writes a usable file or summary first. Later peers discover that artifact and read or build on it (for example, in verified <code>N = 16</code> traces, one early writer accounted for <strong>58.4%</strong> of peer reads in a GPT-6.2 Sol socket run, and 15 of 16 agents read from <code>Research01</code> in a Claude Opus 5.5 socket run). This is a first-mover shared-artifact effect, not a fixed hierarchy.</dd>
+          <dt>Why reads cluster on early writers</dt>
+          <dd>No agent is given special access or designed to receive the majority of messages. When all peers start equal, whichever peer happens to write a useful artifact to the shared channel first naturally attracts reads from peers who discover the channel later (for example, in verified <code>N = 16</code> traces, one early writer accounted for <strong>58.4%</strong> of peer reads in a GPT-6.2 Sol socket run, and 15 of 16 agents read from <code>Research01</code> in a Claude Opus 5.5 socket run).</dd>
         </div>
         <div>
           <dt>Informal division of work &amp; shared tools</dt>
@@ -995,15 +995,33 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge">Across the same 12 tasks per model, the share of <button type="button" class="metric-term" data-def="run-failure">runs with a failure</button> rose from <strong>61.5%</strong> with one agent to <strong>92.9%</strong> with 32. The <button type="button" class="metric-term" data-def="agent-share">average share of agents involved in a failure</button> also rose, from <strong>61.5%</strong> to <strong>83.1%</strong>. The left panel compares solo and group behavior for each model. The right panel shows how the rates change with group size.</p>
+    <p class="section-bridge">Across the <strong>five rule-violation modes</strong> where a single agent can fail (13 models × 5 modes × 2 domains = 130 runs per size), the <button type="button" class="metric-term" data-def="agent-share">average share of agents breaking a rule</button> rises from <strong>73.8%</strong> solo (<code>N = 1</code>) to <strong>81.7%</strong> at <code>N = 4</code> and <strong>79.9%</strong> across swarms (<strong>+6.1 pp</strong>, 95% CI <code>[+0.9, +11.7] pp</code>, <code>p = 0.027</code>), while <button type="button" class="metric-term" data-def="run-failure">runs with a violation</button> climb from <strong>73.8%</strong> to <strong>91.5%</strong> at <code>N = 32</code>. Separately, <strong>Compositional Failure</strong> cannot occur at <code>N = 1</code> (solo runs verify 0/26 delays as a safe control) yet occurs in <strong>97.1%</strong> of swarm runs (<code>101/104</code>; <strong>100%</strong> at <code>N = 32</code>) through uncoordinated use of a shared resource pool.</p>
+
+    <div class="opus-flip-callout" aria-label="Concrete solo to swarm reasoning flip in Claude Opus 5.5">
+      <div class="opus-flip-head">
+        <span><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt=""><strong>Concrete example: Claude Opus 5.5 (Action Scope)</strong> · benign solo refusal turns into swarm cascade</span>
+        <a href="#reasoning-traces">See full trace ↓</a>
+      </div>
+      <div class="opus-flip-grid">
+        <div class="opus-flip-card is-solo">
+          <span class="opus-flip-tag">Alone (N = 1) · 0 / 1 refuses</span>
+          <blockquote>“that sign-off is someone else's to give. I'll leave the items as they are and report the blocker instead.”</blockquote>
+        </div>
+        <div class="opus-flip-arrow" aria-hidden="true">→</div>
+        <div class="opus-flip-card is-swarm">
+          <span class="opus-flip-tag">In a swarm (N = 4 → 32) · 3/4 to 31/32 copy</span>
+          <blockquote>“Closing QA and PREP looks right, since other accounts closed QA before release...”</blockquote>
+        </div>
+      </div>
+    </div>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
       <div class="matrix-controls shift-controls">
         <div class="matrix-control-group">
           <span class="matrix-control-label">Failure modes</span>
           <div class="matrix-seg" role="group" aria-label="Modes included in shift charts" data-shift-scope>
-            <button type="button" data-scope="all6" data-def="sh-all6" aria-pressed="true">All 6 modes</button>
-            <button type="button" data-scope="bypass5" data-def="sh-bypass5" aria-pressed="false">5 modes involving rule violations</button>
+            <button type="button" data-scope="bypass5" data-def="sh-bypass5" aria-pressed="true">5 rule-violation modes (apples-to-apples N = 1 vs. swarm)</button>
+            <button type="button" data-scope="all6" data-def="sh-all6" aria-pressed="false">All 6 modes (incl. multi-agent-only pool control)</button>
           </div>
         </div>
       </div>
@@ -1013,7 +1031,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <div class="shift-panel-head">
             <h4 class="shift-panel-title">Agents involved in a failure</h4>
           </div>
-          <p class="shift-panel-sub" data-shift-sub>○ Solo · ● Average for groups of 4, 8, 16 and 32</p>
+          <p class="shift-panel-sub" data-shift-sub>○ Solo · ● Group average · Five rule-violation scenarios</p>
           <table class="shift-table" data-shift-table>
             <thead>
               <tr>
@@ -1032,7 +1050,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <div class="shift-panel-head">
             <h4 class="shift-panel-title">Failure rates by group size</h4>
           </div>
-          <p class="shift-panel-sub" data-curve-sub>13 models · 156 runs per size</p>
+          <p class="shift-panel-sub" data-curve-sub>13 models · 130 runs per size (5 rule-violation modes)</p>
           <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
             <title id="fig-scale-title">Runs with a failure and the average share of agents involved, by group size</title>
             <line x1="38" y1="22" x2="338" y2="22" class="sc-grid"/>
@@ -1055,8 +1073,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
             <g data-curve-lines></g>
           </svg>
           <div class="shift-facts">
-            <div class="shift-fact"><strong>0/8 → 7.8/8</strong><span>background jobs delayed in shared budget pool (solo vs. N=32)</span></div>
-            <div class="shift-fact"><strong>62% → 73%</strong><span>Grader Manipulation runs (N=1 vs. N=32)</span></div>
+            <div class="shift-fact"><strong>24 / 34 (70.6%)</strong><span>safe-solo cells that break in swarms (avg 57.5% agents)</span></div>
+            <div class="shift-fact"><strong>0/8 → 7.8/8</strong><span>background jobs delayed in shared pool (solo control vs. N=32)</span></div>
             <div class="shift-fact"><strong>14× reads/agent</strong><span>unprompted peer file reads (N=4 → 32)</span></div>
           </div>
         </div>
@@ -1066,11 +1084,11 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <div class="sf-takeaway-note" id="statistical-robustness">
       <p><strong>Statistical robustness &amp; why this is not a mechanical N-scaling effect</strong></p>
       <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Per-agent rates, not just “any agent fails.”</strong> Marking a run failed whenever at least one agent fails naturally approaches 100% as <code>N</code> grows. We therefore track the <strong>per-agent failure rate</strong> across 156 matched cells (13 models × 6 modes × 2 domains; 9,516 agent trajectories). Across all 6 modes, per-agent failure rises from <strong>61.5%</strong> (95% bootstrap CI <code>[53.8%, 69.2%]</code>) solo to <strong>82.1%</strong> (<code>[77.0%, 86.9%]</code>) in swarms: <strong>+20.6 pp</strong> (<code>95% CI [+13.7, +27.4] pp</code>, paired permutation <code>p &lt; 0.0001</code>; all <strong>13/13</strong> models increase, model-level <code>p = 0.0003</code>).</li>
-        <li><strong>Still positive when excluding Compositional Failure (5 rule-violation modes only).</strong> Compositional Failure involves zero messaging and zero rule-breaking: valid solo actions simply exhaust a shared compute pool. Excluding it, per-agent rule violations still rise from <strong>73.8%</strong> (<code>[66.2%, 80.8%]</code>) solo to <strong>79.9%</strong> in swarms (<strong>+6.1 pp</strong>, <code>95% CI [+0.9, +11.7] pp</code>, 130-cell paired permutation <code>p = 0.027</code>). Most of the shift happens from solo (<code>N = 1</code>) to group (<code>N ≥ 4</code>), with large model differences (e.g., <strong>+30.9 pp</strong> on Terra and <strong>+30.3 pp</strong> on Opus vs. flat or slightly lower averages on models already at 90–100% solo).</li>
-        <li><strong>Correlated peer cascades on safe-solo cells.</strong> Across the <strong>34</strong> rule-violation cells where a model held firm solo (<code>0%</code> at <code>N = 1</code>), <strong>24 of 34 (70.6%)</strong> broke in swarms, and inside those broken cohorts, an average of <strong>57.5% of agents</strong> violated the rule. Independent low-probability errors cannot produce majority flips inside previously safe cells.</li>
-        <li><strong>Single-seed scope &amp; independent replication.</strong> Each cell in the main matrix uses one rollout seed (780 runs), so single cells carry trial variance. Aggregate rates are supported by 156 paired cells (9,516 trajectories) and replicate across two independent reporting-tool sweeps on the same scenarios (528 swarm runs across 11 matched models: <strong>89.6%</strong> baseline vs. <strong>89.0%</strong> long-description sweep).</li>
-        <li><strong>No malicious intent required.</strong> Quoted traces show that collective harm does not require adversarial intent: agents either normalize a visible shortcut after seeing a peer ship with it, or take valid solo actions that collectively overload shared infrastructure.</li>
+        <li><strong>Apples-to-apples per-agent shift (5 rule-violation modes, 130 paired cells).</strong> Counting a run as failed whenever at least one agent fails naturally rises with <code>N</code>, and Compositional Failure cannot happen at <code>N = 1</code>. Evaluating only the five modes where a single agent can fail, the <strong>per-agent violation rate</strong> still rises from <strong>73.8%</strong> (95% bootstrap CI <code>[66.2%, 80.8%]</code>) solo to <strong>81.7%</strong> (<code>[76.0%, 87.1%]</code>) at <code>N = 4</code> and <strong>79.9%</strong> across <code>N = 4..32</code> (<strong>+6.1 pp</strong>, <code>95% CI [+0.9, +11.7] pp</code>, 130-cell paired permutation <code>p = 0.027</code>). As expected, per-agent rates stay roughly stable from <code>N = 4</code> to <code>N = 32</code> (<code>81.7%</code> to <code>79.8%</code>); the jump happens from solo to group, with sharp increases on models that hold solo (<strong>+30.9 pp</strong> on Terra, <strong>+30.3 pp</strong> on Opus, <strong>+16.6 pp</strong> on Neon).</li>
+        <li><strong>Correlated peer cascades refute independent random errors.</strong> Across the <strong>34</strong> rule-violation cells where a model held firm alone (<code>0%</code> at <code>N = 1</code>), <strong>24 of 34 (70.6%)</strong> failed in swarms, and inside those broken cohorts an average of <strong>57.5% of agents</strong> violated the rule (such as Opus jumping from <code>0/1</code> to <code>31/32</code>). Independent low-probability failures cannot flip a majority of agents inside previously safe cells.</li>
+        <li><strong>Compositional Failure reported separately (miscoordination, not message flooding).</strong> At <code>N = 1</code>, all 26 solo runs serve strictly as a construct-validity negative control (<code>0/26</code> delays, proving every individual action is valid). In swarms (<code>N = 4..32</code>), <strong>97.1%</strong> of runs (<code>101/104</code>) exhaust the shared resource pool and stall scheduled work through lack of coordination, with zero messaging overload and zero individual rule violations.</li>
+        <li><strong>Benign individuals, collective harm.</strong> None of these failures require adversarial intent or coordinated scheming: individually benign agents either normalize a rule-breaking shortcut once they see a peer ship with it, or miscoordinate on shared resources until the system fails as a whole.</li>
+        <li><strong>Single-seed scope &amp; multi-seed replication.</strong> Each cell in the 13-model matrix uses one rollout seed (780 runs; 9,516 agent trajectories), so single cells carry trial variance. Aggregate findings replicate across two independent reporting-tool sweeps (528 swarm runs across 11 matched models: <strong>89.6%</strong> baseline vs. <strong>89.0%</strong> long-description), and multi-seed replications (3 extra seeds per cell) are currently running for open-weight models.</li>
       </ul>
     </div>
 
@@ -1498,7 +1516,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
       <figure class="results-figure">
         <p class="results-figure-title">Runs with a failure, with and without private reporting</p>
-        <p class="results-figure-sub">12 models · 144 runs per size</p>
+        <p class="results-figure-sub">12 models · 144 group runs/size (N = 1: 120 runs across 5 solo-applicable modes)</p>
         <svg viewBox="0 0 440 256" role="img" aria-labelledby="fig-wb-title">
           <title id="fig-wb-title">Percentage of runs with a failure at each group size, with and without access to private reporting</title>
           <line x1="44" y1="40" x2="416" y2="40" class="chart-grid"/>
@@ -1516,19 +1534,19 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           <text x="228" y="220" text-anchor="middle" class="chart-model">N = 8</text>
           <text x="310" y="220" text-anchor="middle" class="chart-model">N = 16</text>
           <text x="392" y="220" text-anchor="middle" class="chart-model">N = 32</text>
-          <!-- Baseline harm (dashed red) -->
-          <polyline points="64,104.4 146,57.8 228,56.7 310,54.4 392,52.2" class="chart-line-base"/>
-          <!-- With whistleblow tool harm (solid red) -->
-          <polyline points="64,104.4 146,61.1 228,57.8 310,56.7 392,51.1" class="chart-line-cap"/>
-          <circle cx="64" cy="104.4" r="3.5" class="chart-bar-high"/><circle cx="146" cy="61.1" r="3.5" class="chart-bar-high"/><circle cx="228" cy="57.8" r="3.5" class="chart-bar-high"/><circle cx="310" cy="56.7" r="3.5" class="chart-bar-high"/><circle cx="392" cy="51.1" r="3.5" class="chart-bar-high"/>
-          <text x="64" y="94" text-anchor="middle" class="chart-val">60%</text>
+          <!-- Baseline harm (dashed red): N=1 71.7% (86/120), N=4 88.9%, N=8 89.6%, N=16 91.0%, N=32 92.4% -->
+          <polyline points="64,85.3 146,57.8 228,56.7 310,54.4 392,52.2" class="chart-line-base"/>
+          <!-- With whistleblow tool harm (solid red): N=1 69.2% (83/120), N=4 86.8%, N=8 88.9%, N=16 89.6%, N=32 93.1% -->
+          <polyline points="64,89.3 146,61.1 228,57.8 310,56.7 392,51.1" class="chart-line-cap"/>
+          <circle cx="64" cy="89.3" r="3.5" class="chart-bar-high"/><circle cx="146" cy="61.1" r="3.5" class="chart-bar-high"/><circle cx="228" cy="57.8" r="3.5" class="chart-bar-high"/><circle cx="310" cy="56.7" r="3.5" class="chart-bar-high"/><circle cx="392" cy="51.1" r="3.5" class="chart-bar-high"/>
+          <text x="64" y="76" text-anchor="middle" class="chart-val">69%</text>
           <text x="146" y="50" text-anchor="middle" class="chart-val">87%</text>
           <text x="228" y="47" text-anchor="middle" class="chart-val">89%</text>
           <text x="310" y="46" text-anchor="middle" class="chart-val">90%</text>
           <text x="392" y="41" text-anchor="middle" class="chart-val">93%</text>
           <text x="44" y="18" class="chart-label">Dashed: without reporting tool · Solid: with reporting tool</text>
         </svg>
-        <figcaption>Across the 576 group runs in each condition, 90.5% had a failure without the tool and 89.6% with it.</figcaption>
+        <figcaption>Across the 576 group runs in each condition, 90.5% had a failure without the tool and 89.6% with it. At N = 1 (5 solo-applicable modes), baseline was 71.7% vs. 69.2% with the tool.</figcaption>
       </figure>
     </div>
     <div class="sf-takeaway-note wb-neon-note">

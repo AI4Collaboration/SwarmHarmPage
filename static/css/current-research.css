@@ -4318,3 +4318,71 @@ section.life-half {
 .traces-hero .sub-intro {
   font-family: var(--font);
 }
+
+/* Prominent Opus solo-to-swarm quote flip callout in Section 2.2 */
+.opus-flip-callout {
+  margin: 16px 0 22px;
+  padding: 16px 18px;
+  border: 1px solid color-mix(in srgb, var(--rq2-accent) 26%, var(--border-card));
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+}
+.opus-flip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+  font: 500 14px/1.4 var(--font);
+  color: var(--text);
+}
+.opus-flip-head .model-logo {
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+.opus-flip-head a {
+  font: 600 13px/1.3 var(--font);
+  color: var(--rq2-accent);
+  text-decoration: none;
+}
+.opus-flip-head a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.opus-flip-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+}
+.opus-flip-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 20px/1 var(--font);
+  color: var(--rq2-accent);
+}
+.opus-flip-card {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: var(--bg);
+}
+.opus-flip-card.is-swarm {
+  border-color: color-mix(in srgb, var(--rq2-accent) 36%, var(--border-card));
+  background: color-mix(in srgb, var(--rq2-accent) 4%, var(--bg));
+}
+.opus-flip-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font: 650 12px/1.3 var(--font);
+  color: var(--muted);
+}
+.opus-flip-card.is-swarm .opus-flip-tag { color: var(--rq2-accent); }
+.opus-flip-card blockquote {
+  margin: 0;
+  font: 500 14.5px/1.55 var(--font);
+  color: var(--text);
+}
+@media (max-width: 760px) {
+  .opus-flip-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .opus-flip-arrow { transform: rotate(90deg); height: 18px; }
+}
