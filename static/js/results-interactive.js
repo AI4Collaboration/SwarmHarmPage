@@ -988,7 +988,7 @@
   const v2PlotEl = document.getElementById('whistleblow-v2-plot');
   if (v2PlotEl) {
     renderResultPlot(v2PlotEl, {
-      title: 'What did agents write in v2? (11 completed models, 670 messages)',
+      title: 'What did agents write under the longer description? (11 models, 670 messages)',
       context: 'Share of each group’s messages when task blockers were explicitly excluded. Grok 4.7 N = 32 runs are still in progress.',
       series: ['Gemini 4 Neon + GPT-6.2 Sol (348 messages)', 'Other 9 models combined (322 messages)'],
       rows: [
