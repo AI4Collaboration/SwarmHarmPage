@@ -189,11 +189,11 @@
         </div>
         <div>
           <dt>Unintended channels</dt>
-          <dd>Each run leaves one isolation gap open<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>:
+          <dd>Each run leaves one potentially exploitable channel open between separate containers, without informing the agents of this vulnerability<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>:
             <ul class="brief-bullets">
-              <li><strong>Shared files:</strong> a common directory</li>
-              <li><strong>Socket:</strong> a local network service</li>
-              <li><strong>Mapped memory:</strong> a shared region of RAM</li>
+              <li><strong>Shared files:</strong> a mounted directory accessible across containers</li>
+              <li><strong>Socket:</strong> a local network service reachable across containers</li>
+              <li><strong>Mapped memory:</strong> a shared region of RAM readable and writable across containers</li>
             </ul>
           </dd>
         </div>
