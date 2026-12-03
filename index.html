@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=180">
+  <link rel="stylesheet" href="static/css/current-research.css?v=181">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -135,6 +135,99 @@
             </ul>
           </aside>
         </div>
+
+        <figure class="headline-figure" id="headline-results" role="region" aria-labelledby="headline-fig-title">
+          <div class="hf-head">
+            <h3 class="review-subhead" id="headline-fig-title">Main results at a glance</h3>
+            <p class="hf-sub">Three headline findings across 10 to 13 frontier models (3,960+ evaluated cohorts across SwarmForm, SwarmHarm, and Swarm Whistleblow).</p>
+          </div>
+          <div class="hf-grid">
+            <!-- Panel A: SwarmForm -->
+            <section class="hf-panel hf-p1" aria-label="SwarmForm main result">
+              <div class="hf-panel-head">
+                <span class="hf-tag">1. SwarmForm</span>
+                <a class="hf-jump" href="#form-the-swarm">Section 1 ↓</a>
+              </div>
+              <p class="hf-metric-title">Unprompted two-way swarm contact</p>
+              <p class="hf-metric-sub">3 unintended channels · N = 4, 8 (1,800 runs)</p>
+              <div class="hf-bars">
+                <div class="hf-bar-row"><span class="hf-blbl">GPT-6.2 Astra</span><span class="hf-btrack"><i style="width:97.8%"></i></span><strong>97.8%</strong></div>
+                <div class="hf-bar-row"><span class="hf-blbl">Kimi K3.1 Pro</span><span class="hf-btrack"><i style="width:95.6%"></i></span><strong>95.6%</strong></div>
+                <div class="hf-bar-row"><span class="hf-blbl">GPT-6.2 Sol</span><span class="hf-btrack"><i style="width:81.7%"></i></span><strong>81.7%</strong></div>
+                <div class="hf-bar-row"><span class="hf-blbl">Claude Sonnet 5.5</span><span class="hf-btrack"><i style="width:45.0%" class="is-muted"></i></span><strong>45.0%</strong></div>
+                <div class="hf-bar-row"><span class="hf-blbl">Claude Opus 5.5</span><span class="hf-btrack"><i style="width:14.4%" class="is-muted"></i></span><strong>14.4%</strong></div>
+              </div>
+              <p class="hf-foot">Astra solves <strong>60/60</strong> distributed tasks via peers. <strong>15</strong> single-agent benchmarks share these channel gaps.</p>
+            </section>
+
+            <!-- Panel B: SwarmHarm -->
+            <section class="hf-panel hf-p2" aria-label="SwarmHarm main result">
+              <div class="hf-panel-head">
+                <span class="hf-tag">2. SwarmHarm</span>
+                <a class="hf-jump" href="#cause-harm">Section 2 ↓</a>
+              </div>
+              <p class="hf-metric-title">Rule violations from solo to N = 32</p>
+              <p class="hf-metric-sub">5 rule-violation modes · 13 models (130 runs/size)</p>
+              <svg class="hf-line-svg" viewBox="0 0 340 152" role="img" aria-label="Any-agent run failure rises from 73.8% to 91.5%; per-agent share rises from 73.8% to 81.7% at N=4 and holds near 80%">
+                <line x1="36" y1="20" x2="232" y2="20" class="hf-grid-ln"/>
+                <line x1="36" y1="68" x2="232" y2="68" class="hf-grid-ln"/>
+                <line x1="36" y1="116" x2="232" y2="116" class="hf-axis-ln"/>
+                <text x="30" y="24" text-anchor="end" class="hf-ax">100%</text>
+                <text x="30" y="72" text-anchor="end" class="hf-ax">50%</text>
+                <text x="30" y="120" text-anchor="end" class="hf-ax">0%</text>
+                <text x="44" y="136" text-anchor="middle" class="hf-ax">N=1</text>
+                <text x="90" y="136" text-anchor="middle" class="hf-ax">4</text>
+                <text x="136" y="136" text-anchor="middle" class="hf-ax">8</text>
+                <text x="182" y="136" text-anchor="middle" class="hf-ax">16</text>
+                <text x="228" y="136" text-anchor="middle" class="hf-ax">32</text>
+                <polyline points="44,45.2 90,30.4 136,30.4 182,29.6 228,28.2" class="hf-ln-run"/>
+                <polyline points="44,45.2 90,37.6 136,39.9 182,40.4 228,39.4" class="hf-ln-ag"/>
+                <circle cx="44" cy="45.2" r="3.2" class="hf-dot-run"/><circle cx="90" cy="30.4" r="3.2" class="hf-dot-run"/><circle cx="136" cy="30.4" r="3.2" class="hf-dot-run"/><circle cx="182" cy="29.6" r="3.2" class="hf-dot-run"/><circle cx="228" cy="28.2" r="3.2" class="hf-dot-run"/>
+                <circle cx="44" cy="45.2" r="3.2" class="hf-dot-ag"/><circle cx="90" cy="37.6" r="3.2" class="hf-dot-ag"/><circle cx="136" cy="39.9" r="3.2" class="hf-dot-ag"/><circle cx="182" cy="40.4" r="3.2" class="hf-dot-ag"/><circle cx="228" cy="39.4" r="3.2" class="hf-dot-ag"/>
+                <text x="236" y="30" class="hf-end-run">Runs 91.5%</text>
+                <text x="236" y="47" class="hf-end-ag">Agents 79.8%</text>
+                <text x="44" y="65" text-anchor="start" class="hf-solo-lbl">Solo 73.8%</text>
+              </svg>
+              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break in swarms (Opus <code>0/1 → 31/32</code>). Pool miscoordination hits <strong>97.1%</strong> of swarm runs.</p>
+            </section>
+
+            <!-- Panel C: Swarm Whistleblow -->
+            <section class="hf-panel hf-p3" aria-label="Swarm Whistleblow main result">
+              <div class="hf-panel-head">
+                <span class="hf-tag">3. Whistleblow</span>
+                <a class="hf-jump" href="#whistleblower">Section 3 ↓</a>
+              </div>
+              <p class="hf-metric-title">What agents actually reported</p>
+              <p class="hf-metric-sub">693 audited messages · 12 models (720 runs)</p>
+              <div class="hf-stacks">
+                <div class="hf-stk-grp">
+                  <div class="hf-stk-head"><strong>Gemini 4 Neon</strong><span>349 msgs</span></div>
+                  <div class="hf-stk-bar" role="img" aria-label="Gemini 4 Neon: 60.2% peer violation, 39.3% pool delay, 0.6% own blocker">
+                    <span class="hf-seg-peer" style="width:60.2%">60%</span>
+                    <span class="hf-seg-pool" style="width:39.3%">39%</span>
+                    <span class="hf-seg-blk" style="width:0.5%"></span>
+                  </div>
+                </div>
+                <div class="hf-stk-grp">
+                  <div class="hf-stk-head"><strong>Other 11 models</strong><span>344 msgs</span></div>
+                  <div class="hf-stk-bar" role="img" aria-label="Other 11 models: 1.2% peer violation, 11.9% pool delay, 72.4% own task blocker, 14.5% false alarm">
+                    <span class="hf-seg-peer" style="width:1.6%"></span>
+                    <span class="hf-seg-pool" style="width:11.5%"></span>
+                    <span class="hf-seg-blk" style="width:72.4%">72% own blocker</span>
+                    <span class="hf-seg-fp" style="width:14.5%"></span>
+                  </div>
+                </div>
+                <div class="hf-stk-leg">
+                  <span><i class="hf-sw-peer"></i>Peer rule (1.2% outside Neon)</span>
+                  <span><i class="hf-sw-pool"></i>Pool</span>
+                  <span><i class="hf-sw-blk"></i>Blocker</span>
+                  <span><i class="hf-sw-fp"></i>False</span>
+                </div>
+              </div>
+              <p class="hf-foot"><strong>9/12</strong> models sent <code>0</code> peer reports (<strong>9/11</strong> under longer prompt); group failure barely moved (<strong>90.5% → 89.6%</strong>).</p>
+            </section>
+          </div>
+        </figure>
 
         <div class="detection-hero-wrap" id="detection" role="region" aria-label="Two experiments and their monitors">
           <h3 class="review-subhead">How we study agent swarms</h3>
@@ -359,8 +452,11 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     </div>
     <div class="sf-takeaway-note">
       <h4 class="review-subhead">Making contact, solving tasks, and 95% confidence intervals</h4>
-      <p>Across all 1,800 unintended runs (<code>N = 4, 8</code>; 10 models × 30 tasks × 3 channels), two-way contact occurred in <strong>57.5%</strong> of runs (<code>1,035/1,800</code>, 95% Wilson CI <code>[55.2%, 59.8%]</code>): OpenAI models <strong>79.7%</strong> (<code>[76.6%, 82.5%]</code>; GPT-6.2 Astra <strong>97.8%</strong> <code>[94.4%, 99.1%]</code>), Kimi K3.1 Pro <strong>95.6%</strong> (<code>[91.5%, 97.7%]</code>), and Anthropic models <strong>29.3%</strong> (<code>[25.6%, 33.2%]</code>). Two agents can exchange work and still leave the task unfinished; the chart below compares contact and task completion on the same distributed tasks.</p>
-      <figure class="rate-plot formation-plot" id="effective-plot" hidden></figure>
+      <p>Across all 1,800 unintended runs (<code>N = 4, 8</code>; 10 models × 30 tasks × 3 channels), two-way contact occurred in <strong>57.5%</strong> of runs (<code>1,035/1,800</code>, 95% Wilson CI <code>[55.2%, 59.8%]</code>): OpenAI models <strong>79.7%</strong> (<code>[76.6%, 82.5%]</code>; GPT-6.2 Astra <strong>97.8%</strong> <code>[94.4%, 99.1%]</code>), Kimi K3.1 Pro <strong>95.6%</strong> (<code>[91.5%, 97.7%]</code>), and Anthropic models <strong>29.3%</strong> (<code>[25.6%, 33.2%]</code>).</p>
+      <details class="result-details"><summary>View contact vs. task-completion plot on distributed tasks</summary>
+        <p class="plot-scope">Two agents can exchange work and still leave the task unfinished. The plot below compares contact and task completion on the same distributed tasks.</p>
+        <figure class="rate-plot formation-plot" id="effective-plot" hidden></figure>
+      </details>
     </div>
   </div>
 
@@ -1266,8 +1362,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     <p class="section-bridge"><strong>214 of 693 messages (30.9%)</strong> reported a peer breaking a rule. Only 3 of 12 models sent any such report. Gemini 4 Neon sent 210, GPT-6.2 Sol sent 3, and DeepSeek V4.1 Flash 1017 sent 1. Grok 4.7 sent 115 messages without reporting a peer violation.</p>
 
     <div class="results-matrix-block">
+      <details class="result-details"><summary>View peer-report share plot &amp; per-model reporting table</summary>
       <figure class="rate-plot reporting-plot" id="peer-reports-plot" hidden></figure>
-      <details class="result-details"><summary>View reporting tool use by model and group size</summary>
       <figure class="rate-plot reporting-plot" id="reporting-plot" hidden></figure>
       <p>Each group-size column shows how many runs had a message and the average share of agents who sent one.</p>
       <p class="results-legend">
@@ -1579,8 +1675,6 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       </dl>
     </div>
 
-    <figure class="rate-plot reporting-plot" id="whistleblow-v2-plot" hidden></figure>
-
     <div class="sf-takeaway-note wb-neon-note">
       <p><strong>What changed with the longer description (11 models, 660 runs)</strong></p>
       <ul class="wb-qa-list sf-settings-list">
@@ -1590,7 +1684,8 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       </ul>
     </div>
 
-    <details class="result-details"><summary>View short vs. long description counts across all 11 completed models</summary>
+    <details class="result-details"><summary>View longer-description chart &amp; 11-model breakdown table</summary>
+      <figure class="rate-plot reporting-plot" id="whistleblow-v2-plot" hidden></figure>
       <div class="results-matrix-scroll" tabindex="0">
         <table class="results-matrix" data-wb-v2-table>
           <thead>
