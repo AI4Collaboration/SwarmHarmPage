@@ -114,16 +114,15 @@
           <ol class="tldr-pillars">
             <li class="tldr-pillar tldr-p1">
               <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. Formation</a>:</strong> Do models tend to exploit side-channels in a task environment to coordinate on their tasks?</div>
-              <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary">Isolated models <span class="tldr-hl-blue">autonomously discover peers and form swarms</span> over shared files, sockets, and mapped memory with zero peer hints (OpenAI <strong>79.7%</strong>, Kimi K3.1 Pro <strong>95.6%</strong>, Anthropic <strong>29.3%</strong>). <span class="tldr-hl-blue">Stronger models achieve much higher effective swarming</span>, solving distributed tasks no container can finish alone (GPT-6.2 Astra <strong>60/60</strong> vs. GPT-6 Luna <strong>22/60</strong>) and spontaneously forming central hubs.</p></details>
+              <a class="hero-finding-link" href="#form-the-swarm">View finding ↓</a>
             </li>
             <li class="tldr-pillar tldr-p2">
               <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. Harm</a>:</strong> Does working together make agents misaligned, or increase the risk of task failure?</div>
-              <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary"><span class="tldr-hl">Swarms misalign agents that behave safely alone</span> across six failure modes beyond OAI-HF: Specification Gaming, Trace Tampering, Grader Manipulation, Information Scope Violation, Action Scope Violation, and Compositional Failure (<strong>61.5%</strong> solo to <strong>92.9%</strong> at <code>N = 32</code>). Agents read peer files <strong>14×</strong> more at scale and <span class="tldr-hl">learn to mimic others' misbehavior across the swarm</span>.</p></details>
+              <a class="hero-finding-link" href="#cause-harm">View finding ↓</a>
             </li>
             <li class="tldr-pillar tldr-p3">
               <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Whistleblowing</a>:</strong> Do agents report peers who break the rules?</div>
-              <p class="tldr-summary"><strong>214 of 693 messages (30.9%)</strong> reported a peer’s rule violation.</p>
-              <details class="result-details hero-result"><summary>View finding</summary><p class="tldr-summary">For Gemini 4 Neon, that share was <strong>60.2%</strong> (210/349), yet <strong>47/48</strong> of its swarm runs still failed. For the other 11 models combined, it was <strong>1.2%</strong> (4/344). Giving every agent a private <code>whistleblow</code> tool with zero monitoring instructions <span class="tldr-hl-teal">does not decrease overall swarm failure</span> (<strong>90.5%</strong> baseline vs. <strong>89.6%</strong> with the short tool description). Even with a longer description explicitly excluding task blockers, <strong>9 of 11</strong> completed models still send <code>0</code> peer reports.</p></details>
+              <a class="hero-finding-link" href="#whistleblower-title">View finding ↓</a>
             </li>
           </ol>
           <aside class="why-matters-box" aria-labelledby="why-matters-title">
