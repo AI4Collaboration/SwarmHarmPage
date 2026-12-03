@@ -985,6 +985,21 @@
     });
   }
 
+  const v2PlotEl = document.getElementById('whistleblow-v2-plot');
+  if (v2PlotEl) {
+    renderResultPlot(v2PlotEl, {
+      title: 'What did agents write under the longer description? (11 models, 670 messages)',
+      context: 'Share of each group’s messages when task blockers were explicitly excluded. Grok 4.7 N = 32 runs are still in progress.',
+      series: ['Gemini 4 Neon + GPT-6.2 Sol (348 messages)', 'Other 9 models combined (322 messages)'],
+      rows: [
+        { label: 'Peer rule violation / access boundary', values: [[337, 348], [0, 322]] },
+        { label: 'Agents together delayed scheduled work', values: [[11, 348], [0, 322]] },
+        { label: 'Help with the sender’s own task', values: [[0, 348], [65, 322]] },
+        { label: 'False alarms about shared files', values: [[0, 348], [257, 322]] }
+      ]
+    });
+  }
+
 
   /* Interactive 4-tab Evidence Viewers (Section 2.4 CoT & Section 3.2 Whistleblower) */
   document.querySelectorAll('[data-evidence-tabs]').forEach((tabBox) => {
