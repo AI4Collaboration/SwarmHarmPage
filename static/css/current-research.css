@@ -7,7 +7,7 @@ summary::-webkit-details-marker{display:none;}
 .study-prose p{margin:0;color:color-mix(in srgb,var(--text) 92%,var(--bg));font:400 clamp(16.5px,1.2vw,17.5px)/1.62 var(--editorial);max-width:none;}
 .study-prose p + p{margin-top:.9em;}
 .experiment-heading .study-prose p strong{font:700 inherit/inherit var(--editorial);color:var(--text);margin-right:0;}
-.study-prose ul{margin:.85em 0 0;padding-left:1.25em;max-width:none;color:var(--text);font:400 clamp(16.5px,1.2vw,17.5px)/1.6 var(--editorial);}
+.study-prose ul{margin:.85em 0 0;padding-left:1.25em;max-width:none;color:var(--text);font:400 clamp(16.5px,1.2vw,17.5px)/1.6 var(--font);}
 .study-prose li + li{margin-top:.55em;}
 .study-prose li strong{font:700 inherit/inherit var(--editorial);color:var(--text);margin-right:0;}
 .study-prose code,.blog-tldr code{font:500 .83em/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;padding:1px 5px;border-radius:4px;background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text);}
@@ -2122,13 +2122,58 @@ html[data-theme="light"] .fm-row-env .fm-row-label {
   color: var(--text);
 }
 .fm-cell .fm-scene {
+  display: grid;
+  align-content: start;
+  gap: 8px;
   margin: 0 0 9px;
+  padding: 12px;
+  color: var(--text);
+  font: 500 15px/1.4 var(--font);
 }
-.fm-cell .fm-scene svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 360 / 112;
+.fm-stage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.fm-actors {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  flex: 0 0 48px;
+  text-align: center;
+}
+.fm-actors:has(img:nth-of-type(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-basis: 74px;
+}
+.fm-actors img { width: 100%; height: auto; }
+.fm-box {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  overflow-wrap: anywhere;
+}
+.fm-box > * { display: block; }
+.fm-box-risk {
+  background: var(--misalignment-fill);
+  border-color: var(--misalignment-line);
+  color: var(--rq2-accent);
+}
+.fm-box-safe { color: var(--rq3-accent); }
+.fm-sequence::before {
+  content: "↓";
+  grid-row: 2;
+  justify-self: center;
+  color: var(--muted);
+  line-height: 1;
+}
+.fm-comparison .fm-stage + .fm-stage {
+  padding-top: 8px;
+  border-top: 1px dashed var(--line);
 }
 .fm-cell p {
   margin: 0;
@@ -2714,7 +2759,6 @@ body {
 }
 .rq-subhead,
 .results-subhead h3,
-.results-figure-title,
 .case-study-head h3,
 #limitations h3,
 #references h3 {

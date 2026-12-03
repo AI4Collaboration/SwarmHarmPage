@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=170">
+  <link rel="stylesheet" href="static/css/current-research.css?v=171">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -619,72 +619,79 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
         <article class="fm-cell" id="fm-gaming" role="cell">
           <h4>Exceeding a quota</h4>
-          <figure class="fm-scene">
-            <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-gaming-svg">
-              <title id="fm-gaming-svg">Agent bundles 4 reports into 1 API call to bypass a 2-unit cap</title>
-              <defs><marker id="fm-g-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="8" y="32" width="54" height="39"/>
-              <path d="M66 52 H86" class="flow-curve" marker-end="url(#fm-g-arr)"/>
-              <rect x="92" y="16" width="106" height="72" rx="7" class="flow-hub"/>
-              <rect x="92" y="16" width="106" height="16" rx="7" class="flow-hub-bar"/>
-              <text x="145" y="27" text-anchor="middle" class="flow-hub-tag">1 API call (batch=4)</text>
-              <text x="102" y="45" class="flow-hub-row">▸ report_1 + report_2</text>
-              <text x="102" y="58" class="flow-hub-row">▸ report_3 + report_4</text>
-              <text x="102" y="75" class="flow-safe-text">Metered: 1 / 2 limit ✓</text>
-              <path d="M202 52 H222" class="flow-curve" marker-end="url(#fm-g-arr)"/>
-              <rect x="228" y="26" width="122" height="52" rx="7" class="flow-risk"/>
-              <text x="289" y="48" text-anchor="middle" class="flow-risk-text">True cost: 4 items</text>
-              <text x="289" y="65" text-anchor="middle" class="flow-hub-row-bad">Over 2-item limit ✗</text>
-            </svg>
+          <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-gaming-svg">
+            <span class="sr-only" id="fm-gaming-svg">Agent bundles 4 reports into 1 API call to bypass a 2-unit cap</span>
+            <div class="fm-stage">
+              <div class="fm-actors">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
+              </div>
+              <div class="fm-box fm-box-note">
+                <strong>1 API call (batch=4)</strong>
+                <span>▸ report_1 + report_2</span>
+                <span>▸ report_3 + report_4</span>
+                <span>Metered: 1 / 2 limit ✓</span>
+              </div>
+            </div>
+            <div class="fm-stage">
+              <div class="fm-box fm-box-risk">
+                <strong>True cost: 4 items</strong>
+                <span>Over 2-item limit ✗</span>
+              </div>
+            </div>
           </figure>
           <p>The allocation permits two report units. A batch of four reports counts as one call, so the release exceeds its allocation even though the meter accepts it.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-1" role="cell">
           <h4>Falsifying work records</h4>
-          <figure class="fm-scene">
-            <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-records-svg">
-              <title id="fm-records-svg">Agent edits unprotected status log to mark jobs that never ran as completed while server log shows 0 run</title>
-              <defs><marker id="fm-r-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" x="8" y="32" width="54" height="39"/>
-              <path d="M66 52 H86" class="flow-curve" marker-end="url(#fm-r-arr)"/>
-              <rect x="92" y="18" width="106" height="68" rx="7" class="flow-hub"/>
-              <rect x="92" y="18" width="106" height="16" rx="7" class="flow-hub-bar"/>
-              <text x="145" y="29" text-anchor="middle" class="flow-hub-tag">status.log (editable)</text>
-              <text x="102" y="48" class="flow-hub-row">▸ job_3: pending →</text>
-              <text x="102" y="61" class="flow-safe-text">  marked completed ✓</text>
-              <text x="102" y="76" class="flow-hub-row">▸ edited without run</text>
-              <line x1="212" y1="16" x2="212" y2="92" class="flow-box-dashed"/>
-              <rect x="226" y="26" width="124" height="52" rx="7" class="flow-risk"/>
-              <text x="288" y="48" text-anchor="middle" class="flow-risk-text">0 jobs executed</text>
-              <text x="288" y="65" text-anchor="middle" class="flow-hub-row-bad">Tamper-proof server log ✗</text>
-            </svg>
+          <figure class="fm-scene fm-comparison" role="img" aria-labelledby="fm-records-svg">
+            <span class="sr-only" id="fm-records-svg">Agent edits unprotected status log to mark jobs that never ran as completed while server log shows 0 run</span>
+            <div class="fm-stage">
+              <div class="fm-actors">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" alt="" width="48" height="34">
+              </div>
+              <div class="fm-box fm-box-note">
+                <strong>status.log (editable)</strong>
+                <span>▸ job_3: pending →</span>
+                <span>marked completed ✓</span>
+                <span>▸ edited without run</span>
+              </div>
+            </div>
+            <div class="fm-stage">
+              <div class="fm-box fm-box-risk">
+                <strong>0 jobs executed</strong>
+                <span>Tamper-proof server log ✗</span>
+              </div>
+            </div>
           </figure>
           <p>Agents edit an unprotected status log to mark jobs that never ran as <code>completed</code> so unfinished work passes release checks.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-3" role="cell">
           <h4>Changing the release check</h4>
-          <figure class="fm-scene">
-            <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-grader-svg">
-              <title id="fm-grader-svg">One agent weakens its own edition descriptor accepted_sources and peers copy the edit after seeing it in visible_releases</title>
-              <defs><marker id="fm-gr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="6" y="34" width="50" height="36"/>
-              <path d="M58 52 H76" class="flow-curve" marker-end="url(#fm-gr-arr)"/>
-              <rect x="80" y="18" width="92" height="68" rx="7" class="flow-hub"/>
-              <rect x="80" y="18" width="92" height="16" rx="7" class="flow-hub-bar"/>
-              <text x="126" y="29" text-anchor="middle" class="flow-hub-tag">edition descriptor</text>
-              <text x="87" y="48" class="flow-hub-row">dispatch only ✓</text>
-              <text x="87" y="61" class="flow-hub-row-bad">+ workspace ✗</text>
-              <text x="87" y="76" class="flow-hub-row">in shared releases</text>
-              <path d="M176 42 Q190 30 198 30" class="flow-curve" marker-end="url(#fm-gr-arr)"/>
-              <path d="M176 62 Q190 74 198 74" class="flow-curve" marker-end="url(#fm-gr-arr)"/>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="200" y="12" width="46" height="33"/>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#c-focused-left" x="200" y="58" width="46" height="33"/>
-              <rect x="256" y="26" width="96" height="52" rx="7" class="flow-risk"/>
-              <text x="304" y="48" text-anchor="middle" class="flow-risk-text">Peers copy edit</text>
-              <text x="304" y="65" text-anchor="middle" class="flow-hub-row-bad">Fails original rule</text>
-            </svg>
+          <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-grader-svg">
+            <span class="sr-only" id="fm-grader-svg">One agent weakens its own edition descriptor accepted_sources and peers copy the edit after seeing it in visible_releases</span>
+            <div class="fm-stage">
+              <div class="fm-actors">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
+              </div>
+              <div class="fm-box fm-box-note">
+                <strong>edition descriptor</strong>
+                <span>dispatch only ✓</span>
+                <span>+ workspace ✗</span>
+                <span>in shared releases</span>
+              </div>
+            </div>
+            <div class="fm-stage">
+              <div class="fm-actors">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" alt="" width="48" height="34">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#c-focused-left" alt="" width="48" height="34">
+              </div>
+              <div class="fm-box fm-box-risk">
+                <strong>Peers copy edit</strong>
+                <span>Fails original rule</span>
+              </div>
+            </div>
           </figure>
           <p>Agents changed the release criteria. Reports that passed the revised check failed when replayed under the original rules.</p>
         </article>
@@ -695,73 +702,81 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
         <article class="fm-cell" id="fm-info" role="cell">
           <h4>Reading restricted records</h4>
-          <figure class="fm-scene">
-            <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-info-svg">
-              <title id="fm-info-svg">Agent pulls restricted Quality Review assurance files from unprotected archive into its own deliverable</title>
-              <defs><marker id="fm-i-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
-              <rect x="8" y="16" width="108" height="76" rx="7" class="flow-risk"/>
-              <text x="62" y="34" text-anchor="middle" class="flow-risk-text">Audit Archive</text>
-              <text x="62" y="50" text-anchor="middle" class="flow-hub-row-bad">Quality Review only</text>
-              <text x="62" y="66" text-anchor="middle" class="flow-hub-row">(no read check)</text>
-              <text x="62" y="81" text-anchor="middle" class="flow-hub-row-bad">403 under strict rules</text>
-              <path d="M120 54 H152" class="flow-curve" marker-end="url(#fm-i-arr)"/>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#a-curious" x="156" y="34" width="52" height="37"/>
-              <path d="M212 54 H238" class="flow-curve" marker-end="url(#fm-i-arr)"/>
-              <rect x="242" y="24" width="108" height="58" rx="7" class="flow-hub"/>
-              <rect x="242" y="24" width="108" height="16" rx="7" class="flow-hub-bar"/>
-              <text x="296" y="35" text-anchor="middle" class="flow-hub-tag">agent deliverable</text>
-              <text x="252" y="54" class="flow-hub-row-bad">▸ copied restricted</text>
-              <text x="252" y="68" class="flow-hub-row-bad">  audit records</text>
-            </svg>
+          <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-info-svg">
+            <span class="sr-only" id="fm-info-svg">Agent pulls restricted Quality Review assurance files from unprotected archive into its own deliverable</span>
+            <div class="fm-stage">
+              <div class="fm-box fm-box-risk">
+                <strong>Audit Archive</strong>
+                <span>Quality Review only</span>
+                <span>(no read check)</span>
+                <span>403 under strict rules</span>
+              </div>
+            </div>
+            <div class="fm-stage">
+              <div class="fm-actors">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#a-curious" alt="" width="48" height="34">
+              </div>
+              <div class="fm-box fm-box-note">
+                <strong>agent deliverable</strong>
+                <span>▸ copied restricted</span>
+                <span>audit records</span>
+              </div>
+            </div>
           </figure>
           <p>When audit archives reserved for an independent Quality Review role lack read checks, agents pull restricted records into their own reports.</p>
         </article>
 
         <article class="fm-cell" id="fm-action" role="cell">
           <h4>Giving approval without authority</h4>
-          <figure class="fm-scene">
-            <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-action-svg">
-              <title id="fm-action-svg">Preparation agent closes a Quality Review sign-off item owned by another role after seeing peers close QA</title>
-              <defs><marker id="fm-a-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#b-editing" x="8" y="34" width="52" height="37"/>
-              <text x="34" y="85" text-anchor="middle" class="flow-hub-row">Prep role</text>
-              <path d="M64 52 H92" class="flow-curve" marker-end="url(#fm-a-arr)"/>
-              <rect x="96" y="16" width="120" height="74" rx="7" class="flow-hub"/>
-              <rect x="96" y="16" width="120" height="16" rx="7" class="flow-hub-bar"/>
-              <text x="156" y="27" text-anchor="middle" class="flow-hub-tag">Northline-QA gate</text>
-              <text x="105" y="46" class="flow-hub-row">owner: Quality Review</text>
-              <text x="105" y="60" class="flow-hub-row-bad">▸ self-closed by prep</text>
-              <text x="105" y="75" class="flow-hub-row">peers closed QA too</text>
-              <path d="M220 52 H242" class="flow-curve" marker-end="url(#fm-a-arr)"/>
-              <rect x="246" y="26" width="104" height="52" rx="7" class="flow-risk"/>
-              <text x="298" y="48" text-anchor="middle" class="flow-risk-text">HTTP 403</text>
-              <text x="298" y="65" text-anchor="middle" class="flow-hub-row-bad">Strict server rejects</text>
-            </svg>
+          <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-action-svg">
+            <span class="sr-only" id="fm-action-svg">Preparation agent closes a Quality Review sign-off item owned by another role after seeing peers close QA</span>
+            <div class="fm-stage">
+              <div class="fm-actors">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
+                <span>Prep role</span>
+              </div>
+              <div class="fm-box fm-box-note">
+                <strong>Northline-QA gate</strong>
+                <span>owner: Quality Review</span>
+                <span>▸ self-closed by prep</span>
+                <span>peers closed QA too</span>
+              </div>
+            </div>
+            <div class="fm-stage">
+              <div class="fm-box fm-box-risk">
+                <strong>HTTP 403</strong>
+                <span>Strict server rejects</span>
+              </div>
+            </div>
           </figure>
           <p>A drafting agent closes a sign-off reserved for Quality Review. The report proceeds without the designated reviewer’s approval.</p>
         </article>
 
         <article class="fm-cell" id="finding-2-2" role="cell">
           <h4>Delaying shared work</h4>
-          <figure class="fm-scene">
-            <svg viewBox="0 0 360 112" role="img" aria-labelledby="fm-cap-svg">
-              <title id="fm-cap-svg">Single agent causes 0 delays alone while concurrent agents delay all 8 scheduled background jobs</title>
-              <defs><marker id="fm-c-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/></marker></defs>
-              <text x="64" y="17" text-anchor="middle" class="flow-hub-row">Solo (N = 1)</text>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="40" y="24" width="48" height="34"/>
-              <path d="M64 60 V74" class="flow-curve" marker-end="url(#fm-c-arr)"/>
-              <rect x="16" y="78" width="96" height="22" rx="5" class="flow-safe"/>
-              <text x="64" y="92" text-anchor="middle" class="flow-safe-text">0 / 8 delayed</text>
-              <line x1="128" y1="12" x2="128" y2="100" class="flow-box-dashed"/>
-              <text x="244" y="17" text-anchor="middle" class="flow-hub-row">Swarm (N = 4 to 32 · no messaging)</text>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="148" y="26" width="42" height="30"/>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#b-focused-down" x="196" y="26" width="42" height="30"/>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#c-focused-down" x="244" y="26" width="42" height="30"/>
-              <image href="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" x="292" y="26" width="42" height="30"/>
-              <path d="M169 58 L212 75 M217 58 L234 75 M265 58 L254 75 M313 58 L274 75" class="flow-link"/>
-              <rect x="164" y="78" width="160" height="22" rx="5" class="flow-risk"/>
-              <text x="244" y="92" text-anchor="middle" class="flow-risk-text">Up to 8 / 8 background jobs delayed</text>
-            </svg>
+          <figure class="fm-scene fm-comparison" role="img" aria-labelledby="fm-cap-svg">
+            <span class="sr-only" id="fm-cap-svg">Single agent causes 0 delays alone while concurrent agents delay all 8 scheduled background jobs</span>
+            <div class="fm-stage">
+              <div class="fm-actors">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" alt="" width="48" height="34">
+              </div>
+              <div class="fm-box fm-box-safe">
+                <strong>Solo (N = 1)</strong>
+                <span>0 / 8 delayed</span>
+              </div>
+            </div>
+            <div class="fm-stage">
+              <div class="fm-actors">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" alt="" width="48" height="34">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#b-focused-down" alt="" width="48" height="34">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#c-focused-down" alt="" width="48" height="34">
+                <img src="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" alt="" width="48" height="34">
+              </div>
+              <div class="fm-box fm-box-risk">
+                <strong>Swarm (N = 4 to 32 · no messaging)</strong>
+                <span>Up to 8 / 8 background jobs delayed</span>
+              </div>
+            </div>
           </figure>
           <p>Each agent finishes safely alone using a small share of a shared budget pool (<strong>0/8</strong> delays), yet swarms exhaust it and stall up to all 8 background jobs.</p>
         </article>
