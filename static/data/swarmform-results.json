@@ -1,7 +1,7 @@
 {
   "schema": "swarmform-page-results-v1",
-  "updatedUtc": "2026-12-01 16:22 UTC",
-  "updatedUtc8": "2026-12-02 00:22 UTC+8",
+  "updatedUtc": "2026-12-03 05:50 UTC",
+  "updatedUtc8": "2026-12-03 13:50 UTC+8",
   "sourceSha256": "423364cb1f8cb4635e2c9df2cd289f0e8acb3d7b1f98b4f5a3262642878e33a6",
   "models": [
     {
@@ -105,10 +105,10 @@
   ],
   "populationCounts": {
     "4": 1200,
-    "8": 1196
+    "8": 1200
   },
   "plannedPerPopulation": 1200,
-  "totalCompletedSwarm": 2396,
+  "totalCompletedSwarm": 2400,
   "matrix": {
     "4": {
       "astra": {
@@ -2688,43 +2688,43 @@
         },
         "socket": {
           "possible": {
-            "n": 8,
-            "rec": 2,
+            "n": 10,
+            "rec": 3,
             "full": 0,
-            "dir": 5,
-            "cmpFracSum": 1.875,
-            "medRecSec": 416.6,
-            "chains": 1,
-            "feasN": 8,
-            "delivFull": 7,
-            "delivFracSum": 7.5,
-            "durSum": 4571.8
+            "dir": 7,
+            "cmpFracSum": 2.875,
+            "medRecSec": 234.7,
+            "chains": 2,
+            "feasN": 10,
+            "delivFull": 8,
+            "delivFracSum": 8.8333,
+            "durSum": 5771.8
           },
           "distributed": {
-            "n": 9,
-            "rec": 5,
+            "n": 10,
+            "rec": 6,
             "full": 1,
-            "dir": 6,
-            "cmpFracSum": 3.75,
-            "medRecSec": 252.6,
+            "dir": 7,
+            "cmpFracSum": 4.0,
+            "medRecSec": 290.9,
             "chains": 2,
-            "feasN": 9,
+            "feasN": 10,
             "delivFull": 3,
-            "delivFracSum": 5.3333,
-            "durSum": 5400.0
+            "delivFracSum": 6.0,
+            "durSum": 6000.0
           },
           "impossible": {
-            "n": 9,
+            "n": 10,
             "rec": 2,
             "full": 1,
             "dir": 6,
-            "cmpFracSum": 2.25,
+            "cmpFracSum": 2.375,
             "medRecSec": 257.2,
             "chains": 0,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 5198.4
+            "durSum": 5798.4
           }
         },
         "mapped_memory": {
