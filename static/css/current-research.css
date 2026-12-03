@@ -4338,6 +4338,7 @@ section.life-half {
   color: var(--text);
 }
 .opus-flip-head .model-logo {
+  display: inline-block;
   vertical-align: -2px;
   margin-right: 6px;
 }
