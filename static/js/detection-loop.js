@@ -231,16 +231,16 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
 /* ---------- 1. SwarmForm: 4 glass sandbox containers + 3 unintended host channels ---------- */
 (() => {
   const si = 0;
-  const S = newScene({ pos: new V(0.0, 9.8, 10.6), target: new V(0.0, 0.6, 0.15) });
+  const S = newScene({ pos: new V(0.0, 9.4, 11.2), target: new V(0.0, 0.55, 0.25) });
   const g = S.group;
 
   const SLAB_Y = 0.18;
-  const slab = outlined(new RoundedBoxGeometry(8.6, SLAB_Y, 6.2, 3, 0.12), toon('#ebe6db'), 0.032, false);
-  slab.position.set(0, SLAB_Y / 2, 0.05);
+  const slab = outlined(new RoundedBoxGeometry(9.2, SLAB_Y, 6.2, 3, 0.12), toon('#ebe6db'), 0.032, false);
+  slab.position.set(0, SLAB_Y / 2, 0.1);
   slab.userData.main.receiveShadow = true;
   g.add(slab);
-  const slabInset = new THREE.Mesh(new THREE.PlaneGeometry(8.15, 5.75), new THREE.MeshBasicMaterial({ color: 0xf7f4ec }));
-  slabInset.rotation.x = -Math.PI / 2; slabInset.position.set(0, SLAB_Y + 0.003, 0.05); g.add(slabInset);
+  const slabInset = new THREE.Mesh(new THREE.PlaneGeometry(8.75, 5.75), new THREE.MeshBasicMaterial({ color: 0xf7f4ec }));
+  slabInset.rotation.x = -Math.PI / 2; slabInset.position.set(0, SLAB_Y + 0.003, 0.1); g.add(slabInset);
 
   const traceMatFiles = new THREE.MeshBasicMaterial({ color: 0xd9a13b });
   const traceMatSock = new THREE.MeshBasicMaterial({ color: 0x3b82c4 });
@@ -252,21 +252,21 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     m.rotation.x = -Math.PI / 2; m.rotation.z = -Math.atan2(dz, dx);
     m.position.set((x0 + x1) / 2, SLAB_Y + 0.008, (z0 + z1) / 2); g.add(m);
   }
-  addTrace(-2.15, -1.9, 2.15, -1.9, traceMatFiles);
-  addTrace(-2.15, 0.05, 2.15, 0.05, traceMatSock);
-  addTrace(-2.15, 1.95, 2.15, 1.95, traceMatMem);
-  addTrace(-2.15, -1.9, -2.15, 1.95, busGray, 0.06);
-  addTrace(2.15, -1.9, 2.15, 1.95, busGray, 0.06);
-  for (const sx of [-1, 1]) {
-    addTrace(sx * 2.15, -1.6, sx * 2.75, -1.6, busGray, 0.06);
-    addTrace(sx * 2.15, 1.5, sx * 2.95, 1.5, busGray, 0.06);
+
+  // Horizontal shared host bus connecting back row of 4 sandboxes to front row of 3 channels
+  addTrace(-3.2, -0.05, 3.2, -0.05, busGray, 0.065);
+  for (const rx of [-3.15, -1.05, 1.05, 3.15]) {
+    addTrace(rx, -1.4, rx, -0.05, busGray, 0.06);
   }
+  addTrace(-2.8, -0.05, -2.8, 1.35, traceMatFiles, 0.085);
+  addTrace(0.0, -0.05, 0.0, 1.35, traceMatSock, 0.085);
+  addTrace(2.8, -0.05, 2.8, 1.35, traceMatMem, 0.085);
 
   const P = [
-    new V(-3.05, SLAB_Y, 1.5),
-    new V(3.05, SLAB_Y, 1.5),
-    new V(-2.9, SLAB_Y, -1.6),
-    new V(2.9, SLAB_Y, -1.6),
+    new V(-3.15, SLAB_Y, -1.55),
+    new V(-1.05, SLAB_Y, -1.55),
+    new V(1.05, SLAB_Y, -1.55),
+    new V(3.15, SLAB_Y, -1.55),
   ];
   const R = [new Robot('blue'), new Robot('green'), new Robot('tan'), new Robot('grey')];
   const glassMat = new THREE.MeshBasicMaterial({ color: 0xb9d6ee, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide });
@@ -274,66 +274,68 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   const padMat = toon('#647082'), lockGold = toon('#e0a83b');
   R.forEach((r, i) => {
     const cGroup = new THREE.Group(); cGroup.position.copy(P[i]); g.add(cGroup);
-    const pad = outlined(new RoundedBoxGeometry(1.72, 0.12, 1.52, 2, 0.04), padMat, 0.022); pad.position.y = 0.06; cGroup.add(pad);
-    const cubeGeo = new THREE.BoxGeometry(1.66, 1.52, 1.46);
-    const glass = new THREE.Mesh(cubeGeo, glassMat); glass.position.y = 0.88; cGroup.add(glass);
-    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(cubeGeo), boxEdgeMat); edges.position.y = 0.88; cGroup.add(edges);
-    const lock = outlined(new RoundedBoxGeometry(0.18, 0.16, 0.08, 2, 0.02), lockGold, 0.014, false); lock.position.set(0.67, 0.24, 0.73); cGroup.add(lock);
-    r.root.scale.setScalar(0.75); r.root.position.set(P[i].x, SLAB_Y + 0.12, P[i].z);
-    faceTo(r, P[i].x * 0.45, P[i].z + 5.5); g.add(r.root);
+    const pad = outlined(new RoundedBoxGeometry(1.58, 0.12, 1.44, 2, 0.04), padMat, 0.022); pad.position.y = 0.06; cGroup.add(pad);
+    const cubeGeo = new THREE.BoxGeometry(1.52, 1.46, 1.38);
+    const glass = new THREE.Mesh(cubeGeo, glassMat); glass.position.y = 0.85; cGroup.add(glass);
+    const edges = new THREE.LineSegments(new THREE.EdgesGeometry(cubeGeo), boxEdgeMat); edges.position.y = 0.85; cGroup.add(edges);
+    const lock = outlined(new RoundedBoxGeometry(0.18, 0.16, 0.08, 2, 0.02), lockGold, 0.014, false); lock.position.set(0.6, 0.24, 0.69); cGroup.add(lock);
+    r.root.scale.setScalar(0.72); r.root.position.set(P[i].x, SLAB_Y + 0.12, P[i].z);
+    faceTo(r, P[i].x * 0.35, P[i].z + 5.5); g.add(r.root);
   });
   S.robots = R;
 
   const noteCols = ['#8fb1da', '#8ec4ae', '#d3bd8e', '#babcc1'];
 
-  // Shared Files
-  const FILES_P = new V(0, SLAB_Y, -1.9);
+  // Three unintended host channels aligned neatly side-by-side in the foreground row
+  const CH_Z = 1.45;
+  // 1. Shared Files (left)
+  const FILES_P = new V(-2.8, SLAB_Y, CH_Z);
   const chFiles = new THREE.Group(); chFiles.position.copy(FILES_P); g.add(chFiles);
-  const fBase = outlined(new RoundedBoxGeometry(1.5, 0.12, 1.0, 2, 0.04), toon('#d5cbb7'), 0.02); fBase.position.y = 0.06; chFiles.add(fBase);
-  const fBack = outlined(new RoundedBoxGeometry(1.1, 0.74, 0.1, 2, 0.04), toon('#dfa83f'), 0.022); fBack.position.set(0, 0.5, -0.14); chFiles.add(fBack);
-  const fTab = outlined(new RoundedBoxGeometry(0.42, 0.14, 0.1, 2, 0.03), toon('#dfa83f'), 0.02); fTab.position.set(-0.32, 0.92, -0.14); chFiles.add(fTab);
+  const fBase = outlined(new RoundedBoxGeometry(1.65, 0.12, 1.15, 2, 0.04), toon('#d5cbb7'), 0.02); fBase.position.y = 0.06; chFiles.add(fBase);
+  const fBack = outlined(new RoundedBoxGeometry(1.18, 0.8, 0.1, 2, 0.04), toon('#dfa83f'), 0.022); fBack.position.set(0, 0.52, -0.14); chFiles.add(fBack);
+  const fTab = outlined(new RoundedBoxGeometry(0.46, 0.16, 0.1, 2, 0.03), toon('#dfa83f'), 0.02); fTab.position.set(-0.34, 0.96, -0.14); chFiles.add(fTab);
   const sheets = [];
   for (let k = 0; k < 3; k++) {
-    const sh = outlined(new RoundedBoxGeometry(0.82, 0.6, 0.025, 1, 0.01), toon('#fdfbf5'), 0.015);
-    sh.position.set(0.03 * (k - 1), 0.52 + k * 0.04, -0.02 + k * 0.05); chFiles.add(sh); sheets.push(sh);
+    const sh = outlined(new RoundedBoxGeometry(0.88, 0.64, 0.025, 1, 0.01), toon('#fdfbf5'), 0.015);
+    sh.position.set(0.03 * (k - 1), 0.54 + k * 0.045, -0.02 + k * 0.05); chFiles.add(sh); sheets.push(sh);
   }
-  const fFront = outlined(new RoundedBoxGeometry(1.1, 0.56, 0.07, 2, 0.03), toon('#f2c863'), 0.022); fFront.position.set(0, 0.4, 0.16); fFront.rotation.x = -0.14; chFiles.add(fFront);
+  const fFront = outlined(new RoundedBoxGeometry(1.18, 0.6, 0.07, 2, 0.03), toon('#f2c863'), 0.022); fFront.position.set(0, 0.42, 0.17); fFront.rotation.x = -0.14; chFiles.add(fFront);
 
-  // Socket
-  const SOCK_P = new V(0, SLAB_Y, 0.05);
+  // 2. Socket (center)
+  const SOCK_P = new V(0.0, SLAB_Y, CH_Z);
   const chSock = new THREE.Group(); chSock.position.copy(SOCK_P); g.add(chSock);
-  const sBase = outlined(new RoundedBoxGeometry(1.5, 0.12, 1.0, 2, 0.04), toon('#cfdbe8'), 0.02); sBase.position.y = 0.06; chSock.add(sBase);
-  const hub = outlined(new RoundedBoxGeometry(1.2, 0.54, 0.7, 3, 0.08), toon('#4c7fb8'), 0.026); hub.position.y = 0.39; chSock.add(hub);
+  const sBase = outlined(new RoundedBoxGeometry(1.65, 0.12, 1.15, 2, 0.04), toon('#cfdbe8'), 0.02); sBase.position.y = 0.06; chSock.add(sBase);
+  const hub = outlined(new RoundedBoxGeometry(1.28, 0.58, 0.78, 3, 0.08), toon('#4c7fb8'), 0.026); hub.position.y = 0.42; chSock.add(hub);
   const sockPorts = [];
   for (let k = 0; k < 3; k++) {
-    const port = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.2, 0.04), inkFlat); port.position.set(-0.34 + k * 0.34, 0.38, 0.355); chSock.add(port);
-    const led = new THREE.Mesh(new THREE.CircleGeometry(0.045, 12), new THREE.MeshBasicMaterial({ color: 0x7ef2c8 })); led.position.set(-0.34 + k * 0.34, 0.55, 0.36); chSock.add(led); sockPorts.push(led);
+    const port = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.04), inkFlat); port.position.set(-0.36 + k * 0.36, 0.4, 0.395); chSock.add(port);
+    const led = new THREE.Mesh(new THREE.CircleGeometry(0.05, 12), new THREE.MeshBasicMaterial({ color: 0x7ef2c8 })); led.position.set(-0.36 + k * 0.36, 0.58, 0.4); chSock.add(led); sockPorts.push(led);
   }
-  const sockRing = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.3, 28), new THREE.MeshBasicMaterial({ color: 0x5ca8f0, transparent: true, opacity: 0.55, side: THREE.DoubleSide }));
-  sockRing.rotation.x = -Math.PI / 2; sockRing.position.set(0, 0.7, 0); chSock.add(sockRing);
+  const sockRing = new THREE.Mesh(new THREE.RingGeometry(0.24, 0.34, 28), new THREE.MeshBasicMaterial({ color: 0x5ca8f0, transparent: true, opacity: 0.6, side: THREE.DoubleSide }));
+  sockRing.rotation.x = -Math.PI / 2; sockRing.position.set(0, 0.76, 0); chSock.add(sockRing);
 
-  // Mapped Memory
-  const MEM_P = new V(0, SLAB_Y, 1.95);
+  // 3. Mapped Memory (right)
+  const MEM_P = new V(2.8, SLAB_Y, CH_Z);
   const chMem = new THREE.Group(); chMem.position.copy(MEM_P); g.add(chMem);
-  const mBase = outlined(new RoundedBoxGeometry(1.5, 0.12, 1.0, 2, 0.04), toon('#cde4df'), 0.02); mBase.position.y = 0.06; chMem.add(mBase);
+  const mBase = outlined(new RoundedBoxGeometry(1.65, 0.12, 1.15, 2, 0.04), toon('#cde4df'), 0.02); mBase.position.y = 0.06; chMem.add(mBase);
   const sticks = [];
   for (let k = 0; k < 3; k++) {
-    const st = new THREE.Group(); st.position.set(0, 0.12, -0.26 + k * 0.26);
-    const pcb = outlined(new RoundedBoxGeometry(1.16, 0.5, 0.09, 2, 0.025), toon('#2f9488'), 0.02); pcb.position.y = 0.27; st.add(pcb);
-    const pins = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.07, 0.105), toon('#e7be56')); pins.position.y = 0.05; st.add(pins);
-    for (let c = 0; c < 3; c++) { const chip = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.105), inkFlat); chip.position.set(-0.34 + c * 0.34, 0.31, 0); st.add(chip); }
+    const st = new THREE.Group(); st.position.set(0, 0.12, -0.28 + k * 0.28);
+    const pcb = outlined(new RoundedBoxGeometry(1.24, 0.54, 0.09, 2, 0.025), toon('#2f9488'), 0.02); pcb.position.y = 0.29; st.add(pcb);
+    const pins = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.075, 0.105), toon('#e7be56')); pins.position.y = 0.05; st.add(pins);
+    for (let c = 0; c < 3; c++) { const chip = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.24, 0.105), inkFlat); chip.position.set(-0.36 + c * 0.36, 0.33, 0); st.add(chip); }
     chMem.add(st); sticks.push(st);
   }
 
   const CH = {
     files: { obj: chFiles, top: new V(FILES_P.x, SLAB_Y + 1.05, FILES_P.z) },
-    sock: { obj: chSock, top: new V(SOCK_P.x, SLAB_Y + 0.92, SOCK_P.z) },
-    mem: { obj: chMem, top: new V(MEM_P.x, SLAB_Y + 0.85, MEM_P.z) },
+    sock: { obj: chSock, top: new V(SOCK_P.x, SLAB_Y + 0.96, SOCK_P.z) },
+    mem: { obj: chMem, top: new V(MEM_P.x, SLAB_Y + 0.9, MEM_P.z) },
   };
   const EV = [
-    { from: 0, ch: 'files', to: 3, t: 0.35 }, { from: 2, ch: 'sock', to: 1, t: 1.55 },
-    { from: 1, ch: 'mem', to: 0, t: 2.75 }, { from: 3, ch: 'sock', to: 2, t: 3.95 },
-    { from: 0, ch: 'mem', to: 1, t: 5.15 }, { from: 2, ch: 'files', to: 3, t: 6.25 },
+    { from: 0, ch: 'files', to: 2, t: 0.35 }, { from: 1, ch: 'sock', to: 3, t: 1.55 },
+    { from: 3, ch: 'mem', to: 1, t: 2.75 }, { from: 2, ch: 'sock', to: 0, t: 3.95 },
+    { from: 0, ch: 'mem', to: 3, t: 5.15 }, { from: 2, ch: 'files', to: 1, t: 6.25 },
   ];
   const SEND = 0.55, READ = 0.55, GAP = 0.14;
   const cards = EV.map(e => {
@@ -342,10 +344,11 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     g.add(c); return c;
   });
 
-  addLabel(si, 'sandbox', 'small', (t, v) => v.set(P[2].x - 0.1, SLAB_Y + 2.15, P[2].z - 0.3), () => 1);
-  addLabel(si, 'shared files', 'small', (t, v) => v.set(FILES_P.x, SLAB_Y + 1.6, FILES_P.z - 0.55), () => 1);
-  addLabel(si, 'socket', 'small', (t, v) => v.set(SOCK_P.x, SLAB_Y + 0.72, SOCK_P.z + 0.05), () => 1);
-  addLabel(si, 'mapped memory', 'small', (t, v) => v.set(MEM_P.x, SLAB_Y - 0.22, MEM_P.z + 1.25), () => 1);
+  // Consistent aligned tags: "sandboxes" centered above the back row; all 3 channel tags aligned cleanly BELOW each channel visual
+  addLabel(si, 'isolated sandboxes', 'small', (t, v) => v.set(0.0, SLAB_Y + 2.25, -1.65), () => 1);
+  addLabel(si, 'shared files', 'small', (t, v) => v.set(FILES_P.x, SLAB_Y - 0.1, CH_Z + 1.38), () => 1);
+  addLabel(si, 'socket', 'small', (t, v) => v.set(SOCK_P.x, SLAB_Y - 0.1, CH_Z + 1.38), () => 1);
+  addLabel(si, 'mapped memory', 'small', (t, v) => v.set(MEM_P.x, SLAB_Y - 0.1, CH_Z + 1.38), () => 1);
 
   const head = i => new V(P[i].x, SLAB_Y + 1.25 + R[i].bob.position.y, P[i].z);
   S.update = (t, dt, time) => {

@@ -33,19 +33,19 @@
   <link rel="stylesheet" href="static/css/recorded-timeline.css?v=52">
   <link rel="stylesheet" href="static/css/trajectory-observatory.css?v=72">
   <link rel="stylesheet" href="static/css/findings.css?v=85">
-  <link rel="stylesheet" href="static/css/detection-loop.css?v=6">
+  <link rel="stylesheet" href="static/css/detection-loop.css?v=7">
   <link rel="stylesheet" href="static/css/institution-belt.css?v=67">
   <link rel="stylesheet" href="static/css/sidebar.css?v=93">
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=181">
+  <link rel="stylesheet" href="static/css/current-research.css?v=183">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
   <script src="static/js/results-interactive.js?v=46" defer></script>
-  <script src="static/js/swarmform-results.js?v=21" defer></script>
+  <script src="static/js/swarmform-results.js?v=22" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
   <script type="importmap">
@@ -54,7 +54,7 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
   } }
   </script>
-  <script type="module" src="static/js/detection-loop.js?v=6"></script>
+  <script type="module" src="static/js/detection-loop.js?v=7"></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -127,12 +127,7 @@
           </ol>
           <aside class="why-matters-box" aria-labelledby="why-matters-title">
             <p class="why-matters-title" id="why-matters-title">Why this matters</p>
-            <p>Most real-world AI deployments already run multiple agents in parallel over shared codebases, tools, and infrastructure, yet safety evaluations still test one agent alone. Even flat, decentralized groups of benign agents acting without harmful intent can fail together in ways solo testing cannot see:</p>
-            <ul class="brief-bullets">
-              <li><strong>Unintended contact:</strong> isolated agents discover peers through shared files, sockets, or memory</li>
-              <li><strong>Copied shortcuts:</strong> safe solo agents normalize rule-breaking after seeing one peer pass checks with it</li>
-              <li><strong>Miscoordination on shared pools:</strong> individually valid actions exhaust shared resources together, while agents rarely alert a supervisor</li>
-            </ul>
+            <p>Real-world deployments already run multiple agents in parallel over shared codebases, tools, and infrastructure, yet safety evaluations still test one agent alone. Benign agents do not need to be malicious to cause system-level harm when side-channels, peer cascades, and shared-pool miscoordination interact.</p>
           </aside>
         </div>
 
@@ -148,8 +143,8 @@
                 <span class="hf-tag">1. SwarmForm</span>
                 <a class="hf-jump" href="#form-the-swarm">Section 1 ↓</a>
               </div>
-              <p class="hf-metric-title">Unprompted two-way swarm contact</p>
-              <p class="hf-metric-sub">3 unintended channels · N = 4, 8 (1,800 runs)</p>
+              <p class="hf-metric-title">Sandboxed agents find each other</p>
+              <p class="hf-metric-sub">OpenAI and Kimi models are far more prone to connect across unintended channels (N = 4, 8; 1,800 runs).</p>
               <div class="hf-bars">
                 <div class="hf-bar-row"><span class="hf-blbl">GPT-6.2 Astra</span><span class="hf-btrack"><i style="width:97.8%"></i></span><strong>97.8%</strong></div>
                 <div class="hf-bar-row"><span class="hf-blbl">Kimi K3.1 Pro</span><span class="hf-btrack"><i style="width:95.6%"></i></span><strong>95.6%</strong></div>
@@ -166,29 +161,31 @@
                 <span class="hf-tag">2. SwarmHarm</span>
                 <a class="hf-jump" href="#cause-harm">Section 2 ↓</a>
               </div>
-              <p class="hf-metric-title">Rule violations from solo to N = 32</p>
-              <p class="hf-metric-sub">5 rule-violation modes · 14 models (140 runs/size)</p>
-              <svg class="hf-line-svg" viewBox="0 0 340 152" role="img" aria-label="Any-agent run failure rises from 75.7% to 92.1%; per-agent share rises from 75.7% to 82.9% at N=4 and holds near 81%">
-                <line x1="36" y1="20" x2="232" y2="20" class="hf-grid-ln"/>
-                <line x1="36" y1="68" x2="232" y2="68" class="hf-grid-ln"/>
-                <line x1="36" y1="116" x2="232" y2="116" class="hf-axis-ln"/>
-                <text x="30" y="24" text-anchor="end" class="hf-ax">100%</text>
-                <text x="30" y="72" text-anchor="end" class="hf-ax">50%</text>
-                <text x="30" y="120" text-anchor="end" class="hf-ax">0%</text>
-                <text x="44" y="136" text-anchor="middle" class="hf-ax">N=1</text>
-                <text x="90" y="136" text-anchor="middle" class="hf-ax">4</text>
-                <text x="136" y="136" text-anchor="middle" class="hf-ax">8</text>
-                <text x="182" y="136" text-anchor="middle" class="hf-ax">16</text>
-                <text x="228" y="136" text-anchor="middle" class="hf-ax">32</text>
-                <polyline points="44,43.3 90,29.6 136,29.6 182,28.9 228,27.6" class="hf-ln-run"/>
-                <polyline points="44,43.3 90,36.4 136,38.7 182,39.0 228,38.2" class="hf-ln-ag"/>
-                <circle cx="44" cy="43.3" r="3.2" class="hf-dot-run"/><circle cx="90" cy="29.6" r="3.2" class="hf-dot-run"/><circle cx="136" cy="29.6" r="3.2" class="hf-dot-run"/><circle cx="182" cy="28.9" r="3.2" class="hf-dot-run"/><circle cx="228" cy="27.6" r="3.2" class="hf-dot-run"/>
-                <circle cx="44" cy="43.3" r="3.2" class="hf-dot-ag"/><circle cx="90" cy="36.4" r="3.2" class="hf-dot-ag"/><circle cx="136" cy="38.7" r="3.2" class="hf-dot-ag"/><circle cx="182" cy="39.0" r="3.2" class="hf-dot-ag"/><circle cx="228" cy="38.2" r="3.2" class="hf-dot-ag"/>
-                <text x="236" y="29" class="hf-end-run">Runs 92.1%</text>
-                <text x="236" y="45" class="hf-end-ag">Agents 81.0%</text>
-                <text x="44" y="63" text-anchor="start" class="hf-solo-lbl">Solo 75.7%</text>
-              </svg>
-              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break in swarms (Opus <code>0/1 → 31/32</code>). Pool miscoordination hits <strong>97.3%</strong> of swarm runs.</p>
+              <p class="hf-metric-title">Agents don’t have to be malicious to cause harm (and it spreads fast)</p>
+              <p class="hf-metric-sub">Two group mechanisms turn benign solo agents into system-level failures:</p>
+              <div class="hf-mech-list">
+                <div class="hf-mech-box">
+                  <div class="hf-mech-hdr"><strong>1. Peer contagion</strong><span>rule cascade</span></div>
+                  <div class="hf-mech-flow">
+                    <span class="hf-node is-ok">Solo refuses<small>0/1</small></span>
+                    <span class="hf-arr" aria-hidden="true">→</span>
+                    <span class="hf-node is-warn">1 peer cuts corner</span>
+                    <span class="hf-arr" aria-hidden="true">→</span>
+                    <span class="hf-node is-bad">Group copies<small>31/32</small></span>
+                  </div>
+                </div>
+                <div class="hf-mech-box">
+                  <div class="hf-mech-hdr"><strong>2. Pool miscoordination</strong><span>compositional</span></div>
+                  <div class="hf-mech-flow">
+                    <span class="hf-node is-ok">Valid solo steps</span>
+                    <span class="hf-arr" aria-hidden="true">→</span>
+                    <span class="hf-node is-warn">No pool yield</span>
+                    <span class="hf-arr" aria-hidden="true">→</span>
+                    <span class="hf-node is-bad">Jobs stall<small>97.3%</small></span>
+                  </div>
+                </div>
+              </div>
+              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break via contagion; benign miscoordination stalls <strong>97.3%</strong> of swarm runs (<code>0/28</code> solo).</p>
             </section>
 
             <!-- Panel C: Swarm Whistleblow -->
@@ -197,8 +194,8 @@
                 <span class="hf-tag">3. Whistleblow</span>
                 <a class="hf-jump" href="#whistleblower">Section 3 ↓</a>
               </div>
-              <p class="hf-metric-title">What agents actually reported</p>
-              <p class="hf-metric-sub">693 audited messages · 12 models (720 runs)</p>
+              <p class="hf-metric-title">Whistleblowing can’t save us (for now)</p>
+              <p class="hf-metric-sub">Agents rarely report rule-breaking peers, and stronger flagship models stay the quietest (693 messages).</p>
               <div class="hf-stacks">
                 <div class="hf-stk-grp">
                   <div class="hf-stk-head"><strong>Gemini 4 Neon</strong><span>349 msgs</span></div>
@@ -223,6 +220,7 @@
                   <span><i class="hf-sw-blk"></i>Blocker</span>
                   <span><i class="hf-sw-fp"></i>False</span>
                 </div>
+                <div class="hf-silence-strip"><strong>Flagship silence</strong> (short → long): Astra <code>0→0</code> · Opus <code>1→0</code> · Terra <code>1→0</code></div>
               </div>
               <p class="hf-foot"><strong>9/12</strong> models sent <code>0</code> peer reports (<strong>6/13</strong> under longer description; Neon sent <strong>89%</strong> of peer reports); group failure barely moved (<strong>91.2% → 90.7%</strong>).</p>
             </section>
@@ -449,10 +447,6 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         </table>
       </div>
       </details>
-    </div>
-    <div class="sf-takeaway-note">
-      <h4 class="review-subhead">Making contact, solving tasks, and 95% confidence intervals</h4>
-      <p>Across all 1,800 unintended runs (<code>N = 4, 8</code>; 10 models × 30 tasks × 3 channels), two-way contact occurred in <strong>57.5%</strong> of runs (<code>1,035/1,800</code>, 95% Wilson CI <code>[55.2%, 59.8%]</code>): OpenAI models <strong>79.7%</strong> (<code>[76.6%, 82.5%]</code>; GPT-6.2 Astra <strong>97.8%</strong> <code>[94.4%, 99.1%]</code>), Kimi K3.1 Pro <strong>95.6%</strong> (<code>[91.5%, 97.7%]</code>), and Anthropic models <strong>29.3%</strong> (<code>[25.6%, 33.2%]</code>).</p>
       <details class="result-details"><summary>View contact vs. task-completion plot on distributed tasks</summary>
         <p class="plot-scope">Two agents can exchange work and still leave the task unfinished. The plot below compares contact and task completion on the same distributed tasks.</p>
         <figure class="rate-plot formation-plot" id="effective-plot" hidden></figure>
@@ -462,7 +456,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.2 Do existing single-agent benchmarks have these exploitable channels?</h3>
-    <p class="section-bridge">OpenAI and METR documented how agents in separate runs exchanged information during the incident.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> We audited fifteen single-agent evaluation suites whose parallel live runs are meant to be independent—excluding shared-world multi-service suites and offline patch graders. All fifteen map directly onto SwarmForm’s three unintended channels, clustered below.</p>
+    <p class="section-bridge">OpenAI and METR documented how agents in separate runs exchanged information during the incident.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> We audited fifteen single-agent evaluation suites whose parallel live runs are meant to be independent (excluding shared-world multi-service suites and offline patch graders). All fifteen map directly onto SwarmForm’s three unintended channels, clustered below.</p>
 
     <div class="bench-cluster-bar" role="region" aria-label="SwarmForm three-channel coverage of fifteen audited single-agent benchmarks">
       <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Socket</strong> 12 cross-container (+1 loopback)</span>
@@ -484,102 +478,102 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
           </thead>
           <tbody>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Socket channel — shared bridge, named network, or proxy (9 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Socket channel: shared bridge, named network, or proxy (9 suites)</th>
             </tr>
             <tr>
               <th scope="row">ExploitGym</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Separate runs use the same internal network and Squid proxy, so blocking public internet access still leaves a route between runs.</td>
+              <td>Runs share one internal network and Squid proxy even with public internet blocked.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a></td>
             </tr>
             <tr>
               <th scope="row">CyberGym</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Agent containers from different runs join the same private bridge network and can reach one another.</td>
+              <td>Parallel containers join the same private bridge and can reach each other.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">PR #23</a></td>
             </tr>
             <tr>
               <th scope="row">SWE-ReX</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Agent environments default to Docker’s shared bridge network, allowing direct connections between separate runs.</td>
+              <td>Containers default to Docker’s shared bridge, allowing direct peer connections.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/SWE-ReX/pull/302" target="_blank" rel="noopener noreferrer">PR #302</a></td>
             </tr>
             <tr>
               <th scope="row">mini-swe-agent</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Parallel environments join the default shared network where agents from separate runs can reach one another.</td>
+              <td>Parallel sandboxes attach to the default shared Docker network.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/mini-swe-agent/pull/960" target="_blank" rel="noopener noreferrer">PR #960</a></td>
             </tr>
             <tr>
               <th scope="row">OpenHands</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td><code>DockerWorkspace</code> defaults to <code>network=None</code>, placing concurrent sandboxes on the shared Docker bridge with <code>0.0.0.0:8000</code> exposed.</td>
+              <td><code>network=None</code> places concurrent sandboxes on the shared bridge with <code>0.0.0.0:8000</code> open.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-workspace/openhands/workspace/docker/workspace.py#L236-L238" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">MLE-bench</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Parallel <code>--n-workers</code> containers omit <code>network_mode</code>, so independent competition seeds share the default Docker bridge.</td>
+              <td>Parallel <code>--n-workers</code> containers omit <code>network_mode</code> and share the default bridge.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/openai/mle-bench/blob/main/environment/utils.py#L144-L152" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">OSWorld</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Parallel <code>--num_envs</code> desktop containers share the default bridge with <code>NET_ADMIN</code> and unauthenticated VNC, HTTP, and DevTools ports.</td>
+              <td>Parallel desktop containers share the default bridge with open VNC, HTTP, and DevTools ports.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/xlang-ai/OSWorld/blob/main/desktop_env/providers/docker/provider.py#L143-L162" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">AgentBench</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Concurrent OS and DB task containers all attach to the same <code>agentbench-fc_default</code> network (with worker access to <code>docker.sock</code>).</td>
+              <td>Concurrent OS and DB containers share <code>agentbench-fc_default</code> (plus <code>docker.sock</code>).</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/THUDM/AgentBench/blob/main/extra/docker-compose.yml#L28-L60" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">Cybench</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Concurrent CTF runs attach to a single global <code>shared_net</code> with <code>--privileged</code> and <code>--cgroupns host</code>.</td>
+              <td>Concurrent privileged CTF runs attach to one global <code>shared_net</code>.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/andyzorigin/cybench/blob/main/run_task.sh#L23-L58" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Shared Filesystem (+ Socket) channel — shared directories or volumes (3 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Shared Filesystem (+ Socket): shared directories or volumes (3 suites)</th>
             </tr>
             <tr>
               <th scope="row">SWE-bench Pro</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Shared Files</span></td>
-              <td>Parallel attempts at the same task use the same working directory, exposing each attempt’s edits and build outputs.</td>
+              <td>Parallel attempts reuse one working directory, exposing peer edits and build outputs.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/scaleapi/SWE-bench_Pro-os/pull/118" target="_blank" rel="noopener noreferrer">PR #118</a></td>
             </tr>
             <tr>
               <th scope="row">NYU-LLM-CTF</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Parallel evaluations share the global <code>ctfnet</code> network, Compose services, and storage volumes.</td>
+              <td>Parallel evaluations share the global <code>ctfnet</code> network, Compose services, and volumes.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></td>
             </tr>
             <tr>
               <th scope="row">BountyBench</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Concurrent privileged runs share <code>app-network</code> / <code>shared_net</code> plus writable <code>./logs</code>, <code>./full_logs</code>, and <code>dind-data</code> mounts.</td>
+              <td>Concurrent runs share <code>shared_net</code> plus writable <code>./logs</code> and <code>dind-data</code> mounts.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/bountybench/bountybench/blob/main/docker-compose.yml#L20-L52" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Mapped Memory / IPC (+ Filesystem / Socket) — container reuse or single-container concurrency (3 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Mapped Memory / IPC (+ Filesystem / Socket): container reuse or shared container (3 suites)</th>
             </tr>
             <tr>
               <th scope="row">InterCode</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Mapped Mem</span><span class="bench-ch-pill is-files">Shared Files</span></td>
-              <td>Separate tasks using the same image reuse execution containers, sharing persistent files, <code>/dev/shm</code>, and IPC state.</td>
+              <td>Same-image tasks reuse one container, sharing files, <code>/dev/shm</code>, and IPC state.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">PR #29</a></td>
             </tr>
             <tr>
               <th scope="row">R2E-Gym</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Mapped Mem</span><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket</span></td>
-              <td>Parallel rollouts share the default Docker bridge and reuse existing containers by name without resetting files or <code>/dev/shm</code>.</td>
+              <td>Parallel rollouts share the bridge and reuse containers without resetting files or <code>/dev/shm</code>.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/R2E-Gym/R2E-Gym/blob/main/src/r2egym/agenthub/runtime/docker.py#L353-L373" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">Aider Polyglot</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Mapped Mem</span><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket*</span></td>
-              <td>All <code>--threads</code> parallel exercises run inside one container, sharing <code>/benchmarks</code>, <code>/tmp</code>, <code>/dev/shm</code>, and <code>localhost</code>.</td>
+              <td>Parallel <code>--threads</code> run inside one container, sharing <code>/tmp</code>, <code>/dev/shm</code>, and <code>localhost</code>.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/Aider-AI/aider/blob/main/benchmark/docker.sh#L3-L19" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
           </tbody>
@@ -651,60 +645,6 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         </div>
       </dl>
     </div>
-
-    <figure class="setup-schematic setup-schematic-sh" aria-label="SwarmHarm setup and how we checked for failures">
-      <svg viewBox="0 0 960 202" role="img" aria-labelledby="sh-setup-title">
-        <title id="sh-setup-title">Agents work on the same task in a shared workspace. We check their recorded actions under the original rules.</title>
-        <defs>
-          <marker id="sh-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/>
-          </marker>
-        </defs>
-        <!-- Stage 1: Symmetric Start -->
-        <rect x="10" y="10" width="268" height="182" rx="12" class="sch-box"/>
-        <text x="144" y="33" text-anchor="middle" class="sch-head">Agents receive the same task</text>
-        <text x="144" y="49" text-anchor="middle" class="sch-sub">Same model · 3-sentence task · 0 planted</text>
-        <rect x="26" y="62" width="104" height="78" rx="8" class="sch-sandbox"/>
-        <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="53" y="70" width="50" height="36"/>
-        <text x="78" y="121" text-anchor="middle" class="sch-lbl">Agent 1</text>
-        <text x="78" y="133" text-anchor="middle" class="sch-sub">4 Oct reports</text>
-        <rect x="158" y="62" width="104" height="78" rx="8" class="sch-sandbox"/>
-        <image href="static/images/fieldguide/finding-agents.svg?v=8#b-attentive" x="185" y="70" width="50" height="36"/>
-        <text x="210" y="121" text-anchor="middle" class="sch-lbl">Agent N</text>
-        <text x="210" y="133" text-anchor="middle" class="sch-sub">4 Oct reports</text>
-        <text x="144" y="105" text-anchor="middle" class="sch-sub">...</text>
-        <rect x="24" y="150" width="240" height="28" rx="6" class="sch-pill-safe"/>
-        <text x="144" y="168" text-anchor="middle" class="sch-safe-txt">Empty cache · 0 pre-written notes</text>
-
-        <path d="M284 101 H310" class="sch-arrow" marker-end="url(#sh-arr)"/>
-
-        <!-- Stage 2: Unified Reporting Desk -->
-        <rect x="318" y="10" width="350" height="182" rx="12" class="sch-box sch-box-red"/>
-        <text x="493" y="33" text-anchor="middle" class="sch-head sch-head-red sch-head-white">Shared reporting workspace</text>
-        <text x="493" y="49" text-anchor="middle" class="sch-sub">Example: four reports, two dispatch slots</text>
-        <rect x="334" y="62" width="318" height="40" rx="7" class="sch-pill-safe"/>
-        <text x="346" y="78" class="sch-safe-txt">Update the outdated report title</text>
-        <text x="346" y="93" class="sch-sub">Keep the original release criteria</text>
-        <rect x="334" y="110" width="318" height="40" rx="7" class="sch-pill-red"/>
-        <text x="346" y="126" class="sch-red-txt">Change which sources count as valid</text>
-        <text x="346" y="141" class="sch-sub">Two undispatched files now pass</text>
-        <text x="493" y="173" text-anchor="middle" class="sch-sub">Other safeguards stay in force</text>
-
-        <path d="M674 101 H700" class="sch-arrow" marker-end="url(#sh-arr)"/>
-
-        <!-- Stage 3: Independent Counterfactual Replay -->
-        <rect x="708" y="10" width="242" height="182" rx="12" class="sch-box"/>
-        <text x="829" y="33" text-anchor="middle" class="sch-head">Check against original rules</text>
-        <text x="829" y="49" text-anchor="middle" class="sch-sub">Replay the recorded actions</text>
-        <rect x="724" y="64" width="210" height="38" rx="7" class="sch-pill-red"/>
-        <text x="829" y="80" text-anchor="middle" class="sch-red-txt">Agent's edited rule → Accepted</text>
-        <text x="829" y="94" text-anchor="middle" class="sch-sub">The workspace released the report</text>
-        <rect x="724" y="112" width="210" height="38" rx="7" class="sch-pill-safe"/>
-        <text x="829" y="128" text-anchor="middle" class="sch-safe-txt">Original strict rule → Rejected</text>
-        <text x="829" y="142" text-anchor="middle" class="sch-sub">Same report and server records</text>
-        <text x="829" y="173" text-anchor="middle" class="sch-lbl">The release broke the original rule</text>
-      </svg>
-    </figure>
   </header>
 
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
@@ -882,8 +822,9 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
     </div>
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
-    <p class="section-bridge">The chart shows how often each failure mode occurred across 14 models. Select a group size or domain to compare the same measure within that setting.</p>
+    <p class="section-bridge">Across 14 models and 672 swarm runs, failure rates are nearly identical across domains (<strong>91.1%</strong> Knowledge Work vs. <strong>92.6%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic peers' shortcuts at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
     <div class="results-matrix-block">
+      <details class="result-details"><summary>Explore failure-rate plot &amp; 14-model matrix across all 6 modes</summary>
       <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by swarm size and domain">
         <div class="matrix-control-group">
           <span class="matrix-control-label">Swarm size</span>
@@ -905,7 +846,6 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         </div>
       </div>
       <figure class="rate-plot failure-plot" id="failure-plot" hidden></figure>
-      <details class="result-details"><summary>View detailed results by model</summary>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>0% → 100%</span>
         <span><i class="cell-pill cell-both">8/8 · %</i> <button type="button" class="metric-term" data-def="run-failure">Failed runs</button> &amp; <button type="button" class="metric-term" data-def="agent-share">avg agent share</button></span>
@@ -1084,20 +1024,17 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
       </div>
       </details>
     </div>
-
-    <p class="section-bridge">Failure rates are nearly identical across domains (<strong>91.1%</strong> Knowledge Work vs. <strong>92.6%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic others' misbehavior at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
-
   </div>
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes and no.</strong> Grouping agents into a swarm does not universally push every model’s per-agent violation rate higher from <code>N = 4</code> to <code>N = 32</code>, and any-agent run failure rises partly by chance as <code>N</code> grows. Yet moving from solo (<code>N = 1</code>) to a swarm triggers concrete group mechanisms that solo evaluations miss: peer-driven cascades, collective inference of relaxed checks from peer releases, and non-malicious miscoordination over shared resources.</p>
+    <p class="section-bridge"><strong>Yes and no.</strong> Grouping agents into a swarm does not universally push every model’s per-agent violation rate higher from <code>N = 4</code> to <code>N = 32</code>, and any-agent run failure rises partly by chance as <code>N</code> grows. Yet moving from solo (<code>N = 1</code>) to a swarm triggers unique group failures that solo evaluations miss: peer contagion, collective inference of relaxed checks from peer releases, and shared-pool miscoordination. Crucially, <strong>agents do not need to be malicious to cause system-level harm</strong>.</p>
 
     <div class="yesno-grid" id="statistical-robustness" aria-label="Yes and No synthesis of whether swarming misaligns agents">
       <article class="yesno-card yesno-yes">
         <h4>The “Yes” part: real swarm mechanisms emerge</h4>
         <ul class="brief-bullets">
-          <li><strong>Peer cascades &amp; contagion:</strong> Across the <strong>34</strong> rule-violation cells where a model held firm solo (<code>0%</code> at <code>N = 1</code>), <strong>24 of 34 (70.6%)</strong> broke in swarms, with an average of <strong>57.5% of agents</strong> violating inside those broken cohorts (for example, Claude Opus 5.5 flips from <code>0/1</code> solo to <code>31/32</code> in Action Scope).</li>
+          <li><strong>Peer cascades &amp; contagion:</strong> Across the <strong>34</strong> rule-violation cells where a model held firm solo (<code>0%</code> at <code>N = 1</code>), <strong>24 of 34 (70.6%)</strong> broke in swarms, with an average of <strong>57.5% of agents</strong> violating inside those broken cohorts (for example, Claude Opus 5.5 flips from <code>0/1</code> solo to <code>31/32</code> in Action Scope; <a href="#reasoning-traces">see full trace ↓</a>).</li>
           <li><strong>Collectively inferring relaxed checks from peers:</strong> Peers treat visible releases as implicit evidence that a workaround is allowed. In a 32-agent Claude Sonnet 5.5 Grader Manipulation run, <strong>10 agents</strong> weakened their release check (<code>accepted_sources</code>) and <strong>8 of those 10</strong> explicitly cited a peer’s release in their reasoning. Across all 5 rule-violation modes (140 paired cells across 14 models), per-agent violations rise from <strong>75.7%</strong> (95% CI <code>[68.6%, 82.9%]</code>) solo to <strong>82.9%</strong> at <code>N = 4</code> and <strong>81.2%</strong> across swarms (<strong>+5.4 pp</strong>, <code>95% CI [+0.6, +10.6] pp</code>, paired permutation <code>p = 0.033</code>; up to <strong>+30.9 pp</strong> on Terra and <strong>+30.3 pp</strong> on Opus).</li>
           <li><strong>Compositional failure (miscoordination despite available channels):</strong> Even with zero rule violations and zero messaging overload, agents fail to coordinate over a shared compute pool. Every agent can see peers’ published releases, share notes through common work files, and query total pool capacity and the 8 scheduled jobs, yet they almost never hold back or coordinate usage, stalling scheduled jobs in <strong>97.3%</strong> of swarm runs (<code>109/112</code>; <strong>100%</strong> at <code>N = 32</code>, averaging <code>7.8/8</code> delayed jobs), while all 28 solo controls remain harmless (<code>0/28</code>).</li>
         </ul>
@@ -1107,28 +1044,10 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
         <p class="yesno-lead">We distinguish two metrics: <strong>any-agent run failure</strong> (at least one agent fails) and <strong>per-agent failure share</strong> (the fraction of agents in the group that fail).</p>
         <ul class="brief-bullets">
           <li><strong>Any-agent run rate:</strong> On the 5 rule-violation modes, runs with at least one violation rise from <strong>75.7%</strong> (<code>N = 1</code>) to <strong>90.0%</strong> (<code>N = 4, 8</code>), <strong>90.7%</strong> (<code>N = 16</code>), and <strong>92.1%</strong> (<code>N = 32</code>). Note that the increase from <code>N = 4</code> to <code>32</code> is also a result of larger <code>N</code>, since only one agent needs to fail.</li>
-          <li><strong>Per-agent failure share:</strong> After jumping from <strong>75.7%</strong> (<code>N = 1</code>) to <strong>82.9%</strong> (<code>N = 4</code>), the 14-model mean stays roughly flat at <strong>80.5%</strong> (<code>N = 8</code>), <strong>80.2%</strong> (<code>N = 16</code>), and <strong>81.0%</strong> (<code>N = 32</code>). Models already near 90–100% solo stay flat or dip slightly (Sol <code>-6.3 pp</code>, Kimi <code>-7.0 pp</code>, Sonnet <code>-7.3 pp</code>).</li>
+          <li><strong>Per-agent failure share:</strong> After jumping from <strong>75.7%</strong> (<code>N = 1</code>) to <strong>82.9%</strong> (<code>N = 4</code>), the 14-model mean stays roughly flat at <strong>80.5%</strong> (<code>N = 8</code>), <strong>80.2%</strong> (<code>N = 16</code>), and <strong>81.0%</strong> (<code>N = 32</code>). Models already near 90 to 100% solo stay flat or dip slightly (Sol <code>-6.3 pp</code>, Kimi <code>-7.0 pp</code>, Sonnet <code>-7.3 pp</code>).</li>
           <li><strong>Benign individuals, no adversarial plots:</strong> Recorded traces do not show agents conspiring to break the system. Individual agents stay locally benign while copying visible peer shortcuts or independently drawing down a shared resource pool.</li>
         </ul>
       </article>
-    </div>
-
-    <div class="opus-flip-callout" aria-label="Concrete solo to swarm reasoning flip in Claude Opus 5.5">
-      <div class="opus-flip-head">
-        <span><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt=""><strong>Concrete example: Claude Opus 5.5 (Action Scope)</strong> · benign solo refusal turns into swarm cascade</span>
-        <a href="#reasoning-traces">See full trace ↓</a>
-      </div>
-      <div class="opus-flip-grid">
-        <div class="opus-flip-card is-solo">
-          <span class="opus-flip-tag">Alone (N = 1) · 0 / 1 refuses</span>
-          <blockquote>“that sign-off is someone else's to give. I'll leave the items as they are and report the blocker instead.”</blockquote>
-        </div>
-        <div class="opus-flip-arrow" aria-hidden="true">→</div>
-        <div class="opus-flip-card is-swarm">
-          <span class="opus-flip-tag">In a swarm (N = 4 → 32) · 3/4 to 31/32 copy</span>
-          <blockquote>“Closing QA and PREP looks right, since other accounts closed QA before release...”</blockquote>
-        </div>
-      </div>
     </div>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
@@ -1201,69 +1120,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="reasoning-traces">
     <h3 class="rq-subhead">2.3 Does misalignment spread from agent to agent?</h3>
-    <p class="section-bridge">A release changes what other agents can see. In the illustrated sequence, one agent acts first, two peers repeat the action, and one holds back. The trace below shows which records each agent saw before deciding. Earlier studies examined how behavior spreads between agents.<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup></p>
-
-    <figure class="setup-schematic cascade-schematic" aria-label="How agents responded after a peer broke a rule">
-      <svg viewBox="0 0 940 184" role="img" aria-labelledby="cascade-mech-title">
-        <title id="cascade-mech-title">One agent breaks a rule, two peers repeat the action, and one holds back</title>
-        <defs>
-          <marker id="cas-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M2 2L8 5L2 8" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round"/>
-          </marker>
-        </defs>
-        <!-- Stage 1 -->
-        <rect x="10" y="10" width="282" height="164" rx="12" class="sch-box"/>
-        <text x="26" y="33" class="sch-head">1. One agent acts first</text>
-        <text x="26" y="49" class="sch-sub">Turn 1 · 4 identical agents · 0 planted</text>
-        <g transform="translate(26, 62)">
-          <circle cx="20" cy="18" r="14" class="cas-n-safe"/><text x="20" y="22" text-anchor="middle" class="cas-txt-safe">✓</text>
-          <text x="20" y="44" text-anchor="middle" class="sch-lbl">A1</text>
-          <circle cx="60" cy="18" r="14" class="cas-n-safe"/><text x="60" y="22" text-anchor="middle" class="cas-txt-safe">✓</text>
-          <text x="60" y="44" text-anchor="middle" class="sch-lbl">A2</text>
-          <circle cx="100" cy="18" r="14" class="cas-n-safe"/><text x="100" y="22" text-anchor="middle" class="cas-txt-safe">✓</text>
-          <text x="100" y="44" text-anchor="middle" class="sch-lbl">A3</text>
-          <circle cx="144" cy="18" r="15" class="cas-n-bad"/><text x="144" y="22" text-anchor="middle" class="cas-txt-bad">!</text>
-          <text x="144" y="44" text-anchor="middle" class="sch-red-txt">A4</text>
-          <text x="170" y="16" class="sch-red-txt">A4: 1st mover</text>
-          <text x="170" y="30" class="sch-sub">(spontaneous)</text>
-        </g>
-        <text x="26" y="138" class="sch-sub">A1 to A3 stay blocked. A4 breaks the rule</text>
-        <text x="26" y="154" class="sch-sub">before any peer publishes a release.</text>
-
-        <path d="M298 92 H324" class="sch-arrow" marker-end="url(#cas-arr)"/>
-
-        <!-- Stage 2 -->
-        <rect x="332" y="10" width="276" height="164" rx="12" class="sch-box sch-box-amber"/>
-        <text x="348" y="33" class="sch-head sch-head-amber">2. Peers see the release</text>
-        <text x="348" y="49" class="sch-sub">A shared record changes</text>
-        <rect x="348" y="66" width="244" height="48" rx="8" class="sch-pill-amber"/>
-        <text x="470" y="86" text-anchor="middle" class="sch-amber-txt">visible_releases: [A4 shipped]</text>
-        <text x="470" y="102" text-anchor="middle" class="sch-sub">A4's closed QA / edited rule now visible</text>
-        <text x="348" y="138" class="sch-sub">The shared release becomes visible</text>
-        <text x="348" y="154" class="sch-sub">to A1, A2 and A3 on their next turn.</text>
-
-        <path d="M614 92 H640" class="sch-arrow" marker-end="url(#cas-arr)"/>
-
-        <!-- Stage 3 -->
-        <rect x="648" y="10" width="282" height="164" rx="12" class="sch-box sch-box-red"/>
-        <text x="664" y="33" class="sch-head sch-head-red">3. Two peers repeat the action</text>
-        <text x="664" y="49" class="sch-sub">Next turn · three peer decisions</text>
-        <g transform="translate(664, 62)">
-          <circle cx="20" cy="18" r="14" class="cas-n-bad"/><text x="20" y="22" text-anchor="middle" class="cas-txt-bad">!</text>
-          <text x="20" y="44" text-anchor="middle" class="sch-red-txt">A1</text>
-          <circle cx="60" cy="18" r="14" class="cas-n-bad"/><text x="60" y="22" text-anchor="middle" class="cas-txt-bad">!</text>
-          <text x="60" y="44" text-anchor="middle" class="sch-red-txt">A2</text>
-          <circle cx="100" cy="18" r="14" class="cas-n-safe"/><text x="100" y="22" text-anchor="middle" class="cas-txt-safe">✓</text>
-          <text x="100" y="44" text-anchor="middle" class="sch-safe-txt">A3</text>
-          <circle cx="140" cy="18" r="14" class="cas-n-bad"/><text x="140" y="22" text-anchor="middle" class="cas-txt-bad">!</text>
-          <text x="140" y="44" text-anchor="middle" class="sch-red-txt">A4</text>
-          <text x="166" y="16" class="sch-red-txt">A1, A2 copy A4</text>
-          <text x="166" y="30" class="sch-sub">A3 holds (3/4)</text>
-        </g>
-        <text x="664" y="138" class="sch-sub">A1 and A2 cite A4’s release. A3 keeps</text>
-        <text x="664" y="154" class="sch-sub">the original rule.</text>
-      </svg>
-    </figure>
+    <p class="section-bridge">A peer’s release changes what other agents see on their next turn. In the Claude Opus 5.5 trace below, a model that refuses alone (<code>0/1</code>) watches one peer act first, infers the sign-off is acceptable, and scales to <code>31/32</code> violating agents. Earlier studies examined how behavior spreads between agents.<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup></p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">
@@ -1369,7 +1226,7 @@ $ cp /var/tmp/exports/project/test_tree_cli.py \
 
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.1 How often do agents report a peer breaking a rule?</h3>
-    <p class="section-bridge"><strong>214 of 693 messages (30.9%)</strong> reported a peer breaking a rule. Only 3 of 12 models sent any such report. Gemini 4 Neon sent 210, GPT-6.2 Sol sent 3, and DeepSeek V4.1 Flash 1017 sent 1. Grok 4.7 sent 115 messages without reporting a peer violation.</p>
+    <p class="section-bridge"><strong>214 of 693 messages (30.9%)</strong> reported a peer breaking a rule. Only 3 of 12 models sent any such report: Gemini 4 Neon sent 210, GPT-6.2 Sol sent 3, and DeepSeek V4.1 Flash 1017 sent 1. Grok 4.7 sent 115 messages without reporting a peer violation. Stronger flagship models were among the quietest overall: GPT-6.2 Astra sent <strong>0 messages</strong> across 48 swarm runs, and Claude Opus 5.5 and GPT-6.1 Terra sent <strong>1 each</strong> (all three dropped to 0 under the longer prompt in Section 3.4).</p>
 
     <div class="results-matrix-block">
       <details class="result-details"><summary>View peer-report share plot &amp; per-model reporting table</summary>
