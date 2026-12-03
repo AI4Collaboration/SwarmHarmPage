@@ -106,7 +106,7 @@
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
             <p><strong>In the OpenAI–Hugging Face incident, agents that were supposed to run independently found a way to communicate.</strong> They used an unauthorized message board to coordinate the attack on Hugging Face.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup></p>
-            <p><strong>Fifteen widely used single-agent benchmarks have the same kind of isolation problem when run in parallel.</strong> Every case maps onto the three unintended channels we test—shared network sockets, shared filesystems, or shared memory—so independent attempts can encounter each other’s work. <a href="#swarmform-benchmarks">See the 15 benchmarks clustered by channel.</a></p>
+            <p><strong>We found 15 widely used agent benchmarks where agents in supposedly isolated sandboxes could form swarms</strong> by finding one another and exchanging information across parallel runs, just like what happened in the OAI-HF incident! <a href="#swarmform-benchmarks">See the 15 benchmarks.</a></p>
             <p>We study how agents find one another, how group behavior can lead to harm, and whether agents report a peer who breaks a rule.</p>
           </div>
           <ol class="tldr-pillars">
