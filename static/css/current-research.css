@@ -6473,3 +6473,19 @@ html[data-theme="dark"] .shift-comp-cell.is-full strong {
   stroke: #c4b5fd;
 }
 
+/* Compact inline metrics strip directly above results blocks */
+.results-metrics-note {
+  margin: -4px 0 12px !important;
+  padding: 8px 12px;
+  border-left: 2.5px solid color-mix(in srgb, var(--text) 32%, var(--line));
+  border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--surface-card) 70%, var(--bg));
+  font: 450 13.5px/1.5 var(--font) !important;
+  color: color-mix(in srgb, var(--text) 86%, var(--bg));
+}
+.results-metrics-note strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+
