@@ -1431,7 +1431,7 @@ html[data-theme="light"] .wb-seg-pool {
 }
 .bench-audit-table th,
 .bench-audit-table td {
-  padding: 9px 12px;
+  padding: 11px 14px;
   text-align: left;
   vertical-align: middle;
   border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
@@ -3484,7 +3484,7 @@ section.life-half {
 .result-details.hero-result { margin:.3rem 0 0; }
 .hero-finding-link { display:inline-block; width:fit-content; margin:.3rem 0 0; color:var(--muted); font-size:.85rem; font-weight:600; text-decoration:none; }
 .hero-finding-link:hover, .hero-finding-link:focus-visible { color:var(--text); text-decoration:underline; text-underline-offset:3px; }
-.rate-plot { --plot-primary:#2866ad; --plot-secondary:#54859c; margin:1rem 0; padding:1.1rem 1.3rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+.rate-plot { --plot-primary:#2866ad; --plot-secondary:#54859c; margin:1.25rem 0; padding:1.3rem 1.5rem; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
 .rate-plot.failure-plot { --plot-primary:#ae3751; }
 .rate-plot.reporting-plot { --plot-primary:#167669; --plot-secondary:#697aa5; }
 [data-theme="dark"] .rate-plot { --plot-primary:#75aff6; --plot-secondary:#9bc7d1; }
@@ -3546,7 +3546,7 @@ section.life-half {
   border-radius: 99px;
 }
 .rate-plot .plot-rows { list-style:none; padding:0; margin:0; }
-.rate-plot .plot-row { display:grid; grid-template-columns:minmax(8rem, 13.5rem) minmax(0,1fr); gap:.8rem; align-items:center; margin:0; padding:.36rem 0; border-top:1px solid var(--line); }
+.rate-plot .plot-row { display:grid; grid-template-columns:minmax(8rem, 13.5rem) minmax(0,1fr); gap:.9rem; align-items:center; margin:0; padding:.52rem 0; border-top:1px solid var(--line); }
 .plot-label { display:inline-flex; align-items:center; gap:6px; font-size:.82rem; line-height:1.25; white-space:nowrap; }
 .plot-label .model-logo { flex-shrink:0; margin-right:0; }
 .plot-bands { display:grid; gap:.1rem; }
@@ -4665,7 +4665,7 @@ html[data-theme="dark"] .ov-sys-s-ok { fill: #86efac; }
 
 /* 1. Headings: exact editorial ET Book scale (matches wordmark & subpages) */
 h2.life-phase {
-  margin: 0 0 12px !important;
+  margin: 0 0 16px !important;
   text-wrap: pretty;
 }
 h2.hero-subhead,
@@ -4689,7 +4689,7 @@ h3.rq-subhead {
   font-size: clamp(20px, 1.75vw, 23px) !important;
 }
 h3.rq-subhead {
-  margin: 0 0 8px !important;
+  margin: 0 0 12px !important;
 }
 #headline-fig-title,
 h3.review-subhead,
@@ -4866,24 +4866,24 @@ main pre code,
   padding-bottom: 8px !important;
 }
 section.life-half {
-  margin-top: 36px !important;
+  margin-top: 56px !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   border-top: 0 !important;
 }
 #panel-swarmform.life-half {
-  margin-top: 26px !important;
+  margin-top: 48px !important;
   padding-top: 0 !important;
   padding-bottom: 0 !important;
   border-top: 0 !important;
 }
 .rq-subsection {
-  margin-top: 26px !important;
+  margin-top: 42px !important;
   padding-top: 0 !important;
   border-top: 0 !important;
 }
 .section-bridge {
-  margin: 0 0 14px !important;
+  margin: 0 0 20px !important;
 }
 .rq-pipeline-figure,
 .headline-figure {
@@ -5600,6 +5600,19 @@ section.institutions[hidden] {
   font-size: 15px;
   font-weight: 650;
   color: var(--text);
+}
+#panel-swarmform .bench-cluster-bar {
+  margin: 18px 0 16px;
+}
+#panel-swarmform .bench-audit-note {
+  margin-top: 14px;
+}
+#panel-swarmform .sf-controls-inline {
+  margin-bottom: 16px;
+}
+#swarmform-org .wb-qa-list {
+  margin: 16px 0 22px;
+  gap: 18px;
 }
 
 /* Mobile spacing & responsive chart/card optimization */
