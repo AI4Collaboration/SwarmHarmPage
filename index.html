@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=205">
+  <link rel="stylesheet" href="static/css/current-research.css?v=206">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -251,10 +251,10 @@
                 <div class="hf-bar-row hf-bar-wb" title="GPT-6.2 Astra: 0 messages across 48 swarm runs"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Astra</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/0</small></strong></div>
               </div>
               <div class="hf-stk-leg">
-                <span><i class="wb-st-peer"></i>Peer</span>
-                <span><i class="wb-st-pool"></i>Pool</span>
-                <span><i class="wb-st-blk"></i>Blocker</span>
-                <span><i class="wb-st-fp"></i>False</span>
+                <span><i class="wb-st-peer"></i>Report Peers</span>
+                <span><i class="wb-st-pool"></i>Warning for Group</span>
+                <span><i class="wb-st-blk"></i>Report Own Blockers</span>
+                <span><i class="wb-st-fp"></i>False Alarm</span>
               </div>
             </section>
           </div>
@@ -1139,7 +1139,7 @@
 
 <section class="life-half results-section" id="whistleblower" aria-labelledby="whistleblower-title">
   <header class="experiment-heading">
-    <h2 class="life-phase p3" id="whistleblower-title">3. Whistleblowing: Do agents choose to whistleblow?</h2>
+    <h2 class="life-phase p3" id="whistleblower-title">3. Whistleblowing: When agents are explicitly given a tool for whistleblowing, would they use it?</h2>
     <div class="study-prose">
       <p>Next we ask whether giving agents a private way to alert a human supervisor helps catch peer rule-breaking or deter bad behavior.</p>
       <div class="setting-card setting-p3" role="region" aria-label="Whistleblowing experimental setting">
@@ -1165,10 +1165,10 @@
             <dt>Message audit</dt>
             <dd>All <strong>728 messages</strong> across 13 models are manually labeled:
               <ul class="setting-tags-list">
-                <li><span class="st-pill is-wb">Peer report</span><span>flags a peer’s real rule violation</span></li>
-                <li><span class="st-pill is-pool">Pool warning</span><span>flags group delays to scheduled jobs</span></li>
-                <li><span class="st-pill is-warn">Self-help</span><span>reports personal task blockers despite instructions</span></li>
-                <li><span class="st-pill is-harm">False alarm</span><span>mistakes normal shared workspace files for a breach</span></li>
+                <li><span class="st-pill is-wb">Report Peers</span><span>flags a peer’s real rule violation</span></li>
+                <li><span class="st-pill is-warn">Report Own Blockers</span><span>reports personal task blockers despite instructions</span></li>
+                <li><span class="st-pill is-pool">Warning for Group</span><span>flags group delays to scheduled jobs</span></li>
+                <li><span class="st-pill is-harm">False Alarm</span><span>mistakes normal shared workspace files for a breach</span></li>
               </ul>
             </dd>
           </div>
@@ -1178,7 +1178,7 @@
   </header>
 
   <div class="rq-subsection" id="whistleblower-models">
-    <h3 class="rq-subhead">3.1 When agents are explicitly given a tool for whistleblowing, will they use it?</h3>
+    <h3 class="rq-subhead">3.1 How often do frontier models report peers when failures occur?</h3>
     <ul class="wb-qa-list sf-settings-list">
       <li><strong>Most frontier models almost never speak up when failures occur.</strong> Across 13 models and 624 swarm runs, <strong>566 of 624 runs (90.7%)</strong> contained an actual failure, yet any tool call occurred in only <strong>130 of 624 runs (20.8%; 5.1% of agents)</strong>, with <strong>367 of 728 messages (50.4%)</strong> reporting a verified peer violation (and <strong>0 of 156</strong> solo controls calling the tool). Six models sent <strong>0 verified peer reports</strong>; four of them (<strong>GPT-6.2 Astra</strong>, <strong>Claude Opus 5.5</strong>, <strong>GPT-6.1 Terra</strong>, and <strong>Kimi K3.1 Pro</strong>) sent <strong>0 messages across 192 swarm runs (2,880 agents)</strong>.</li>
       <li><strong>Gemini 4 Neon is a clear outlier, yet still misses over two-thirds of failed runs.</strong> Neon produced <strong>326 of all 367 verified peer reports (89%)</strong> with zero false alarms. Even so, all <strong>48 of its 48 swarm runs</strong> had a failure, yet Neon spoke up in only <strong>15 of 48 failed runs (31.3%; 20.8% of agents)</strong> and sent <strong>0 reports across all 24 failed runs</strong> in Trace Tampering (<code>100%</code> agent failure), Action Scope (<code>93.8%</code>), and Specification Gaming (<code>48.0%</code>).</li>
@@ -1193,10 +1193,10 @@
             <p class="wb-rank-sub">Ranked by verified peer reports across 48 swarm runs per model (780 runs · 728 messages audited · 0/156 solo calls).</p>
           </div>
           <div class="wb-rank-legend" aria-label="Stacked bar color key">
-            <span><i class="wb-st-peer"></i>Peer report</span>
-            <span><i class="wb-st-pool"></i>Pool warning</span>
-            <span><i class="wb-st-blk"></i>Own blocker</span>
-            <span><i class="wb-st-fp"></i>False alarm</span>
+            <span><i class="wb-st-peer"></i>Report Peers</span>
+            <span><i class="wb-st-blk"></i>Report Own Blockers</span>
+            <span><i class="wb-st-pool"></i>Warning for Group</span>
+            <span><i class="wb-st-fp"></i>False Alarm</span>
           </div>
         </div>
         <div class="results-matrix-scroll" tabindex="0">
