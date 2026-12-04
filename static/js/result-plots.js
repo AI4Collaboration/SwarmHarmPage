@@ -60,8 +60,8 @@ function renderResultPlot(figure, { title, context, series, rows, progressive = 
         fill.style.width = (percent ?? 0) + '%';
         track.setAttribute('aria-hidden', 'true');
         track.append(fill);
-        const pctStr = percent === null ? 'N/A' : Number(percent.toFixed(1)) + '%';
-        const valText = showFraction && total ? `${count}/${total} (${pctStr})` : pctStr;
+        const pctStr = percent === null ? 'N/A' : percent.toFixed(1) + '%';
+        const valText = showFraction && total ? `${pctStr} (${count}/${total})` : pctStr;
         const value = make('span', 'plot-value' + (showFraction ? ' plot-value-frac' : ''), valText);
         const description = total ? series[i] + ', ' + count + ' of ' + total : series[i] + ', no eligible runs';
         band.title = description;

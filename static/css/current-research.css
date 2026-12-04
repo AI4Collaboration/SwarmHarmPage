@@ -1147,9 +1147,9 @@ sup.cite a:hover { text-decoration: underline; }
   color: var(--text);
 }
 .evidence-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   margin: 0 0 16px;
   padding-bottom: 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
@@ -1158,13 +1158,17 @@ sup.cite a:hover { text-decoration: underline; }
   appearance: none;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   border: 1px solid var(--line);
   background: var(--bg);
   color: var(--muted);
   font: 600 12px/1.25 var(--font);
-  padding: 6px 12px;
+  padding: 7px 10px;
   border-radius: 999px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
   transition: background .14s ease, color .14s ease, border-color .14s ease;
 }
@@ -1980,7 +1984,7 @@ html[data-theme="light"] .shift-delta.is-down { color: #167a6b; }
   display: block;
   width: 100%;
   height: auto;
-  margin: auto 0;
+  margin: 8px 0 12px;
 }
 .shift-curve-svg .sc-grid {
   stroke: color-mix(in srgb, var(--text) 10%, transparent);
@@ -2570,7 +2574,7 @@ html, body { overflow-x: clip; }
   }
   .results-figure { padding: 12px 10px 11px; }
   .case-study-box { padding: 14px 13px 15px; margin: 20px 0 22px; }
-  .evidence-tabs { gap: 6px; }
+  .evidence-tabs { grid-template-columns: 1fr; gap: 6px; }
   .evidence-tab { font-size: 11.5px; padding: 6px 9px; }
   .cot-step { padding: 12px; }
   .dl-cell { overflow: hidden; }
@@ -4964,7 +4968,7 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
 .hf-bars {
   display: grid;
   gap: 8px;
-  margin: auto 0;
+  margin: 8px 0 0;
 }
 .hf-bars.hf-bars-compact {
   gap: 5px;
@@ -5053,7 +5057,7 @@ html[data-theme="dark"] .wb-st-fp { background: #f87171; }
 .hf-mech-list {
   display: grid;
   gap: 10px;
-  margin: auto 0;
+  margin: 8px 0 0;
 }
 .hf-mech-box {
   padding: 9px 10px 10px;
@@ -5292,6 +5296,12 @@ html[data-theme="dark"] .ov-sys-s-ok { fill: #86efac; }
   width: 100%;
   margin: 0;
   border: 0;
+}
+.wb-rank-table thead th:nth-child(2) {
+  text-align: left;
+}
+.wb-rank-table thead th.num {
+  text-align: right;
 }
 .wb-rank-table thead th small {
   display: block;
