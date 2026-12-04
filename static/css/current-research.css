@@ -5594,14 +5594,14 @@ h3.review-subhead,
   font-family: var(--font-mono) !important;
 }
 main code {
-  font-family: var(--font) !important;
-  font-size: 0.92em !important;
-  font-weight: 550 !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 500 !important;
   font-variant-numeric: tabular-nums;
-  padding: 1px 5px !important;
-  border-radius: 4px !important;
-  background: color-mix(in srgb, var(--text) 6%, transparent) !important;
-  color: var(--text);
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit;
 }
 main pre code,
 .bibtex-code code {
@@ -5612,16 +5612,20 @@ main pre code,
   border-radius: 0 !important;
   background: transparent !important;
 }
-.bench-audit-table td code {
-  font-size: 12px !important;
+.bench-audit-table td code,
+.log-ev-table td code {
+  font-family: var(--font-mono) !important;
+  font-size: 11.5px !important;
+  font-weight: 450 !important;
   padding: 1px 5px !important;
   border-radius: 4px !important;
   background: color-mix(in srgb, var(--text) 6%, transparent) !important;
 }
 .setting-chips code,
 .hf-silence-strip code {
-  font-size: 0.94em !important;
-  padding: 0 2px !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  padding: 0 !important;
   background: transparent !important;
 }
 
