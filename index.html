@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=241">
+  <link rel="stylesheet" href="static/css/current-research.css?v=242">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -118,9 +118,9 @@
             <h2 class="hero-subhead">Introduction</h2>
             <p><strong>We need more evaluation work on multi-agent swarms.</strong> The recent OpenAI-HuggingFace incidents<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> and Navier-Stokes saga<sup class="cite"><a href="#ref-11">[11]</a></sup> are just the beginning of the multi-agent era, calling for analysis of swarms as a “new form of inference scaling.”<sup class="cite"><a href="#ref-14">[14]</a></sup> In this study, we adopt a working definition (which differs from the traditional “swarm” from robotics/mathematics) where <em>swarms</em> refer to populations of multiple LLM agents operating concurrently inside a shared environment. Specifically, we focus on <em>homogeneous swarms</em> (i.e., all agents in a swarm are powered by the same LLM) without any predefined hierarchy (i.e., every agent is equal). We study three main RQs here:</p>
             <ul class="intro-rq-list">
-              <li><strong>Formation:</strong> How sandboxed agents might form swarms by discovering and exploiting unintended channels.</li>
-              <li><strong>Failure modes:</strong> What could go wrong in such swarms.</li>
-              <li><strong>Whistleblowing:</strong> Whether we can count on agents reporting each other to detect failures.</li>
+              <li><a class="intro-rq-item rq1" href="#form-the-swarm"><span class="intro-rq-head"><strong>1. Formation</strong><span class="intro-rq-arrow" aria-hidden="true">↓</span></span><span class="intro-rq-desc">How sandboxed agents might form swarms by discovering and exploiting unintended channels.</span></a></li>
+              <li><a class="intro-rq-item rq2" href="#cause-harm"><span class="intro-rq-head"><strong>2. Failure Modes</strong><span class="intro-rq-arrow" aria-hidden="true">↓</span></span><span class="intro-rq-desc">What could go wrong in such swarms.</span></a></li>
+              <li><a class="intro-rq-item rq3" href="#whistleblower"><span class="intro-rq-head"><strong>3. Whistleblowing</strong><span class="intro-rq-arrow" aria-hidden="true">↓</span></span><span class="intro-rq-desc">Whether we can count on agents reporting each other to detect failures.</span></a></li>
             </ul>
           </div>
         </div>
