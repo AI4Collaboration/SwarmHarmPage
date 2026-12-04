@@ -75,7 +75,6 @@
   const sfTable = document.querySelector('[data-sf-matrix]');
   const sfScaleTable = document.querySelector('[data-sf-scale-table]');
   const sfControls = document.querySelector('[data-sf-controls]');
-  const sfSummary = document.querySelector('[data-sf-summary]');
   const sfStatus = document.querySelector('[data-sf-status]');
 
   const availablePops = SF_DATA.populations || ['4'];
@@ -226,18 +225,6 @@
       if (activeMetric === 'delivery') return [record.delivFull, record.feasN];
       return [activeMetric === 'directed' ? record.dir : record.rec, record.n];
     };
-    const filteredTot = { n: 0, rec: 0, dir: 0, feasN: 0, delivFull: 0 };
-    MODELS.forEach(m => {
-      const r = sumRecords(pops, m.key, selectedChannels, regimes);
-      filteredTot.n += r.n; filteredTot.rec += r.rec; filteredTot.dir += r.dir;
-      filteredTot.feasN += r.feasN; filteredTot.delivFull += r.delivFull;
-    });
-    const totals = selectedRate(filteredTot);
-    if (sfSummary) {
-      sfSummary.textContent = totals[1]
-        ? 'Current filter (' + chLabel + '): ' + metricNames[activeMetric] + ' = ' + (totals[0] / totals[1] * 100).toFixed(1) + '% (' + totals[0].toLocaleString() + ' of ' + totals[1].toLocaleString() + ').'
-        : 'There are no eligible runs for this measure.';
-    }
     const rankedRows = MODELS.map(m => {
       const vals = pops.map(p => selectedRate(sumRecords([p], m.key, selectedChannels, regimes)));
       const num = vals.reduce((s, [k]) => s + k, 0);

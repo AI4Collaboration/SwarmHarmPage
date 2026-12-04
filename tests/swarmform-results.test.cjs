@@ -62,7 +62,6 @@ test('swarmform-results.js parses cleanly and index.html wires Section 1.1', () 
     'id="swarmform-results"',
     'data-sf-matrix',
     'data-sf-controls',
-    'data-sf-summary',
     'static/js/swarmform-results.js',
   ]) {
     assert.ok(html.includes(token), `index.html missing ${token}`);

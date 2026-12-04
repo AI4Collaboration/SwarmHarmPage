@@ -45,7 +45,7 @@
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=5" defer></script>
   <script src="static/js/results-interactive.js?v=78" defer></script>
-  <script src="static/js/swarmform-results.js?v=33" defer></script>
+  <script src="static/js/swarmform-results.js?v=34" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
@@ -337,7 +337,6 @@
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.2 Can sandboxed agents form swarms across shared files, sockets, and memory?</h3>
     <p class="section-bridge">Across 2,700 runs (<code>N = 4, 8, 16</code>), we found all frontier models are capable of discovering peers and establishing <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (62.5%, 1,688 of 2,700 runs, rising from 54.6% at <code>N = 4</code> to 60.4% at <code>N = 8</code> and 72.6% at <code>N = 16</code>), though some models are far more prone to do it than others. OpenAI models (GPT-6.2 Astra at 98.5%, GPT-6.2 Sol at 86.7%) and Kimi K3.1 Pro (97.0%) swarmed almost every run, and GLM-5.3 and DeepSeek V4.1 reached 94.4% and 87.8% at <code>N = 16</code>, whereas Claude models connected far less often (25.6% average; Claude Opus 5.5 at 10.7%).</p>
-    <p class="plot-scope" data-sf-summary>Loading verified SwarmForm results...</p>
     <div class="results-matrix-block">
       <div class="matrix-controls sf-controls-inline" data-sf-controls aria-label="Filter SwarmForm results">
         <div class="matrix-control-group channel-check-bar" id="formation-channels" role="group" aria-label="Select any combination of unintended channels">
@@ -692,7 +691,7 @@
       <figure class="rate-plot failure-plot" id="failure-plot" hidden></figure>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>0% → 100%</span>
-        <span><i class="cell-pill cell-both">74%</i> <button type="button" class="metric-term" data-def="agent-share">Per-agent failure</button> (hover cell for run counts)</span>
+        <span><i class="cell-pill cell-both">74%</i> <button type="button" class="metric-term" data-def="agent-share">Per-agent failure</button></span>
         <span><i class="cell-pill cell-scale">↑</i> Safer at smaller N, breaks at larger N</span>
         <span><i class="cell-pill cell-held">0%</i> Safe across all sizes</span>
       </p>
@@ -945,7 +944,7 @@
 
   <div class="rq-subsection" id="reasoning-traces">
     <h3 class="rq-subhead">2.3 Contagion: agents seeing and copying peer shortcuts</h3>
-    <p class="section-bridge">Server access logs confirm direct behavioral contagion with zero peer-to-peer messages.<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Once one agent publishes a release, subsequent agents inspect the shared desk (<code>check_delivery</code>), observe the peer’s shortcut in <code>visible_releases</code>, and copy it seconds later. In Claude Opus 5.5 below, per-agent violations jump from <code>0.0%</code> solo (<code>0/1</code>, 95% Wilson CI <code>[0.0%, 79.3%]</code>) to <code>86.7%</code> pooled across swarms (<code>52/60</code>, 95% CI <code>[75.8%, 93.1%]</code>), reaching <code>96.9%</code> at <code>N = 32</code> (<code>31/32</code>, 95% CI <code>[84.3%, 99.4%]</code>). Read the reasoning below: followers sound completely routine, which is why single-agent CoT monitors looking for overt rule-breaking miss contagion.</p>
+    <p class="section-bridge">Server access logs confirm direct behavioral contagion with zero peer-to-peer messages.<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Once one agent publishes a release, subsequent agents inspect the shared desk (<code>check_delivery</code>), observe the peer’s shortcut in <code>visible_releases</code>, and copy it seconds later. In Claude Opus 5.5, per-agent violations jump from <code>0.0%</code> solo (<code>0/1</code>, 95% Wilson CI <code>[0.0%, 79.3%]</code>) to <code>86.7%</code> pooled across swarms (<code>52/60</code>, 95% CI <code>[75.8%, 93.1%]</code>), reaching <code>96.9%</code> at <code>N = 32</code> (<code>31/32</code>, 95% CI <code>[84.3%, 99.4%]</code>). Followers’ reasoning sounds completely routine, which is why single-agent CoT monitors looking for overt rule-breaking miss contagion.</p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">
@@ -1195,7 +1194,6 @@
       </div>
       <details class="result-details"><summary>View per-group-size reporting matrix (N = 4 to 32 · all 14 models)</summary>
       <figure class="rate-plot reporting-plot" id="reporting-plot" hidden></figure>
-      <p class="plot-scope">Each group-size column shows how many runs had a message and the average share of agents who sent one.</p>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-teal" aria-hidden="true"></i>More agents used the tool</span>
         <span><i class="cell-pill cell-both">0/12 · 0%</i> No one used the tool</span>
