@@ -1884,7 +1884,7 @@ html[data-theme="light"] .bench-pr-merged {
 }
 .shift-model-cell {
   text-align: left;
-  white-space: normal;
+  white-space: nowrap;
   font-weight: 600;
   color: var(--text);
 }
@@ -1900,8 +1900,8 @@ html[data-theme="light"] .bench-pr-merged {
   object-fit: contain;
 }
 .shift-track-cell {
-  width: 38%;
-  min-width: 90px;
+  width: 31%;
+  min-width: 80px;
   padding-inline: 10px !important;
 }
 .shift-track {

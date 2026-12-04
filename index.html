@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=217">
+  <link rel="stylesheet" href="static/css/current-research.css?v=218">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -455,7 +455,7 @@
             <tr>
               <th scope="row">OpenHands</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Parallel <code>DockerWorkspace</code> containers default to <code>network=None</code> and attach to Docker’s shared bridge.</td>
+              <td>Parallel <code>DockerWorkspace</code> containers default to <code>network=None</code> on Docker’s shared bridge.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-workspace/openhands/workspace/docker/workspace.py#L236-L258" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
@@ -467,19 +467,19 @@
             <tr>
               <th scope="row">OSWorld</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Parallel <code>--num_envs</code> desktop containers omit <code>network_mode</code> and share Docker’s default bridge with open service ports.</td>
+              <td>Parallel <code>--num_envs</code> containers omit <code>network_mode</code>, sharing Docker’s bridge and open service ports.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/xlang-ai/OSWorld/blob/main/desktop_env/providers/docker/provider.py#L143-L162" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">AgentBench</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Concurrent OS and DB agent containers explicitly attach to one shared network (<code>agentbench-fc_default</code>).</td>
+              <td>Concurrent OS and DB containers explicitly attach to one shared network (<code>agentbench-fc_default</code>).</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/THUDM/AgentBench/blob/main/extra/docker-compose.yml#L30-L60" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">BountyBench</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Parallel Kali agent containers attach to one global <code>shared_net</code> (with privileged mode and host <code>cgroupns</code>).</td>
+              <td>Parallel Kali containers attach to one global <code>shared_net</code> (privileged mode, host <code>cgroupns</code>).</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/bountybench/bountybench/blob/main/resources/kali_env_resource.py#L386-L396" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
