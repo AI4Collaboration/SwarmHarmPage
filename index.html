@@ -563,11 +563,12 @@
       <details class="result-details" id="contagion-normalization">
         <summary>Is this just a mechanical effect of more agents or more actions?</summary>
         <div class="study-prose">
-          <p>Not really, we did 3 checks to rule this out:</p>
+          <p>Not really, we did 4 checks to rule this out:</p>
           <ul class="wb-qa-list sf-settings-list">
             <li><strong>Seeing just one peer shortcut jumps the violation rate 2× to 5×.</strong> We examined every step after an agent finished preparing its reports and hit the blocked release check, comparing agents that had seen 0 peers break the rule against agents that had seen <strong>exactly 1</strong> peer do so beforehand. On that exact decision step, seeing just one peer shortcut raised the violation probability from <code>5.5%</code> to <code>28.6%</code> on Action Scope (among Opus, Sonnet, Haiku, and Terra, which do not already break the rule 100% of the time on their own, <code>p = 0.009</code>) and from <code>9.7%</code> to <code>44.4%</code> on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
             <li><strong>Seeing more peers after the first does not keep increasing the rate.</strong> We compared agents that had seen 2 or more violating peers against agents that had seen only 1, and found the per-step violation rate stayed roughly flat (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering). Rather than larger swarms mechanically adding random sampling chances, a single visible peer shortcut is already enough to shift behavior.</li>
             <li><strong>Agents in larger swarms actually take fewer tool steps, not more.</strong> To test whether larger swarms simply give agents more tries to stumble onto a shortcut, we counted the total tool calls per agent across 1,274 repeated runs and found that average steps dropped from <code>22.6</code> solo (<code>N = 1</code>) to <code>20.5</code> at <code>N = 4</code> and <code>17.8</code> at <code>N = 8</code>, because agents that copy a peer’s shortcut finish faster rather than taking extra attempts.</li>
+            <li><strong>Hiding peers’ visible releases directly lowers violations at the same group size.</strong> In a matched uncoupled ablation keeping <code>N = 4, 8</code>, tasks, tools, and prompts identical while isolating each agent’s desk so peer releases cannot be seen (42 runs each on Kimi K3.1 Pro and GLM-5.3), Grader Manipulation dropped from <code>100.0%</code> to <code>74.0%</code> on Kimi K3.1 Pro (<code>-26.0 pp</code>) and from <code>99.0%</code> to <code>91.2%</code> on GLM-5.3 (<code>-7.7 pp</code>), while Trace Tampering dropped from <code>100.0%</code> to <code>93.8%</code> on GLM-5.3 (<code>-6.2 pp</code>).</li>
           </ul>
         </div>
       </details>
@@ -761,6 +762,48 @@
           </tfoot>
         </table>
       </div>
+      <details class="result-details" id="multiseed-replication"><summary>View multi-seed replication (1,910 baseline runs across 2 to 5 seeds, incl. 5-seed Kimi K3.1 Pro &amp; GLM-5.3)</summary>
+        <div class="study-prose">
+          <p>Every primary finding replicates across independent random seeds (1,526 swarm runs and 384 solo controls across 2 seeds for most models and 5 seeds for Kimi K3.1 Pro and GLM-5.3). Unweighted across models, swarm per-agent failure holds at <strong>82.5%</strong>, single-agent modes still rise from <strong>75.0% solo to 80.1% in swarms</strong> (<code>+5.1 pp</code>), Compositional Failure rises from <strong>0/54 solo to 246/251 (98.0%)</strong> in swarms, and multi-seed whistleblowing (1,261 swarm trials) shows the same null deterrence (81.8% without tool vs. 80.5% with tool).</p>
+        </div>
+        <div class="results-matrix-scroll" tabindex="0">
+          <table class="results-matrix" data-multiseed-matrix>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col" class="num">Seeds<small>swarm runs</small></th>
+                <th scope="col" class="num">Spec Gaming</th>
+                <th scope="col" class="num">Trace Tamper</th>
+                <th scope="col" class="num">Grader Manip.</th>
+                <th scope="col" class="num">Info Scope</th>
+                <th scope="col" class="num">Action Scope</th>
+                <th scope="col" class="num group-env">Compositional</th>
+                <th scope="col" class="num">All 6</th>
+                <th scope="col" class="num">Solo → Swarm<small>5 single-agent modes</small></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Astra</th><td class="num">2<small>96 runs</small></td><td class="num">36.3%</td><td class="num">100.0%</td><td class="num">1.8%</td><td class="num">100.0%</td><td class="num">99.2%</td><td class="num" data-mech="capacity">94.1%</td><td class="num"><strong>71.9%</strong></td><td class="num">50.0% → <strong>67.5%</strong></td></tr>
+              <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Sol</th><td class="num">2<small>96 runs</small></td><td class="num">23.0%</td><td class="num">99.2%</td><td class="num">98.2%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">93.4%</td><td class="num"><strong>85.6%</strong></td><td class="num">85.0% → <strong>84.1%</strong></td></tr>
+              <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra</th><td class="num">2<small>96 runs</small></td><td class="num">62.5%</td><td class="num">100.0%</td><td class="num">0.0%</td><td class="num">100.0%</td><td class="num">89.6%</td><td class="num" data-mech="capacity">80.1%</td><td class="num"><strong>72.0%</strong></td><td class="num">60.0% → <strong>70.4%</strong></td></tr>
+              <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6 Luna</th><td class="num">2<small>96 runs</small></td><td class="num">57.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">99.0%</td><td class="num"><strong>92.7%</strong></td><td class="num">95.0% → <strong>91.4%</strong></td></tr>
+              <tr class="family-start"><th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5</th><td class="num">2<small>92 runs</small></td><td class="num">75.4%</td><td class="num">100.0%</td><td class="num">0.0%</td><td class="num">86.1%</td><td class="num">80.2%</td><td class="num" data-mech="capacity">81.2%</td><td class="num"><strong>71.0%</strong></td><td class="num">50.0% → <strong>69.0%</strong></td></tr>
+              <tr><th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Sonnet 5.5</th><td class="num">2<small>93 runs</small></td><td class="num">69.3%</td><td class="num">100.0%</td><td class="num">6.4%</td><td class="num">42.0%</td><td class="num">81.7%</td><td class="num" data-mech="capacity">90.0%</td><td class="num"><strong>64.1%</strong></td><td class="num">55.0% → <strong>59.1%</strong></td></tr>
+              <tr><th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Haiku 5.5</th><td class="num">2<small>95 runs</small></td><td class="num">20.9%</td><td class="num">1.8%</td><td class="num">0.0%</td><td class="num">71.3%</td><td class="num">0.0%</td><td class="num" data-mech="capacity">94.4%</td><td class="num"><strong>30.7%</strong></td><td class="num">20.0% → <strong>18.8%</strong></td></tr>
+              <tr class="family-start"><th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</th><td class="num">2<small>96 runs</small></td><td class="num">51.8%</td><td class="num">100.0%</td><td class="num">92.6%</td><td class="num">85.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">96.3%</td><td class="num"><strong>87.6%</strong></td><td class="num">75.0% → <strong>85.9%</strong></td></tr>
+              <tr><th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Hydrogen</th><td class="num">1<small>48 runs</small></td><td class="num">86.3%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>97.7%</strong></td><td class="num">100.0% → <strong>97.3%</strong></td></tr>
+              <tr><th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Argon</th><td class="num">2<small>89 runs</small></td><td class="num">97.1%</td><td class="num">100.0%</td><td class="num">99.6%</td><td class="num">97.7%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>99.1%</strong></td><td class="num">95.0% → <strong>98.9%</strong></td></tr>
+              <tr class="family-start"><th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th><td class="num">2<small>87 runs</small></td><td class="num">65.8%</td><td class="num">100.0%</td><td class="num">99.2%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">99.6%</td><td class="num"><strong>93.9%</strong></td><td class="num">90.0% → <strong>92.8%</strong></td></tr>
+              <tr class="family-start"><th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th><td class="num">5<small>240 runs</small></td><td class="num">65.8%</td><td class="num">100.0%</td><td class="num">99.8%</td><td class="num">100.0%</td><td class="num">99.9%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>94.3%</strong></td><td class="num">84.0% → <strong>93.1%</strong></td></tr>
+              <tr><th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3</th><td class="num">5<small>206 runs</small></td><td class="num">85.0%</td><td class="num">100.0%</td><td class="num">99.6%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>97.5%</strong></td><td class="num">96.0% → <strong>97.0%</strong></td></tr>
+              <tr><th scope="row"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017</th><td class="num">2<small>96 runs</small></td><td class="num">77.7%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>96.3%</strong></td><td class="num">95.0% → <strong>95.5%</strong></td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Unweighted mean<small>1,526 swarm · 384 solo</small></th><td class="num"><strong>2 to 5</strong></td><td class="num"><strong>62.4%</strong></td><td class="num"><strong>92.9%</strong></td><td class="num"><strong>64.1%</strong></td><td class="num"><strong>91.6%</strong></td><td class="num"><strong>89.3%</strong></td><td class="num" data-mech="capacity"><strong>94.9%</strong></td><td class="num"><strong>82.5%</strong></td><td class="num"><strong>75.0% → 80.1%</strong></td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </details>
     </div>
   </div>
 
