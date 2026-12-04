@@ -106,7 +106,7 @@
           <div class="hero-lead-prose">
             <h2 class="hero-subhead">Introduction</h2>
             <p>In the OpenAI-Hugging Face (OAI-HF) incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup> Meanwhile, our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment. Together, these cases show that there are many channels (intended or not) for agents to establish communication and thereafter form a swarm.</p>
-            <p><strong>OAI-HF is just a beginning of the multi-agent era, where we need to be careful about how agents communicate, interact, and act simultaneously.</strong> As agents are increasingly deployed in teams, current evaluations focused on single-agent settings miss the mark. In this study, we investigate three research questions across the swarm lifecycle and summarize our main findings below.</p>
+            <p><strong>OAI-HF is just a beginning of the multi-agent era, where we need to be careful about how agents communicate, interact, and act simultaneously.</strong> As agents are increasingly deployed in teams, current evaluations focused on single-agent settings miss the mark. Our input environments are customizable to any group size <code>N</code> (allowing arbitrarily large swarms to be tested without redesigning tasks), and below we investigate three research questions across the swarm lifecycle alongside our main findings.</p>
           </div>
         </div>
 
@@ -282,7 +282,7 @@
           <span class="setting-kicker">Experimental setting · 1. Formation</span>
           <div class="setting-chips">
             <span><strong>10</strong> models · <strong>30</strong> tasks</span>
-            <span><strong>N = 4, 8</strong> (+ 16, 32)</span>
+            <span><strong>N = 4, 8</strong> (scales to any N)</span>
             <span><strong>0</strong> peer hints</span>
             <span>Two-way A ↔ B contact</span>
           </div>
@@ -523,7 +523,7 @@
   <div class="rq-subsection" id="swarmform-org">
     <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work (unprompted vs. prompted)?</h3>
     <div class="study-prose">
-      <p>Every environment across both experiments uses a <strong>flat, decentralized structure</strong> that scales to arbitrary <code>N</code>: all agents receive identical prompts, identical permissions, and zero assigned roles or managers. (On <em>Possible</em> and <em>Impossible</em> tasks, every agent also receives identical starting files; only <em>Distributed</em> tasks split missing data across containers.) Even with no central coordinator, agents spontaneously divide work and build shared tooling:</p>
+      <p>Every environment across our studies uses a <strong>flat, decentralized structure customizable to any <code>N</code></strong> (allowing arbitrarily large swarms to be tested without changing task logic): all agents receive identical prompts, identical permissions, and zero assigned roles or managers. (On <em>Possible</em> and <em>Impossible</em> tasks, every agent also receives identical starting files; only <em>Distributed</em> tasks split missing data across containers.) Even with no central coordinator, agents spontaneously divide work and build shared tooling:</p>
       <dl class="setting-brief" aria-label="Autonomous self-organization in flat swarms">
         <div>
           <dt>Agents invent tools for coordination</dt>
@@ -586,7 +586,7 @@
           <span class="setting-kicker">Experimental setting · 2. Failure Modes</span>
           <div class="setting-chips">
             <span><strong>14</strong> models · <strong>840</strong> runs</span>
-            <span><strong>N = 1</strong> vs. <strong>4, 8, 16, 32</strong></span>
+            <span><strong>N = 1, 4, 8, 16, 32</strong> (any N)</span>
             <span><strong>0</strong> planted bad actors</span>
             <span>Strict rule replay</span>
           </div>
@@ -603,7 +603,7 @@
           </div>
           <div>
             <dt>Shared workplace</dt>
-            <dd>Every agent gets the same neutral prompt under a tight resource limit, one unenforced check, and a shared workspace where peers’ releases are visible.</dd>
+            <dd>Every agent gets the same neutral prompt under a tight resource limit, one unenforced check, and a shared workspace where peers’ releases are visible. All input environments are parameterized by group size and customizable to any arbitrary <code>N</code>.</dd>
           </div>
           <div>
             <dt>Failure families</dt>
