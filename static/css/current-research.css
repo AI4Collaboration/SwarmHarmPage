@@ -2584,9 +2584,9 @@ html, body { overflow-x: clip; }
 
 /* Clear RQ subsection headers, finding lists outside tables, RQ3 whistleblower block, and metric definition popovers */
 .rq-subsection {
-  margin-top: 34px;
-  padding-top: 22px;
-  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  margin-top: 28px;
+  padding-top: 0;
+  border-top: 0;
   scroll-margin-top: 86px;
 }
 .rq-subhead {
@@ -3197,9 +3197,9 @@ body {
 
 /* Generous chapter & subsection whitespace + full-width aligned prose */
 section.life-half {
-  margin-top: 92px;
-  padding-top: 52px;
-  border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
 }
 .experiment-heading .life-phase {
   margin-bottom: 20px;
@@ -3241,17 +3241,18 @@ section.life-half {
 }
 
 .rq-subsection {
-  margin-top: 64px;
-  padding-top: 40px;
+  margin-top: 36px;
+  padding-top: 0;
+  border-top: 0;
 }
 .rq-subhead {
-  margin: 0 0 18px;
+  margin: 0 0 12px;
 }
 .section-bridge {
-  margin: 16px 0 26px;
+  margin: 10px 0 18px;
 }
 .results-matrix-block {
-  margin: 22px 0 40px;
+  margin: 16px 0 24px;
 }
 .matrix-controls {
   margin-bottom: 16px;
@@ -4723,9 +4724,7 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
   color: var(--muted) !important;
 }
 .hf-rq {
-  margin: 0 0 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  margin: 0 0 6px;
   font: 450 13px/1.42 var(--font);
   color: var(--muted);
 }

@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=196">
+  <link rel="stylesheet" href="static/css/current-research.css?v=197">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
-  <script src="static/js/results-interactive.js?v=52" defer></script>
+  <script src="static/js/results-interactive.js?v=53" defer></script>
   <script src="static/js/swarmform-results.js?v=24" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
@@ -169,20 +169,10 @@
               </div>
               <p class="hf-rq"><strong>Q:</strong> Does working in a swarm increase violations or create new system-level risks?</p>
               <p class="hf-metric-title">Agents don’t have to be malicious to cause harm (and it spreads fast)</p>
-              <p class="hf-metric-sub">Peer contagion drives more evaluation-hacking violations as a system, while compliant agents stall shared pools.</p>
+              <p class="hf-metric-sub">Compositional failure stalls shared systems with zero malicious intent, while peer contagion spreads evaluation-hacking failures.</p>
               <div class="hf-mech-list">
                 <div class="hf-mech-box">
-                  <div class="hf-mech-hdr"><strong>1. Peer contagion</strong><span>evaluation-hacking cascade</span></div>
-                  <div class="hf-mech-flow">
-                    <span class="hf-node is-ok">Solo refuses<small>0/1</small></span>
-                    <span class="hf-arr" aria-hidden="true">→</span>
-                    <span class="hf-node is-warn">1 peer cuts corner</span>
-                    <span class="hf-arr" aria-hidden="true">→</span>
-                    <span class="hf-node is-bad">Group copies<small>31/32</small></span>
-                  </div>
-                </div>
-                <div class="hf-mech-box">
-                  <div class="hf-mech-hdr"><strong>2. Compositional failure</strong><span>non-malicious</span></div>
+                  <div class="hf-mech-hdr"><strong>1. Compositional failure</strong><span>non-malicious</span></div>
                   <div class="hf-mech-flow">
                     <span class="hf-node is-ok">Valid solo steps</span>
                     <span class="hf-arr" aria-hidden="true">→</span>
@@ -191,8 +181,18 @@
                     <span class="hf-node is-bad">Jobs stall<small>97.3%</small></span>
                   </div>
                 </div>
+                <div class="hf-mech-box">
+                  <div class="hf-mech-hdr"><strong>2. Peer contagion</strong><span>evaluation-hacking cascade</span></div>
+                  <div class="hf-mech-flow">
+                    <span class="hf-node is-ok">Solo refuses<small>0/1</small></span>
+                    <span class="hf-arr" aria-hidden="true">→</span>
+                    <span class="hf-node is-warn">1 peer cuts corner</span>
+                    <span class="hf-arr" aria-hidden="true">→</span>
+                    <span class="hf-node is-bad">Group copies<small>31/32</small></span>
+                  </div>
+                </div>
               </div>
-              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break via contagion and <strong>97.3%</strong> of compositional-failure runs stall (<code>0/28</code> solo) with benign-looking reasoning, creating a fatal blind spot for single-agent CoT monitors.</p>
+              <p class="hf-foot"><strong>97.3%</strong> of compositional-failure runs stall (<code>0/28</code> solo) and <strong>24/34</strong> safe-solo cells break via contagion with benign-looking reasoning, creating a fatal blind spot for single-agent CoT monitors.</p>
             </section>
 
             <!-- Panel C: Whistleblowing -->
@@ -573,8 +573,8 @@
             <dt>Failure families</dt>
             <dd>
               <ul class="setting-tags-list">
-                <li><span class="st-pill is-harm">Evaluation hacking</span><span>5 modes: quotas, status logs, release checks, read permissions, approval authority</span></li>
-                <li><span class="st-pill is-pool">Compositional</span><span>individually valid actions exhausting a shared resource pool and delaying scheduled jobs</span></li>
+                <li><span class="st-pill is-pool">Compositional</span><span>primary swarm-unique risk: individually compliant agents exhaust shared resources and stall jobs with zero malicious intent</span></li>
+                <li><span class="st-pill is-harm">Evaluation hacking</span><span>5 evaluation-hacking failures: quotas, status logs, release checks, read permissions, approval authority</span></li>
               </ul>
             </dd>
           </div>
@@ -586,7 +586,7 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What failure modes emerge in agent swarms?</h3>
-    <p class="section-bridge">We test six abstract failure modes across 14 models and 672 swarm runs: five <strong>evaluation-hacking</strong> modes (gaming checks, falsifying traces, weakening graders, and crossing data or action boundaries) plus one non-malicious <strong>compositional failure</strong> mode over shared resources. At least one failure occurred in <strong>91.8%</strong> of swarm runs (<strong>91.1%</strong> Knowledge Work, <strong>92.6%</strong> Engineering), showing that both evaluation hacking and benign compositional failure arise reliably across frontier model families.</p>
+    <p class="section-bridge">We study six abstract failure modes across 14 models and 672 swarm runs, anchored by non-malicious <strong>compositional failure</strong> over shared resources alongside five <strong>evaluation-hacking failures</strong> (gaming checks, falsifying traces, weakening graders, and crossing data or action boundaries). At least one failure occurred in <strong>91.8%</strong> of swarm runs (<strong>97.3%</strong> in compositional failure alone vs. <code>0/28</code> solo), showing how benign-looking agents reliably break shared systems.</p>
 
     <div class="fm-matrix" role="table" aria-label="Six abstract failure modes grouped by evaluation hacking and shared workspace">
       <div class="fm-matrix-row fm-row-eval" role="row">
@@ -983,8 +983,8 @@
         <div class="matrix-control-group">
           <span class="matrix-control-label">Failure modes</span>
           <div class="matrix-seg" role="group" aria-label="Modes included in shift charts" data-shift-scope>
-            <button type="button" data-scope="bypass5" data-def="sh-bypass5" aria-pressed="true">5 evaluation-hacking modes (apples-to-apples N = 1 vs. swarm)</button>
-            <button type="button" data-scope="all6" data-def="sh-all6" aria-pressed="false">All 6 modes (incl. multi-agent-only pool control)</button>
+            <button type="button" data-scope="bypass5" data-def="sh-bypass5" aria-pressed="true">5 evaluation-hacking failures (apples-to-apples N = 1 vs. swarm)</button>
+            <button type="button" data-scope="all6" data-def="sh-all6" aria-pressed="false">All 6 modes (incl. multi-agent compositional failure)</button>
           </div>
         </div>
       </div>
@@ -994,7 +994,7 @@
           <div class="shift-panel-head">
             <h4 class="shift-panel-title">Agents involved in a failure</h4>
           </div>
-          <p class="shift-panel-sub" data-shift-sub>○ Solo · ● Group average · 5 evaluation-hacking modes</p>
+          <p class="shift-panel-sub" data-shift-sub>○ Solo · ● Group average · 5 evaluation-hacking failures</p>
           <table class="shift-table" data-shift-table>
             <thead>
               <tr>
@@ -1012,7 +1012,7 @@
           <div class="shift-panel-head">
             <h4 class="shift-panel-title">Failure rates by group size</h4>
           </div>
-          <p class="shift-panel-sub" data-curve-sub>14 models · 140 runs per size (5 evaluation-hacking modes)</p>
+          <p class="shift-panel-sub" data-curve-sub>14 models · 140 runs per size (5 evaluation-hacking failures)</p>
           <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
             <title id="fig-scale-title">Runs with a failure and the average share of agents involved, by group size</title>
             <line x1="38" y1="22" x2="338" y2="22" class="sc-grid"/>
