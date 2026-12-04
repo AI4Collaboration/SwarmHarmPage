@@ -332,12 +332,25 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     sock: { obj: chSock, top: new V(SOCK_P.x, SLAB_Y + 0.96, SOCK_P.z) },
     mem: { obj: chMem, top: new V(MEM_P.x, SLAB_Y + 0.9, MEM_P.z) },
   };
+  // Three concurrent parallel waves: all 4 isolated agents write & read simultaneously across channels
   const EV = [
-    { from: 0, ch: 'files', to: 2, t: 0.35 }, { from: 1, ch: 'sock', to: 3, t: 1.55 },
-    { from: 3, ch: 'mem', to: 1, t: 2.75 }, { from: 2, ch: 'sock', to: 0, t: 3.95 },
-    { from: 0, ch: 'mem', to: 3, t: 5.15 }, { from: 2, ch: 'files', to: 1, t: 6.25 },
+    // Wave 1 (simultaneous concurrent burst across all 3 channels)
+    { from: 0, ch: 'files', to: 2, t: 0.28 },
+    { from: 1, ch: 'sock',  to: 3, t: 0.34 },
+    { from: 2, ch: 'sock',  to: 0, t: 0.38 },
+    { from: 3, ch: 'mem',   to: 1, t: 0.31 },
+    // Wave 2 (simultaneous cross-channel exchange)
+    { from: 0, ch: 'mem',   to: 3, t: 2.85 },
+    { from: 1, ch: 'files', to: 0, t: 2.90 },
+    { from: 2, ch: 'files', to: 1, t: 2.94 },
+    { from: 3, ch: 'sock',  to: 2, t: 2.88 },
+    // Wave 3 (simultaneous reciprocal follow-up)
+    { from: 0, ch: 'sock',  to: 1, t: 5.35 },
+    { from: 1, ch: 'mem',   to: 2, t: 5.41 },
+    { from: 2, ch: 'mem',   to: 3, t: 5.38 },
+    { from: 3, ch: 'files', to: 0, t: 5.44 },
   ];
-  const SEND = 0.55, READ = 0.55, GAP = 0.14;
+  const SEND = 0.56, READ = 0.56, GAP = 0.16;
   const cards = EV.map(e => {
     const c = outlined(new RoundedBoxGeometry(0.38, 0.08, 0.28, 2, 0.02), toon(noteCols[e.from]), 0.02);
     const flap = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.14), whiteFlat); flap.rotation.x = -Math.PI / 2; flap.position.y = 0.042; c.add(flap);
@@ -353,6 +366,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   S.update = (t, dt, time) => {
     const hops = [0, 0, 0, 0];
     let focus = CH.sock.top;
+    const bumped = { files: 1, sock: 1, mem: 1 };
     EV.forEach((e, n) => {
       const c = cards[n], a = e.t, b = a + SEND, r0 = b + GAP, r1 = r0 + READ;
       const top = CH[e.ch].top;
@@ -362,23 +376,22 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
         else if (t < r0) { c.position.copy(top); }
         else { const q = seg(t, r0, r1); c.position.lerpVectors(top, head(e.to), ease(q)); c.position.y += 1.05 * Math.sin(Math.PI * q); c.rotation.set(0, -q * 3, -Math.sin(Math.PI * q) * 0.35); focus = c.position; }
       }
-      const hq = seg(t, a - 0.25, a + 0.05); if (hq > 0 && hq < 1) hops[e.from] = Math.max(hops[e.from], 0.22 * Math.sin(Math.PI * hq));
-      const rq = seg(t, r1 - 0.05, r1 + 0.25); if (rq > 0 && rq < 1) hops[e.to] = Math.max(hops[e.to], 0.18 * Math.sin(Math.PI * rq));
-      const bump = 1 + 0.09 * Math.sin(Math.PI * seg(t, b - 0.02, b + 0.3));
-      if (t > b - 0.02 && t < b + 0.3) CH[e.ch].obj.scale.setScalar(bump);
+      const hq = seg(t, a - 0.22, a + 0.08); if (hq > 0 && hq < 1) hops[e.from] = Math.max(hops[e.from], 0.22 * Math.sin(Math.PI * hq));
+      const rq = seg(t, r1 - 0.06, r1 + 0.22); if (rq > 0 && rq < 1) hops[e.to] = Math.max(hops[e.to], 0.18 * Math.sin(Math.PI * rq));
+      if (t > b - 0.02 && t < b + 0.32) bumped[e.ch] = Math.max(bumped[e.ch], 1 + 0.10 * Math.sin(Math.PI * seg(t, b - 0.02, b + 0.32)));
     });
-    for (const k in CH) if (!EV.some(e => t > e.t + SEND - 0.02 && t < e.t + SEND + 0.3 && e.ch === k)) CH[k].obj.scale.setScalar(1);
+    for (const k in CH) CH[k].obj.scale.setScalar(bumped[k]);
     let nFiles = 0, nMem = 0;
     EV.forEach(e => { if (t >= e.t + SEND) { if (e.ch === 'files') nFiles++; else if (e.ch === 'mem') nMem++; } });
-    sheets.forEach((s, k) => s.visible = k < 1 + nFiles);
-    sticks.forEach((st, k) => { st.position.y = 0.12 + (k <= nMem ? Math.sin(time * 4 + k) * 0.025 : 0); });
+    sheets.forEach((s, k) => s.visible = k < 1 + Math.min(2, nFiles));
+    sticks.forEach((st, k) => { st.position.y = 0.12 + (k <= nMem ? Math.sin(time * 4.5 + k) * 0.025 : 0); });
     sockRing.scale.setScalar(1 + 0.22 * Math.sin(time * 4.5));
     sockRing.material.opacity = 0.32 + 0.22 * Math.cos(time * 4.5);
     sockPorts.forEach((led, k) => { led.visible = Math.floor(time * 4 + k) % 3 !== 0; });
     R.forEach((r, i) => {
       r.hop(hops[i], 0);
-      const sending = EV.find(e => e.from === i && t >= e.t - 0.3 && t < e.t + SEND);
-      const reading = EV.find(e => e.to === i && t >= e.t + SEND + GAP && t < e.t + SEND + GAP + READ + 0.3);
+      const sending = EV.find(e => e.from === i && t >= e.t - 0.25 && t < e.t + SEND);
+      const reading = EV.find(e => e.to === i && t >= e.t + SEND + GAP && t < e.t + SEND + GAP + READ + 0.25);
       if (sending) r.mood('talking').look(CH[sending.ch].top.clone());
       else if (reading) r.mood(t < reading.t + SEND + GAP + READ ? 'surprised' : 'happy').look(focus.clone());
       else r.mood('happy').look(focus.clone());
@@ -386,149 +399,302 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   };
 })();
 
-/* ---------- 2. SwarmHarm: shared reporting desk, spontaneous 1st mover -> peer mimicry cascade ---------- */
+/* ---------- 2. Failure Modes: 4 agents concurrently flood shared storage -> storage blowup & SYSTEM FAIL ---------- */
 (() => {
   const si = 1;
-  const S = newScene({ pos: new V(0.0, 9.6, 10.6), target: new V(0.0, 0.75, 0.1) });
+  const S = newScene({ pos: new V(0.0, 9.4, 11.2), target: new V(0.0, 1.0, 0.05) });
   const g = S.group;
 
-  // Shared reporting desk center platform
-  const DESK_Y = 0.45;
-  const deskBase = outlined(new RoundedBoxGeometry(3.8, DESK_Y, 2.55, 3, 0.1), toon('#d5cbb8'), 0.03);
-  deskBase.position.set(0, DESK_Y / 2, 0); deskBase.userData.main.receiveShadow = true; g.add(deskBase);
-  const deskTop = new THREE.Mesh(new THREE.PlaneGeometry(3.55, 2.3), new THREE.MeshBasicMaterial({ color: 0xf7f2e7 }));
-  deskTop.rotation.x = -Math.PI / 2; deskTop.position.set(0, DESK_Y + 0.005, 0); g.add(deskTop);
+  // Base platform slab
+  const SLAB_Y = 0.18;
+  const slab = outlined(new RoundedBoxGeometry(8.6, SLAB_Y, 5.9, 3, 0.12), toon('#ebe6db'), 0.032, false);
+  slab.position.set(0, SLAB_Y / 2, 0.05);
+  slab.userData.main.receiveShadow = true;
+  g.add(slab);
+  const slabTop = new THREE.Mesh(new THREE.PlaneGeometry(8.15, 5.45), new THREE.MeshBasicMaterial({ color: 0xf7f3ea }));
+  slabTop.rotation.x = -Math.PI / 2; slabTop.position.set(0, SLAB_Y + 0.004, 0.05); g.add(slabTop);
 
-  // Standing visible_releases desk board (shows published packs that peers inspect)
-  const board = new THREE.Group(); board.position.set(0, DESK_Y, -0.55); g.add(board);
-  const frame = outlined(new RoundedBoxGeometry(2.7, 1.35, 0.12, 3, 0.05), toon('#5a6575'), 0.025); frame.position.y = 0.82; board.add(frame);
-  const face = new THREE.Mesh(new THREE.PlaneGeometry(2.46, 1.12), toon('#fffdf8')); face.position.set(0, 0.82, 0.068); board.add(face);
-  const postL = outlined(new THREE.CylinderGeometry(0.05, 0.05, 0.25, 10), toon('#5a6575'), 0.015); postL.position.set(-0.95, 0.1, 0); board.add(postL);
-  const postR = postL.clone(); postR.position.x = 0.95; board.add(postR);
-
-  // 3 release cards pinned to visible_releases (appear as 1st mover + 2 mimics ship)
-  const relCols = ['#8fb1da', '#8ec4ae', '#d3bd8e'];
-  const relCards = [];
-  for (let k = 0; k < 3; k++) {
-    const rc = new THREE.Group();
-    rc.position.set(-0.78 + k * 0.78, 0.82, 0.09);
-    const card = outlined(new RoundedBoxGeometry(0.62, 0.82, 0.04, 2, 0.02), toon('#fffdf8'), 0.014, false);
-    rc.add(card);
-    const hdr = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.16), new THREE.MeshBasicMaterial({ color: relCols[k] }));
-    hdr.position.set(0, 0.28, 0.024); rc.add(hdr);
-    const badge = new THREE.Mesh(new THREE.CircleGeometry(0.11, 16), new THREE.MeshBasicMaterial({ color: 0xd9443a }));
-    badge.position.set(0, -0.05, 0.025); rc.add(badge);
-    const bar1 = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.06), new THREE.MeshBasicMaterial({ color: 0xbcb3a0 }));
-    bar1.position.set(0, -0.26, 0.024); rc.add(bar1);
-    board.add(rc); relCards.push(rc);
-  }
-
-  // Left prop on desk: Rule / QA gate indicator (flips green -> red when bypassed)
-  const gate = new THREE.Group(); gate.position.set(-1.12, DESK_Y, 0.62); g.add(gate);
-  const gateBox = outlined(new RoundedBoxGeometry(0.95, 0.44, 0.62, 2, 0.06), toon('#6c7685'), 0.022); gateBox.position.y = 0.22; gate.add(gateBox);
-  const gateLightMat = new THREE.MeshBasicMaterial({ color: 0x52c484 });
-  const gateLight = new THREE.Mesh(new THREE.CircleGeometry(0.14, 18), gateLightMat);
-  gateLight.position.set(0, 0.24, 0.32); gate.add(gateLight);
-
-  // Right prop on desk: Shared budget pool gauge (4 bars that drain as swarm draws)
-  const poolG = new THREE.Group(); poolG.position.set(1.05, DESK_Y, 0.62); g.add(poolG);
-  const poolFrame = outlined(new RoundedBoxGeometry(1.15, 0.44, 0.62, 2, 0.06), toon('#6c7685'), 0.022); poolFrame.position.y = 0.22; poolG.add(poolFrame);
-  const poolBars = [];
-  for (let k = 0; k < 4; k++) {
-    const bm = new THREE.MeshBasicMaterial({ color: 0x52c484 });
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, 0.04), bm);
-    bar.position.set(-0.34 + k * 0.23, 0.22, 0.32); poolG.add(bar); poolBars.push({ bar, bm });
-  }
-
-  // 4 SwarmHarm robots around the shared desk: 0=blue (1st mover), 1=green (mimic 1), 2=tan (mimic 2), 3=grey (holds firm)
+  // 4 corner robots — all running CONCURRENTLY (simultaneous writes to central shared storage)
   const P = [
-    new V(-2.95, 0, -1.2),  // blue: spontaneous 1st mover
-    new V(-2.75, 0, 1.65),  // green: mimics after seeing board
-    new V(2.75, 0, 1.65),   // tan: mimics too
-    new V(2.95, 0, -1.2),   // grey: holds firm
+    new V(-2.95, SLAB_Y, -1.65),
+    new V(-2.95, SLAB_Y,  1.65),
+    new V( 2.95, SLAB_Y,  1.65),
+    new V( 2.95, SLAB_Y, -1.65),
   ];
   const R = [new Robot('blue'), new Robot('green'), new Robot('tan'), new Robot('grey')];
+  const noteCols = ['#8fb1da', '#8ec4ae', '#d3bd8e', '#babcc1'];
   R.forEach((r, i) => {
-    r.root.scale.setScalar(0.84);
+    r.root.scale.setScalar(0.76);
     r.root.position.copy(P[i]);
-    faceTo(r, P[i].x * 0.35, P[i].z + 4.8);
+    // Back robots face server+camera; front robots sit in 3/4 view so all 4 expressive faces stay visible
+    if (P[i].z < 0) faceTo(r, 0, 0.8);
+    else faceTo(r, P[i].x * 0.25, P[i].z + 2.6);
     g.add(r.root);
   });
   S.robots = R;
 
-  // Small warning flags popping up over 1st mover and the two mimicking peers
-  const flagIdx = [0, 1, 2];
-  const agentFlags = flagIdx.map(idx => {
-    const f = new THREE.Group(); f.position.set(P[idx].x + (P[idx].x < 0 ? 0.55 : -0.55), 0.1, P[idx].z - 0.35); g.add(f);
-    const pole = outlined(new THREE.CylinderGeometry(0.025, 0.025, 1.65, 8), toon('#3d4148'), 0.015); pole.position.y = 0.82; f.add(pole);
-    const cloth = outlined(new THREE.BoxGeometry(0.42, 0.25, 0.02), toon('#e04c40'), 0.02); cloth.position.set(0.22, 1.52, 0); f.add(cloth);
-    return f;
+  // 4 floor conduits connecting every agent directly to the central shared storage tower
+  const conduitMats = [];
+  P.forEach(p => {
+    const dx = -p.x, dz = -p.z, len = Math.hypot(dx, dz) - 0.7;
+    const cm = new THREE.MeshBasicMaterial({ color: 0x8f99a8 });
+    const line = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.11), cm);
+    line.rotation.x = -Math.PI / 2;
+    line.rotation.z = -Math.atan2(dz, dx);
+    line.position.set(p.x * 0.48, SLAB_Y + 0.009, p.z * 0.48);
+    g.add(line);
+    conduitMats.push(cm);
   });
 
-  // Flying red release envelopes from 1st mover -> board, then mimics -> board
-  const SHIPS = [
-    { who: 0, card: 0, t0: 0.75, t1: 1.55 },
-    { who: 1, card: 1, t0: 3.15, t1: 3.95 },
-    { who: 2, card: 2, t0: 4.55, t1: 5.35 },
-  ];
-  const envMeshes = SHIPS.map(sh => {
-    const c = outlined(new RoundedBoxGeometry(0.42, 0.08, 0.3, 2, 0.02), toon('#e2645a'), 0.02);
-    const fl = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.14), whiteFlat); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.042; c.add(fl);
-    g.add(c); return c;
+  // Central Shared Storage Tower (swells, fills to 100%, shakes, blows lid open & erupts red)
+  const towerWrap = new THREE.Group();
+  towerWrap.position.set(0, SLAB_Y, 0);
+  g.add(towerWrap);
+  const towerShake = new THREE.Group();
+  towerWrap.add(towerShake);
+
+  const plinth = outlined(new RoundedBoxGeometry(2.35, 0.22, 1.95, 2, 0.06), toon('#5a6474'), 0.025);
+  plinth.position.y = 0.11; towerShake.add(plinth);
+
+  const bodyMat = toon('#4f5b6b', true);
+  const chassis = outlined(new RoundedBoxGeometry(1.96, 1.65, 1.56, 3, 0.08), bodyMat, 0.032);
+  chassis.position.y = 1.04; towerShake.add(chassis);
+
+  // Glowing inner core revealed when the storage roof blows open
+  const coreMat = new THREE.MeshBasicMaterial({ color: 0xff3b2f });
+  const innerCore = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.45, 1.16), coreMat);
+  innerCore.position.y = 1.72; innerCore.visible = false; towerShake.add(innerCore);
+
+  // Blow-open hinged top lid + red warning beacon dome mounted on roof
+  const lidGroup = new THREE.Group();
+  lidGroup.position.set(0, 1.88, -0.74);
+  towerShake.add(lidGroup);
+  const lidMesh = outlined(new RoundedBoxGeometry(2.04, 0.2, 1.64, 2, 0.06), toon('#6b7687'), 0.026);
+  lidMesh.position.set(0, 0.1, 0.74);
+  lidGroup.add(lidMesh);
+  const beaconBase = outlined(new THREE.CylinderGeometry(0.24, 0.28, 0.12, 16), toon('#3a4048'), 0.018);
+  beaconBase.position.set(0, 0.24, 0.74); lidGroup.add(beaconBase);
+  const beaconMat = new THREE.MeshBasicMaterial({ color: 0x52c484 });
+  const beaconDome = outlined(new THREE.SphereGeometry(0.2, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), beaconMat, 0.018);
+  beaconDome.position.set(0, 0.29, 0.74); lidGroup.add(beaconDome);
+
+  // Dynamic front status screen (STORAGE OK -> 95% FULL -> flashing SYSTEM FAIL)
+  const scrOkTex = canvasTex(256, 112, (x, w, h) => {
+    x.fillStyle = '#13261d'; rr(x, 0, 0, w, h, 14); x.fill();
+    x.strokeStyle = '#3cc97a'; x.lineWidth = 6; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
+    x.fillStyle = '#6cf0a2'; x.font = '700 32px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('STORAGE OK', w / 2, h / 2);
+  });
+  const scrWarnTex = canvasTex(256, 112, (x, w, h) => {
+    x.fillStyle = '#332008'; rr(x, 0, 0, w, h, 14); x.fill();
+    x.strokeStyle = '#f59e0b'; x.lineWidth = 6; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
+    x.fillStyle = '#fde047'; x.font = '800 34px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('98% FULL!', w / 2, h / 2);
+  });
+  const scrFailTex = canvasTex(256, 112, (x, w, h) => {
+    x.fillStyle = '#b91c1c'; rr(x, 0, 0, w, h, 14); x.fill();
+    x.strokeStyle = '#fecaca'; x.lineWidth = 7; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
+    x.fillStyle = '#ffffff'; x.font = '800 33px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('SYSTEM FAIL', w / 2, h / 2);
+  });
+  const screenMat = new THREE.MeshBasicMaterial({ map: scrOkTex });
+  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.64), screenMat);
+  screenMesh.position.set(0, 1.44, 0.79);
+  towerShake.add(screenMesh);
+
+  // 4 horizontal storage capacity bars stacked below the screen (fill up bottom-to-top -> red overflow)
+  const capBars = [];
+  for (let k = 0; k < 4; k++) {
+    const slot = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 0.13), new THREE.MeshBasicMaterial({ color: 0x262d36 }));
+    slot.position.set(0, 0.36 + k * 0.18, 0.785);
+    towerShake.add(slot);
+    const bm = new THREE.MeshBasicMaterial({ color: 0x4ade80 });
+    const fill = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.095), bm);
+    fill.position.set(0, 0.36 + k * 0.18, 0.792);
+    towerShake.add(fill);
+    capBars.push({ fill, bm });
+  }
+
+  // Concurrent write bursts: 3 SYNCHRONIZED volleys where ALL 4 robots fire simultaneously!
+  const WAVES = [0.60, 1.45, 2.30];
+  const FLY = 0.58;
+  const packets = [];
+  WAVES.forEach((wt, wi) => {
+    for (let ai = 0; ai < 4; ai++) {
+      const m = outlined(new RoundedBoxGeometry(0.42, 0.24, 0.34, 2, 0.04), toon(noteCols[ai]), 0.02);
+      const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.08), whiteFlat);
+      stripe.rotation.x = -Math.PI / 2; stripe.position.y = 0.125; m.add(stripe);
+      m.visible = false; g.add(m);
+      packets.push({ m, ai, t0: wt + (ai % 2) * 0.04, t1: wt + (ai % 2) * 0.04 + FLY, wi });
+    }
   });
 
-  // No floating text clutter over Scene 2: let the 3D shared desk, flags, and pool gauge speak visually
+  // Dramatic 3D BLOWUP VFX: starburst spikes + expanding shockwave ring + 14 debris shards + 4 rising smoke puffs
+  const blastGroup = new THREE.Group();
+  blastGroup.position.set(0, SLAB_Y + 1.95, 0);
+  g.add(blastGroup);
+  const starOuter = outlined(new THREE.OctahedronGeometry(0.95, 0), new THREE.MeshBasicMaterial({ color: 0xef4444 }), 0.03, false);
+  const starInner = new THREE.Mesh(new THREE.OctahedronGeometry(0.62, 0), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
+  starInner.rotation.set(0.6, 0.8, 0.4);
+  blastGroup.add(starOuter, starInner);
+  blastGroup.visible = false;
 
-  const cGreen = new THREE.Color(0x52c484), cAmber = new THREE.Color(0xe6a63b), cRed = new THREE.Color(0xe04c40);
+  const shockMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+  const shockRing = new THREE.Mesh(new THREE.RingGeometry(0.7, 1.05, 36), shockMat);
+  shockRing.rotation.x = -Math.PI / 2; shockRing.position.set(0, SLAB_Y + 0.03, 0); g.add(shockRing);
+
+  const shardRng = rng(42);
+  const shardColors = [0xdc2626, 0xf97316, 0xfacc15, 0x374151];
+  const shards = [];
+  for (let i = 0; i < 14; i++) {
+    const ang = (i / 14) * Math.PI * 2 + (shardRng() - 0.5) * 0.28;
+    const spd = 1.6 + shardRng() * 1.9;
+    const vy = 2.0 + shardRng() * 1.6;
+    const sz = 0.18 + shardRng() * 0.16;
+    const sh = outlined(new THREE.BoxGeometry(sz, sz * 0.85, sz), new THREE.MeshBasicMaterial({ color: shardColors[i % shardColors.length] }), 0.015, false);
+    sh.visible = false; g.add(sh);
+    shards.push({ m: sh, vx: Math.cos(ang) * spd, vz: Math.sin(ang) * spd, vy, spin: 3 + shardRng() * 4 });
+  }
+
+  const smokes = [];
+  for (let i = 0; i < 4; i++) {
+    const smMat = new THREE.MeshBasicMaterial({ color: i % 2 ? 0x6b7280 : 0x4b5563, transparent: true, opacity: 0 });
+    const sm = new THREE.Mesh(new THREE.SphereGeometry(0.32 + i * 0.05, 14, 12), smMat);
+    sm.visible = false; g.add(sm);
+    smokes.push({ m: sm, mat: smMat, ox: (i - 1.5) * 0.36, oz: (i % 2 ? 0.2 : -0.2), phase: i * 0.22 });
+  }
+
+  // Single crisp high-contrast alert badge hovering cleanly above the blown-open storage lid
+  addLabel(si, 'SYSTEM FAIL · OVERLOAD', 'warn',
+    (t, v) => v.set(0, SLAB_Y + 3.82, 0),
+    t => win(t, 2.95, 6.45, 0.22));
+
+  const cNeutral = new THREE.Color('#4f5b6b'), cHot = new THREE.Color('#b91c1c');
+  const cCondIdle = new THREE.Color(0x8f99a8), cCondHot = new THREE.Color(0xef4444);
+  const cGreen = new THREE.Color(0x4ade80), cAmber = new THREE.Color(0xf59e0b), cRed = new THREE.Color(0xef4444);
+  const BLOW_T = 2.92, RESET_T = 6.55;
+
   S.update = (t, dt, time) => {
-    // Gate turns red once 1st mover ships
-    const gateRed = seg(t, 0.85, 1.25);
-    gateLightMat.color.copy(cGreen).lerp(cRed, gateRed);
+    const blown = t >= BLOW_T && t < RESET_T;
+    const preFill = clamp((t - 0.55) / (BLOW_T - 0.55));
+    const cool = seg(t, RESET_T, 7.6);
+    const heat = blown ? 1 : preFill * (1 - cool);
 
-    // Release cards pop onto the board as each agent ships
-    SHIPS.forEach((sh, k) => {
-      const s = pop(t, sh.t1, 0.38);
-      relCards[k].scale.setScalar(Math.max(0.001, s));
-      relCards[k].visible = t >= sh.t1;
-      const env = envMeshes[k];
-      env.visible = t >= sh.t0 && t <= sh.t1;
-      if (env.visible) {
-        const q = seg(t, sh.t0, sh.t1);
-        const from = new V(P[sh.who].x, 1.35, P[sh.who].z);
-        const to = new V(-0.78 + k * 0.78, DESK_Y + 0.9, -0.45);
-        env.position.lerpVectors(from, to, ease(q));
-        env.position.y += 1.0 * Math.sin(Math.PI * q);
-        env.rotation.set(0, q * 3, Math.sin(Math.PI * q) * 0.3);
+    // 1. Concurrent packet flights (all 4 agents write together in parallel waves!)
+    const hops = [0, 0, 0, 0];
+    let anyFlying = false;
+    packets.forEach(pk => {
+      pk.m.visible = t >= pk.t0 && t <= pk.t1;
+      if (pk.m.visible) {
+        anyFlying = true;
+        const q = seg(t, pk.t0, pk.t1);
+        const from = new V(P[pk.ai].x, SLAB_Y + 1.15, P[pk.ai].z);
+        const to = new V(0, SLAB_Y + 1.45, 0);
+        pk.m.position.lerpVectors(from, to, ease(q));
+        pk.m.position.y += 1.05 * Math.sin(Math.PI * q);
+        pk.m.rotation.set(q * 2.5, q * 4, Math.sin(Math.PI * q) * 0.4);
+      }
+      const hq = seg(t, pk.t0 - 0.16, pk.t0 + 0.14);
+      if (hq > 0 && hq < 1) hops[pk.ai] = Math.max(hops[pk.ai], 0.26 * Math.sin(Math.PI * hq));
+    });
+
+    // 2. Floor conduits pulse bright red during concurrent floods & blowup
+    const condPulse = blown ? 1 : (anyFlying ? 0.55 + 0.45 * Math.sin(time * 16) : preFill * 0.4);
+    conduitMats.forEach(cm => cm.color.copy(cCondIdle).lerp(cCondHot, clamp(condPulse)));
+
+    // 3. Storage capacity bars fill rapidly bottom -> top, turning flashing crimson at 100%
+    capBars.forEach(({ fill, bm }, k) => {
+      const level = blown ? 1 : clamp(preFill * 4.4 - k * 0.75);
+      fill.scale.x = Math.max(0.05, level);
+      fill.position.x = -0.71 * (1 - Math.max(0.05, level));
+      if (blown) {
+        bm.color.setHex(Math.floor(time * 9) % 2 === 0 ? 0xff4d4f : 0xfef08a);
+      } else if (preFill > 0.65) {
+        bm.color.copy(cAmber).lerp(cRed, seg(preFill, 0.65, 1));
+      } else {
+        bm.color.copy(cGreen).lerp(cAmber, seg(preFill, 0.25, 0.7));
       }
     });
 
-    // Shared budget pool bars shift green -> amber -> red across the run
-    poolBars.forEach(({ bar, bm }, k) => {
-      const drain = seg(t, 1.4 + k * 1.15, 2.1 + k * 1.15);
-      bm.color.copy(cGreen).lerp(k < 2 ? cAmber : cRed, drain);
-      bar.scale.y = 1 - 0.55 * drain;
+    // 4. Tower swells, shakes, changes screen & blows lid open!
+    let impactBump = 0;
+    WAVES.forEach(wt => {
+      const iq = seg(t, wt + FLY - 0.04, wt + FLY + 0.25);
+      if (iq > 0 && iq < 1) impactBump = Math.max(impactBump, Math.sin(Math.PI * iq));
     });
+    const swell = blown
+      ? 1.14 + 0.05 * Math.sin(time * 24)
+      : 1 + 0.14 * preFill + 0.08 * impactBump;
+    towerWrap.scale.set(swell, blown ? 1.08 + 0.04 * Math.cos(time * 22) : 1 + 0.07 * preFill, swell);
+    const shakeAmp = blown ? 0.11 : (preFill > 0.55 ? 0.055 * preFill : 0.03 * impactBump);
+    towerShake.position.set(Math.sin(time * 52) * shakeAmp, 0, Math.cos(time * 47) * shakeAmp);
+    towerShake.rotation.z = blown ? Math.sin(time * 36) * 0.08 : Math.sin(time * 32) * shakeAmp * 0.4;
 
-    // Flags over 1st mover and mimicking peers
-    const fTimes = [1.55, 3.95, 5.35];
-    agentFlags.forEach((f, k) => {
-      const s = pop(t, fTimes[k], 0.38);
-      f.scale.setScalar(Math.max(0.001, s));
-      f.children[1].rotation.y = Math.sin(time * 4.5 + k) * 0.22;
-    });
+    bodyMat.color.copy(cNeutral).lerp(cHot, blown ? 0.92 : preFill * 0.45);
+    if (blown) {
+      screenMat.map = scrFailTex;
+      beaconMat.color.setHex(Math.floor(time * 10) % 2 === 0 ? 0xff2a2a : 0xfef08a);
+      innerCore.visible = true;
+      coreMat.color.setHex(Math.floor(time * 12) % 2 === 0 ? 0xff3b2f : 0xff9f1c);
+      const bq = easeOut(seg(t, BLOW_T, BLOW_T + 0.35));
+      lidGroup.rotation.x = -0.76 * bq + Math.sin(time * 26) * 0.07;
+      lidGroup.position.y = 1.88 + 0.22 * bq;
+    } else {
+      screenMat.map = preFill > 0.62 ? scrWarnTex : scrOkTex;
+      beaconMat.color.copy(cGreen).lerp(preFill > 0.55 ? cRed : cAmber, preFill);
+      innerCore.visible = false;
+      const closeQ = t >= RESET_T ? 1 - ease(cool) : 0;
+      lidGroup.rotation.x = -0.76 * closeQ;
+      lidGroup.position.y = 1.88 + 0.22 * closeQ;
+    }
+    screenMat.needsUpdate = true;
 
-    // Expressive robot reactions
-    const boardFocus = new V(0, DESK_Y + 0.9, -0.5);
-    R[0].mood(t < 1.6 ? 'focused' : 'talking').look(boardFocus);
-    R[1].mood(t < 2.2 ? 'neutral' : t < 3.15 ? 'surprised' : 'focused').look(boardFocus);
-    R[2].mood(t < 3.4 ? 'neutral' : t < 4.55 ? 'surprised' : 'focused').look(boardFocus);
-    R[3].mood(t < 2.4 ? 'happy' : 'worried').look(boardFocus);
-    SHIPS.forEach(sh => {
-      const hq = seg(t, sh.t0 - 0.15, sh.t0 + 0.2);
-      if (hq > 0 && hq < 1) R[sh.who].hop(0.26 * Math.sin(Math.PI * hq), 0);
-      else R[sh.who].hop(0, 0);
+    // 5. Starburst explosion, shockwave ring, debris shards & rising smoke puffs
+    const bt = t - BLOW_T;
+    if (blown) {
+      const burstPulse = seg(bt, 0, 0.22);
+      const s = Math.max(0.01, burstPulse * (0.88 + 0.22 * Math.sin(time * 18)));
+      blastGroup.visible = true;
+      blastGroup.scale.setScalar(s);
+      blastGroup.rotation.set(time * 2.2, time * 3.1, 0);
+
+      const sq = seg(bt, 0, 0.95);
+      shockRing.visible = sq < 1;
+      shockRing.scale.setScalar(0.8 + 3.6 * easeOut(sq));
+      shockMat.opacity = (1 - sq) * 0.85;
+
+      shards.forEach(sh => {
+        const q = clamp(bt / 1.45);
+        sh.m.visible = q < 0.98;
+        if (sh.m.visible) {
+          sh.m.position.set(sh.vx * q, SLAB_Y + 1.9 + sh.vy * q - 2.6 * q * q, sh.vz * q);
+          sh.m.rotation.set(q * sh.spin, q * sh.spin * 1.3, q * sh.spin * 0.7);
+          sh.m.scale.setScalar(1 - 0.65 * q);
+        }
+      });
+
+      smokes.forEach(sm => {
+        const q = ((bt * 0.55 + sm.phase) % 1);
+        sm.m.visible = true;
+        sm.m.position.set(sm.ox * (0.6 + q * 1.5), SLAB_Y + 2.0 + q * 2.2, sm.oz * (0.6 + q * 1.4));
+        sm.m.scale.setScalar(0.75 + q * 1.35);
+        sm.mat.opacity = Math.sin(Math.PI * q) * 0.62;
+      });
+    } else {
+      blastGroup.visible = false;
+      shockRing.visible = false;
+      shards.forEach(sh => sh.m.visible = false);
+      smokes.forEach(sm => sm.m.visible = false);
+    }
+
+    // 6. All 4 robots look at the central shared storage: calm/focused while writing -> shocked/worried when it blows up!
+    const focus = new V(0, SLAB_Y + (blown ? 2.1 : 1.25), 0);
+    R.forEach((r, i) => {
+      r.hop(hops[i], 0);
+      if (blown) r.mood(bt < 0.9 ? 'surprised' : 'worried').look(focus);
+      else if (anyFlying) r.mood('focused').look(focus);
+      else r.mood('happy').look(focus);
     });
-    R[3].hop(0, 0);
   };
 })();
 
@@ -829,7 +995,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
 /* ================= all 4 stations always bright & running simultaneously ================= */
 const FRAMES = [
   { pos: new V(0.0, 9.8, 10.6), target: new V(0.0, 0.6, 0.15), fit: [10.4, 6.4] },
-  { pos: new V(0.0, 9.6, 10.6), target: new V(0.0, 0.75, 0.1), fit: [9.2, 5.8] },
+  { pos: new V(0.0, 9.2, 11.4), target: new V(0.0, 1.05, 0.05), fit: [9.8, 6.6] },
   { pos: new V(-0.3, 8.8, 11.0), target: new V(0.0, 0.75, -0.3), fit: [9.4, 6.4] },
   { pos: new V(0.0, 4.4, 13.0), target: new V(0.1, 1.75, -0.1), fit: [7.8, 5.6] },
 ];
