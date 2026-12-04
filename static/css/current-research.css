@@ -2107,8 +2107,8 @@ html[data-theme="light"] .fm-row-env .fm-row-label {
   color: #1c5591;
 }
 .fm-cell {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   padding: 14px 15px 15px;
   min-width: 0;
   container-type: inline-size;
@@ -2124,9 +2124,9 @@ html[data-theme="light"] .fm-row-env .fm-row-label {
 }
 .fm-cell .fm-scene {
   display: grid;
-  align-content: start;
-  gap: 8px;
-  margin: 0 0 9px;
+  align-content: center;
+  gap: 10px;
+  margin: 0 0 10px;
   padding: 12px;
   color: var(--text);
   font: 500 15px/1.4 var(--font);
@@ -2141,16 +2141,21 @@ html[data-theme="light"] .fm-row-env .fm-row-label {
   display: grid;
   justify-items: center;
   gap: 3px;
-  flex: 0 0 62px;
+  flex: 0 0 68px;
+  width: 68px;
   text-align: center;
 }
-.fm-actors span { font: 550 12.5px/1.3 var(--font); }
-.fm-actors:has(img:nth-of-type(2)) { flex-basis: 54px; }
+.fm-actors span { font: 550 12px/1.25 var(--font); }
+.fm-actors:has(img:nth-of-type(2)) { flex-basis: 68px; width: 68px; }
+.fm-actors:has(img:nth-of-type(2)) img { width: 46px; }
 .fm-actors:has(img:nth-of-type(4)) {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  flex-basis: 96px;
+  flex-basis: 68px;
+  width: 68px;
+  gap: 4px;
 }
-.fm-actors img { width: 100%; height: auto; }
+.fm-actors:has(img:nth-of-type(4)) img { width: 100%; }
+.fm-actors img { width: 52px; height: auto; }
 .fm-box {
   flex: 1;
   min-width: 0;
@@ -2211,6 +2216,7 @@ html[data-theme="light"] .fm-row-env .fm-row-label {
 }
 .fm-cell p {
   margin: 0;
+  min-height: 4.3em;
   font: 440 14px/1.42 var(--font);
   color: color-mix(in srgb, var(--text) 82%, var(--bg));
   text-wrap: pretty;

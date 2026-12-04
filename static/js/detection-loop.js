@@ -860,17 +860,18 @@ loopEl.addEventListener('keydown', e => {
   if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
 });
 
-// Arrows: SwarmForm -> SwarmHarm, then branching into Action Monitor & CoT Monitor
+// Dashed connectors: Formation -> Failure Modes, then branching into Action Monitor & Reasoning Monitor
 function drawArrows() {
   const box = loopEl.getBoundingClientRect();
   const r = cells.map(c => { const b = c.getBoundingClientRect(); return { l: b.left - box.left, r: b.right - box.left, t: b.top - box.top, b: b.bottom - box.top, cx: (b.left + b.right) / 2 - box.left, cy: (b.top + b.bottom) / 2 - box.top }; });
   arrowsSvg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
   const [form, harm, act, trn] = r;
-  const g = 8;
+  const pad = 3;
+  const mx = (harm.r + act.l) / 2;
   const p = {
-    fh: `M${form.r - 4} ${form.cy} L${harm.l + 4} ${harm.cy}`,
-    ha: `M${harm.r - 10} ${harm.cy - 22} Q${harm.r + 12} ${act.cy} ${act.l + g} ${act.cy}`,
-    ht: `M${harm.r - 10} ${harm.cy + 22} Q${harm.r + 12} ${trn.cy} ${trn.l + g} ${trn.cy}`,
+    fh: `M${form.r + pad} ${form.cy} L${harm.l - pad} ${harm.cy}`,
+    ha: `M${harm.r + pad} ${harm.cy - 18} Q${mx} ${act.cy} ${act.l - pad} ${act.cy}`,
+    ht: `M${harm.r + pad} ${harm.cy + 18} Q${mx} ${trn.cy} ${trn.l - pad} ${trn.cy}`,
   };
   for (const k in p) {
     const el = arrowsSvg.querySelector(`[data-k="${k}"]`);
