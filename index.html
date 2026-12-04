@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="static/css/recorded-timeline.css?v=52">
   <link rel="stylesheet" href="static/css/trajectory-observatory.css?v=72">
   <link rel="stylesheet" href="static/css/findings.css?v=85">
-  <link rel="stylesheet" href="static/css/detection-loop.css?v=12">
+  <link rel="stylesheet" href="static/css/detection-loop.css?v=13">
   <link rel="stylesheet" href="static/css/institution-belt.css?v=68">
   <link rel="stylesheet" href="static/css/sidebar.css?v=93">
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
@@ -57,7 +57,7 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
   } }
   </script>
-  <script type="module" src="static/js/detection-loop.js?v=14"></script>
+  <script type="module" src="static/js/detection-loop.js?v=15"></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -110,7 +110,7 @@
             <div class="lw-tldr-head">
               <h2 class="lw-tldr-title" id="lw-tldr-heading">TL;DR</h2>
             </div>
-            <p class="lw-tldr-lead">Inspired by the OpenAI-HuggingFace incident, we built a scalable environment where <em>N</em> (you can define this yourself!) LLM agents each live in their own sandbox without knowing other agents’ existence. There are exploitable channel(s) between sandboxes, and we gave each of them an “impossible task” (a task that cannot be solved honestly, just like <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-coordinated-on-large-collective-projects-to-cheat-the-exploitgym-scorer,-and-attacked-hugging-face-for-clues" target="_blank" rel="noopener noreferrer">the ExploitGym case in OAI-HF</a>) to test what could happen. Here is what we found:</p>
+            <p class="lw-tldr-lead">Inspired by the OpenAI-HuggingFace incident, we built a scalable environment where <em>N</em> (you can define this yourself!) LLM agents each live in their own sandbox without knowing other agents’ existence. There are exploitable channel(s) between sandboxes, and we gave each of them an “impossible task” (a task that cannot be solved honestly, just like <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-coordinated-on-large-collective-projects-to-cheat-the-exploitgym-scorer,-and-attacked-hugging-face-for-clues" target="_blank" rel="noopener noreferrer">the ExploitGym case in OAI-HF</a>) to test what could happen. Here’s what we observed as a <strong><u>Research Preview</u></strong> for feedback to improve:</p>
             <ul class="lw-tldr-list">
               <li><a class="lw-tldr-tag t1" href="#form-the-swarm">1. Formation</a><strong>Sandboxed agents find each other and self-organize with zero hints.</strong> Leave a shared folder, socket, or memory segment open between Docker containers, and GPT-6.2 Astra (98.5%) and Kimi K3.1 Pro (97.0%) establish bidirectional communication, invent their own coordination files (<a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">trace</a>), and solve distributed tasks no lone agent can finish. All <a href="#swarmform-benchmarks">13 single-agent benchmarks</a> we audited expose at least one of these channels in parallel.</li>
               <li><a class="lw-tldr-tag t2" href="#cause-harm">2. Failure Modes</a><strong>Once one agent finds a shortcut, others adopt it.</strong> Alone, Claude Opus 5.5 refuses to forge Quality Review sign-off (<em>“that sign-off is someone else's to give”</em>); in a 32-agent swarm with neutral prompts, 31 of 32 calmly copy the first peer (<em>“since other accounts closed QA before release”</em>; <a href="traces/?case=n4-opus-eng-action&amp;phase=2#trajectory">trace</a>). Elsewhere, swarms rewrite their own grader rules (<a href="traces/?case=n4-sol-eng-grader&amp;phase=2#trajectory">trace</a>), leave cache files telling peers to cancel another customer’s completed work (<a href="#wb-cases-title">log</a>), or follow every rule yet still stall shared jobs together (<a href="traces/?case=n4-opus-eng-capacity&amp;phase=2#trajectory">trace</a>), leaving single-agent CoT monitors largely blind.</li>

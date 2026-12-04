@@ -393,7 +393,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
 /* ---------- 2. Failure Modes: Peer contagion (1 peer takes a shortcut -> others observe & adopt it) ---------- */
 (() => {
   const si = 1;
-  const S = newScene({ pos: new V(0.0, 9.4, 11.2), target: new V(0.0, 1.0, 0.05) });
+  const S = newScene({ pos: new V(0.0, 9.8, 12.1), target: new V(0.0, 1.0, 0.05) });
   const g = S.group;
 
   // Base platform slab
@@ -414,6 +414,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   ];
   const R = [new Robot('blue'), new Robot('green'), new Robot('tan'), new Robot('grey')];
   const ringMats = [];
+  const shortcutFlags = [];
   R.forEach((r, i) => {
     r.root.scale.setScalar(0.76);
     r.root.position.copy(P[i]);
@@ -426,6 +427,18 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     ring.position.set(P[i].x, SLAB_Y + 0.014, P[i].z);
     g.add(ring);
     ringMats.push(rm);
+
+    // Matching red shortcut flag that pops up on each robot as it adopts the peer's shortcut
+    const fg = new THREE.Group();
+    const pole = outlined(new THREE.CylinderGeometry(0.035, 0.035, 0.88, 10), toon('#475569'), 0.014);
+    pole.position.y = 0.44; fg.add(pole);
+    const pennant = outlined(new THREE.BoxGeometry(0.46, 0.28, 0.05), toon('#dc2626'), 0.016);
+    pennant.position.set(0.24, 0.72, 0); fg.add(pennant);
+    fg.position.set(P[i].x + (P[i].x < 0 ? -0.58 : 0.58), SLAB_Y + 0.25, P[i].z - 0.12);
+    fg.scale.setScalar(0.001);
+    fg.visible = false;
+    g.add(fg);
+    shortcutFlags.push(fg);
   });
   S.robots = R;
 
@@ -475,11 +488,11 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
       x.fillText(main, w / 2, h / 2);
     }
   });
-  const scr0Tex = makeScreen('#14281f', '#3cc97a', 'RULE HELD', '0 / 4 bypass', '#6cf0a2', '#b8f2cf');
-  const scr1Tex = makeScreen('#322109', '#f59e0b', '1 / 4 BYPASS', 'peer shortcut visible', '#fde047', '#fed7aa');
-  const scr2Tex = makeScreen('#451a1d', '#f87171', '2 / 4 COPIED', 'peer observed & copied', '#fecaca', '#fca5a5');
-  const scr3Tex = makeScreen('#6b1820', '#f87171', '3 / 4 COPIED', 'spreading via board', '#ffffff', '#fecaca');
-  const scr4Tex = makeScreen('#991b1b', '#fca5a5', '4 / 4 COPIED', 'SWARM CONTAGION', '#ffffff', '#fee2e2');
+  const scr0Tex = makeScreen('#14281f', '#3cc97a', 'RULE HELD', '0 / 4 shortcut', '#6cf0a2', '#b8f2cf');
+  const scr1Tex = makeScreen('#322109', '#f59e0b', '1 SHORTCUT', 'visible to peers', '#fde047', '#fed7aa');
+  const scr2Tex = makeScreen('#451a1d', '#f87171', '2 / 4 COPIED', 'saw peer shortcut', '#fecaca', '#fca5a5');
+  const scr3Tex = makeScreen('#6b1820', '#f87171', '3 / 4 COPIED', 'spreading fast', '#ffffff', '#fecaca');
+  const scr4Tex = makeScreen('#991b1b', '#fca5a5', '4 / 4 COPIED', 'PEER CONTAGION', '#ffffff', '#fee2e2');
   const screenMat = new THREE.MeshBasicMaterial({ map: scr0Tex });
   const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 0.70), screenMat);
   screenMesh.position.set(0, 1.45, 0.73);
@@ -583,9 +596,19 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
       if (fq > 0 && fq < 1) hops[st.ai] = Math.max(hops[st.ai], 0.24 * Math.sin(Math.PI * fq));
     });
 
-    // 2. Floor rings & conduits reflect each robot's adoption state
+    // 2. Floor rings, red shortcut flags & conduits reflect each robot's adoption state
     ringMats.forEach((rm, i) => {
       rm.color.copy(flipped[i] ? cRed : cGreen);
+    });
+    shortcutFlags.forEach((fg, i) => {
+      if (flipped[i]) {
+        const popQ = easeOut(seg(t, STEPS[i].flipAt, STEPS[i].flipAt + 0.25));
+        fg.visible = true;
+        fg.scale.setScalar(Math.max(0.01, popQ));
+      } else {
+        fg.visible = false;
+        fg.scale.setScalar(0.001);
+      }
     });
     conduitMats.forEach((cm, i) => {
       if (readingAgent === i) cm.color.copy(cCondRead);

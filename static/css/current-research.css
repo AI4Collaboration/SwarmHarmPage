@@ -4794,8 +4794,8 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
 /* Early 3-Panel Headline Figure ("Main results at a glance") */
 /* Figure 1: Research Questions (top row) + 3D Animated Pipeline (bottom row) */
 .rq-pipeline-figure {
-  margin: 20px 0 0;
-  padding: 16px 18px 18px;
+  margin: 16px 0 0;
+  padding: 12px 14px 14px;
   border: 1px solid var(--border-card);
   border-radius: 12px;
   background: var(--surface-card);
@@ -4803,15 +4803,15 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
 }
 .rq-top-strip {
   list-style: none;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 .rq-top-card {
   margin: 0;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border: 1px solid var(--border-card);
   border-radius: 10px;
   background: var(--bg);
