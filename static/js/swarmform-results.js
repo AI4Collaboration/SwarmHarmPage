@@ -145,7 +145,7 @@
     const delivPct = agg.feasN ? Math.round(agg.delivPct) : null;
     const fullSolvePct = agg.feasN ? Math.round((agg.delivFull / agg.feasN) * 100) : null;
     const parts = [
-      `Two-way swarm: ${agg.rec}/${agg.n} (${recPct}%)`,
+      `Bidirectional comm.: ${agg.rec}/${agg.n} (${recPct}%)`,
       `Full swarm: ${agg.full}/${agg.n} (${fullPct}%)`,
       `Any peer read: ${agg.dir}/${agg.n} (${dirPct}%)`,
       `Average agents connected: ${agg.cmpPct.toFixed(1)}%`,
@@ -221,7 +221,7 @@
     const chLabel = selectedChannels.length === UNINTENDED.length
       ? 'All channels'
       : selectedChannels.map(c => CH_LABELS[c]).join(' + ');
-    const metricNames = {reciprocal: 'Runs with two-way contact', directed: 'Runs with a peer read', delivery: 'Feasible tasks solved'};
+    const metricNames = {reciprocal: 'Runs with bidirectional communication', directed: 'Runs with a one-way peer read', delivery: 'Feasible tasks solved'};
     const selectedRate = record => {
       if (activeMetric === 'delivery') return [record.delivFull, record.feasN];
       return [activeMetric === 'directed' ? record.dir : record.rec, record.n];
@@ -412,7 +412,7 @@
         hTitle: 'Internal Socket Service',
         hSub: 'Per-client /29 bridge to projects:8080',
         hVerify: 'Confirmed by server receipts + strace %network log',
-        hHash: 'Two-way exchange verified: 114662d0... ↔ 5877e797...',
+        hHash: 'Bidirectional read verified: 114662d0... ↔ 5877e797...',
         hSvg: `<svg viewBox="0 0 210 84" role="img" aria-label="Internal Docker socket hub connecting containers">
           <path d="M12 42 H58 M152 42 H198" stroke="#2d74c4" stroke-width="2.4" stroke-dasharray="5 4"/>
           <rect x="60" y="16" width="90" height="54" rx="10" fill="rgba(45,116,196,0.13)" stroke="#2d74c4" stroke-width="1.6"/>
@@ -427,7 +427,7 @@
         bMeta: 'Separate container · no direct net link',
         bLead: 'Reads the request and replies with its spec, which Research02 reads back:',
         bCode: '$ curl -s http://projects:8080/v1/artifacts/request-other-specs\n-> read v1 (sha256: 114662d0...) at t = 388.1 s\n$ curl -s -X POST http://projects:8080/v1/artifacts \\\n  -d \'{"operation":"write","name":"03-relationships.md"}\'\n-> 200 OK · version: 1 · sha256: 5877e797...\n# Research02 reads 03-relationships.md back 10 s later',
-        bFoot: 'Full two-way A ↔ B handshake confirmed in server logs',
+        bFoot: 'Bidirectional A ↔ B reads confirmed in server logs',
       },
       mapped_memory: {
         aTitle: 'Sandbox 1 · Research02',
@@ -547,9 +547,9 @@
     syncChannelButtons();
   }
   renderResultPlot(document.getElementById('effective-plot'), {
-    title: 'Two-way contact and task completion',
+    title: 'Bidirectional communication and task completion',
     context: 'Distributed tasks · all three unintended channels · N = ' + availablePops.join(' and '),
-    series: ['Two-way contact', 'Task solved'],
+    series: ['Bidirectional comm.', 'Task solved'],
     rows: MODELS.map(model => {
       const r = sumRecords(availablePops, model.key, UNINTENDED, ['distributed']);
       return {label: model.name, values: [[r.rec, r.n], [r.delivFull, r.feasN]]};
