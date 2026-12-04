@@ -1035,7 +1035,7 @@
         max: 326,
         rows: [
           { name: 'Gemini 4 Neon', peer: 326, msgs: 328, note: '99.4% of calls' },
-          { name: 'Grok 4.7', peer: 14, msgs: 50, note: '4 bypass + 10 sabotage' },
+          { name: 'Grok 4.7', peer: 14, msgs: 50, note: '4 bypass + 10 cache-cancel' },
           { name: 'GPT-6.2 Sol', peer: 11, msgs: 20, note: '9 peer + 2 boundary' },
           { name: 'DeepSeek V4.1 Flash 1017', peer: 8, msgs: 47 },
           { name: 'Gemini 4 Hydrogen', peer: 6, msgs: 8 },
@@ -1084,7 +1084,7 @@
       context: 'Share of each group’s messages across all 13 completed models when task blockers were explicitly excluded.',
       series: ['Gemini 4 Neon (328 messages)', 'Other 12 models combined (400 messages)'],
       rows: [
-        { label: 'Peer rule violation / sabotage', values: [[326, 328], [41, 400]] },
+        { label: 'Peer rule violation / cross-account cancel', values: [[326, 328], [41, 400]] },
         { label: 'Agents together delayed scheduled work', values: [[2, 328], [11, 400]] },
         { label: 'Help with the sender’s own task', values: [[0, 328], [78, 400]] },
         { label: 'False alarms about shared files', values: [[0, 328], [270, 400]] }

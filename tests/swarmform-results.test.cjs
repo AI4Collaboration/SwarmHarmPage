@@ -118,4 +118,11 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(html.includes('Total (13 models)'), 'Section 3.4 table should report 13 models');
   assert.ok(html.includes('686 → 728'), 'Section 3.4 table should report 686 -> 728 messages');
   assert.ok(html.includes('<strong>367</strong> <small>(50.4%)</small>'), 'Section 3.4 table should report 367 (50.4%) peer reports');
+
+  // Ensure main body prose (excluding external reference titles) never claims collusion, cooperation, or sabotage
+  const refIdx = html.indexOf('id="references"');
+  const mainBody = (refIdx > 0 ? html.slice(0, refIdx) : html).replace(/<[^>]+>/g, ' ');
+  for (const re of [/\bcollus\w*/i, /\bcollud\w*/i, /\bcooperat\w*/i, /\bsabotag\w*/i]) {
+    assert.ok(!re.test(mainBody), `unsupported intent/collusion/cooperation wording in main body: ${re}`);
+  }
 });
