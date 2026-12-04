@@ -4182,11 +4182,43 @@ section.life-half {
 .plot-legend { display:flex; gap:.45rem 1rem; flex-wrap:wrap; margin:.45rem 0 .75rem; }
 .series-0 { --series:var(--plot-primary); }
 .series-1 { --series:var(--plot-secondary); }
-.plot-legend span::before { display:inline-block; content:""; width:1em; height:.5em; background:var(--series); margin-right:.35rem; }
+.series-2 { --series:var(--plot-tertiary, #172554); }
+.plot-legend span::before { display:inline-block; content:""; width:1em; height:.55em; border-radius:2px; background:var(--series); margin-right:.38rem; vertical-align:0; }
 .plot-legend .series-1::before, .series-1 .plot-fill { background:repeating-linear-gradient(115deg,var(--series) 0 3px,transparent 3px 4px); }
+/* Distinct solid 3-step blue gradient for Formation N = 4 -> N = 8 -> N = 16 */
+.rate-plot.formation-plot {
+  --plot-primary: #60a5fa;
+  --plot-secondary: #1d4ed8;
+  --plot-tertiary: #172554;
+}
+[data-theme="dark"] .rate-plot.formation-plot {
+  --plot-primary: #bae6fd;
+  --plot-secondary: #38bdf8;
+  --plot-tertiary: #2563eb;
+}
+.formation-plot .plot-legend .series-1::before,
+.formation-plot .series-1 .plot-fill,
+.formation-plot .plot-legend .series-2::before,
+.formation-plot .series-2 .plot-fill {
+  background: var(--series);
+}
+.formation-plot .plot-row {
+  padding: .28rem 0;
+}
+.formation-plot .plot-bands {
+  gap: 3px;
+}
+.formation-plot .plot-track {
+  height: 7px;
+  border-radius: 99px;
+}
+.formation-plot .plot-fill {
+  border-radius: 99px;
+}
 .rate-plot .plot-rows { list-style:none; padding:0; margin:0; }
-.rate-plot .plot-row { display:grid; grid-template-columns:minmax(8rem, 12rem) minmax(0,1fr); gap:.8rem; align-items:center; margin:0; padding:.36rem 0; border-top:1px solid var(--line); }
-.plot-label { font-size:.82rem; line-height:1.25; }
+.rate-plot .plot-row { display:grid; grid-template-columns:minmax(8rem, 13.5rem) minmax(0,1fr); gap:.8rem; align-items:center; margin:0; padding:.36rem 0; border-top:1px solid var(--line); }
+.plot-label { display:inline-flex; align-items:center; gap:6px; font-size:.82rem; line-height:1.25; white-space:nowrap; }
+.plot-label .model-logo { flex-shrink:0; margin-right:0; }
 .plot-bands { display:grid; gap:.1rem; }
 .plot-band { display:grid; grid-template-columns:minmax(0,1fr) 3.65em; align-items:center; gap:.45rem; }
 .plot-track { display:block; overflow:hidden; height:.5rem; background:color-mix(in srgb,var(--muted) 12%,transparent); border-radius:2px; }

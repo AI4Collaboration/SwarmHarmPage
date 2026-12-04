@@ -226,7 +226,7 @@
       const vals = pops.map(p => selectedRate(sumRecords([p], m.key, selectedChannels, regimes)));
       const num = vals.reduce((s, [k]) => s + k, 0);
       const den = vals.reduce((s, [, n]) => s + n, 0);
-      return { label: m.name, values: vals, avg: den ? num / den : -1 };
+      return { label: m.name, logo: m.logo, logoClass: m.logoClass, isKimi: !!m.isKimi, values: vals, avg: den ? num / den : -1 };
     }).sort((a, b) => b.avg - a.avg);
     renderResultPlot(document.getElementById('formation-plot'), {
       title: metricNames[activeMetric] + ' by model (ranked)',

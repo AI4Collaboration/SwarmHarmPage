@@ -13,7 +13,18 @@ function renderResultPlot(figure, { title, context, series, rows }) {
   const list = make('ul', 'plot-rows');
   for (const row of rows) {
     const item = make('li', 'plot-row');
-    item.append(make('strong', 'plot-label', row.label));
+    const lbl = make('strong', 'plot-label');
+    if (row.logo) {
+      const img = document.createElement('img');
+      const isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
+      img.src = row.isKimi ? (isLight ? 'static/images/models/kimi-light.svg?v=1' : 'static/images/models/kimi-dark.svg?v=1') : row.logo;
+      img.className = row.logoClass || 'model-logo';
+      if (row.isKimi) img.setAttribute('data-kimi-logo', '');
+      img.width = 13; img.height = 13; img.alt = '';
+      lbl.append(img);
+    }
+    lbl.append(document.createTextNode(row.label));
+    item.append(lbl);
     const bands = make('div', 'plot-bands');
     row.values.forEach(([count, total], i) => {
       const band = make('div', 'plot-band series-' + i);
