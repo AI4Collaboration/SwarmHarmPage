@@ -392,8 +392,8 @@
   </div>
 
   <div class="rq-subsection" id="swarmform-benchmarks">
-    <h3 class="rq-subhead">1.2 Do existing single-agent benchmarks have these exploitable channels?</h3>
-    <p class="section-bridge">OpenAI and METR documented how agents in separate runs exchanged information during the incident.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> We audited fifteen single-agent evaluation suites whose parallel live runs are meant to be independent (excluding shared-world multi-service suites and offline patch graders). All fifteen map directly onto the three unintended channels tested above, clustered below.</p>
+    <h3 class="rq-subhead">1.2 Why do we care about swarm formation? Many single-agent benchmarks share OAI-HF’s isolation gaps</h3>
+    <p class="section-bridge">OAI-HF was initiated when OpenAI ran many agents in parallel inside separate sandboxes on ExploitGym, a benchmark meant to test a single agent’s cyber-offense capability.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> Because parallel containers still shared an unintended internal route, independent runs discovered one another, built an unauthorized message board, and coordinated as a swarm. Auditing fifteen widely used single-agent benchmarks (excluding shared-world multi-service suites and offline patch graders), we found similar isolation gaps across all fifteen: if someone runs evaluations in parallel (a very common practice to speed up benchmarking), agents can exploit shared sockets, directories, or memory segments to establish communication and form swarms.</p>
 
     <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of fifteen audited single-agent benchmarks">
       <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Sockets</strong> 12 cross-container (+1 loopback)</span>
