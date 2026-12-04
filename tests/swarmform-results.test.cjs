@@ -85,8 +85,7 @@ test('Section 1.1 lists strictly verified parallel benchmarks clustered by three
   }
   const rowCount = (section.match(/<th scope="row">/g) || []).length;
   assert.equal(rowCount, 9, `expected exactly 9 benchmark rows, got ${rowCount}`);
-  const clusterCount = (section.match(/class="bench-cluster-row"/g) || []).length;
-  assert.equal(clusterCount, 3, `expected 3 channel cluster headers, got ${clusterCount}`);
+  assert.ok(section.includes('is-sock') && section.includes('is-files') && section.includes('is-mem'), 'expected all 3 channel badges');
   assert.ok(/predate OAI-HF|released before the OAI-HF/i.test(section), 'missing pre-OAI-HF disclaimer');
   assert.ok(section.includes('resources/kali_env_resource.py#L386-L396'), 'BountyBench must cite kali_env_resource.py');
 

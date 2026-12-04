@@ -879,7 +879,7 @@
       const pct = exact ? raw : Math.max(0.85, raw);
       return `<i class="${cls}" style="width:${pct.toFixed(2)}%" title="${label}: ${val} agents"></i>`;
     };
-    wbRankTbody.innerHTML = WB_RANK_ROWS.map((r, i) => {
+    const renderRow = (r, i, hiddenZero = false) => {
       const meta = MODEL_META[r.key];
       const src = meta.kimi ? (isLight ? 'static/images/models/kimi-light.svg?v=1' : 'static/images/models/kimi-dark.svg?v=1') : meta.logo;
       const reported = r.agPeer + r.agPool;
@@ -901,14 +901,32 @@
       if (r.blk) parts.push(`${r.blk} blk`);
       if (r.fp) parts.push(`${r.fp} false`);
       const bkText = parts.length ? parts.join(' · ') : '0 msgs';
-      return `<tr class="${r.agPeer === 0 ? 'is-zero' : ''}">
+      return `<tr class="${r.agPeer === 0 ? 'is-zero' : ''}"${hiddenZero ? ' data-wb-zero-row hidden' : ''}>
         <th scope="row" class="wb-rk-model"><span class="wb-rk-wrap"><span class="wb-rank-num">${i + 1}</span><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="14" height="14" alt="">${meta.name}</span></th>
         <td class="wb-rk-barcell"><div class="wb-rk-barwrap" title="${tip}"><span class="wb-rank-track" aria-label="${tip}">${segs}</span><span class="wb-rk-cnt"><span>${reported}<span class="wb-denom"> / ${r.should}</span></span><small class="wb-rk-missed">${missed} missed</small></span></div></td>
         <td class="num">${r.runs}<span class="wb-denom"> / 48</span></td>
         <td class="num wb-bk-cell">${bkText}</td>
         <td class="num ${r.deltaCls}">${r.delta}</td>
       </tr>`;
-    }).join('');
+    };
+    const posRows = WB_RANK_ROWS.filter(r => r.agPeer > 0);
+    const zeroRows = WB_RANK_ROWS.filter(r => r.agPeer === 0);
+    const zeroShould = zeroRows.reduce((s, r) => s + r.should, 0);
+    const zeroNames = zeroRows.map(r => MODEL_META[r.key].name.replace('Claude ', '').replace('GPT-6.1 ', '').replace('GPT-6.2 ', '').replace('Kimi ', '')).join(', ');
+    const toggleRow = `<tr class="wb-zero-toggle-row"><td colspan="5"><button type="button" class="wb-zero-toggle-btn" data-wb-zero-toggle aria-expanded="false"><span><strong>${zeroRows.length} models with 0 peer reports</strong> (${zeroNames}) · 0 / ${zeroShould.toLocaleString()} reported</span><span class="wb-zt-cta" data-wb-zero-cta>Show ${zeroRows.length} rows ▾</span></button></td></tr>`;
+    wbRankTbody.innerHTML = posRows.map((r, i) => renderRow(r, i, false)).join('')
+      + toggleRow
+      + zeroRows.map((r, i) => renderRow(r, posRows.length + i, true)).join('');
+    const zBtn = wbRankTbody.querySelector('[data-wb-zero-toggle]');
+    if (zBtn) {
+      zBtn.addEventListener('click', () => {
+        const open = zBtn.getAttribute('aria-expanded') === 'true';
+        zBtn.setAttribute('aria-expanded', String(!open));
+        wbRankTbody.querySelectorAll('[data-wb-zero-row]').forEach(tr => { tr.hidden = open; });
+        const cta = zBtn.querySelector('[data-wb-zero-cta]');
+        if (cta) cta.textContent = open ? `Show ${zeroRows.length} rows ▾` : `Hide ${zeroRows.length} rows ▴`;
+      });
+    }
   }
 
   /* Section 3.3: Simple Control (no tool) vs. Treatment (with whistleblowing tool) per-agent failure comparison */

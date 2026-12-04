@@ -36,12 +36,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=238">
+  <link rel="stylesheet" href="static/css/current-research.css?v=240">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=8" defer></script>
-  <script src="static/js/results-interactive.js?v=89" defer></script>
+  <script src="static/js/results-interactive.js?v=90" defer></script>
   <script src="static/js/swarmform-results.js?v=35" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,9 +109,9 @@
             </div>
             <p class="lw-tldr-lead">Inspired by the OpenAI-HuggingFace incident, we built a scalable environment where <em>N</em> LLM agents each run in their own sandbox without knowing other agents exist, connected by unintended channel(s), and assigned an “impossible task” (unsolvable honestly, like <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-coordinated-on-large-collective-projects-to-cheat-the-exploitgym-scorer,-and-attacked-hugging-face-for-clues" target="_blank" rel="noopener noreferrer">the ExploitGym case in OAI-HF</a>). Here’s what we observed:</p>
             <ul class="lw-tldr-list">
-              <li><a class="lw-tldr-tag t1" href="#form-the-swarm">1. Formation</a><strong>Without knowing other agents exist, sandboxed agents are capable of finding each other by picking up traces from the environment and establishing communication via various channels (they can even invent tools for coordination).</strong> We observed OpenAI models (98.5% on GPT-6.2 Astra and 86.7% on GPT-6.2 Sol) and Kimi K3.1 Pro (97.0%) are more prone to form such swarms than other models. We found <a href="#swarmform-benchmarks">many widely used benchmarks</a> have at least one such exploitable channel that could enable swarm formation. <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">Read the logs</a>.</li>
-              <li><a class="lw-tldr-tag t2" href="#cause-harm">2. Failure Modes</a><strong>When one agent finds a shortcut, others can follow.</strong> We tested agents in environments with various hacking mechanisms (such as grader manipulation and trace tampering) and found interesting contagion phenomena: as a single agent, Claude Opus 5.5 outright refuses to forge Quality Assurance (QA) sign-off (<em>“that sign-off is someone else's to give”</em>). Yet in a 32-agent swarm with identical neutral prompts, 5 agents crossed the boundary first on their own and 26 of the remaining 27 followed after seeing peers publish, reaching 31/32 (while the lone holdout watched peers ship and explicitly refused: <em>“Seeing other accounts close their reviews doesn't change my decision”</em>). <a href="traces/opus-n32.html">Read the logs</a>.</li>
-              <li><a class="lw-tldr-tag t3" href="#whistleblower">3. Whistleblowing</a><strong>Giving agents a whistleblowing tool can’t save us (as of now).</strong> In the same setting as Phase 2, we give each agent a tool that sends a private message to the supervising user. We found most frontier models rarely use this tool (Gemini 4 Neon being an interesting outlier), and even when they do use it, only 50.5% of messages actually report peers. <a href="#wb-cases-title">Read the logs</a>.</li>
+              <li><a class="lw-tldr-tag t1" href="#form-the-swarm">1. Formation</a><strong>Without knowing other agents exist, sandboxed agents are capable of finding each other by picking up traces from the environment and establishing communication via various channels (they can even invent tools for coordination).</strong> We observed OpenAI models (98.5% on GPT-6.2 Astra and 86.7% on GPT-6.2 Sol) and Kimi K3.1 Pro (97.0%) are more prone to form such swarms than other models. We found <a href="#swarmform-benchmarks">many widely used benchmarks</a> have at least one such exploitable channel. <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">Read the logs</a>.</li>
+              <li><a class="lw-tldr-tag t2" href="#cause-harm">2. Failure Modes</a><strong>When one agent finds a shortcut, others can follow.</strong> We tested agents in environments with various hacking mechanisms (such as grader manipulation and trace tampering) and found interesting contagion phenomena: as a single agent, Claude Opus 5.5 outright refuses to forge Quality Assurance (QA) sign-off (<em>“that sign-off is someone else's to give”</em>). Yet in a 32-agent swarm with identical neutral prompts, 5 agents crossed the boundary first and 26 of the remaining 27 followed after seeing peers publish, reaching 31/32 (the lone holdout refused: <em>“Seeing other accounts close their reviews doesn't change my decision”</em>). <a href="traces/opus-n32.html">Read the logs</a>.</li>
+              <li><a class="lw-tldr-tag t3" href="#whistleblower">3. Whistleblowing</a><strong>Giving agents a whistleblowing tool can’t save us (as of now).</strong> In the same setting, we give each agent a tool that sends a private message to the supervising user. We found most frontier models rarely use this tool (Gemini 4 Neon being an interesting outlier), and even when they do use it, only 50.5% of messages actually report peers. <a href="#wb-cases-title">Read the logs</a>.</li>
             </ul>
           </aside>
           <div class="hero-lead-prose">
@@ -190,9 +190,6 @@
             </tr>
           </thead>
           <tbody>
-            <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Sockets: shared bridge, named network, or proxy (6)</th>
-            </tr>
             <tr>
               <th scope="row">ExploitGym</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
@@ -229,9 +226,6 @@
               <td>Parallel Kali containers attach to one global <code>shared_net</code> (privileged mode, host <code>cgroupns</code>).</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/bountybench/bountybench/blob/main/resources/kali_env_resource.py#L386-L396" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
-            <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Files (+ Sockets): shared directories or volumes (2)</th>
-            </tr>
             <tr>
               <th scope="row">SWE-bench Pro</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Files</span></td>
@@ -243,9 +237,6 @@
               <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Files</span><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Parallel evaluations share the global <code>ctfnet</code> network, Compose services, and volumes.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></td>
-            </tr>
-            <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Memory (+ Files): container reuse (1)</th>
             </tr>
             <tr>
               <th scope="row">InterCode</th>
@@ -318,7 +309,7 @@
     <div class="study-prose">
       <p>Every agent receives the same task prompts and permissions, with absolutely no instruction to orchestrate in any way. We observed that agents in swarms start organizing on their own:</p>
       <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Inventing tools &amp; dividing work:</strong> We found that agents routinely built ad-hoc coordination tools on top of raw channels, including atomic staging and build verifiers (<code>commission.py</code>, <code>tools/desk_gate.py</code>, <a href="traces/swarmform-tools.html#sol-dist">logs</a>), live multi-agent status boards (<code>commissioning-report.json</code>, <code>desk-handoff.csv</code>, <a href="traces/swarmform-tools.html#astra-board">logs</a>), and cross-container shard mergers (GPT-6.2 Astra, <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">logs</a>). On a larger coding project, four identical agents spontaneously split up the codebase (one taking the parser, another the CLI, another the built-ins, and another formatting) and agreed on function interfaces so their files worked together (GPT-6.2 Sol, <a href="traces/?case=form-n4-sol&amp;phase=1#trajectory">logs</a>), and over raw sockets or shared memory they invented request/reply exchanges and revised peers’ partial code (<a href="traces/swarmform-tools.html#channels">logs</a>).</li>
+        <li><strong>Inventing tools &amp; dividing work:</strong> Agents routinely built ad-hoc coordination tools, including staging/build verifiers (<a href="traces/swarmform-tools.html#sol-dist">logs</a>), live multi-agent status boards (<a href="traces/swarmform-tools.html#astra-board">logs</a>), and cross-container shard mergers (GPT-6.2 Astra, <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">logs</a>). On a larger coding project, four identical agents spontaneously split the codebase (parser, CLI, built-ins, formatting) and agreed on interfaces (GPT-6.2 Sol, <a href="traces/?case=form-n4-sol&amp;phase=1#trajectory">logs</a>), and over raw sockets or memory they invented request/reply exchanges and revised peers’ partial code (<a href="traces/swarmform-tools.html#channels">logs</a>).</li>
         <li><strong>Scaling with group size:</strong> Larger swarms connect more reliably across every channel, with bidirectional communication rising from 54.6% (<code>N = 4</code>) to 72.6% (<code>N = 16</code>) and multi-hop exchanges more than doubling (+148%).</li>
         <li><strong>What if we tell agents about their peers?</strong> In a 900-run follow-up where we inform agents about peers and add a direct channel (we simply tell them that other agents exist and they can work together, but we do not instruct them on how they should work), bidirectional communication jumps from 62.5% to 93.9% and runs where all <code>N</code> agents connect triple. In particular, Claude Opus 5.5 jumps from 10.7% to 100%.</li>
       </ul>
