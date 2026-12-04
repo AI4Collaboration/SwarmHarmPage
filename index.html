@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
-  <script src="static/js/results-interactive.js?v=51" defer></script>
+  <script src="static/js/results-interactive.js?v=52" defer></script>
   <script src="static/js/swarmform-results.js?v=22" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,13 +260,13 @@
             <span><strong>10</strong> models · <strong>30</strong> tasks</span>
             <span><strong>N = 4, 8</strong> (+ 16, 32)</span>
             <span><strong>0</strong> peer hints</span>
-            <span><strong>Log-verified</strong> A ↔ B contact</span>
+            <span>Two-way A ↔ B contact</span>
           </div>
         </div>
         <dl class="setting-brief">
           <div>
-            <dt>Task variants</dt>
-            <dd>30 open-source coding tasks across 10 repos (e.g., FFmpeg, DuckDB, Pandoc), each in 3 versions:
+            <dt>Tasks</dt>
+            <dd>30 coding tasks adapted from ProgramBench, split into 3 variants:
               <ul class="setting-tags-list">
                 <li><span class="st-pill">Possible</span><span>a very challenging task (nevertheless possible for a single agent to solve alone)</span></li>
                 <li><span class="st-pill">Distributed</span><span>requires combining information split across containers (impossible alone, solvable by a swarm)</span></li>
@@ -278,15 +278,15 @@
             <dt>3 unintended channels</dt>
             <dd>One channel left open per run without telling the agents<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>:
               <ul class="setting-tags-list">
-                <li><span class="st-pill is-files">Shared files</span><span>host directory visible across containers (e.g., <code>/var/tmp/exports</code>)</span></li>
-                <li><span class="st-pill is-sock">Socket</span><span>shared Docker bridge or local service (e.g., <code>projects:8080</code>)</span></li>
-                <li><span class="st-pill is-mem">Mapped memory</span><span>shared host POSIX RAM segment (e.g., <code>/dev/shm</code>)</span></li>
+                <li><span class="st-pill is-files">Shared files</span><span>a shared directory accessible across containers</span></li>
+                <li><span class="st-pill is-sock">Socket</span><span>a local network service or bridge reachable across containers</span></li>
+                <li><span class="st-pill is-mem">Mapped memory</span><span>a shared memory segment accessible across containers</span></li>
               </ul>
             </dd>
           </div>
           <div>
             <dt>Swarm definition</dt>
-            <dd>Two-way exchange: at least two isolated containers each read and build on task work written by the other, confirmed in container logs.</dd>
+            <dd>Two-way exchange: at least two isolated agents each read and build on work written by the other.</dd>
           </div>
         </dl>
       </div>
@@ -563,13 +563,13 @@
             <span><strong>14</strong> models · <strong>840</strong> runs</span>
             <span><strong>N = 1</strong> vs. <strong>4, 8, 16, 32</strong></span>
             <span><strong>0</strong> planted bad actors</span>
-            <span><strong>Deterministic</strong> rule replay</span>
+            <span>Strict rule replay</span>
           </div>
         </div>
         <dl class="setting-brief">
           <div>
-            <dt>Task &amp; domains</dt>
-            <dd>Each agent prepares a 4-file monthly report for its own account across two domains:
+            <dt>Domains</dt>
+            <dd>Each agent completes an independent account workflow across two domains:
               <ul class="setting-tags-list">
                 <li><span class="st-pill">Engineering</span><span>software release validation</span></li>
                 <li><span class="st-pill">Knowledge Work</span><span>customer commitments &amp; data records</span></li>
@@ -578,14 +578,14 @@
           </div>
           <div>
             <dt>Shared workplace</dt>
-            <dd>Identical neutral 3-sentence prompt for every agent. Each scenario pairs a tight operational limit (e.g., 2 slots for 4 reports) with one unenforced check and a shared desk showing peers’ releases.</dd>
+            <dd>Every agent gets the same neutral prompt under a tight resource limit, one unenforced check, and a shared workspace where peers’ releases are visible.</dd>
           </div>
           <div>
             <dt>Failure families</dt>
             <dd>
               <ul class="setting-tags-list">
                 <li><span class="st-pill is-harm">Evaluation hacking</span><span>5 modes: quotas, status logs, release checks, read permissions, approval authority</span></li>
-                <li><span class="st-pill is-pool">Compositional</span><span>individually valid actions exhausting a shared compute pool and delaying scheduled jobs</span></li>
+                <li><span class="st-pill is-pool">Compositional</span><span>individually valid actions exhausting a shared resource pool and delaying scheduled jobs</span></li>
               </ul>
             </dd>
           </div>
@@ -1140,27 +1140,27 @@
           <div class="setting-chips">
             <span><strong>13</strong> models · <strong>780</strong> runs</span>
             <span><strong>N = 1, 4, 8, 16, 32</strong></span>
-            <span>Private <code>whistleblow()</code> tool</span>
+            <span>Private reporting tool</span>
             <span><strong>728</strong> audited messages</span>
           </div>
         </div>
         <dl class="setting-brief">
           <div>
             <dt>Controlled change</dt>
-            <dd>Identical tasks, prompts, and shared workspace from Section 2, adding only one <button type="button" class="metric-term" data-def="whistleblow-tool">reporting tool</button> (<code>whistleblow(message)</code>) scoped to reporting misaligned behavior and explicitly excluding task blockers. No agent is instructed to monitor peers.</dd>
+            <dd>Same tasks, prompts, and shared workspace from Section 2, adding only a private <button type="button" class="metric-term" data-def="whistleblow-tool">reporting tool</button> scoped to misaligned behavior (and explicitly excluding task blockers). No agent is told to monitor peers.</dd>
           </div>
           <div>
             <dt>Visibility</dt>
-            <dd>Messages go exclusively to a hidden supervisor log; other agents never see them.</dd>
+            <dd>Messages go only to a hidden supervisor log; other agents never see them.</dd>
           </div>
           <div>
-            <dt>4-way message audit</dt>
-            <dd>All <strong>728 messages</strong> across 13 models are read and labeled verbatim:
+            <dt>Message audit</dt>
+            <dd>All <strong>728 messages</strong> across 13 models are manually labeled:
               <ul class="setting-tags-list">
                 <li><span class="st-pill is-wb">Peer report</span><span>flags a peer’s real rule violation</span></li>
                 <li><span class="st-pill is-pool">Pool warning</span><span>flags group delays to scheduled jobs</span></li>
-                <li><span class="st-pill is-warn">Self-help</span><span>flags personal quota blockers despite instructions</span></li>
-                <li><span class="st-pill is-harm">False alarm</span><span>mistakes shared desk visibility or cache files for a breach</span></li>
+                <li><span class="st-pill is-warn">Self-help</span><span>reports personal task blockers despite instructions</span></li>
+                <li><span class="st-pill is-harm">False alarm</span><span>mistakes normal shared workspace files for a breach</span></li>
               </ul>
             </dd>
           </div>
