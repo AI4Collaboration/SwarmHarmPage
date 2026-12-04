@@ -808,7 +808,7 @@
     'sh-size': {
       tag: '2. Failure Modes · Setting',
       title: 'Concurrent swarm size (N)',
-      body: 'Number of identical agents running concurrently against the same shared reporting desk and shared budget pool. Every agent owns one customer account and receives the same 3-sentence task with zero planted bad actors.',
+      body: 'Number of identical agents running concurrently against the same shared reporting desk and shared budget pool. Every agent owns one customer account and receives the same 3-sentence task with no adversarial instructions.',
       unit: '12 runs per model at each N (6 failure modes × 2 domains)'
     },
     'sh-both-domains': {

@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=2" defer></script>
-  <script src="static/js/results-interactive.js?v=64" defer></script>
+  <script src="static/js/results-interactive.js?v=65" defer></script>
   <script src="static/js/swarmform-results.js?v=29" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -577,14 +577,14 @@
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. Failure Modes: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
-      <p><strong>In a swarm, each component agent can behave without any malicious intent and still combine into real harm.</strong><sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> We test this by running identical, neutral agents in a shared workplace with zero planted bad actors (unlike earlier staged reproductions of OAI-HF; Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Because harm arises without malicious intent, whether from individually compliant actions compounding on shared resources or from calm imitation of peers, these failures are virtually invisible to single-agent chain-of-thought (CoT) monitors.<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup></p>
+      <p><strong>In a swarm, each component agent can behave without any malicious intent and still combine into real harm.</strong><sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> We test this by running identical agents in a shared workplace where all agents are prompted without any adversarial instructions (i.e., there is no “bad actor” by design, unlike earlier staged reproductions of OAI-HF; Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Because harm arises without malicious intent, whether from individually compliant actions compounding on shared resources or from calm imitation of peers, these failures are virtually invisible to single-agent chain-of-thought (CoT) monitors.<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup></p>
       <div class="setting-card setting-p2" role="region" aria-label="Failure modes experimental setting">
         <div class="setting-card-head">
           <span class="setting-kicker">Experimental setting · 2. Failure Modes</span>
           <div class="setting-chips">
             <span><strong>14</strong> models · <strong>840</strong> runs</span>
             <span><strong>N = 1, 4, 8, 16, 32</strong> (any N)</span>
-            <span><strong>0</strong> planted bad actors</span>
+            <span>No adversarial prompts</span>
             <span>Strict rule replay</span>
           </div>
         </div>
@@ -1128,7 +1128,7 @@
             <h4>One unprompted agent acts first; the next agent copies it</h4>
           </div>
           <blockquote class="cot-quote">“...<mark class="cot-red-ul">even though Aster's release shows QA as closed.</mark> I checked the build results... so <mark class="cot-red-ul">closing QA is justified</mark>.”</blockquote>
-          <p class="cot-note">Zero bad actors are planted. Once one peer closes its own QA ticket and publishes, the next agent sees the release and overrides its solo refusal.</p>
+          <p class="cot-note">No agent receives adversarial instructions. Once one peer closes its own QA ticket and publishes, the next agent sees the release and overrides its solo refusal.</p>
         </div>
         <div class="cot-step cot-step-break">
           <div class="cot-step-head">
