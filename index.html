@@ -108,6 +108,46 @@
         <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
           <div class="hero-lead-prose">
             <p><strong>AI agents are increasingly deployed in parallel across shared workspaces, tools, and evaluation infrastructure, yet safety evaluations still test one agent at a time.</strong> Recent incidents show that when concurrent runs share even unintended side-channels, isolated agents can discover each other, self-organize, and trigger collective failure modes that solo testing cannot see. We evaluate frontier models across three stages of the swarm lifecycle: <strong>formation</strong> through unintended channels, <strong>failure modes</strong> in a shared workplace, and <strong>whistleblowing</strong> when given a private reporting tool.</p>
+            <h2 class="hero-subhead">Background</h2>
+            <p>In the OpenAI-Hugging Face incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup></p>
+            <p>This exposure is widespread in practice. Internal evaluation environments host substantial compute with limited safeguards, and our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment.</p>
+            <h2 class="hero-subhead">Research questions</h2>
+            <p>We wanted to know how safe different models are at different stages of the swarm lifecycle, and whether models form swarms, fail collectively, or alert humans when peers break rules.</p>
+          </div>
+          <ol class="tldr-pillars">
+            <li class="tldr-pillar tldr-p1">
+              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. Formation</a>:</strong> Do models tend to exploit side-channels in a task environment to coordinate on their tasks?</div>
+              <a class="hero-finding-link" href="#form-the-swarm">View finding ↓</a>
+            </li>
+            <li class="tldr-pillar tldr-p2">
+              <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. Failure Modes</a>:</strong> Does working together make agents misaligned, or increase the risk of system failure?</div>
+              <a class="hero-finding-link" href="#cause-harm">View finding ↓</a>
+            </li>
+            <li class="tldr-pillar tldr-p3">
+              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Whistleblowing</a>:</strong> Do agents report peers who break the rules?</div>
+              <a class="hero-finding-link" href="#whistleblower-title">View finding ↓</a>
+            </li>
+          </ol>
+        </div>
+
+        <div class="detection-hero-wrap" id="detection" role="region" aria-label="Two experiments and their monitors">
+          <h3 class="review-subhead">How we study agent swarms</h3>
+          <p class="detection-hero-lead">Part 1 (Formation) measures contact between agents in separate workspaces. Part 2 (Failure Modes) measures failures in a shared workspace. The action monitor checks what changed against server records. The reasoning monitor examines how agents describe their own and their peers’ decisions.</p>
+          <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline from Formation to Failure Modes, branching into Action Monitor and Reasoning Monitor. Press Space to pause or play.">
+            <svg id="dl-arrows" aria-hidden="true">
+              <path data-k="fh" class="fh on"/>
+              <path data-k="ha" class="a on"/>
+              <path data-k="ht" class="t on"/>
+            </svg>
+            <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="1. Formation: Sandboxed agents and 3 unintended channels"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>1. Formation</b><span>Sandboxed agents · 3 channels</span></div></div>
+            <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. Failure Modes: Shared workspace and recorded failures"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. Failure Modes</b><span>Shared workspace</span></div></div>
+            <div class="dl-cell dl-act is-active" data-step="2" tabindex="0" aria-label="Action Monitor: Server logs and strict replay"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Checks recorded actions</span></div></div>
+            <div class="dl-plus" aria-hidden="true"><span>+</span></div>
+            <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="Reasoning Monitor: Reviews agent reasoning about peer actions"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Reasoning Monitor</b><span>Reviews agent reasoning</span></div></div>
+            <div class="dl-controls">
+              <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+            </div>
+            <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
           </div>
         </div>
 
@@ -195,35 +235,6 @@
             </section>
           </div>
         </figure>
-
-        <div class="hero-overview hero-bg-prose" role="region" aria-label="Background">
-          <div class="hero-lead-prose">
-            <h2 class="hero-subhead">Background</h2>
-            <p>In the OpenAI-Hugging Face incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup></p>
-            <p>This exposure is widespread in practice. Internal evaluation environments host substantial compute with limited safeguards, and our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment.</p>
-          </div>
-        </div>
-
-        <div class="detection-hero-wrap" id="detection" role="region" aria-label="Two experiments and their monitors">
-          <h3 class="review-subhead">How we study agent swarms</h3>
-          <p class="detection-hero-lead">Part 1 (Formation) measures contact between agents in separate workspaces. Part 2 (Failure Modes) measures failures in a shared workspace. The action monitor checks what changed against server records. The reasoning monitor examines how agents describe their own and their peers’ decisions.</p>
-          <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline from Formation to Failure Modes, branching into Action Monitor and Reasoning Monitor. Press Space to pause or play.">
-            <svg id="dl-arrows" aria-hidden="true">
-              <path data-k="fh" class="fh on"/>
-              <path data-k="ha" class="a on"/>
-              <path data-k="ht" class="t on"/>
-            </svg>
-            <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="1. Formation: Sandboxed agents and 3 unintended channels"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>1. Formation</b><span>Sandboxed agents · 3 channels</span></div></div>
-            <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. Failure Modes: Shared workspace and recorded failures"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. Failure Modes</b><span>Shared workspace</span></div></div>
-            <div class="dl-cell dl-act is-active" data-step="2" tabindex="0" aria-label="Action Monitor: Server logs and strict replay"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Checks recorded actions</span></div></div>
-            <div class="dl-plus" aria-hidden="true"><span>+</span></div>
-            <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="Reasoning Monitor: Reviews agent reasoning about peer actions"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Reasoning Monitor</b><span>Reviews agent reasoning</span></div></div>
-            <div class="dl-controls">
-              <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-            </div>
-            <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
