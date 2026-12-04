@@ -3517,6 +3517,21 @@ section.life-half {
 .formation-plot .series-2 .plot-fill {
   background: var(--series);
 }
+#whistleblow-effect-plot {
+  --plot-primary: #d46a7e;
+  --plot-secondary: #167669;
+}
+[data-theme="dark"] #whistleblow-effect-plot {
+  --plot-primary: #f08da0;
+  --plot-secondary: #4fd1b5;
+}
+#whistleblow-effect-plot .plot-legend .series-1::before,
+#whistleblow-effect-plot .plot-fill.series-1 {
+  background: var(--series);
+}
+#whistleblow-effect-plot .plot-band.plot-band-prog {
+  grid-template-columns: minmax(0, 1fr) 9.8em;
+}
 .formation-plot .plot-row {
   padding: .28rem 0;
 }
@@ -4667,7 +4682,7 @@ h3.rq-subhead,
   text-wrap: pretty;
 }
 h2.hero-subhead {
-  margin: 18px 0 8px !important;
+  margin: 0 0 12px !important;
 }
 h2.hero-subhead,
 h3.rq-subhead {
@@ -4836,13 +4851,13 @@ main pre code,
   margin-top: 0 !important;
 }
 .lw-tldr {
-  margin: 8px 0 18px !important;
+  margin: 14px 0 46px !important;
 }
 :is(.section-bridge, .hero-lead-prose, .lw-tldr, .study-prose > p, .comp-ci-list, .setting-card .setting-brief dd) code {
   white-space: nowrap;
 }
 .hero-lead-prose {
-  margin-bottom: 18px !important;
+  margin-bottom: 30px !important;
 }
 #motivation.overview {
   padding-top: 4px !important;
@@ -5586,4 +5601,80 @@ section.institutions[hidden] {
   font-weight: 650;
   color: var(--text);
 }
+
+/* Mobile spacing & responsive chart/card optimization */
+@media (max-width: 680px) {
+  .lw-tldr {
+    padding: 15px 16px 17px !important;
+    margin: 12px 0 36px !important;
+  }
+  .hero-lead-prose {
+    margin-bottom: 24px !important;
+  }
+  .intro-rq-list {
+    font-size: 15.5px;
+    line-height: 1.56;
+    gap: 6px;
+  }
+  section.life-half,
+  #panel-swarmform.life-half {
+    margin-top: 38px !important;
+  }
+  .rq-subsection {
+    margin-top: 30px !important;
+  }
+  /* Stack plot rows cleanly onto 2 lines so long model names never collide with bars */
+  .rate-plot {
+    padding: 14px 14px 12px !important;
+  }
+  .rate-plot .plot-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 5px !important;
+    padding: 8px 0 !important;
+  }
+  .rate-plot .plot-label {
+    font-size: 13.5px !important;
+    white-space: normal;
+  }
+  .plot-band.plot-band-prog {
+    grid-template-columns: minmax(0, 1fr) 10.6em !important;
+    gap: 0.55rem !important;
+  }
+  #whistleblow-effect-plot .plot-band.plot-band-prog {
+    grid-template-columns: minmax(0, 1fr) 8.4em !important;
+    gap: 0.55rem !important;
+  }
+  .plot-value.plot-value-prog {
+    font-size: 12.5px !important;
+  }
+  /* Clean 2-column mobile grid for 5-step Opus escalation strip (with N=32 spanning full width) */
+  .escalation-strip {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .escalation-strip .esc-arr {
+    display: none !important;
+  }
+  .escalation-strip .esc-step {
+    padding: 9px 6px !important;
+  }
+  .escalation-strip .esc-step:last-child {
+    grid-column: span 2;
+  }
+  .comp-visual-3d .dl-comp {
+    height: 220px !important;
+  }
+  .case-study-head {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 6px !important;
+  }
+}
+@media (max-width: 520px) {
+  .evidence-tabs {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
 

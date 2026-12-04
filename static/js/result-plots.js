@@ -42,7 +42,7 @@ function renderResultPlot(figure, { title, context, series, rows, progressive = 
         if (idx > 0 && e.pct > 0 && e.pct < ordered[0].pct) fill.classList.add('has-step-edge');
         track.append(fill);
       });
-      const fmt = e => (e.pct === null ? 'N/A' : Number(e.pct.toFixed(1)) + '%');
+      const fmt = e => (e.pct === null ? 'N/A' : e.pct.toFixed(1) + '%');
       const valsText = entries.every(e => e.pct === null)
         ? 'N/A'
         : entries.map(fmt).join(' → ');
