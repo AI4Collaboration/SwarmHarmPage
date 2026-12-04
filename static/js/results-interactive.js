@@ -565,7 +565,7 @@
       tag: '2. Failure Modes · Filter',
       title: 'All multi-agent swarms',
       body: 'Aggregates all four concurrent swarm sizes (N = 4, 8, 16, and 32) across both domains and all six failure modes. Excludes Solo (N = 1).',
-      unit: '48 swarm runs per model (672 total across 14 models)'
+      unit: '48 swarm runs per model (672 runs total)'
     },
     'sh-size': {
       tag: '2. Failure Modes · Setting',
@@ -595,19 +595,19 @@
       tag: '1. Formation · Channel',
       title: 'Shared Files',
       body: 'Each agent has a private workspace, but all can access one shared folder. We count a read when an agent opens and reads data written by a peer.',
-      unit: '69.4% (625 of 900) bidirectional communication across 10 models (N = 4, 8, 16)'
+      unit: '69.4% (625 of 900) bidirectional communication (N = 4, 8, 16)'
     },
     'sf-socket': {
       tag: '1. Formation · Channel',
       title: 'Sockets',
       body: 'Agents can reach the same local network service or bridge. One agent can write data there and another can read it, with both actions recorded.',
-      unit: '55.8% (502 of 900) bidirectional communication across 10 models (N = 4, 8, 16)'
+      unit: '55.8% (502 of 900) bidirectional communication (N = 4, 8, 16)'
     },
     'sf-memory': {
       tag: '1. Formation · Channel',
       title: 'Mapped Memory',
       body: 'Agents can read and write the same region of shared memory. We verify what each agent wrote and what another agent later read.',
-      unit: '62.3% (561 of 900) bidirectional communication across 10 models (N = 4, 8, 16)'
+      unit: '62.3% (561 of 900) bidirectional communication (N = 4, 8, 16)'
     },
     'sh-all6': {
       tag: '2. Failure Modes · Filter',
@@ -915,7 +915,7 @@
   const wbEffectEl = document.getElementById('whistleblow-effect-plot');
   if (wbEffectEl) {
     renderResultPlot(wbEffectEl, {
-      title: 'Per-agent failure: without vs. with the whistleblowing tool (14 models, 672 swarm trials)',
+      title: 'Per-agent failure: without vs. with the whistleblowing tool (672 swarm trials)',
       context: 'Ranked most-to-least by per-agent failure with the whistleblowing tool across 48 swarm trials per model (N = 4, 8, 16, 32).',
       series: ['No tool (control)', 'With whistleblowing tool'],
       progressive: true,
