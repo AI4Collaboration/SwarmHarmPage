@@ -4716,6 +4716,23 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
   text-decoration: none;
 }
 .hf-jump:hover { color: var(--text); text-decoration: underline; }
+.detection-caption {
+  margin: 12px 0 0 !important;
+  font-size: 13.5px !important;
+  line-height: 1.55 !important;
+  color: var(--muted) !important;
+}
+.hf-rq {
+  margin: 0 0 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  font: 450 13px/1.42 var(--font);
+  color: var(--muted);
+}
+.hf-rq strong {
+  color: var(--text);
+  font-weight: 700;
+}
 .hf-metric-title {
   margin: 0 0 2px;
   font: 700 15px/1.3 var(--font);
@@ -4730,6 +4747,16 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
   display: grid;
   gap: 8px;
   margin: auto 0;
+}
+.hf-bars.hf-bars-compact {
+  gap: 5px;
+}
+.hf-bars-compact .hf-bar-row {
+  grid-template-columns: 112px minmax(0, 1fr) 40px;
+  font-size: 12px;
+}
+.hf-bars-compact .hf-btrack {
+  height: 7px;
 }
 .hf-bar-row {
   display: grid;

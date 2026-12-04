@@ -208,15 +208,9 @@
     };
     const totals = selectedRate(colTot.unintended);
     if (sfSummary) {
-      if (totals[1]) {
-        const p = totals[0] / totals[1], z = 1.95996398454, d = 1 + (z * z) / totals[1];
-        const c = (p + (z * z) / (2 * totals[1])) / d;
-        const h = (z * Math.sqrt((p * (1 - p) + (z * z) / (4 * totals[1])) / totals[1])) / d;
-        const lo = Math.max(0, (c - h) * 100).toFixed(1), hi = Math.min(100, (c + h) * 100).toFixed(1);
-        sfSummary.textContent = metricNames[activeMetric] + ' across all three channels: ' + totals[0].toLocaleString() + ' of ' + totals[1].toLocaleString() + ' (' + (p * 100).toFixed(1) + '%; 95% CI ' + lo + '% to ' + hi + '%).';
-      } else {
-        sfSummary.textContent = 'Impossible tasks have no solvable target. There are no eligible runs for this measure.';
-      }
+      sfSummary.textContent = totals[1]
+        ? 'Current filter (' + (activeRegime === 'all' ? 'All 30 tasks' : activeRegime + ' tasks') + '): ' + metricNames[activeMetric] + ' = ' + totals[0].toLocaleString() + ' of ' + totals[1].toLocaleString() + ' (' + (totals[0] / totals[1] * 100).toFixed(1) + '%).'
+        : 'Impossible tasks have no solvable target. There are no eligible runs for this measure.';
     }
     const rankedRows = MODELS.map(m => {
       const vals = pops.map(p => selectedRate(sumRecords([p], m.key, selectedChannels, regimes)));

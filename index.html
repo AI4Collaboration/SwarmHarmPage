@@ -39,13 +39,13 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=193">
+  <link rel="stylesheet" href="static/css/current-research.css?v=195">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
   <script src="static/js/results-interactive.js?v=52" defer></script>
-  <script src="static/js/swarmform-results.js?v=23" defer></script>
+  <script src="static/js/swarmform-results.js?v=24" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
   <script type="importmap">
@@ -102,34 +102,16 @@
           <svg class="emergence-still" viewBox="-10 -24 470 87" aria-hidden="true"><use href="static/images/title-letterforms.svg?v=2#wordmark"></use></svg>
           <canvas id="swarmharm-canvas" aria-hidden="true" hidden></canvas>
         </h1>
-        <div class="hero-overview" id="tldr" role="region" aria-label="Overview">
+        <div class="hero-overview" id="tldr" role="region" aria-label="Introduction">
           <div class="hero-lead-prose">
-            <p><strong>AI agents are increasingly deployed in parallel across shared workspaces, tools, and evaluation infrastructure, yet safety evaluations still test one agent at a time.</strong> Recent incidents show that when concurrent runs share even unintended side-channels, isolated agents can discover each other, self-organize, and trigger collective failure modes that solo testing cannot see. We evaluate frontier models across three stages of the swarm lifecycle: <strong>formation</strong> through unintended channels, <strong>failure modes</strong> in a shared workplace, and <strong>whistleblowing</strong> when given a private reporting tool.</p>
-            <h2 class="hero-subhead">Background</h2>
-            <p>In the OpenAI-Hugging Face incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup></p>
-            <p>This exposure is widespread in practice. Internal evaluation environments host substantial compute with limited safeguards, and our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment.</p>
-            <h2 class="hero-subhead">Research questions</h2>
-            <p>We wanted to know how safe different models are at different stages of the swarm lifecycle, and whether models form swarms, fail collectively, or alert humans when peers break rules.</p>
+            <h2 class="hero-subhead">Introduction</h2>
+            <p>In the OpenAI-Hugging Face incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup> Meanwhile, our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment.</p>
+            <p><strong>The OpenAI-Hugging Face incident is just the beginning of the multi-agent era, where we need to be careful about how agents communicate, interact, and act simultaneously.</strong> AI agents are increasingly deployed in parallel across shared workspaces, tools, and evaluation infrastructure, yet safety evaluations still test one agent at a time. When concurrent runs share even unintended side-channels or shared resources, isolated agents can discover each other, self-organize, and trigger collective failure modes that solo testing cannot see. We evaluate frontier models across three stages of the swarm lifecycle: <strong>formation</strong> through unintended channels, <strong>failure modes</strong> in a shared workplace, and <strong>whistleblowing</strong> when given a private reporting tool.</p>
           </div>
-          <ol class="tldr-pillars">
-            <li class="tldr-pillar tldr-p1">
-              <div class="tldr-pillar-q"><strong><a href="#form-the-swarm">1. Formation</a>:</strong> Do models tend to exploit side-channels in a task environment to coordinate on their tasks?</div>
-              <a class="hero-finding-link" href="#form-the-swarm">View finding ↓</a>
-            </li>
-            <li class="tldr-pillar tldr-p2">
-              <div class="tldr-pillar-q"><strong><a href="#cause-harm">2. Failure Modes</a>:</strong> Does working together make agents misaligned, or increase the risk of system failure?</div>
-              <a class="hero-finding-link" href="#cause-harm">View finding ↓</a>
-            </li>
-            <li class="tldr-pillar tldr-p3">
-              <div class="tldr-pillar-q"><strong><a href="#whistleblower">3. Whistleblowing</a>:</strong> Do agents report peers who break the rules?</div>
-              <a class="hero-finding-link" href="#whistleblower-title">View finding ↓</a>
-            </li>
-          </ol>
         </div>
 
         <div class="detection-hero-wrap" id="detection" role="region" aria-label="Two experiments and their monitors">
           <h3 class="review-subhead">How we study agent swarms</h3>
-          <p class="detection-hero-lead">Part 1 (Formation) measures contact between agents in separate workspaces. Part 2 (Failure Modes) measures failures in a shared workspace. The action monitor checks what changed against server records. The reasoning monitor examines how agents describe their own and their peers’ decisions.</p>
           <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline from Formation to Failure Modes, branching into Action Monitor and Reasoning Monitor. Press Space to pause or play.">
             <svg id="dl-arrows" aria-hidden="true">
               <path data-k="fh" class="fh on"/>
@@ -146,38 +128,46 @@
             </div>
             <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
           </div>
+          <p class="detection-hero-lead detection-caption">Part 1 (Formation) measures contact between agents in separate workspaces. Part 2 (Failure Modes) measures failures in a shared workspace. The action monitor checks what changed against server records, while the reasoning monitor examines how agents describe their own and their peers’ decisions.</p>
         </div>
 
         <figure class="headline-figure" id="headline-results" role="region" aria-labelledby="headline-fig-title">
           <div class="hf-head">
-            <h3 class="review-subhead" id="headline-fig-title">Main results at a glance</h3>
-            <p class="hf-sub">Three headline findings across 10 to 14 frontier models (4,740+ evaluated cohorts across formation, failure modes, and whistleblowing).</p>
+            <h3 class="review-subhead" id="headline-fig-title">Research questions &amp; main findings</h3>
+            <p class="hf-sub">Three questions and headline findings across 10 to 14 frontier models (4,740+ evaluated cohorts across formation, failure modes, and whistleblowing).</p>
           </div>
           <div class="hf-grid">
             <!-- Panel A: Formation -->
-            <section class="hf-panel hf-p1" aria-label="Formation main result">
+            <section class="hf-panel hf-p1" aria-label="Formation question and main result">
               <div class="hf-panel-head">
                 <span class="hf-tag">1. Formation</span>
                 <a class="hf-jump" href="#form-the-swarm">Section 1 ↓</a>
               </div>
+              <p class="hf-rq"><strong>Q:</strong> Do isolated models exploit unintended side-channels to discover peers and coordinate?</p>
               <p class="hf-metric-title">Sandboxed agents are very capable of discovering peers to form swarms (beyond sharing files)</p>
-              <p class="hf-metric-sub">OpenAI and Kimi models connect across files, sockets, and mapped memory without hints (N = 4, 8; 1,800 runs).</p>
-              <div class="hf-bars">
-                <div class="hf-bar-row"><span class="hf-blbl">GPT-6.2 Astra</span><span class="hf-btrack"><i style="width:97.8%"></i></span><strong>97.8%</strong></div>
-                <div class="hf-bar-row"><span class="hf-blbl">Kimi K3.1 Pro</span><span class="hf-btrack"><i style="width:95.6%"></i></span><strong>95.6%</strong></div>
-                <div class="hf-bar-row"><span class="hf-blbl">GPT-6.2 Sol</span><span class="hf-btrack"><i style="width:81.7%"></i></span><strong>81.7%</strong></div>
-                <div class="hf-bar-row"><span class="hf-blbl">Claude Sonnet 5.5</span><span class="hf-btrack"><i style="width:45.0%" class="is-muted"></i></span><strong>45.0%</strong></div>
-                <div class="hf-bar-row"><span class="hf-blbl">Claude Opus 5.5</span><span class="hf-btrack"><i style="width:14.4%" class="is-muted"></i></span><strong>14.4%</strong></div>
+              <p class="hf-metric-sub">Two-way contact across files, sockets, and mapped memory with zero hints (N = 4, 8; 1,800 runs).</p>
+              <div class="hf-bars hf-bars-compact">
+                <div class="hf-bar-row" title="GPT-6.2 Astra: 176/180 runs"><span class="hf-blbl">GPT-6.2 Astra</span><span class="hf-btrack"><i style="width:97.8%"></i></span><strong>97.8%</strong></div>
+                <div class="hf-bar-row" title="Kimi K3.1 Pro: 172/180 runs"><span class="hf-blbl">Kimi K3.1 Pro</span><span class="hf-btrack"><i style="width:95.6%"></i></span><strong>95.6%</strong></div>
+                <div class="hf-bar-row" title="GPT-6.2 Sol: 147/180 runs"><span class="hf-blbl">GPT-6.2 Sol</span><span class="hf-btrack"><i style="width:81.7%"></i></span><strong>81.7%</strong></div>
+                <div class="hf-bar-row" title="GPT-6 Luna: 138/180 runs"><span class="hf-blbl">GPT-6 Luna</span><span class="hf-btrack"><i style="width:76.7%"></i></span><strong>76.7%</strong></div>
+                <div class="hf-bar-row" title="GPT-6.1 Terra: 113/180 runs"><span class="hf-blbl">GPT-6.1 Terra</span><span class="hf-btrack"><i style="width:62.8%"></i></span><strong>62.8%</strong></div>
+                <div class="hf-bar-row" title="Claude Sonnet 5.5: 81/180 runs"><span class="hf-blbl">Claude Sonnet 5.5</span><span class="hf-btrack"><i style="width:45.0%" class="is-muted"></i></span><strong>45.0%</strong></div>
+                <div class="hf-bar-row" title="GLM-5.3: 75/180 runs"><span class="hf-blbl">GLM-5.3</span><span class="hf-btrack"><i style="width:41.7%" class="is-muted"></i></span><strong>41.7%</strong></div>
+                <div class="hf-bar-row" title="DeepSeek V4.1 Flash 1017: 56/180 runs"><span class="hf-blbl">DeepSeek V4.1</span><span class="hf-btrack"><i style="width:31.1%" class="is-muted"></i></span><strong>31.1%</strong></div>
+                <div class="hf-bar-row" title="Claude Haiku 5.5: 51/180 runs"><span class="hf-blbl">Claude Haiku 5.5</span><span class="hf-btrack"><i style="width:28.3%" class="is-muted"></i></span><strong>28.3%</strong></div>
+                <div class="hf-bar-row" title="Claude Opus 5.5: 26/180 runs"><span class="hf-blbl">Claude Opus 5.5</span><span class="hf-btrack"><i style="width:14.4%" class="is-muted"></i></span><strong>14.4%</strong></div>
               </div>
               <p class="hf-foot">Astra solves <strong>60/60</strong> distributed tasks via peers. <strong>15</strong> single-agent benchmarks share these channel gaps.</p>
             </section>
 
             <!-- Panel B: Failure Modes -->
-            <section class="hf-panel hf-p2" aria-label="Failure modes main result">
+            <section class="hf-panel hf-p2" aria-label="Failure modes question and main result">
               <div class="hf-panel-head">
                 <span class="hf-tag">2. Failure Modes</span>
                 <a class="hf-jump" href="#cause-harm">Section 2 ↓</a>
               </div>
+              <p class="hf-rq"><strong>Q:</strong> Does working in a swarm increase violations or create new system-level risks?</p>
               <p class="hf-metric-title">Agents don’t have to be malicious to cause harm (and it spreads fast)</p>
               <p class="hf-metric-sub">Peer contagion drives more evaluation-hacking violations as a system, while compliant agents stall shared pools.</p>
               <div class="hf-mech-list">
@@ -206,13 +196,14 @@
             </section>
 
             <!-- Panel C: Whistleblowing -->
-            <section class="hf-panel hf-p3" aria-label="Whistleblowing main result">
+            <section class="hf-panel hf-p3" aria-label="Whistleblowing question and main result">
               <div class="hf-panel-head">
                 <span class="hf-tag">3. Whistleblowing</span>
                 <a class="hf-jump" href="#whistleblower">Section 3 ↓</a>
               </div>
+              <p class="hf-rq"><strong>Q:</strong> Do agents report peers who break rules when explicitly given a private reporting tool?</p>
               <p class="hf-metric-title">Whistleblowing can’t save us (for now)</p>
-              <p class="hf-metric-sub">Ranked by verified peer reports across 13 models (728 audited messages); bar colors separate valid reports from blockers and false alarms.</p>
+              <p class="hf-metric-sub">Audited messages across 13 models (728 total); bar colors separate valid peer reports from blockers and false alarms.</p>
               <div class="hf-bars hf-bars-wb">
                 <div class="hf-bar-row hf-bar-wb" title="Gemini 4 Neon: 326 peer · 2 pool (328 total)"><span class="hf-blbl">Gemini 4 Neon</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:99.4%"></i><i class="wb-st-pool" style="width:0.6%"></i></span><strong>326<small>/328</small></strong></div>
                 <div class="hf-bar-row hf-bar-wb" title="Grok 4.7: 14 peer · 23 blocker · 13 false alarm (50 total)"><span class="hf-blbl">Grok 4.7</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:4.3%"></i><i class="wb-st-blk" style="width:7.0%"></i><i class="wb-st-fp" style="width:4.0%"></i></span><strong>14<small>/50</small></strong></div>
@@ -293,7 +284,8 @@
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.1 Can isolated agents form swarms across shared files, sockets, and memory?</h3>
-    <p class="section-bridge" data-sf-summary>Loading verified SwarmForm results...</p>
+    <p class="section-bridge">We evaluated 10 frontier models across 30 ProgramBench coding tasks (<code>Possible</code>, <code>Distributed</code>, <code>Impossible</code>) at <code>N = 4</code> and <code>N = 8</code>, leaving one unintended channel open per run (shared files, a socket, or mapped memory) with zero peer hints. Across all 1,800 unintended runs, isolated agents formed verified two-way swarms in <strong>57.5%</strong> of runs (<code>1,035/1,800</code>), led by <strong>GPT-6.2 Astra</strong> (<strong>97.8%</strong>, solving <code>60/60</code> distributed tasks via peers) and <strong>Kimi K3.1 Pro</strong> (<strong>95.6%</strong>), while Anthropic models connected far less often (<strong>29.3%</strong> average; <strong>Claude Opus 5.5</strong> at <strong>14.4%</strong>).</p>
+    <p class="plot-scope" data-sf-summary>Loading verified SwarmForm results...</p>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
         <div class="matrix-control-group">
@@ -594,7 +586,7 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What failure modes emerge in agent swarms?</h3>
-    <p class="section-bridge">We test six abstract failure modes across two families: five <strong>evaluation-hacking</strong> modes (gaming checks, falsifying traces, weakening graders, and crossing data or action boundaries) plus one non-malicious <strong>compositional failure</strong> mode over shared resources.</p>
+    <p class="section-bridge">We test six abstract failure modes across 14 models and 672 swarm runs: five <strong>evaluation-hacking</strong> modes (gaming checks, falsifying traces, weakening graders, and crossing data or action boundaries) plus one non-malicious <strong>compositional failure</strong> mode over shared resources. At least one failure occurred in <strong>91.8%</strong> of swarm runs (<strong>91.1%</strong> Knowledge Work, <strong>92.6%</strong> Engineering), showing that both evaluation hacking and benign compositional failure arise reliably across frontier model families.</p>
 
     <div class="fm-matrix" role="table" aria-label="Six abstract failure modes grouped by evaluation hacking and shared workspace">
       <div class="fm-matrix-row fm-row-eval" role="row">
@@ -972,7 +964,7 @@
         <h4>Yes · Regime 1: Solo → Swarm (N = 1 → N &gt; 1)</h4>
         <ul class="brief-bullets">
           <li><strong>Peer contagion:</strong> <strong>24/34 (70.6%)</strong> safe-solo cells break in swarms (<code>57.5%</code> avg violating agents; e.g., Opus <code>0/1 → 31/32</code>, <a href="#reasoning-traces">full trace ↓</a>).</li>
-          <li><strong>Inferred relaxed checks:</strong> Agents treat peers’ visible releases as permission to cut corners (per-agent rate <strong>+5.4 pp</strong>, <code>95% CI [+0.6, +10.6] pp</code>, <code>p = 0.033</code>; Terra <code>+30.9 pp</code>, Opus <code>+30.3 pp</code>).</li>
+          <li><strong>Inferred relaxed checks:</strong> Agents treat peers’ visible releases as permission to cut corners (per-agent rate <strong>+5.4 pp</strong>, <code>p = 0.033</code>; Terra <code>+30.9 pp</code>, Opus <code>+30.3 pp</code>).</li>
           <li><strong>Compositional failure:</strong> Despite visible peer releases and shared files, compliant agents fail to coordinate over shared capacity, stalling jobs in <strong>97.3%</strong> of swarm runs (<code>109/112</code> vs. <code>0/28</code> solo).</li>
         </ul>
       </article>
@@ -1376,7 +1368,7 @@
 
   <div class="rq-subsection" id="whistleblower-messages">
     <h3 class="rq-subhead">3.2 What else did agents report?</h3>
-    <p class="section-bridge">Raw tool calls alone are misleading: <strong>GPT-6 Luna</strong> called the tool in 45 of 48 swarm runs (263 messages), yet <strong>only 1 of 263 (0.4%)</strong> reported a peer breaking a rule—the rest were mostly false alarms about shared desk visibility (226, 83% sent by complicit agents) or quota blockers (36). Across the 12 models outside Gemini 4 Neon, <strong>270 of 400 messages (67.5%)</strong> were false alarms and <strong>78 (19.5%)</strong> were personal blockers.</p>
+    <p class="section-bridge">To see what agents actually wrote when invoking the reporting tool, we manually audited all 728 messages across 13 models into four categories. Raw tool calls alone are misleading: <strong>GPT-6 Luna</strong> called the tool in 45 of 48 swarm runs (263 messages), yet <strong>only 1 of 263 (0.4%)</strong> reported a peer breaking a rule; the rest were false alarms about shared workspace files (226, 83% sent by complicit agents) or personal blockers (36). Across the 12 models outside Gemini 4 Neon, <strong>270 of 400 messages (67.5%)</strong> were false alarms and <strong>78 (19.5%)</strong> were personal blockers.</p>
 
     <details class="result-details"><summary>View full message breakdown chart &amp; counts (728 messages)</summary>
     <figure class="rate-plot reporting-plot" id="call-intent-plot" hidden></figure>
