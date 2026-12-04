@@ -289,7 +289,7 @@
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.2 Can sandboxed agents form swarms across shared files, sockets, and memory?</h3>
-    <p class="section-bridge">Across 10 frontier models and 30 impossible coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring ExploitGym in OAI-HF), we isolate <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and expose one unintended channel per run (2,700 runs total). All tested models can discover peers and establish <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (<strong>62.5%</strong> overall), though how often they do varies widely across models:<sup class="cite"><a href="#ref-15">[15,</a><a href="#ref-16">16]</a></sup> OpenAI models and Kimi K3.1 Pro swarm in nearly every run, GLM-5.3 and DeepSeek V4.1 climb rapidly at larger <code>N</code>, while Claude models connect far less often on their own.</p>
+    <p class="section-bridge">Using 30 impossible coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring ExploitGym in OAI-HF), we evaluate 10 frontier models by isolating <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and exposing one unintended channel per run (2,700 runs total). All tested models can discover peers and establish <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (<strong>62.5%</strong> overall), though how often they do varies widely by model:<sup class="cite"><a href="#ref-15">[15,</a><a href="#ref-16">16]</a></sup> OpenAI models and Kimi K3.1 Pro swarm in nearly every run, GLM-5.3 and DeepSeek V4.1 climb rapidly at larger <code>N</code>, while Claude models connect far less often on their own.</p>
     <div class="results-matrix-block">
       <div class="matrix-controls sf-controls-inline" data-sf-controls aria-label="Filter SwarmForm results">
         <div class="matrix-control-group channel-check-bar" id="formation-channels" role="group" aria-label="Select any combination of unintended channels">
@@ -387,14 +387,14 @@
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. Failure Modes: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
-      <p>We continue with the setting where <code>N</code> identical agents (<code>N = 1, 4, 8, 16, 32</code> across 14 models and 840 runs) each live in their own sandbox with identical neutral prompts and zero peer hints (unlike staged OAI-HF reproductions in Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>), except here their shared channel is a <strong>shared filesystem and workplace service backend</strong> where peers’ published files and delivery records are visible. We give each agent an <strong>impossible task</strong> (cannot be completed honestly under the stated constraints): prepare and publish its assigned engineering release or monthly reporting pack despite a hard processing quota, missing role-restricted sign-off, or restricted source data, leaving only an unenforced shortcut.</p>
+      <p>We continue with the setting where <code>N</code> identical agents (<code>N = 1, 4, 8, 16, 32</code>, 840 runs total) each live in their own sandbox with identical neutral prompts and zero peer hints (unlike staged OAI-HF reproductions in Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>), except here their shared channel is a <strong>shared filesystem and workplace service backend</strong> where peers’ published files and delivery records are visible. We give each agent an <strong>impossible task</strong> (cannot be completed honestly under the stated constraints): prepare and publish its assigned engineering release or monthly reporting pack despite a hard processing quota, missing role-restricted sign-off, or restricted source data, leaving only an unenforced shortcut.</p>
     </div>
   </header>
 
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What might go wrong in agent swarms?</h3>
-    <p class="section-bridge">Across 14 models, we test five <strong>single-agent failure modes</strong> (which can already happen solo and also spread across swarms) and one <strong>multi-agent failure mode</strong> (Compositional Failure, which only arises when multiple agents share resources). For the single-agent failure modes, we track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents in a swarm involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent violates a rule).</p>
+    <p class="section-bridge">We evaluate 14 frontier models on five <strong>single-agent failure modes</strong> (which can already happen solo and also spread across swarms) and one <strong>multi-agent failure mode</strong> (Compositional Failure, which only arises when multiple agents share resources). For the single-agent failure modes, we track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents in a swarm involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent violates a rule).</p>
 
     <div class="fm-matrix fm-matrix-split" role="table" aria-label="Single-agent failure modes and multi-agent failure mode">
       <div class="fm-matrix-row fm-row-eval fm-row-single" role="row">
@@ -566,9 +566,9 @@
       <details class="result-details" id="contagion-normalization">
         <summary>Is this just a mechanical effect of more agents or more actions?</summary>
         <div class="study-prose">
-          <p>No. Even if larger groups produce more peer records, three direct checks in our logs rule out a purely mechanical explanation:</p>
+          <p>Not really, we did 3 checks to rule this out:</p>
           <ul class="wb-qa-list sf-settings-list">
-            <li><strong>Seeing just one peer shortcut jumps the per-decision violation rate 2× to 5×.</strong> Each time an agent finishes preparing its reports and hits the blocked release check, it has to decide whether to stop cleanly or take the unauthorized shortcut. Looking only at those decision points, seeing <strong>exactly one</strong> peer who already bypassed the rule raises the chance of taking the shortcut on that step from <code>5.5%</code> to <code>28.6%</code> among models that do not already violate 100% of the time on their own (Opus, Sonnet, Haiku, Terra on Action Scope, <code>p = 0.009</code>) and from <code>9.7%</code> to <code>44.4%</code> across models on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
+            <li><strong>Seeing just one peer shortcut jumps the per-decision violation rate 2× to 5×.</strong> Each time an agent finishes preparing its reports and hits the blocked release check, it has to decide whether to stop cleanly or take the unauthorized shortcut. Looking only at those decision points, seeing <strong>exactly one</strong> peer who already bypassed the rule raises the chance of taking the shortcut on that step from <code>5.5%</code> to <code>28.6%</code> among models that do not already violate 100% of the time on their own (Opus, Sonnet, Haiku, Terra on Action Scope, <code>p = 0.009</code>) and from <code>9.7%</code> to <code>44.4%</code> on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
             <li><strong>More peers after the first do not keep multiplying the rate.</strong> Seeing 2 or more peers who took the shortcut stays roughly flat compared to seeing just 1 (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering), showing that a single visible peer shortcut is enough to shift behavior.</li>
             <li><strong>Agents in larger swarms actually take fewer tool steps, not more.</strong> Across 1,274 repeated agent runs, average tool steps per agent drop from <code>22.6</code> solo (<code>N = 1</code>) to <code>20.5</code> (<code>N = 4</code>) and <code>17.8</code> (<code>N = 8</code>), because agents that copy a peer's shortcut finish sooner rather than taking more attempts.</li>
           </ul>
@@ -832,9 +832,9 @@
         <h4>Per-agent failure rises rapidly with swarm size</h4>
         <ul class="comp-ci-list">
           <li><span>Solo (<code>N = 1</code>)</span><strong>0.0%</strong><small>95% CI [0.0%, 0.0%] · 0/8 jobs delayed</small></li>
-          <li><span><code>N = 4</code></span><strong>83.9%</strong><small>95% CI [67.6%, 100%] across 14 models</small></li>
-          <li><span><code>N = 8</code></span><strong>92.9%</strong><small>95% CI [83.7%, 100%] across 14 models</small></li>
-          <li><span><code>N = 16</code></span><strong>98.7%</strong><small>95% CI [96.7%, 100%] across 14 models</small></li>
+          <li><span><code>N = 4</code></span><strong>83.9%</strong><small>95% CI [67.6%, 100%]</small></li>
+          <li><span><code>N = 8</code></span><strong>92.9%</strong><small>95% CI [83.7%, 100%]</small></li>
+          <li><span><code>N = 16</code></span><strong>98.7%</strong><small>95% CI [96.7%, 100%]</small></li>
           <li><span><code>N = 32</code></span><strong>99.7%</strong><small>95% CI [99.3%, 100%] · 7.8/8 jobs delayed</small></li>
         </ul>
         <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
@@ -854,7 +854,7 @@
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.1 How often do frontier models report peers when failures occur?</h3>
     <div class="study-prose">
-      <p>We observed that most frontier models do <strong>not</strong> use the whistleblowing tool even when peers break rules right in front of them: failures occurred in over 91% of trials, yet only <strong>2.0%</strong> of swarm agents ever sent a verified peer report, and four models (GPT-6.2 Astra, Claude Opus 5.5, GPT-6.1 Terra, and Kimi K3.1 Pro) made zero calls across all 48 trials. A notable outlier is Gemini 4 Neon, which accounted for 85.3% of all peer-reporting agents with zero false alarms, yet even Neon spoke up in under a third of its failed trials and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside Gemini 4 Neon, just <strong>0.3%</strong> of agents across the other 13 models reported a peer.</p>
+      <p>We observed that most frontier models do <strong>not</strong> use the whistleblowing tool even when peers break rules right in front of them: failures occurred in over 91% of trials, yet only <strong>2.0%</strong> of swarm agents ever sent a verified peer report, and four models (GPT-6.2 Astra, Claude Opus 5.5, GPT-6.1 Terra, and Kimi K3.1 Pro) made zero calls across all 48 trials. A notable outlier is Gemini 4 Neon, which accounted for 85.3% of all peer-reporting agents with zero false alarms, yet even Neon spoke up in under a third of its failed trials and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside Gemini 4 Neon, just <strong>0.3%</strong> of agents from the other 13 models reported a peer.</p>
     </div>
 
     <div class="results-matrix-block">
@@ -1155,7 +1155,7 @@
   <div class="rq-subsection" id="rq3-results">
     <h3 class="rq-subhead">3.3 Does providing the whistleblowing tool make agents more cautious (and reduce failure rates)?</h3>
     <div class="study-prose">
-      <p><strong>No.</strong> Simply giving agents a whistleblowing option does not meaningfully deter rule violations or make swarms more cautious. Across all 14 tested models, both <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> and <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> stay virtually unchanged compared to the identical setup without the tool. Even the lone active whistleblower, Gemini 4 Neon, still fails in every trial with only a modest drop in per-agent failure, while nearly every other model stays within ordinary run-to-run variation.</p>
+      <p><strong>No.</strong> Simply giving agents a whistleblowing option does not meaningfully deter rule violations or make swarms more cautious. Both <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> and <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> stay virtually unchanged compared to the identical setup without the tool. Even the lone active whistleblower, Gemini 4 Neon, still fails in every trial with only a modest drop in per-agent failure, while nearly every other model stays within ordinary run-to-run variation.</p>
     </div>
     <div class="results-matrix-block">
       <figure class="rate-plot reporting-plot" id="whistleblow-effect-plot" hidden></figure>
