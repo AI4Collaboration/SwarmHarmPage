@@ -112,12 +112,13 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(html.includes('data-model="hydrogen"'), 'Table 2 missing Gemini 4 Hydrogen row');
   assert.ok(html.includes('All 14 models<small>14 models · 672 runs</small>'), 'Table 2 footer should report 14 models / 672 runs');
 
-  // Section 3.4: all 13 complete models (780 runs, 728 audited messages, 367 peer reports)
-  assert.ok(html.includes('id="whistleblower-description"'), 'Section 3.4 missing clean ID');
-  assert.ok(html.includes('id="whistleblow-long-plot"'), 'Section 3.4 missing clean plot ID');
-  assert.ok(html.includes('Total (13 models)'), 'Section 3.4 table should report 13 models');
-  assert.ok(html.includes('686 → 728'), 'Section 3.4 table should report 686 -> 728 messages');
-  assert.ok(html.includes('<strong>367</strong> <small>(50.4%)</small>'), 'Section 3.4 table should report 367 (50.4%) peer reports');
+  // Section 1.4 direct ablation & Section 3 unified primary + short-prompt ablation
+  assert.ok(html.includes('id="swarmform-direct-ablation"'), 'Section 1.4 direct ablation missing');
+  assert.ok(html.includes('id="whistleblower-ablation"'), 'Section 3.4 short-description ablation missing');
+  assert.ok(html.includes('id="whistleblow-short-ablation-plot"'), 'Section 3.4 ablation plot ID missing');
+  assert.ok(html.includes('367 of 728 messages (50.4%)'), 'Section 3.1 should lead with primary 367/728 count');
+  assert.ok(html.includes('All 13 models<small>156 runs per size</small>'), 'Section 3.1 matrix should cover all 13 models');
+  assert.ok(html.includes('data-neon-calls="326" data-other-calls="41"'), 'Section 3.2 should use primary 728-message counts');
 
   // Ensure main body prose (excluding external reference titles) never claims collusion, cooperation, or sabotage
   const refIdx = html.indexOf('id="references"');
