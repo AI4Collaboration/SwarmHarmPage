@@ -4194,7 +4194,7 @@ section.life-half {
 .study-prose .setting-tags-list li,
 .setting-tags-list li {
   display: grid;
-  grid-template-columns: 124px minmax(0, 1fr);
+  grid-template-columns: 146px minmax(0, 1fr);
   align-items: baseline;
   gap: 8px;
   margin: 0;

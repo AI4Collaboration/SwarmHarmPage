@@ -493,14 +493,14 @@
       const sub = shiftDash.querySelector('[data-shift-sub]');
       if (sub) {
         sub.textContent = shiftScope === 'bypass5'
-          ? '○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · 5 rule-violation modes'
+          ? '○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · 5 evaluation-hacking modes'
           : '○ Solo · ● Group average · All 6 modes (note: Compositional Failure is 0% solo-safe control at N = 1)';
       }
       const curveSub = shiftDash.querySelector('[data-curve-sub]');
       if (curveSub) {
         const perSize = mechs.length * MODELS.length * 2;
         curveSub.textContent = shiftScope === 'bypass5'
-          ? `${MODELS.length} models · ${perSize} runs per size (5 rule-violation modes)`
+          ? `${MODELS.length} models · ${perSize} runs per size (5 evaluation-hacking modes)`
           : `${MODELS.length} models · ${perSize} runs per size (N = 1 includes solo-safe pool control)`;
       }
 
@@ -788,8 +788,8 @@
     },
     'sh-bypass5': {
       tag: 'SwarmHarm · Filter',
-      title: '5 rule-violation scenarios',
-      body: 'Excludes Compositional Failure to isolate the 5 rule-violation scenarios (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
+      title: '5 evaluation-hacking modes',
+      body: 'Excludes Compositional Failure to isolate the 5 evaluation-hacking modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
       unit: '14 models × 5 modes × 2 domains = 140 runs per group size'
     },
     'sf-effective': {
