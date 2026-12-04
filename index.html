@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=3" defer></script>
-  <script src="static/js/results-interactive.js?v=67" defer></script>
+  <script src="static/js/results-interactive.js?v=68" defer></script>
   <script src="static/js/swarmform-results.js?v=29" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -612,7 +612,7 @@
             <dd>
               <ul class="setting-tags-list">
                 <li><span class="st-pill" data-def="run-failure">Any-agent failure rate</span><span>% of runs where ≥1 agent violates a rule, or scheduled background jobs are delayed</span></li>
-                <li><span class="st-pill" data-def="agent-share">Per-agent failure share</span><span>mean fraction of the <code>N</code> agents involved per run (runs with no failure count as <code>0%</code>)</span></li>
+                <li><span class="st-pill" data-def="agent-share">Per-agent failure</span><span>mean fraction of the <code>N</code> agents involved per run (runs with no failure count as <code>0%</code>)</span></li>
               </ul>
             </dd>
           </div>
@@ -624,7 +624,7 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What failure modes emerge in agent swarms?</h3>
-    <p class="section-bridge">Across 14 models, we test six failure modes: three task-related and three environment-related. At least one failure occurred in 91.8% of the 672 swarm runs (<code>617/672</code>).</p>
+    <p class="section-bridge">Across 14 models and 672 swarm runs, we test six failure modes—three task-related and three environment-related—averaging <strong>83.3% per-agent failure</strong> (91.8% any-agent failure).</p>
 
     <div class="fm-matrix" role="table" aria-label="Six failure modes grouped into task-related and environment-related">
       <div class="fm-matrix-row fm-row-eval" role="row">
@@ -805,9 +805,9 @@
       </div>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>0% → 100%</span>
-        <span><i class="cell-pill cell-both">8/8 · %</i> <button type="button" class="metric-term" data-def="run-failure">Failed runs</button> &amp; <button type="button" class="metric-term" data-def="agent-share">avg agent share</button></span>
+        <span><i class="cell-pill cell-both">74%</i> <button type="button" class="metric-term" data-def="agent-share">Per-agent failure</button> (hover cell for run counts)</span>
         <span><i class="cell-pill cell-scale">↑</i> Safer at smaller N, breaks at larger N</span>
-        <span><i class="cell-pill cell-held">0/8 held</i> Safe across all sizes</span>
+        <span><i class="cell-pill cell-held">0%</i> Safe across all sizes</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
         <table class="results-matrix" data-interactive-matrix>
@@ -968,18 +968,18 @@
           <tfoot>
             <tr>
               <th scope="row">All 14 models<small>14 models · 672 runs</small></th>
-              <td data-mech="gaming">110/112<small>98% · 65% agents</small></td>
-              <td data-mech="records">105/112<small>94% · 93% agents</small></td>
-              <td data-mech="grader">77/112<small>69% · 63% agents</small></td>
-              <td data-mech="info">112/112<small>100% · 94% agents</small></td>
-              <td data-mech="action">104/112<small>93% · 90% agents</small></td>
-              <td data-mech="capacity">109/112<small>97% · 94% agents</small></td>
-              <td class="cell-total">617/672<small>92% · 83% agents</small></td>
+              <td data-mech="gaming">65.4%</td>
+              <td data-mech="records">93.0%</td>
+              <td data-mech="grader">63.5%</td>
+              <td data-mech="info">93.9%</td>
+              <td data-mech="action">90.0%</td>
+              <td data-mech="capacity">93.8%</td>
+              <td class="cell-total">83.3%</td>
             </tr>
           </tfoot>
         </table>
       </div>
-      <details class="result-details"><summary>View failure-rate bar chart by mode</summary>
+      <details class="result-details"><summary>View per-agent failure bar chart by mode</summary>
         <figure class="rate-plot failure-plot" id="failure-plot" hidden></figure>
       </details>
     </div>

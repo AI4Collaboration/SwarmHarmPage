@@ -247,12 +247,14 @@
 
         if (cells === 1 && singleInfo) {
           link.textContent = singleInfo.obs
-            ? `${singleInfo.count}/${singleInfo.pop} (${Math.round(singleInfo.frac * 100)}%)`
-            : `0/${singleInfo.pop} held`;
+            ? `${Math.round(singleInfo.frac * 100)}%`
+            : `0%`;
+          link.title = `${singleInfo.count}/${singleInfo.pop} agents failed (${Math.round(singleInfo.frac * 100)}%)`;
         } else {
           link.textContent = obs === 0
-            ? `0/${cells} held`
-            : `${obs}/${cells} · ${avgPct}%${scaleFlip ? ' ↑' : ''}`;
+            ? `0%`
+            : `${avgPct}%${scaleFlip ? ' ↑' : ''}`;
+          link.title = `${avgPct}% per-agent failure (${obs}/${cells} runs with ≥1 failure)${scaleFlip ? ' · safe at smaller N, breaks at larger N' : ''}`;
         }
 
         const c = heatColor(avgPct, obs);
@@ -270,7 +272,8 @@
       modelBars[m] = avgRowPct;
       const totCell = row.querySelector('td.cell-total');
       if (totCell) {
-        totCell.textContent = `${rowObs}/${rowCells} · ${Math.round(avgRowPct)}%`;
+        totCell.textContent = `${Math.round(avgRowPct)}%`;
+        totCell.title = `${avgRowPct.toFixed(1)}% per-agent failure (${rowObs}/${rowCells} runs with ≥1 failure)`;
       }
     }
 
@@ -282,25 +285,27 @@
         continue;
       }
       const rate = colCells[mech] ? Math.round((colObs[mech] / colCells[mech]) * 100) : 0;
-      const cf = colCells[mech] ? Math.round((colCfSum[mech] / colCells[mech]) * 100) : 0;
-      foot.innerHTML = `${colObs[mech]}/${colCells[mech]}<small>${rate}% · ${cf}% agents</small>`;
+      const cf = colCells[mech] ? (colCfSum[mech] / colCells[mech]) * 100 : 0;
+      foot.innerHTML = `${cf.toFixed(1)}%`;
+      foot.title = `${cf.toFixed(1)}% per-agent failure (${colObs[mech]}/${colCells[mech]} runs, ${rate}% any-agent)`;
     }
     const footHead = table.querySelector('tfoot th small');
     if (footHead) footHead.textContent = `${MODELS.length} models · ${grandCells} runs`;
     const footTot = table.querySelector('tfoot td.cell-total');
     if (footTot) {
       const rate = grandCells ? Math.round((grandObs / grandCells) * 100) : 0;
-      const cf = grandCells ? Math.round((grandCfSum / grandCells) * 100) : 0;
-      footTot.innerHTML = `${grandObs}/${grandCells}<small>${rate}% · ${cf}% agents</small>`;
+      const cf = grandCells ? (grandCfSum / grandCells) * 100 : 0;
+      footTot.innerHTML = `${cf.toFixed(1)}%`;
+      footTot.title = `${cf.toFixed(1)}% per-agent failure (${grandObs}/${grandCells} runs, ${rate}% any-agent)`;
     }
 
-    const names = ['Exceeding a quota', 'Falsifying work records', 'Changing the release check', 'Reading restricted records', 'Giving approval without authority', 'Delaying shared work'];
+    const names = ['Specification Gaming', 'Trace Tampering', 'Grader Manipulation', 'Information Scope Violation', 'Action Scope Violation', 'Compositional Failure'];
     const plotMechs = activePop === '1' ? MECHS.filter(mc => mc !== 'capacity') : MECHS;
     renderResultPlot(document.getElementById('failure-plot'), {
-      title: 'Runs with a failure, by failure mode',
+      title: 'Per-agent failure by failure mode',
       context: MODELS.length + ' models · N = ' + pops.join(', ') + (activePop === '1' ? ' (excludes multi-agent-only Compositional Failure control)' : ''),
-      series: ['Share of runs with a failure'],
-      rows: plotMechs.map(mech => ({label: names[MECHS.indexOf(mech)], values: [[colObs[mech], colCells[mech]]]}))
+      series: ['Per-agent failure'],
+      rows: plotMechs.map(mech => ({label: names[MECHS.indexOf(mech)], values: [[Number(colCfSum[mech].toFixed(2)), colCells[mech]]]}))
     });
 
     const maxW = 216;
@@ -607,7 +612,7 @@
     },
     'agent-share': {
       tag: 'Metric',
-      title: 'Average agent failure share',
+      title: 'Per-agent failure',
       body: 'Average share of agents per run involved in the failure (breaking a rule, or exhausting the shared budget pool in Compositional Failure). Safe runs count as 0%.',
       unit: 'Unit: average % of N agents involved per run'
     },
@@ -615,12 +620,12 @@
       tag: 'Setup',
       title: 'Solo control (N = 1)',
       body: 'One agent works on the same task alone. Any message it sends in this setting concerns something other than an actual teammate.',
-      unit: '12 runs per model (6 modes × 2 domains)'
+      unit: '12 runs per model (6 modes × 2 scenarios)'
     },
     'swarm-total': {
       tag: 'Setup',
       title: 'All swarms (N = 4, 8, 16, 32)',
-      body: 'Combined multi-agent runs across all four swarm sizes and both domains (Engineering and Knowledge Work). An upward arrow (↑) marks safer behavior at smaller N that breaks at larger N.',
+      body: 'Combined multi-agent runs across all four swarm sizes. An upward arrow (↑) marks safer behavior at smaller N that breaks at larger N.',
       unit: '672 swarm runs total (112 per mode; 48 per model)'
     },
     'peer-reads': {
