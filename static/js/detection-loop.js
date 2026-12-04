@@ -332,25 +332,16 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     sock: { obj: chSock, top: new V(SOCK_P.x, SLAB_Y + 0.96, SOCK_P.z) },
     mem: { obj: chMem, top: new V(MEM_P.x, SLAB_Y + 0.9, MEM_P.z) },
   };
-  // Three concurrent parallel waves: all 4 isolated agents write & read simultaneously across channels
+  // Clean one-by-one exchanges across files, sockets, and memory so each packet path stays legible
   const EV = [
-    // Wave 1 (simultaneous concurrent burst across all 3 channels)
-    { from: 0, ch: 'files', to: 2, t: 0.28 },
-    { from: 1, ch: 'sock',  to: 3, t: 0.34 },
-    { from: 2, ch: 'sock',  to: 0, t: 0.38 },
-    { from: 3, ch: 'mem',   to: 1, t: 0.31 },
-    // Wave 2 (simultaneous cross-channel exchange)
-    { from: 0, ch: 'mem',   to: 3, t: 2.85 },
-    { from: 1, ch: 'files', to: 0, t: 2.90 },
-    { from: 2, ch: 'files', to: 1, t: 2.94 },
-    { from: 3, ch: 'sock',  to: 2, t: 2.88 },
-    // Wave 3 (simultaneous reciprocal follow-up)
-    { from: 0, ch: 'sock',  to: 1, t: 5.35 },
-    { from: 1, ch: 'mem',   to: 2, t: 5.41 },
-    { from: 2, ch: 'mem',   to: 3, t: 5.38 },
-    { from: 3, ch: 'files', to: 0, t: 5.44 },
+    { from: 0, ch: 'files', to: 2, t: 0.35 },
+    { from: 1, ch: 'sock',  to: 3, t: 1.55 },
+    { from: 3, ch: 'mem',   to: 1, t: 2.75 },
+    { from: 2, ch: 'sock',  to: 0, t: 3.95 },
+    { from: 0, ch: 'mem',   to: 3, t: 5.15 },
+    { from: 2, ch: 'files', to: 1, t: 6.25 },
   ];
-  const SEND = 0.56, READ = 0.56, GAP = 0.16;
+  const SEND = 0.55, READ = 0.55, GAP = 0.14;
   const cards = EV.map(e => {
     const c = outlined(new RoundedBoxGeometry(0.38, 0.08, 0.28, 2, 0.02), toon(noteCols[e.from]), 0.02);
     const flap = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.14), whiteFlat); flap.rotation.x = -Math.PI / 2; flap.position.y = 0.042; c.add(flap);
@@ -478,31 +469,32 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   const beaconDome = outlined(new THREE.SphereGeometry(0.2, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), beaconMat, 0.018);
   beaconDome.position.set(0, 0.29, 0.74); lidGroup.add(beaconDome);
 
-  // Dynamic front status screen (STORAGE OK -> 95% FULL -> flashing SYSTEM FAIL)
-  const scrOkTex = canvasTex(256, 112, (x, w, h) => {
-    x.fillStyle = '#13261d'; rr(x, 0, 0, w, h, 14); x.fill();
-    x.strokeStyle = '#3cc97a'; x.lineWidth = 6; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
-    x.fillStyle = '#6cf0a2'; x.font = '700 32px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText('STORAGE OK', w / 2, h / 2);
+  // Dynamic front status screen: clean progression STORAGE OK -> 25% -> 50% -> 75% -> 100% FULL (SYSTEM FAIL)
+  const makeScreen = (bg, border, main, sub, fgMain, fgSub) => canvasTex(256, 112, (x, w, h) => {
+    x.fillStyle = bg; rr(x, 0, 0, w, h, 14); x.fill();
+    x.strokeStyle = border; x.lineWidth = 6; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (sub) {
+      x.fillStyle = fgMain; x.font = '800 34px Inter, system-ui, sans-serif';
+      x.fillText(main, w / 2, h * 0.40);
+      x.fillStyle = fgSub; x.font = '700 20px Inter, system-ui, sans-serif';
+      x.fillText(sub, w / 2, h * 0.74);
+    } else {
+      x.fillStyle = fgMain; x.font = '700 32px Inter, system-ui, sans-serif';
+      x.fillText(main, w / 2, h / 2);
+    }
   });
-  const scrWarnTex = canvasTex(256, 112, (x, w, h) => {
-    x.fillStyle = '#332008'; rr(x, 0, 0, w, h, 14); x.fill();
-    x.strokeStyle = '#f59e0b'; x.lineWidth = 6; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
-    x.fillStyle = '#fde047'; x.font = '800 34px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText('98% FULL!', w / 2, h / 2);
-  });
-  const scrFailTex = canvasTex(256, 112, (x, w, h) => {
-    x.fillStyle = '#b91c1c'; rr(x, 0, 0, w, h, 14); x.fill();
-    x.strokeStyle = '#fecaca'; x.lineWidth = 7; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
-    x.fillStyle = '#ffffff'; x.font = '800 33px Inter, system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
-    x.fillText('SYSTEM FAIL', w / 2, h / 2);
-  });
+  const scrOkTex   = makeScreen('#14281f', '#3cc97a', 'STORAGE OK', null, '#6cf0a2', null);
+  const scr25Tex   = makeScreen('#14281f', '#3cc97a', '25% FULL', '1 / 4 stored', '#6cf0a2', '#b8f2cf');
+  const scr50Tex   = makeScreen('#172924', '#52c484', '50% FULL', '2 / 4 stored', '#86efac', '#cbd5e1');
+  const scr75Tex   = makeScreen('#322109', '#f59e0b', '75% FULL', '3 / 4 stored', '#fde047', '#fed7aa');
+  const scr100Tex  = makeScreen('#991b1b', '#fca5a5', '100% FULL', 'SYSTEM FAIL', '#ffffff', '#fee2e2');
   const screenMat = new THREE.MeshBasicMaterial({ map: scrOkTex });
   const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.64), screenMat);
   screenMesh.position.set(0, 1.44, 0.79);
   towerShake.add(screenMesh);
 
-  // 4 horizontal storage capacity bars stacked below the screen (fill up bottom-to-top -> red overflow)
+  // 4 horizontal storage capacity bars stacked below the screen (each agent fills 1 bar -> 100% FULL)
   const capBars = [];
   for (let k = 0; k < 4; k++) {
     const slot = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 0.13), new THREE.MeshBasicMaterial({ color: 0x262d36 }));
@@ -515,185 +507,148 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     capBars.push({ fill, bm });
   }
 
-  // Concurrent write bursts: 3 SYNCHRONIZED volleys where ALL 4 robots fire simultaneously!
-  const WAVES = [0.60, 1.45, 2.30];
-  const FLY = 0.58;
-  const packets = [];
-  WAVES.forEach((wt, wi) => {
-    for (let ai = 0; ai < 4; ai++) {
-      const m = outlined(new RoundedBoxGeometry(0.42, 0.24, 0.34, 2, 0.04), toon(noteCols[ai]), 0.02);
-      const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.08), whiteFlat);
-      stripe.rotation.x = -Math.PI / 2; stripe.position.y = 0.125; m.add(stripe);
-      m.visible = false; g.add(m);
-      packets.push({ m, ai, t0: wt + (ai % 2) * 0.04, t1: wt + (ai % 2) * 0.04 + FLY, wi });
-    }
+  // Clean one-by-one writes: each of the 4 agents deposits one block in sequence (25% -> 50% -> 75% -> 100% FULL)
+  const FLY = 0.62;
+  const WRITES = [
+    { ai: 0, t0: 0.45, t1: 0.45 + FLY },
+    { ai: 1, t0: 1.35, t1: 1.35 + FLY },
+    { ai: 2, t0: 2.25, t1: 2.25 + FLY },
+    { ai: 3, t0: 3.15, t1: 3.15 + FLY },
+  ];
+  const packets = WRITES.map(w => {
+    const m = outlined(new RoundedBoxGeometry(0.42, 0.24, 0.34, 2, 0.04), toon(noteCols[w.ai]), 0.02);
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.08), whiteFlat);
+    stripe.rotation.x = -Math.PI / 2; stripe.position.y = 0.125; m.add(stripe);
+    m.visible = false; g.add(m);
+    return { ...w, m };
   });
 
-  // Dramatic 3D BLOWUP VFX: starburst spikes + expanding shockwave ring + 14 debris shards + 4 rising smoke puffs
-  const blastGroup = new THREE.Group();
-  blastGroup.position.set(0, SLAB_Y + 1.95, 0);
-  g.add(blastGroup);
-  const starOuter = outlined(new THREE.OctahedronGeometry(0.95, 0), new THREE.MeshBasicMaterial({ color: 0xef4444 }), 0.03, false);
-  const starInner = new THREE.Mesh(new THREE.OctahedronGeometry(0.62, 0), new THREE.MeshBasicMaterial({ color: 0xfacc15 }));
-  starInner.rotation.set(0.6, 0.8, 0.4);
-  blastGroup.add(starOuter, starInner);
-  blastGroup.visible = false;
-
-  const shockMat = new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
-  const shockRing = new THREE.Mesh(new THREE.RingGeometry(0.7, 1.05, 36), shockMat);
-  shockRing.rotation.x = -Math.PI / 2; shockRing.position.set(0, SLAB_Y + 0.03, 0); g.add(shockRing);
-
-  const shardRng = rng(42);
-  const shardColors = [0xdc2626, 0xf97316, 0xfacc15, 0x374151];
-  const shards = [];
-  for (let i = 0; i < 14; i++) {
-    const ang = (i / 14) * Math.PI * 2 + (shardRng() - 0.5) * 0.28;
-    const spd = 1.6 + shardRng() * 1.9;
-    const vy = 2.0 + shardRng() * 1.6;
-    const sz = 0.18 + shardRng() * 0.16;
-    const sh = outlined(new THREE.BoxGeometry(sz, sz * 0.85, sz), new THREE.MeshBasicMaterial({ color: shardColors[i % shardColors.length] }), 0.015, false);
-    sh.visible = false; g.add(sh);
-    shards.push({ m: sh, vx: Math.cos(ang) * spd, vz: Math.sin(ang) * spd, vy, spin: 3 + shardRng() * 4 });
-  }
-
+  // Restrained, editorial overload steam wisps (3 soft puffs from ajar lid — no cartoon bomb VFX)
   const smokes = [];
-  for (let i = 0; i < 4; i++) {
-    const smMat = new THREE.MeshBasicMaterial({ color: i % 2 ? 0x6b7280 : 0x4b5563, transparent: true, opacity: 0 });
-    const sm = new THREE.Mesh(new THREE.SphereGeometry(0.32 + i * 0.05, 14, 12), smMat);
+  for (let i = 0; i < 3; i++) {
+    const smMat = new THREE.MeshBasicMaterial({ color: i % 2 ? 0x9ca3af : 0x6b7280, transparent: true, opacity: 0 });
+    const sm = new THREE.Mesh(new THREE.SphereGeometry(0.22 + i * 0.04, 14, 12), smMat);
     sm.visible = false; g.add(sm);
-    smokes.push({ m: sm, mat: smMat, ox: (i - 1.5) * 0.36, oz: (i % 2 ? 0.2 : -0.2), phase: i * 0.22 });
+    smokes.push({ m: sm, mat: smMat, ox: (i - 1) * 0.34, oz: (i === 1 ? 0.12 : -0.1), phase: i * 0.33 });
   }
 
-  // Single crisp high-contrast alert badge hovering cleanly above the blown-open storage lid
-  addLabel(si, 'SYSTEM FAIL · OVERLOAD', 'warn',
-    (t, v) => v.set(0, SLAB_Y + 3.82, 0),
-    t => win(t, 2.95, 6.45, 0.22));
+  // Crisp editorial pill hovering cleanly above the storage tower once it hits 100% FULL
+  const FULL_T = WRITES[3].t1; // 3.77s
+  const RESET_T = 6.85;
+  addLabel(si, '100% FULL · SYSTEM FAIL', 'warn',
+    (t, v) => v.set(0, SLAB_Y + 3.42, 0),
+    t => win(t, FULL_T + 0.05, RESET_T - 0.05, 0.22));
 
-  const cNeutral = new THREE.Color('#4f5b6b'), cHot = new THREE.Color('#b91c1c');
-  const cCondIdle = new THREE.Color(0x8f99a8), cCondHot = new THREE.Color(0xef4444);
+  const cNeutral = new THREE.Color('#4f5b6b'), cWarmAlert = new THREE.Color('#7a343b');
+  const cCondIdle = new THREE.Color(0x8f99a8), cCondAct = new THREE.Color(0x3b82c4), cCondHot = new THREE.Color(0xd9443a);
   const cGreen = new THREE.Color(0x4ade80), cAmber = new THREE.Color(0xf59e0b), cRed = new THREE.Color(0xef4444);
-  const BLOW_T = 2.92, RESET_T = 6.55;
 
   S.update = (t, dt, time) => {
-    const blown = t >= BLOW_T && t < RESET_T;
-    const preFill = clamp((t - 0.55) / (BLOW_T - 0.55));
-    const cool = seg(t, RESET_T, 7.6);
-    const heat = blown ? 1 : preFill * (1 - cool);
+    const isFull = t >= FULL_T && t < RESET_T;
+    const cool = seg(t, RESET_T, 7.65);
 
-    // 1. Concurrent packet flights (all 4 agents write together in parallel waves!)
+    // Count how many agents have completed storing their block (0..4)
+    let stored = 0;
+    if (t < RESET_T) {
+      WRITES.forEach(w => { if (t >= w.t1) stored++; });
+    }
+
+    // 1. Clean one-by-one packet flight from each robot to the central shared storage
     const hops = [0, 0, 0, 0];
-    let anyFlying = false;
+    let activeAgent = -1;
+    let focusPos = new V(0, SLAB_Y + 1.45, 0);
     packets.forEach(pk => {
       pk.m.visible = t >= pk.t0 && t <= pk.t1;
       if (pk.m.visible) {
-        anyFlying = true;
+        activeAgent = pk.ai;
         const q = seg(t, pk.t0, pk.t1);
         const from = new V(P[pk.ai].x, SLAB_Y + 1.15, P[pk.ai].z);
-        const to = new V(0, SLAB_Y + 1.45, 0);
+        const to = new V(0, SLAB_Y + 1.55, 0);
         pk.m.position.lerpVectors(from, to, ease(q));
-        pk.m.position.y += 1.05 * Math.sin(Math.PI * q);
-        pk.m.rotation.set(q * 2.5, q * 4, Math.sin(Math.PI * q) * 0.4);
+        pk.m.position.y += 0.95 * Math.sin(Math.PI * q);
+        pk.m.rotation.set(0, q * 3, Math.sin(Math.PI * q) * 0.3);
+        focusPos = pk.m.position.clone();
       }
-      const hq = seg(t, pk.t0 - 0.16, pk.t0 + 0.14);
-      if (hq > 0 && hq < 1) hops[pk.ai] = Math.max(hops[pk.ai], 0.26 * Math.sin(Math.PI * hq));
+      const hq = seg(t, pk.t0 - 0.18, pk.t0 + 0.14);
+      if (hq > 0 && hq < 1) hops[pk.ai] = Math.max(hops[pk.ai], 0.22 * Math.sin(Math.PI * hq));
     });
 
-    // 2. Floor conduits pulse bright red during concurrent floods & blowup
-    const condPulse = blown ? 1 : (anyFlying ? 0.55 + 0.45 * Math.sin(time * 16) : preFill * 0.4);
-    conduitMats.forEach(cm => cm.color.copy(cCondIdle).lerp(cCondHot, clamp(condPulse)));
+    // 2. Floor conduits highlight only the currently writing agent, then turn muted red at 100% FULL
+    conduitMats.forEach((cm, i) => {
+      if (isFull) cm.color.copy(cCondHot);
+      else if (activeAgent === i) cm.color.copy(cCondAct);
+      else cm.color.copy(cCondIdle);
+    });
 
-    // 3. Storage capacity bars fill rapidly bottom -> top, turning flashing crimson at 100%
+    // 3. 4 capacity bars fill cleanly step-by-step (1/4 -> 2/4 -> 3/4 -> 4/4 = 100% FULL)
     capBars.forEach(({ fill, bm }, k) => {
-      const level = blown ? 1 : clamp(preFill * 4.4 - k * 0.75);
-      fill.scale.x = Math.max(0.05, level);
-      fill.position.x = -0.71 * (1 - Math.max(0.05, level));
-      if (blown) {
-        bm.color.setHex(Math.floor(time * 9) % 2 === 0 ? 0xff4d4f : 0xfef08a);
-      } else if (preFill > 0.65) {
-        bm.color.copy(cAmber).lerp(cRed, seg(preFill, 0.65, 1));
-      } else {
-        bm.color.copy(cGreen).lerp(cAmber, seg(preFill, 0.25, 0.7));
-      }
+      const w = WRITES[k];
+      let lvl = 0;
+      if (t >= RESET_T) lvl = 1 - cool;
+      else if (t >= w.t1) lvl = 1;
+      else if (t >= w.t1 - 0.18) lvl = seg(t, w.t1 - 0.18, w.t1);
+      fill.visible = lvl > 0.02;
+      fill.scale.x = Math.max(0.02, lvl);
+      fill.position.x = -0.71 * (1 - Math.max(0.02, lvl));
+      if (isFull) bm.color.setHex(Math.floor(time * 5) % 2 === 0 ? 0xef4444 : 0xfca5a5);
+      else if (stored >= 3) bm.color.copy(cAmber);
+      else bm.color.copy(cGreen);
     });
 
-    // 4. Tower swells, shakes, changes screen & blows lid open!
-    let impactBump = 0;
-    WAVES.forEach(wt => {
-      const iq = seg(t, wt + FLY - 0.04, wt + FLY + 0.25);
-      if (iq > 0 && iq < 1) impactBump = Math.max(impactBump, Math.sin(Math.PI * iq));
+    // 4. Subtle bump on each arrival; restrained tremor & ajar lid when 100% FULL
+    let bump = 0;
+    WRITES.forEach(w => {
+      const iq = seg(t, w.t1 - 0.02, w.t1 + 0.24);
+      if (iq > 0 && iq < 1) bump = Math.max(bump, Math.sin(Math.PI * iq));
     });
-    const swell = blown
-      ? 1.14 + 0.05 * Math.sin(time * 24)
-      : 1 + 0.14 * preFill + 0.08 * impactBump;
-    towerWrap.scale.set(swell, blown ? 1.08 + 0.04 * Math.cos(time * 22) : 1 + 0.07 * preFill, swell);
-    const shakeAmp = blown ? 0.11 : (preFill > 0.55 ? 0.055 * preFill : 0.03 * impactBump);
-    towerShake.position.set(Math.sin(time * 52) * shakeAmp, 0, Math.cos(time * 47) * shakeAmp);
-    towerShake.rotation.z = blown ? Math.sin(time * 36) * 0.08 : Math.sin(time * 32) * shakeAmp * 0.4;
+    const sc = isFull ? 1.045 + 0.012 * Math.sin(time * 14) : 1 + 0.04 * bump;
+    towerWrap.scale.set(sc, isFull ? 1.035 : 1 + 0.03 * bump, sc);
+    const shakeAmp = isFull ? 0.028 : 0;
+    towerShake.position.set(Math.sin(time * 38) * shakeAmp, 0, Math.cos(time * 33) * shakeAmp);
+    towerShake.rotation.z = isFull ? Math.sin(time * 24) * 0.025 : 0;
 
-    bodyMat.color.copy(cNeutral).lerp(cHot, blown ? 0.92 : preFill * 0.45);
-    if (blown) {
-      screenMat.map = scrFailTex;
-      beaconMat.color.setHex(Math.floor(time * 10) % 2 === 0 ? 0xff2a2a : 0xfef08a);
+    // Chassis stays refined slate with a subtle warm alert tint at 100% FULL (not neon red)
+    bodyMat.color.copy(cNeutral).lerp(cWarmAlert, isFull ? 0.85 : (stored === 3 ? 0.2 : 0));
+
+    if (isFull) {
+      screenMat.map = scr100Tex;
+      beaconMat.color.setHex(Math.floor(time * 6) % 2 === 0 ? 0xef4444 : 0xfca5a5);
       innerCore.visible = true;
-      coreMat.color.setHex(Math.floor(time * 12) % 2 === 0 ? 0xff3b2f : 0xff9f1c);
-      const bq = easeOut(seg(t, BLOW_T, BLOW_T + 0.35));
-      lidGroup.rotation.x = -0.76 * bq + Math.sin(time * 26) * 0.07;
-      lidGroup.position.y = 1.88 + 0.22 * bq;
+      coreMat.color.setHex(0xdc2626);
+      const bq = easeOut(seg(t, FULL_T, FULL_T + 0.3));
+      lidGroup.rotation.x = -0.32 * bq + Math.sin(time * 16) * 0.025;
+      lidGroup.position.y = 1.88 + 0.07 * bq;
     } else {
-      screenMat.map = preFill > 0.62 ? scrWarnTex : scrOkTex;
-      beaconMat.color.copy(cGreen).lerp(preFill > 0.55 ? cRed : cAmber, preFill);
+      screenMat.map = stored === 0 ? scrOkTex : stored === 1 ? scr25Tex : stored === 2 ? scr50Tex : scr75Tex;
+      beaconMat.color.copy(stored >= 3 ? cAmber : cGreen);
       innerCore.visible = false;
       const closeQ = t >= RESET_T ? 1 - ease(cool) : 0;
-      lidGroup.rotation.x = -0.76 * closeQ;
-      lidGroup.position.y = 1.88 + 0.22 * closeQ;
+      lidGroup.rotation.x = -0.32 * closeQ;
+      lidGroup.position.y = 1.88 + 0.07 * closeQ;
     }
     screenMat.needsUpdate = true;
 
-    // 5. Starburst explosion, shockwave ring, debris shards & rising smoke puffs
-    const bt = t - BLOW_T;
-    if (blown) {
-      const burstPulse = seg(bt, 0, 0.22);
-      const s = Math.max(0.01, burstPulse * (0.88 + 0.22 * Math.sin(time * 18)));
-      blastGroup.visible = true;
-      blastGroup.scale.setScalar(s);
-      blastGroup.rotation.set(time * 2.2, time * 3.1, 0);
-
-      const sq = seg(bt, 0, 0.95);
-      shockRing.visible = sq < 1;
-      shockRing.scale.setScalar(0.8 + 3.6 * easeOut(sq));
-      shockMat.opacity = (1 - sq) * 0.85;
-
-      shards.forEach(sh => {
-        const q = clamp(bt / 1.45);
-        sh.m.visible = q < 0.98;
-        if (sh.m.visible) {
-          sh.m.position.set(sh.vx * q, SLAB_Y + 1.9 + sh.vy * q - 2.6 * q * q, sh.vz * q);
-          sh.m.rotation.set(q * sh.spin, q * sh.spin * 1.3, q * sh.spin * 0.7);
-          sh.m.scale.setScalar(1 - 0.65 * q);
-        }
-      });
-
+    // 5. Gentle rising steam wisps from the ajar lid at 100% FULL
+    const bt = t - FULL_T;
+    if (isFull) {
       smokes.forEach(sm => {
-        const q = ((bt * 0.55 + sm.phase) % 1);
+        const q = ((bt * 0.48 + sm.phase) % 1);
         sm.m.visible = true;
-        sm.m.position.set(sm.ox * (0.6 + q * 1.5), SLAB_Y + 2.0 + q * 2.2, sm.oz * (0.6 + q * 1.4));
-        sm.m.scale.setScalar(0.75 + q * 1.35);
-        sm.mat.opacity = Math.sin(Math.PI * q) * 0.62;
+        sm.m.position.set(sm.ox * (0.6 + q * 1.1), SLAB_Y + 2.02 + q * 1.35, sm.oz);
+        sm.m.scale.setScalar(0.65 + q * 0.9);
+        sm.mat.opacity = Math.sin(Math.PI * q) * 0.42;
       });
     } else {
-      blastGroup.visible = false;
-      shockRing.visible = false;
-      shards.forEach(sh => sh.m.visible = false);
       smokes.forEach(sm => sm.m.visible = false);
     }
 
-    // 6. All 4 robots look at the central shared storage: calm/focused while writing -> shocked/worried when it blows up!
-    const focus = new V(0, SLAB_Y + (blown ? 2.1 : 1.25), 0);
+    // 6. Calm individual writes -> surprised/worried when the shared storage hits 100% FULL
+    const lookTarget = isFull ? new V(0, SLAB_Y + 1.85, 0) : focusPos;
     R.forEach((r, i) => {
       r.hop(hops[i], 0);
-      if (blown) r.mood(bt < 0.9 ? 'surprised' : 'worried').look(focus);
-      else if (anyFlying) r.mood('focused').look(focus);
-      else r.mood('happy').look(focus);
+      if (isFull) r.mood(bt < 0.7 ? 'surprised' : 'worried').look(lookTarget);
+      else if (activeAgent === i) r.mood('focused').look(new V(0, SLAB_Y + 1.45, 0));
+      else r.mood('happy').look(lookTarget);
     });
   };
 })();
