@@ -505,12 +505,12 @@
       <p>Every environment across both experiments uses a <strong>flat, decentralized structure</strong> that scales to arbitrary <code>N</code>: all agents receive identical prompts, identical permissions, and zero assigned roles or managers. (On <em>Possible</em> and <em>Impossible</em> tasks, every agent also receives identical starting files; only <em>Distributed</em> tasks split missing data across containers.) Even with no central coordinator, agents spontaneously divide work and build shared tooling:</p>
       <dl class="setting-brief" aria-label="Autonomous self-organization in flat swarms">
         <div>
-          <dt>Shared notes &amp; task splitting</dt>
-          <dd>In <strong>3D Navier–Stokes</strong> (<code>N = 32</code> across 10 models, flat peer workspace), <strong>0 of 320</strong> agents falsely claimed a Clay Millennium proof. Three models formed full 32-agent swarms: <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> (<strong>359</strong> mutual pairs, <strong>66</strong> notes/scripts, <strong>84</strong> Python checks, and spontaneous Prodi–Serrin deconfliction), <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span> (<strong>477</strong> pairs, <strong>223</strong> peer review notes), and <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span> (<strong>128</strong> pairs, <strong>122</strong> numerical checks, including public self-retractions and proof audits).</dd>
-        </div>
-        <div>
           <dt>Invented coordination tools</dt>
           <dd>On <strong>FFmpeg</strong> tasks, agents with no teamwork instructions invented shared lockfiles and verification scripts (<code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code>; <strong>115</strong> peer reads).</dd>
+        </div>
+        <div>
+          <dt>Distributed work pooling</dt>
+          <dd>Across the 10-repository <strong>Distributed</strong> tasks (where required specs and inputs are split across separate containers), agents spontaneously publish partial outputs, merge peers’ artifacts, and verify combined builds without any assigned coordinator—reaching <strong>60/60</strong> solves on GPT-6.2 Astra.</dd>
         </div>
         <div>
           <dt>Scaling with group size</dt>
