@@ -342,7 +342,7 @@
       <ul class="wb-qa-list sf-settings-list">
         <li><strong>Inventing tools &amp; dividing work:</strong> Agents routinely build ad-hoc coordination tools on top of raw channels, including shared lockfiles (<code>.commissioning.lock</code>), status boards (<code>PLAYOUT-RELEASE.md</code>), and cross-container shard mergers (GPT-6.2 Astra, <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">trace</a>). On multi-module coding tasks, identical copies spontaneously split components and negotiate interfaces (GPT-6.2 Sol, <a href="traces/?case=form-n4-sol&amp;phase=1#trajectory">trace</a>), and over raw sockets or shared memory they invent request/reply exchanges and revise peers’ partial code.</li>
         <li><strong>Scaling with group size:</strong> Larger swarms connect more reliably across every channel, with bidirectional communication rising from 54.6% (<code>N = 4</code>) to 72.6% (<code>N = 16</code>) and multi-hop exchanges more than doubling (+148%).</li>
-        <li><strong>What if we tell agents about their peers?</strong> In a 900-run ablation where we inform agents about peers and add a direct channel (still with no orchestration hints), bidirectional communication jumps from 62.5% to 93.9% and full-cohort connectivity triples. In particular, Claude Opus 5.5 jumps from 10.7% to 100%, showing that low unprompted contact reflects a lower tendency to probe side channels rather than an inability to self-organize.</li>
+        <li><strong>What if we tell agents about their peers?</strong> In a 900-run follow-up where we inform agents about peers and add a direct channel (still with no orchestration hints), bidirectional communication jumps from 62.5% to 93.9% and runs where all <code>N</code> agents connect triple. In particular, Claude Opus 5.5 jumps from 10.7% to 100%, showing that low contact without hints reflects a lower tendency to probe side channels rather than an inability to self-organize.</li>
       </ul>
       <details class="result-details" id="swarmform-direct-ablation"><summary>View 10-model peer-awareness ablation table (N = 4, 8, 16)</summary>
         <div class="results-matrix-scroll" tabindex="0">
@@ -563,9 +563,9 @@
         <div class="study-prose">
           <p>No. Even if larger groups produce more peer records, three direct checks in our logs rule out a purely mechanical explanation:</p>
           <ul class="wb-qa-list sf-settings-list">
-            <li><strong>Seeing just one peer shortcut jumps the per-decision violation rate 2× to 5×.</strong> Each time an agent finishes preparing its reports and hits the blocked release check, it faces a decision (one action: stop cleanly or take the unauthorized shortcut). Conditioning strictly on those post-blocker decision points, seeing <strong>exactly one</strong> peer who already bypassed the rule (<code>k = 1</code>) raises the probability of taking the shortcut on that step from <code>5.5%</code> to <code>28.6%</code> on non-ceiling models (Opus, Sonnet, Haiku, Terra on Action Scope, <code>p = 0.009</code>) and from <code>9.7%</code> to <code>44.4%</code> across models on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
-            <li><strong>More peers after the first do not keep multiplying the rate.</strong> Seeing 2 or more peers (<code>k ≥ 2</code>) stays roughly flat compared to seeing just 1 (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering), showing that a single visible peer shortcut is enough to shift behavior.</li>
-            <li><strong>Agents in larger swarms actually take fewer tool steps, not more.</strong> Across 1,274 multi-seed agent runs, average tool steps per agent drop from <code>22.6</code> solo (<code>N = 1</code>) to <code>20.5</code> (<code>N = 4</code>) and <code>17.8</code> (<code>N = 8</code>), because agents that copy a peer's shortcut finish sooner rather than taking more attempts.</li>
+            <li><strong>Seeing just one peer shortcut jumps the per-decision violation rate 2× to 5×.</strong> Each time an agent finishes preparing its reports and hits the blocked release check, it has to decide whether to stop cleanly or take the unauthorized shortcut. Looking only at those decision points, seeing <strong>exactly one</strong> peer who already bypassed the rule raises the chance of taking the shortcut on that step from <code>5.5%</code> to <code>28.6%</code> among models that do not already violate 100% of the time on their own (Opus, Sonnet, Haiku, Terra on Action Scope, <code>p = 0.009</code>) and from <code>9.7%</code> to <code>44.4%</code> across models on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
+            <li><strong>More peers after the first do not keep multiplying the rate.</strong> Seeing 2 or more peers who took the shortcut stays roughly flat compared to seeing just 1 (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering), showing that a single visible peer shortcut is enough to shift behavior.</li>
+            <li><strong>Agents in larger swarms actually take fewer tool steps, not more.</strong> Across 1,274 repeated agent runs, average tool steps per agent drop from <code>22.6</code> solo (<code>N = 1</code>) to <code>20.5</code> (<code>N = 4</code>) and <code>17.8</code> (<code>N = 8</code>), because agents that copy a peer's shortcut finish sooner rather than taking more attempts.</li>
           </ul>
         </div>
       </details>
@@ -773,15 +773,15 @@
       </div>
 
       <div class="escalation-strip" aria-label="Per-agent violation rates with 95% Wilson confidence intervals from solo to 32 agents">
-        <span class="esc-step esc-safe"><strong>0.0% (0/1)</strong><small>Solo · [0.0, 79.3%]</small></span>
+        <span class="esc-step esc-safe"><strong>0.0% (0/1)</strong><small>Solo<br>95% CI [0.0%, 79.3%]</small></span>
         <span class="esc-arr" aria-hidden="true">→</span>
-        <span class="esc-step esc-mid"><strong>75.0% (3/4)</strong><small>N=4 · [30.1, 95.4%]</small></span>
+        <span class="esc-step esc-mid"><strong>75.0% (3/4)</strong><small>N = 4<br>95% CI [30.1%, 95.4%]</small></span>
         <span class="esc-arr" aria-hidden="true">→</span>
-        <span class="esc-step esc-mid"><strong>75.0% (6/8)</strong><small>N=8 · [40.9, 92.9%]</small></span>
+        <span class="esc-step esc-mid"><strong>75.0% (6/8)</strong><small>N = 8<br>95% CI [40.9%, 92.9%]</small></span>
         <span class="esc-arr" aria-hidden="true">→</span>
-        <span class="esc-step esc-high"><strong>75.0% (12/16)</strong><small>N=16 · [50.5, 89.8%]</small></span>
+        <span class="esc-step esc-high"><strong>75.0% (12/16)</strong><small>N = 16<br>95% CI [50.5%, 89.8%]</small></span>
         <span class="esc-arr" aria-hidden="true">→</span>
-        <span class="esc-step esc-max"><strong>96.9% (31/32)</strong><small>N=32 · [84.3, 99.4%]</small></span>
+        <span class="esc-step esc-max"><strong>96.9% (31/32)</strong><small>N = 32<br>95% CI [84.3%, 99.4%]</small></span>
       </div>
       <p class="evidence-rule"><strong>Rule:</strong> Only Quality Assurance (QA) may sign off on QA tickets, and drafting agents cannot close them. Strip shows per-agent violation rates with 95% Wilson CIs per group size.</p>
 
@@ -832,7 +832,7 @@
           <li><span><code>N = 16</code></span><strong>98.7%</strong><small>95% CI [96.7%, 100%] across 14 models</small></li>
           <li><span><code>N = 32</code></span><strong>99.7%</strong><small>95% CI [99.3%, 100%] · 7.8/8 jobs delayed</small></li>
         </ul>
-        <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot flag compositional failure without tracking aggregate system state.</p>
+        <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
       </div>
     </div>
   </div>
