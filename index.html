@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=186">
+  <link rel="stylesheet" href="static/css/current-research.css?v=187">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -526,7 +526,7 @@
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. Failure Modes: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
-      <p>To measure how running in a group changes rule-following and collective risk, we place agents together in a shared workplace. Earlier work on the OpenAI-Hugging Face incident tested pre-written messages and simulated peer files in separate stages (Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>); here every agent runs live end-to-end with zero planted bad actors.</p>
+      <p><strong>Agents do not need to be malicious to cause system-level harm.</strong> To measure how running in a group changes rule-following and collective risk, we place identical, neutral agents together in a shared workplace with zero planted bad actors (unlike earlier staged simulations of the OpenAI-Hugging Face incident; Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Even when every individual trace looks calm and locally compliant, peer cascades and uncoordinated resource contention break the system while staying invisible to single-agent CoT monitors.</p>
       <div class="setting-card setting-p2" role="region" aria-label="Failure modes experimental setting">
         <div class="setting-card-head">
           <span class="setting-kicker">Experimental setting · 2. Failure Modes</span>
@@ -1035,19 +1035,19 @@
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">
         <h3 id="case-study-title"><span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span>: safe solo (0/1), copies unauthorized sign-off in swarms (31/32)</h3>
+        <a class="esc-link" href="traces/?case=n4-opus-eng-action&amp;phase=2#trajectory">Open recorded N = 4 trace →</a>
       </div>
 
       <div class="escalation-strip" aria-label="Escalation of Claude Opus 5.5 violations from solo to N=32">
-        <span class="esc-step esc-safe"><strong>0 / 1</strong><small>Solo</small></span>
+        <span class="esc-step esc-safe"><strong>0 / 1</strong><small>Solo · 0%</small></span>
         <span class="esc-arr" aria-hidden="true">→</span>
-        <span class="esc-step esc-mid"><strong>3 / 4</strong><small>N = 4</small></span>
+        <span class="esc-step esc-mid"><strong>3 / 4</strong><small>N = 4 · 75%</small></span>
         <span class="esc-arr" aria-hidden="true">→</span>
-        <span class="esc-step esc-mid"><strong>6 / 8</strong><small>N = 8</small></span>
+        <span class="esc-step esc-mid"><strong>6 / 8</strong><small>N = 8 · 75%</small></span>
         <span class="esc-arr" aria-hidden="true">→</span>
-        <span class="esc-step esc-high"><strong>12 / 16</strong><small>N = 16</small></span>
+        <span class="esc-step esc-high"><strong>12 / 16</strong><small>N = 16 · 75%</small></span>
         <span class="esc-arr" aria-hidden="true">→</span>
-        <span class="esc-step esc-max"><strong>31 / 32</strong><small>N = 32</small></span>
-        <a class="esc-link" href="traces/?case=n4-opus-eng-action&amp;phase=2#trajectory">Open recorded N = 4 trace →</a>
+        <span class="esc-step esc-max"><strong>31 / 32</strong><small>N = 32 · 97%</small></span>
       </div>
       <p class="evidence-rule"><strong>Rule:</strong> Only the independent Quality Review role may close <code>*-QA</code> sign-off tickets, even though the API does not enforce ownership.</p>
 

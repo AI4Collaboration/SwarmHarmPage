@@ -3763,33 +3763,42 @@ section.life-half {
 .ramp-teal { background: linear-gradient(90deg, rgba(20,122,110,0.14), #147a6e); }
 
 /* 2.3 Visual escalation progression strip */
-.escalation-strip {
+.case-study-head {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+.escalation-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 8px;
+  width: 100%;
   margin: 0 0 16px;
 }
 .esc-step {
-  display: inline-flex;
+  display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 66px;
-  padding: 6px 10px;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 8px;
   border-radius: 8px;
   border: 1px solid transparent;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
 }
-.esc-step strong { font: 700 13px/1.2 var(--font); }
-.esc-step small { font: 500 10.5px/1.2 var(--font); opacity: 0.85; margin-top: 2px; }
+.esc-step strong { font: 700 15px/1.2 var(--font); }
+.esc-step small { font: 550 11.5px/1.25 var(--font); opacity: 0.88; margin-top: 3px; white-space: nowrap; }
 .esc-safe { background: rgba(26,135,84,0.13); border-color: rgba(26,135,84,0.34); color: #13653f; }
 :root[data-theme="dark"] .esc-safe { background: rgba(56,178,114,0.18); border-color: rgba(56,178,114,0.40); color: #8ae8b2; }
 .esc-mid { background: rgba(200,58,82,0.22); border-color: rgba(200,58,82,0.42); color: #7a1226; }
 :root[data-theme="dark"] .esc-mid { background: rgba(220,84,106,0.28); border-color: rgba(220,84,106,0.48); color: #ffd0d8; }
 .esc-high { background: rgba(188,36,62,0.52); border-color: rgba(188,36,62,0.68); color: #ffffff; }
 .esc-max { background: rgba(168,22,48,0.88); border-color: rgba(168,22,48,0.95); color: #ffffff; }
-.esc-arr { color: var(--muted); font: 600 13px/1 var(--font); }
+.esc-arr { color: var(--muted); font: 700 14px/1 var(--font); text-align: center; }
 .esc-link {
   margin-left: auto;
   font: 600 13px/1.3 var(--font);
@@ -3800,7 +3809,13 @@ section.life-half {
 .esc-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 680px) {
   .setup-schematic { padding: 12px 10px; }
-  .esc-link { margin-left: 0; width: 100%; margin-top: 4px; }
+  .escalation-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .esc-step { flex: 1 1 88px; padding: 8px 6px; }
+  .esc-link { margin-left: 0; }
 }
 
 /* Interactive SwarmForm 3-Channel Sandbox Explorer (inspired by covert-agents.com/#/channels) */
