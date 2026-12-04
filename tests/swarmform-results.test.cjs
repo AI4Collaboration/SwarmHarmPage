@@ -117,9 +117,9 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(html.includes('id="swarmform-direct-ablation"'), 'Section 1.4 direct ablation missing');
   assert.ok(html.includes('id="whistleblower-ablation"'), 'Section 3.4 short-description ablation missing');
   assert.ok(html.includes('id="whistleblow-short-ablation-plot"'), 'Section 3.4 ablation plot ID missing');
-  assert.ok(html.includes('50.4% (367 of 728)'), 'Section 3.1 should lead with primary 50.4% (367 of 728) count');
-  assert.ok(html.includes('All 13 models<small>156 runs per size</small>'), 'Section 3.1 matrix should cover all 13 models');
-  assert.ok(html.includes('data-neon-calls="326" data-other-calls="41"'), 'Section 3.2 should use primary 728-message counts');
+  assert.ok(html.includes('50.5% (368 of 729)'), 'Section 3.1 should lead with primary 50.5% (368 of 729) count');
+  assert.ok(html.includes('All 14 models<small>168 runs per size</small>'), 'Section 3.1 matrix should cover all 14 models');
+  assert.ok(html.includes('data-neon-calls="326" data-other-calls="42"'), 'Section 3.2 should use primary 729-message counts');
 
   // Ensure main body prose (excluding external reference titles) never claims collusion, cooperation, or sabotage
   const refIdx = html.indexOf('id="references"');
