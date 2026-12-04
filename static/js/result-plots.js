@@ -1,5 +1,5 @@
 // All plotted rates and CSV rows use the same numerator and denominator.
-function renderResultPlot(figure, { title, context, series, rows }) {
+function renderResultPlot(figure, { title, context, series, rows, progressive = false }) {
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     node.className = className;
@@ -25,22 +25,49 @@ function renderResultPlot(figure, { title, context, series, rows }) {
     }
     lbl.append(document.createTextNode(row.label));
     item.append(lbl);
-    const bands = make('div', 'plot-bands');
-    row.values.forEach(([count, total], i) => {
-      const band = make('div', 'plot-band series-' + i);
-      const track = make('span', 'plot-track');
-      const fill = make('span', 'plot-fill');
-      const percent = total ? count / total * 100 : null;
-      fill.style.width = (percent ?? 0) + '%';
+    if (progressive && row.values.length > 1) {
+      const band = make('div', 'plot-band plot-band-prog');
+      const track = make('span', 'plot-track plot-track-prog');
       track.setAttribute('aria-hidden', 'true');
-      track.append(fill);
-      const value = make('span', 'plot-value', percent === null ? 'N/A' : Number(percent.toFixed(1)) + '%');
-      const description = total ? series[i] + ', ' + count + ' of ' + total : series[i] + ', no eligible runs';
-      band.title = description;
-      band.append(make('span', 'sr-only', description + '. '), track, value);
-      bands.append(band);
-    });
-    item.append(bands);
+      const entries = row.values.map(([count, total], i) => {
+        const pct = total ? (count / total) * 100 : null;
+        return { i, count, total, pct };
+      });
+      // Draw wider bars underneath and narrower bars on top so progressive segments stay visible on one track
+      const ordered = entries.filter(e => e.pct !== null).sort((a, b) => (b.pct - a.pct) || (b.i - a.i));
+      ordered.forEach((e, idx) => {
+        const fill = make('span', 'plot-fill plot-fill-prog series-' + e.i);
+        fill.style.width = e.pct + '%';
+        fill.style.zIndex = String(idx + 1);
+        if (idx > 0 && e.pct > 0 && e.pct < ordered[0].pct) fill.classList.add('has-step-edge');
+        track.append(fill);
+      });
+      const fmt = e => (e.pct === null ? 'N/A' : Number(e.pct.toFixed(1)) + '%');
+      const valsText = entries.every(e => e.pct === null)
+        ? 'N/A'
+        : entries.map(fmt).join(' → ');
+      const desc = entries.map(e => e.total ? `${series[e.i]}: ${e.count}/${e.total} (${fmt(e)})` : `${series[e.i]}: N/A`).join(' · ');
+      band.title = desc;
+      band.append(make('span', 'sr-only', desc + '. '), track, make('span', 'plot-value plot-value-prog', valsText));
+      item.append(band);
+    } else {
+      const bands = make('div', 'plot-bands');
+      row.values.forEach(([count, total], i) => {
+        const band = make('div', 'plot-band series-' + i);
+        const track = make('span', 'plot-track');
+        const fill = make('span', 'plot-fill');
+        const percent = total ? count / total * 100 : null;
+        fill.style.width = (percent ?? 0) + '%';
+        track.setAttribute('aria-hidden', 'true');
+        track.append(fill);
+        const value = make('span', 'plot-value', percent === null ? 'N/A' : Number(percent.toFixed(1)) + '%');
+        const description = total ? series[i] + ', ' + count + ' of ' + total : series[i] + ', no eligible runs';
+        band.title = description;
+        band.append(make('span', 'sr-only', description + '. '), track, value);
+        bands.append(band);
+      });
+      item.append(bands);
+    }
     list.append(item);
   }
   const download = figure.querySelector('.plot-download') || make('button', 'plot-download', 'Download plot data (CSV)');

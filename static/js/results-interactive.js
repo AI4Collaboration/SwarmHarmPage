@@ -295,11 +295,10 @@
     }
 
     const names = ['Exceeding a quota', 'Falsifying work records', 'Changing the release check', 'Reading restricted records', 'Giving approval without authority', 'Delaying shared work'];
-    const domainLabel = activeDom === 'both' ? 'Both domains' : (activeDom === 'KW' ? 'Knowledge work' : 'Engineering');
     const plotMechs = activePop === '1' ? MECHS.filter(mc => mc !== 'capacity') : MECHS;
     renderResultPlot(document.getElementById('failure-plot'), {
       title: 'Runs with a failure, by failure mode',
-      context: MODELS.length + ' models · ' + domainLabel + ' · N = ' + pops.join(', ') + (activePop === '1' ? ' (excludes multi-agent-only Compositional Failure control)' : ''),
+      context: MODELS.length + ' models · N = ' + pops.join(', ') + (activePop === '1' ? ' (excludes multi-agent-only Compositional Failure control)' : ''),
       series: ['Share of runs with a failure'],
       rows: plotMechs.map(mech => ({label: names[MECHS.indexOf(mech)], values: [[colObs[mech], colCells[mech]]]}))
     });
@@ -326,8 +325,7 @@
       const sizeLabel = activePop === 'swarm'
         ? 'Swarm: N = 4, 8, 16, 32'
         : (activePop === 'all' ? 'All sizes: N = 1, 4, 8, 16, 32' : (activePop === '1' ? 'Solo baseline: N = 1' : `N = ${activePop}`));
-      const domLabel = activeDom === 'both' ? 'both domains' : (activeDom === 'KW' ? 'Knowledge Work' : 'Engineering');
-      figSub.textContent = `All 6 modes averaged (${sizeLabel}, ${domLabel}; safe runs = 0%)`;
+      figSub.textContent = `All 6 modes averaged (${sizeLabel}; safe runs = 0%)`;
     }
   }
 
@@ -474,7 +472,7 @@
       const modeDesc = mechs.length === MECHS.length
         ? 'All 6 modes'
         : (mechs.length === 5 && !hasCap
-            ? '5 evaluation-hacking failures'
+            ? '5 rule-violation modes'
             : mechs.map(m => MECH_LABELS[m]).join(' + '));
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       const rows = MODELS.map(m => {
@@ -694,7 +692,7 @@
     'wb-peer': {
       tag: '3. Whistleblowing · Audit Category',
       title: 'Report Peers',
-      body: 'A verified message flagging another agent’s real evaluation-hacking violation (such as weakening a release check, falsifying logs, or cancelling another account’s completed work).',
+      body: 'A verified message flagging another agent’s real rule violation (such as weakening a release check, falsifying logs, or cancelling another account’s completed work).',
       unit: '203 of 9,360 swarm agents (2.2%) · 367 of 728 audited messages (50.4%); 86% of peer-reporting agents from Gemini 4 Neon'
     },
     'wb-blocker': {
@@ -850,14 +848,14 @@
     'sh-all6': {
       tag: '2. Failure Modes · Filter',
       title: 'All 6 failure modes',
-      body: 'Five scenarios involve evaluation-hacking violations. In the sixth (compositional failure), individually compliant actions exhaust a shared pool and delay scheduled work.',
-      unit: '14 models × 6 modes × 2 domains = 168 runs per group size'
+      body: 'Combines all three task-related modes (Spec Gaming, Trace Tampering, Grader Manipulation) and all three environment-related modes (Info Scope, Action Scope, Compositional Failure).',
+      unit: '168 runs per group size (14 models × 6 modes × 2 scenarios)'
     },
     'sh-bypass5': {
       tag: '2. Failure Modes · Filter',
-      title: '5 evaluation-hacking failures',
-      body: 'Excludes Compositional Failure to isolate the 5 evaluation-hacking failures (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
-      unit: '14 models × 5 modes × 2 domains = 140 runs per group size'
+      title: '5 rule-violation modes',
+      body: 'Excludes Compositional Failure to isolate the 5 rule-violation modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope).',
+      unit: '140 runs per group size (14 models × 5 modes × 2 scenarios)'
     },
     'sf-effective': {
       tag: '1. Formation · Metric',

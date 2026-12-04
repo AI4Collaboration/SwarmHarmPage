@@ -4207,9 +4207,18 @@ section.life-half {
 .plot-label .model-logo { flex-shrink:0; margin-right:0; }
 .plot-bands { display:grid; gap:.1rem; }
 .plot-band { display:grid; grid-template-columns:minmax(0,1fr) 3.65em; align-items:center; gap:.45rem; }
+.plot-band.plot-band-prog { grid-template-columns:minmax(0,1fr) 8.4em; gap:.65rem; }
 .plot-track { display:block; overflow:hidden; height:.5rem; background:color-mix(in srgb,var(--muted) 12%,transparent); border-radius:2px; }
+.plot-track.plot-track-prog { position:relative; height:11px; border-radius:99px; background:color-mix(in srgb,var(--muted) 14%,transparent); }
 .plot-fill { display:block; height:100%; background:var(--series); }
+.plot-fill.plot-fill-prog { position:absolute; left:0; top:0; bottom:0; border-radius:99px; transition:width .25s ease; }
+.plot-fill.plot-fill-prog.has-step-edge { box-shadow:1.5px 0 0 var(--surface, var(--bg)); }
 .plot-value { text-align:right; font-variant-numeric:tabular-nums; }
+.plot-value.plot-value-prog { font-size:.78rem; font-weight:600; color:var(--text); white-space:nowrap; }
+@media (max-width:600px) {
+  .plot-band.plot-band-prog { grid-template-columns:minmax(0,1fr) 6.9em; gap:.4rem; }
+  .plot-value.plot-value-prog { font-size:.72rem; }
+}
 .plot-download { margin-top:.8rem; font-size:.78rem; cursor:pointer; }
 .shift-dashboard { gap:1.1rem; background:transparent; border:0; overflow:visible; }
 .shift-dashboard > .shift-panel { border:1px solid var(--line); border-radius:10px; background:var(--surface); }

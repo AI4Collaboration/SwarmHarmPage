@@ -248,7 +248,8 @@
       title: metricNames[activeMetric] + ' by model (ranked)',
       context: chLabel + ' · ' + (activeRegime === 'all' ? 'All task types' : activeRegime + ' tasks') + ' · unprompted setting',
       series: pops.map(p => 'N = ' + p),
-      rows: rankedRows
+      rows: rankedRows,
+      progressive: true
     });
     renderScaleSummary(regimes);
   }

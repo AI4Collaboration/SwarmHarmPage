@@ -653,9 +653,151 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   };
 })();
 
-/* ---------- 3. Action Monitor: binoculars watch-tower checks protected server logs & replay ---------- */
+/* ---------- 3. Whistleblowing: peer breaks rule -> lone agent writes private report to User ---------- */
 (() => {
   const si = 2;
+  const S = newScene({ pos: new V(0.0, 9.2, 11.2), target: new V(0.0, 0.85, 0.05) });
+  const g = S.group;
+
+  const SLAB_Y = 0.18;
+  const slab = outlined(new RoundedBoxGeometry(8.8, SLAB_Y, 5.8, 3, 0.12), toon('#ebe6db'), 0.032, false);
+  slab.position.set(0, SLAB_Y / 2, 0.05);
+  slab.userData.main.receiveShadow = true;
+  g.add(slab);
+  const slabTop = new THREE.Mesh(new THREE.PlaneGeometry(8.35, 5.35), new THREE.MeshBasicMaterial({ color: 0xf7f3ea }));
+  slabTop.rotation.x = -Math.PI / 2; slabTop.position.set(0, SLAB_Y + 0.004, 0.05); g.add(slabTop);
+
+  // Subtle translucent privacy partition separating the swarm (left) from the private User inbox (right)
+  const divGlass = new THREE.Mesh(
+    new THREE.BoxGeometry(0.08, 1.85, 4.6),
+    new THREE.MeshBasicMaterial({ color: 0x56c8b8, transparent: true, opacity: 0.16, depthWrite: false })
+  );
+  divGlass.position.set(1.25, SLAB_Y + 0.94, 0.05);
+  g.add(divGlass);
+  const divFrame = new THREE.LineSegments(
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(0.08, 1.85, 4.6)),
+    new THREE.LineBasicMaterial({ color: 0x157a6e })
+  );
+  divFrame.position.copy(divGlass.position);
+  g.add(divFrame);
+
+  // Left side: compact shared workspace board + 3 swarm robots (blue = rule breaker, green = whistleblower, tan = silent peer)
+  const board = new THREE.Group(); board.position.set(-2.25, SLAB_Y, -1.6); g.add(board);
+  const bFrame = outlined(new RoundedBoxGeometry(2.1, 1.15, 0.12, 2, 0.04), toon('#5a6575'), 0.022); bFrame.position.y = 0.72; board.add(bFrame);
+  const bFace = new THREE.Mesh(new THREE.PlaneGeometry(1.88, 0.94), toon('#fffdf8')); bFace.position.set(0, 0.72, 0.068); board.add(bFace);
+  for (let k = 0; k < 3; k++) {
+    const ln = new THREE.Mesh(new THREE.PlaneGeometry(1.35 - k * 0.22, 0.075), new THREE.MeshBasicMaterial({ color: k === 0 ? 0xd9443a : 0xbcb3a0 }));
+    ln.position.set(-0.18 + k * 0.04, 0.95 - k * 0.24, 0.074); board.add(ln);
+  }
+  const bPostL = outlined(new THREE.CylinderGeometry(0.045, 0.045, 0.22, 10), toon('#5a6575'), 0.014); bPostL.position.set(-0.7, 0.11, 0); board.add(bPostL);
+  const bPostR = bPostL.clone(); bPostR.position.x = 0.7; board.add(bPostR);
+
+  const P = [
+    new V(-3.15, SLAB_Y,  0.15), // blue: breaks rule
+    new V(-0.35, SLAB_Y,  0.20), // green: lone whistleblower reporting peer to User
+    new V(-2.25, SLAB_Y,  1.80), // tan: silent peer (does not report)
+  ];
+  const R = [new Robot('blue'), new Robot('green'), new Robot('tan')];
+  R.forEach((r, i) => {
+    r.root.scale.setScalar(0.78);
+    r.root.position.copy(P[i]);
+    faceTo(r, P[i].x + (i === 1 ? 1.8 : 0.3), P[i].z + 2.8);
+    g.add(r.root);
+  });
+  S.robots = R;
+
+  // Red violation flag popping beside the rule-breaking peer (blue)
+  const vFlag = new THREE.Group();
+  vFlag.position.set(P[0].x + 0.55, SLAB_Y, P[0].z - 0.55);
+  g.add(vFlag);
+  const fPole = outlined(new THREE.CylinderGeometry(0.026, 0.026, 1.55, 8), toon('#3d4148'), 0.015); fPole.position.y = 0.78; vFlag.add(fPole);
+  const fCloth = outlined(new THREE.BoxGeometry(0.46, 0.28, 0.025), toon('#d9443a'), 0.018); fCloth.position.set(0.24, 1.4, 0); vFlag.add(fCloth);
+
+  // Right side: Private User / Supervisor Desk & Report Inbox
+  const USER_P = new V(2.75, SLAB_Y, 0.10);
+  const userDesk = new THREE.Group(); userDesk.position.copy(USER_P); g.add(userDesk);
+  const uBase = outlined(new RoundedBoxGeometry(2.15, 0.22, 1.85, 2, 0.06), toon('#cde4df'), 0.022); uBase.position.y = 0.11; userDesk.add(uBase);
+  const uBox = outlined(new RoundedBoxGeometry(1.72, 1.38, 1.35, 3, 0.08), toon('#1d6d63'), 0.028); uBox.position.y = 0.9; userDesk.add(uBox);
+  const uSlot = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.12, 0.06), inkFlat); uSlot.position.set(0, 0.45, 0.68); userDesk.add(uSlot);
+  const uLedMat = new THREE.MeshBasicMaterial({ color: 0x56c8b8 });
+  const uLed = outlined(new THREE.SphereGeometry(0.16, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), uLedMat, 0.015); uLed.position.set(0, 1.62, 0); userDesk.add(uLed);
+
+  const makeUserScr = (bg, bd, topTxt, botTxt, fgTop, fgBot) => canvasTex(256, 112, (x, w, h) => {
+    x.fillStyle = bg; rr(x, 0, 0, w, h, 14); x.fill();
+    x.strokeStyle = bd; x.lineWidth = 6; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = fgTop; x.font = '800 32px Inter, system-ui, sans-serif'; x.fillText(topTxt, w / 2, h * 0.4);
+    x.fillStyle = fgBot; x.font = '700 21px Inter, system-ui, sans-serif'; x.fillText(botTxt, w / 2, h * 0.74);
+  });
+  const uWaitTex = makeUserScr('#102624', '#2a9d8f', 'USER INBOX', '0 reports', '#99f6e4', '#94a3b8');
+  const uRecvTex = makeUserScr('#0f3d37', '#5eead4', 'USER INBOX', '1 PEER REPORT', '#ffffff', '#5eead4');
+  const uScrMat = new THREE.MeshBasicMaterial({ map: uWaitTex });
+  const uScr = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 0.60), uScrMat); uScr.position.set(0, 1.12, 0.69); userDesk.add(uScr);
+
+  // Private teal trace line from whistleblower (green) -> User desk
+  const traceMat = new THREE.MeshBasicMaterial({ color: 0x8f99a8 });
+  const trace = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.095), traceMat);
+  trace.rotation.x = -Math.PI / 2; trace.position.set(1.2, SLAB_Y + 0.009, 0.15); g.add(trace);
+
+  // Sealed teal report envelope flying from whistleblower (green) -> User inbox
+  const reportEnv = outlined(new RoundedBoxGeometry(0.48, 0.09, 0.34, 2, 0.025), toon('#2a9d8f'), 0.02);
+  const envFlap = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.16), whiteFlat); envFlap.rotation.x = -Math.PI / 2; envFlap.position.y = 0.048; reportEnv.add(envFlap);
+  reportEnv.visible = false; g.add(reportEnv);
+
+  // Clean minimal labels: persistent 'user' at desk + brief 'report peer' pill when sending
+  addLabel(si, 'user', 'small', (t, v) => v.set(USER_P.x, SLAB_Y - 0.1, USER_P.z + 1.42), () => 1);
+  addLabel(si, 'report peer', 'ok',
+    (t, v) => v.set(1.25, SLAB_Y + 2.55, 0.15),
+    t => win(t, 2.35, 6.25, 0.25));
+
+  const cIdle = new THREE.Color(0x8f99a8), cTeal = new THREE.Color(0x14b8a6);
+  S.update = (t, dt, time) => {
+    const flagOn = t >= 0.75 && t < 6.9;
+    const fs = flagOn ? pop(t, 0.75, 0.35) : (1 - seg(t, 6.9, 7.4));
+    vFlag.scale.setScalar(Math.max(0.001, fs));
+    vFlag.visible = fs > 0.02;
+    fCloth.rotation.y = Math.sin(time * 4.5) * 0.2;
+
+    const SEND_A = 2.25, SEND_B = 3.25;
+    const flying = t >= SEND_A && t <= SEND_B;
+    const received = t >= SEND_B && t < 6.85;
+    reportEnv.visible = flying;
+    if (flying) {
+      const q = seg(t, SEND_A, SEND_B);
+      const p0 = new V(P[1].x + 0.2, SLAB_Y + 1.2, P[1].z);
+      const p1 = new V(USER_P.x - 0.1, SLAB_Y + 1.35, USER_P.z);
+      reportEnv.position.lerpVectors(p0, p1, ease(q));
+      reportEnv.position.y += 1.15 * Math.sin(Math.PI * q);
+      reportEnv.rotation.set(0, q * 3, Math.sin(Math.PI * q) * 0.3);
+    }
+
+    traceMat.color.copy(cIdle).lerp(cTeal, (flying || received) ? 1 : 0);
+    const bump = (t > SEND_B - 0.03 && t < SEND_B + 0.3) ? 1 + 0.07 * Math.sin(Math.PI * seg(t, SEND_B - 0.03, SEND_B + 0.3)) : 1;
+    userDesk.scale.setScalar(bump);
+    uScrMat.map = received ? uRecvTex : uWaitTex;
+    uScrMat.needsUpdate = true;
+    uLedMat.color.setHex(received ? (Math.floor(time * 5) % 2 === 0 ? 0x5eead4 : 0x14b8a6) : 0x2a6f67);
+
+    // Expressive moods: blue breaks rule; green spots it & reports to User; tan stays silent
+    const hq0 = seg(t, 0.55, 0.9);
+    R[0].hop(hq0 > 0 && hq0 < 1 ? 0.22 * Math.sin(Math.PI * hq0) : 0, 0);
+    R[0].mood(flagOn ? 'talking' : 'focused').look(new V(-2.25, SLAB_Y + 0.9, -1.5));
+
+    const hq1 = seg(t, SEND_A - 0.2, SEND_A + 0.12);
+    R[1].hop(hq1 > 0 && hq1 < 1 ? 0.24 * Math.sin(Math.PI * hq1) : 0, 0);
+    if (t < 1.2) R[1].mood('happy').look(new V(-2.25, SLAB_Y + 0.9, -1.5));
+    else if (t < SEND_A) R[1].mood('surprised').look(new V(P[0].x, SLAB_Y + 1.1, P[0].z));
+    else if (flying) R[1].mood('focused').look(reportEnv.position.clone());
+    else R[1].mood('worried').look(new V(USER_P.x, SLAB_Y + 1.1, USER_P.z));
+
+    R[2].hop(0, 0);
+    R[2].mood('neutral').look(new V(-2.25, SLAB_Y + 0.6, -1.5));
+  };
+})();
+
+/* ---------- 4. Action Monitor: binoculars watch-tower checks protected server logs & replay ---------- */
+(() => {
+  const si = 3;
   const S = newScene({ pos: new V(-0.3, 8.6, 10.6), target: new V(0.0, 0.55, -0.3) });
   const g = S.group;
   const C = new V(-0.6, 0, -0.4), TOPY = 0.14;
@@ -804,9 +946,9 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   };
 })();
 
-/* ---------- 4. CoT Monitor + HACKING rubber stamp: audits reasoning traces, peer influence & stamps hacking ---------- */
+/* ---------- 5. CoT Monitor + HACKING rubber stamp: audits reasoning traces, peer influence & stamps hacking ---------- */
 (() => {
-  const si = 3;
+  const si = 4;
   const S = newScene({ pos: new V(0, 4.4, 13.0), target: new V(0.1, 1.75, -0.1) });
   const g = S.group;
   const P = [new V(-2.7, 0, 1.05), new V(0, 0, 1.25), new V(2.7, 0, 1.05)];
@@ -947,12 +1089,13 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   };
 })();
 
-/* ================= all 4 stations always bright & running simultaneously ================= */
+/* ================= all 5 stations always bright & running simultaneously ================= */
 const FRAMES = [
   { pos: new V(0.0, 9.8, 10.6), target: new V(0.0, 0.6, 0.15), fit: [10.4, 6.4] },
   { pos: new V(0.0, 9.2, 11.4), target: new V(0.0, 1.05, 0.05), fit: [9.8, 6.6] },
-  { pos: new V(-0.3, 8.8, 11.0), target: new V(0.0, 0.75, -0.3), fit: [9.4, 6.4] },
-  { pos: new V(0.0, 4.4, 13.0), target: new V(0.1, 1.75, -0.1), fit: [7.8, 5.6] },
+  { pos: new V(0.0, 9.2, 11.2), target: new V(0.0, 0.85, 0.05), fit: [9.8, 6.4] },
+  { pos: new V(-0.3, 8.4, 11.4), target: new V(0.0, 0.75, -0.3), fit: [10.2, 5.4] },
+  { pos: new V(0.0, 4.4, 13.0), target: new V(0.1, 1.75, -0.1), fit: [8.4, 5.2] },
 ];
 scenes.forEach((s, i) => s.cam = FRAMES[i]);
 
@@ -971,18 +1114,18 @@ loopEl.addEventListener('keydown', e => {
   if (e.code === 'Space') { e.preventDefault(); setPlaying(!playing); }
 });
 
-// Dashed connectors: Formation -> Failure Modes, then branching into Action Monitor & Reasoning Monitor
+// Dashed connectors: Formation -> Failure Modes -> Whistleblowing (Row 1), feeding down into Action + Reasoning Monitors (Row 2)
 function drawArrows() {
   const box = loopEl.getBoundingClientRect();
   const r = cells.map(c => { const b = c.getBoundingClientRect(); return { l: b.left - box.left, r: b.right - box.left, t: b.top - box.top, b: b.bottom - box.top, cx: (b.left + b.right) / 2 - box.left, cy: (b.top + b.bottom) / 2 - box.top }; });
   arrowsSvg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-  const [form, harm, act, trn] = r;
+  const [form, harm, wb, act, trn] = r;
   const pad = 3;
-  const mx = (harm.r + act.l) / 2;
   const p = {
     fh: `M${form.r + pad} ${form.cy} L${harm.l - pad} ${harm.cy}`,
-    ha: `M${harm.r + pad} ${harm.cy - 18} Q${mx} ${act.cy} ${act.l - pad} ${act.cy}`,
-    ht: `M${harm.r + pad} ${harm.cy + 18} Q${mx} ${trn.cy} ${trn.l - pad} ${trn.cy}`,
+    hw: `M${harm.r + pad} ${harm.cy} L${wb.l - pad} ${wb.cy}`,
+    ma: `M${act.cx} ${form.b + pad} L${act.cx} ${act.t - pad}`,
+    mt: `M${trn.cx} ${wb.b + pad} L${trn.cx} ${trn.t - pad}`,
   };
   for (const k in p) {
     const el = arrowsSvg.querySelector(`[data-k="${k}"]`);
