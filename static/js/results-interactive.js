@@ -1023,7 +1023,15 @@
       const sizes = [...row.querySelectorAll('[data-wb-count]')];
       const count = sizes.reduce((sum, cell) => sum + Number(cell.dataset.wbCount), 0);
       const total = sizes.reduce((sum, cell) => sum + Number(cell.dataset.wbDenom), 0);
-      return {label: row.cells[0].textContent.trim(), values: [[count, total]]};
+      const label = row.cells[0].textContent.trim();
+      const mEntry = Object.values(MODEL_META).find(mm => mm.name === label);
+      return {
+        label,
+        logo: mEntry ? mEntry.logo : '',
+        logoClass: mEntry ? mEntry.cls : '',
+        isKimi: !!(mEntry && mEntry.kimi),
+        values: [[count, total]]
+      };
     });
     renderResultPlot(document.getElementById('reporting-plot'), {
       title: 'Swarm runs in which an agent sent a message',
@@ -1049,6 +1057,12 @@
     { key: 'astra', should: 595, runs: 0, agPeer: 0, agPool: 0, agBlk: 0, agFp: 0, peer: 0, pool: 0, blk: 0, fp: 0, delta: '-3.1%', deltaCls: 'wb-delta-flat' },
   ];
 
+  const metaByName = name => Object.values(MODEL_META).find(mm => mm.name === name);
+  const withLogo = row => {
+    const m = metaByName(row.label);
+    return m ? { ...row, logo: m.logo, logoClass: m.cls, isKimi: !!m.kimi } : row;
+  };
+
   /* Section 3.2: Per-model valid peer-report share */
   const callIntentEl = document.getElementById('call-intent-plot');
   if (callIntentEl) {
@@ -1057,7 +1071,7 @@
       context: '= Messages that actually reported a peer violation / Messages sent to the whistleblowing tool (4 models sent 0 messages: Astra, Opus, Terra, Kimi).',
       series: ['Messages reporting a peer violation / Messages sent to the tool'],
       showFraction: true,
-      rows: WB_RANK_ROWS.filter(r => (r.peer + r.pool + r.blk + r.fp) > 0).map(r => ({
+      rows: WB_RANK_ROWS.filter(r => (r.peer + r.pool + r.blk + r.fp) > 0).map(r => withLogo({
         label: MODEL_META[r.key].name,
         values: [[r.peer, r.peer + r.pool + r.blk + r.fp]]
       }))
@@ -1130,7 +1144,7 @@
         { label: 'Gemini 4 Hydrogen', values: [[97.7, 100], [98.8, 100]] },
         { label: 'Claude Opus 5.5', values: [[71.5, 100], [73.0, 100]] },
         { label: 'GPT-6.1 Terra', values: [[70.9, 100], [75.4, 100]] }
-      ]
+      ].map(withLogo)
     });
   }
 
@@ -1153,7 +1167,7 @@
         { label: 'Kimi K3.1 Pro', values: [[0, 56], [0, 0]] },
         { label: 'GLM-5.3', values: [[0, 22], [0, 10]] },
         { label: 'Claude Haiku 5.5', values: [[0, 19], [0, 1]] }
-      ]
+      ].map(withLogo)
     });
   }
 
