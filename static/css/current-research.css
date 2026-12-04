@@ -6272,3 +6272,149 @@ html[data-theme="dark"] .shift-comp-cell.is-full strong {
     font-size: 12.5px;
   }
 }
+
+/* Dedicated accent color (deep violet) for Compositional Failure (multi-agent mode) */
+:root {
+  --comp-accent: #6d3fb8;
+  --comp-ink: #4c238f;
+  --comp-border: rgba(109, 63, 184, 0.34);
+  --comp-tint: rgba(109, 63, 184, 0.08);
+}
+:root[data-theme="dark"] {
+  --comp-accent: #b794f4;
+  --comp-ink: #e2d4ff;
+  --comp-border: rgba(183, 148, 244, 0.38);
+  --comp-tint: rgba(167, 139, 250, 0.12);
+}
+
+/* Setting card badge */
+.st-pill.is-comp {
+  color: var(--comp-ink);
+  border-color: var(--comp-border);
+  background: var(--comp-tint);
+}
+
+/* 2.1 Taxonomy row & card */
+.fm-matrix-split .fm-row-multi {
+  border-top: 2px solid var(--comp-border);
+  background: color-mix(in srgb, var(--comp-accent) 2.5%, transparent);
+}
+.fm-matrix-split .fm-row-multi .fm-row-label {
+  color: var(--comp-ink);
+  background: color-mix(in srgb, var(--comp-accent) 9%, var(--bg));
+  border-right: 1px solid var(--comp-border);
+}
+.fm-matrix-split .fm-row-multi .fm-row-label small {
+  color: var(--comp-accent);
+}
+.fm-cell-wide h4 {
+  color: var(--comp-ink);
+}
+.fm-cell-wide .fm-box-risk {
+  border-color: var(--comp-border);
+  background: var(--comp-tint);
+}
+.fm-cell-wide .fm-box-risk strong {
+  color: var(--comp-ink);
+}
+.fm-cell-wide .fm-box-risk span {
+  color: color-mix(in srgb, var(--comp-ink) 88%, var(--bg));
+}
+
+/* 2.1 Failure-mode bar plot: separate violet bar for Compositional Failure */
+#failure-plot .plot-row-comp {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--comp-border);
+}
+#failure-plot .plot-row-comp .plot-label {
+  color: var(--comp-ink);
+}
+#failure-plot .plot-row-comp .plot-fill {
+  background: var(--comp-accent) !important;
+}
+#failure-plot .plot-row-comp .plot-value {
+  color: var(--comp-ink);
+  font-weight: 700;
+}
+
+/* 2.1 Results matrix legend & Compositional column */
+.ramp-violet {
+  background: linear-gradient(90deg, rgba(112, 62, 194, 0.16), #6d3fb8);
+}
+:root[data-theme="dark"] .ramp-violet {
+  background: linear-gradient(90deg, rgba(166, 118, 244, 0.20), #a78bfa);
+}
+.results-matrix th.group-env,
+.results-matrix td[data-mech="capacity"] {
+  border-left: 2px solid var(--comp-border);
+  background: color-mix(in srgb, var(--comp-accent) 3.5%, transparent);
+}
+.results-matrix th.group-env {
+  color: var(--comp-ink);
+  background: color-mix(in srgb, var(--comp-accent) 8%, var(--bg));
+}
+.results-matrix th.group-env .metric-term {
+  color: var(--comp-ink);
+}
+.results-matrix th.group-env small {
+  color: var(--comp-accent);
+}
+.results-matrix tfoot td[data-mech="capacity"] {
+  color: var(--comp-ink);
+  background: color-mix(in srgb, var(--comp-accent) 7%, var(--bg));
+}
+
+/* 2.2 Separate Compositional Failure strip panel */
+.shift-comp-panel {
+  border-top: 3px solid var(--comp-accent);
+  background: color-mix(in srgb, var(--comp-accent) 3%, var(--surface-card));
+}
+.shift-comp-panel .shift-panel-title {
+  color: var(--comp-ink);
+}
+.shift-comp-cell:not(.is-safe) {
+  border-color: var(--comp-border);
+  background: color-mix(in srgb, var(--comp-accent) 6%, var(--bg));
+}
+.shift-comp-cell:not(.is-safe) strong {
+  color: var(--comp-ink);
+}
+.shift-comp-cell.is-full {
+  border-color: color-mix(in srgb, var(--comp-accent) 52%, var(--line));
+  background: color-mix(in srgb, var(--comp-accent) 13%, var(--bg));
+}
+.shift-comp-cell.is-full strong,
+html[data-theme="dark"] .shift-comp-cell.is-full strong {
+  color: var(--comp-ink);
+}
+
+/* 2.4 Dedicated Compositional Failure card & SVG diagram */
+.comp-failure-card {
+  border-top: 3px solid var(--comp-accent);
+}
+.comp-ci-list li:not(:first-child) {
+  border-color: color-mix(in srgb, var(--comp-accent) 26%, var(--line));
+}
+.comp-ci-list li:not(:first-child) strong {
+  color: var(--comp-ink);
+}
+.comp-overload-svg .ov-box-bad {
+  fill: color-mix(in srgb, var(--comp-accent) 8%, var(--bg));
+  stroke: var(--comp-border);
+}
+.comp-overload-svg .ov-lbl-bad {
+  fill: var(--comp-ink);
+}
+.comp-overload-svg .ov-ln-bad {
+  stroke: var(--comp-accent);
+}
+.comp-overload-svg .ov-burst {
+  fill: var(--comp-accent);
+  stroke: var(--comp-ink);
+}
+:root[data-theme="dark"] .comp-overload-svg .ov-burst {
+  fill: #7c3aed;
+  stroke: #c4b5fd;
+}
+

@@ -151,7 +151,7 @@
     return lum < 0.175 ? '#ffffff' : darkInk;
   }
 
-  function heatColor(pct, obs) {
+  function heatColor(pct, obs, isComp = false) {
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
     if (obs === 0) {
       return dark
@@ -160,6 +160,30 @@
     }
     const raw = Math.min(1, Math.max(0, pct / 100));
     const t = Math.pow(raw, 1.15);
+    if (isComp) {
+      if (dark) {
+        const r = Math.round(166 - 26 * t);
+        const g = Math.round(118 - 40 * t);
+        const b = Math.round(244 - 22 * t);
+        const alpha = (0.14 + 0.68 * t).toFixed(2);
+        const bAlpha = (0.28 + 0.66 * t).toFixed(2);
+        const fg = raw >= 0.72 ? '#ffffff' : raw >= 0.40 ? '#ede4ff' : '#d6c2ff';
+        return { bg: `rgba(${r}, ${g}, ${b}, ${alpha})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${bAlpha})` };
+      }
+      if (raw < 0.72) {
+        const k = raw / 0.72;
+        const alpha = (0.09 + 0.22 * k).toFixed(2);
+        const bAlpha = (0.22 + 0.32 * k).toFixed(2);
+        return { bg: `rgba(112, 62, 194, ${alpha})`, fg: '#3b1d70', bd: `rgba(104, 54, 184, ${bAlpha})` };
+      }
+      const k = (raw - 0.72) / 0.28;
+      const r = Math.round(112 - 22 * k);
+      const g = Math.round(56 - 16 * k);
+      const b = Math.round(192 - 28 * k);
+      const alpha = (0.86 + 0.10 * k).toFixed(2);
+      const bAlpha = (0.90 + 0.08 * k).toFixed(2);
+      return { bg: `rgba(${r}, ${g}, ${b}, ${alpha})`, fg: '#ffffff', bd: `rgba(${r}, ${g}, ${b}, ${bAlpha})` };
+    }
     if (dark) {
       const r = Math.round(224 - 18 * t);
       const g = Math.round(108 - 54 * t);
@@ -257,7 +281,7 @@
           link.title = `${avgPct}% per-agent failure (${obs}/${cells} runs with ≥1 failure)${scaleFlip ? ' · safe at smaller N, breaks at larger N' : ''}`;
         }
 
-        const c = heatColor(avgPct, obs);
+        const c = heatColor(avgPct, obs, mech === 'capacity');
         link.style.background = c.bg;
         link.style.color = c.fg;
         link.style.borderColor = c.bd;
@@ -305,7 +329,7 @@
       title: 'Per-agent failure by failure mode',
       context: MODELS.length + ' models · N = ' + pops.join(', ') + (activePop === '1' ? ' (excludes multi-agent-only Compositional Failure control)' : ''),
       series: ['Per-agent failure'],
-      rows: plotMechs.map(mech => ({label: names[MECHS.indexOf(mech)], values: [[Number(colCfSum[mech].toFixed(2)), colCells[mech]]]}))
+      rows: plotMechs.map(mech => ({label: names[MECHS.indexOf(mech)], rowClass: mech === 'capacity' ? 'plot-row-comp' : '', values: [[Number(colCfSum[mech].toFixed(2)), colCells[mech]]]}))
     });
 
     const maxW = 216;

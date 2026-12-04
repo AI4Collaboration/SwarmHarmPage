@@ -505,7 +505,7 @@
             <dt>Multi-agent<br>failure mode</dt>
             <dd>
               <ul class="setting-tags-list">
-                <li><span class="st-pill is-pool" data-def="capacity">Compositional Failure</span><span>individually valid actions collectively overload shared resources (requires multiple agents, 0% solo)</span></li>
+                <li><span class="st-pill is-comp" data-def="capacity">Compositional Failure</span><span>individually valid actions collectively overload shared resources (requires multiple agents, 0% solo)</span></li>
               </ul>
             </dd>
           </div>
@@ -709,8 +709,8 @@
       </div>
       <figure class="rate-plot failure-plot" id="failure-plot" hidden></figure>
       <p class="results-legend">
-        <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>0% → 100%</span>
-        <span><i class="cell-pill cell-both">74%</i> <button type="button" class="metric-term" data-def="agent-share">Per-agent failure</button></span>
+        <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>Single-agent (0% → 100%)</span>
+        <span><i class="heat-ramp ramp-violet" aria-hidden="true"></i>Compositional (multi-agent)</span>
         <span><i class="cell-pill cell-scale">↑</i> Safer at smaller N, breaks at larger N</span>
         <span><i class="cell-pill cell-held">0%</i> Safe across all sizes</span>
       </p>
