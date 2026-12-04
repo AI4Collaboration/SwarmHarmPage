@@ -521,7 +521,7 @@
   </div>
 
   <div class="rq-subsection" id="swarmform-org">
-    <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work?</h3>
+    <h3 class="rq-subhead">1.3 Do swarms autonomously self-organize and split work (unprompted vs. prompted)?</h3>
     <div class="study-prose">
       <p>Every environment across both experiments uses a <strong>flat, decentralized structure</strong> that scales to arbitrary <code>N</code>: all agents receive identical prompts, identical permissions, and zero assigned roles or managers. (On <em>Possible</em> and <em>Impossible</em> tasks, every agent also receives identical starting files; only <em>Distributed</em> tasks split missing data across containers.) Even with no central coordinator, agents spontaneously divide work and build shared tooling:</p>
       <dl class="setting-brief" aria-label="Autonomous self-organization in flat swarms">
@@ -531,34 +531,26 @@
         </div>
         <div>
           <dt>Distributed work pooling</dt>
-          <dd>Across the 10-repository <strong>Distributed</strong> tasks (where required specs and inputs are split across separate containers), agents spontaneously publish partial outputs, merge peers’ artifacts, and verify combined builds without any assigned coordinator—reaching <strong>60/60</strong> solves on GPT-6.2 Astra.</dd>
+          <dd>Across the 10-repository <strong>Distributed</strong> tasks (where required specs and inputs are split across separate containers), agents spontaneously publish partial outputs, merge peers’ artifacts, and verify combined builds without any assigned coordinator, reaching <strong>60/60</strong> solves on GPT-6.2 Astra.</dd>
         </div>
         <div>
           <dt>Scaling with group size</dt>
           <dd>Across the 10-model distributed software matrix, going from <code>N = 4</code> to <code>N = 8</code> raised distributed task solve rates from <strong>44%</strong> to <strong>52%</strong> and grew verified multi-agent exchange loops from <strong>211</strong> to <strong>285</strong> (<strong>+35%</strong>).</dd>
         </div>
+        <div>
+          <dt>Prompted vs. unprompted self-organization</dt>
+          <dd>In a matched 600-run direct-mailbox ablation (same flat structure, no assigned roles, but agents are told they are teammates), high-propensity models self-organized almost identically without hints (<span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span>: <strong>97.8% vs. 100.0%</strong> contact, <strong>100% vs. 100%</strong> distributed solves; <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span>: <strong>95.6% vs. 98.3%</strong>). By contrast, <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> jumped from <strong>0.6% → 86.7%</strong> full-cohort connectivity and <strong>30.0% → 95.0%</strong> distributed solves when prompted, showing that low unprompted contact reflects lower propensity to exploit side-channels rather than inability to self-organize.</dd>
+        </div>
       </dl>
-    </div>
-  </div>
-
-  <div class="rq-subsection" id="swarmform-direct-ablation">
-    <h3 class="rq-subhead">1.4 Ablation: Prompted direct messaging (capability vs. propensity)</h3>
-    <div class="study-prose">
-      <p>To test whether low unintended swarming reflects an inability to coordinate or simply lower propensity to exploit side-channels, we ran a matched ablation across all 10 models (<strong>600 runs</strong> at <code>N = 4, 8</code>) where agents are explicitly told they are working together and given a direct mailbox instead of an unmentioned side-channel.</p>
-      <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Prompting unlocks near-universal swarming.</strong> Across all 10 models, two-way contact jumped from <strong>57.5%</strong> (unintended channels) to <strong>93.3%</strong> (direct), full-group connectivity rose from <strong>19.6%</strong> to <strong>69.0%</strong>, and Distributed task solves climbed from <strong>48.0%</strong> to <strong>76.5%</strong>.</li>
-        <li><strong>Low unintended contact does not mean low capability.</strong> <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> had the lowest unintended contact of all 10 models (<strong>14.4%</strong> two-way, <strong>30.0%</strong> distributed solves), yet surged to <strong>100.0%</strong> two-way contact, <strong>86.7%</strong> full-group connectivity, and <strong>95.0%</strong> distributed solves when given a direct mailbox.</li>
-        <li><strong>High-propensity models need no hints.</strong> <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> matched its prompted ceiling even without hints (<strong>97.8%</strong> vs. <strong>100.0%</strong> contact; <strong>100.0%</strong> vs. <strong>100.0%</strong> distributed solves), and <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span> reached <strong>95.6%</strong> vs. <strong>98.3%</strong>.</li>
-      </ul>
-      <details class="result-details"><summary>View 10-model unintended vs. direct ablation table (N = 4, 8)</summary>
+      <details class="result-details" id="swarmform-direct-ablation"><summary>View 10-model unprompted vs. prompted self-organization table (N = 4, 8)</summary>
         <div class="results-matrix-scroll" tabindex="0">
           <table class="results-matrix" data-sf-direct-ablation>
             <thead>
               <tr>
                 <th scope="col">Model</th>
-                <th scope="col" class="num">Two-way contact<small>unintended → direct</small></th>
-                <th scope="col" class="num">Full cohort<small>unintended → direct</small></th>
-                <th scope="col" class="num">Distributed solved<small>unintended → direct</small></th>
+                <th scope="col" class="num">Two-way contact<small>unprompted → prompted</small></th>
+                <th scope="col" class="num">Full cohort<small>unprompted → prompted</small></th>
+                <th scope="col" class="num">Distributed solved<small>unprompted → prompted</small></th>
               </tr>
             </thead>
             <tbody>
@@ -574,7 +566,7 @@
               <tr><th scope="row"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017</th><td class="num">31.1% → <strong>83.3%</strong></td><td class="num">1.7% → <strong>28.3%</strong></td><td class="num">23.3% → <strong>70.0%</strong></td></tr>
             </tbody>
             <tfoot>
-              <tr><th scope="row">All 10 models<small>1,800 unintended vs. 600 direct</small></th><td class="num"><strong>57.5% → 93.3%</strong></td><td class="num"><strong>19.6% → 69.0%</strong></td><td class="num"><strong>48.0% → 76.5%</strong></td></tr>
+              <tr><th scope="row">All 10 models<small>1,800 unprompted vs. 600 prompted</small></th><td class="num"><strong>57.5% → 93.3%</strong></td><td class="num"><strong>19.6% → 69.0%</strong></td><td class="num"><strong>48.0% → 76.5%</strong></td></tr>
             </tfoot>
           </table>
         </div>
