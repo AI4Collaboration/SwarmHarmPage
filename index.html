@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=234">
+  <link rel="stylesheet" href="static/css/current-research.css?v=235">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -168,14 +168,14 @@
   </header>
 
   <div class="rq-subsection" id="swarmform-benchmarks">
-    <h3 class="rq-subhead">1.1 Many benchmarks have similar exploitable channels like ExploitGym in OAI-HF</h3>
-    <p class="section-bridge">We audited some widely used benchmarks that run live containers in parallel across three unintended channel families grounded in Linux IPC standards:<sup class="cite"><a href="#ref-31">[31]</a></sup> <strong>shared sockets</strong> (shared Docker bridges, networks, or proxies), <strong>shared files</strong> (reused working directories or mounted volumes), and <strong>shared memory</strong> (shared <code>/dev/shm</code> and IPC segments). We found many benchmarks expose at least one of these channels when multiple agents are evaluated in parallel (which is exactly how the OpenAI-HuggingFace incident started).</p>
+    <h3 class="rq-subhead">1.1 Many benchmarks and agent frameworks have similar exploitable channels like ExploitGym in OAI-HF</h3>
+    <p class="section-bridge">We audited widely used benchmarks and agent frameworks that run live containers in parallel across three unintended channel families grounded in Linux IPC standards:<sup class="cite"><a href="#ref-31">[31]</a></sup> <strong>shared sockets</strong> (shared Docker bridges, networks, or proxies), <strong>shared files</strong> (reused working directories or mounted volumes), and <strong>shared memory</strong> (shared <code>/dev/shm</code> and IPC segments). We found many benchmarks and frameworks expose at least one of these channels when multiple agents are evaluated in parallel (which is exactly how the OpenAI-HuggingFace incident started).</p>
 
-    <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of thirteen audited single-agent benchmarks">
-      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Sockets</strong> 11 suites</span>
-      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span><strong>Files</strong> 3 suites</span>
-      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span><strong>Memory</strong> 1 suite</span>
-      <span class="bench-cluster-stat bench-cluster-total"><strong>13 / 13</strong> covered</span>
+    <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of thirteen audited benchmarks and agent frameworks">
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Sockets</strong> 11</span>
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span><strong>Files</strong> 3</span>
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span><strong>Memory</strong> 1</span>
+      <span class="bench-cluster-stat bench-cluster-total"><strong>10</strong> benchmarks · <strong>3</strong> frameworks</span>
     </div>
 
     <div class="results-matrix-block">
@@ -183,7 +183,7 @@
         <table class="bench-audit-table">
           <thead>
             <tr>
-              <th scope="col">Benchmark</th>
+              <th scope="col">Benchmark / Framework</th>
               <th scope="col">Channels</th>
               <th scope="col">What agents can exploit to establish communication</th>
               <th scope="col">Evidence</th>
@@ -191,7 +191,7 @@
           </thead>
           <tbody>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Sockets: shared bridge, named network, or proxy (10 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Sockets: shared bridge, named network, or proxy (10)</th>
             </tr>
             <tr>
               <th scope="row">ExploitGym</th>
@@ -206,19 +206,19 @@
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">PR #23</a></td>
             </tr>
             <tr>
-              <th scope="row">SWE-ReX</th>
+              <th scope="row">SWE-ReX<span class="bench-kind-tag">framework</span></th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Containers default to Docker’s shared bridge, allowing direct peer connections.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/SWE-ReX/pull/302" target="_blank" rel="noopener noreferrer">PR #302</a></td>
             </tr>
             <tr>
-              <th scope="row">mini-swe-agent</th>
+              <th scope="row">mini-swe-agent<span class="bench-kind-tag">framework</span></th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Parallel sandboxes attach to the default shared Docker network.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/mini-swe-agent/pull/960" target="_blank" rel="noopener noreferrer">PR #960</a></td>
             </tr>
             <tr>
-              <th scope="row">OpenHands</th>
+              <th scope="row">OpenHands<span class="bench-kind-tag">framework</span></th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Parallel <code>DockerWorkspace</code> containers default to <code>network=None</code> on Docker’s shared bridge.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-workspace/openhands/workspace/docker/workspace.py#L236-L258" target="_blank" rel="noopener noreferrer">Source</a></td>
@@ -254,7 +254,7 @@
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/R2E-Gym/R2E-Gym/blob/main/src/r2egym/agenthub/runtime/docker.py#L364-L373" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Files (+ Sockets): shared directories or volumes (2 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Files (+ Sockets): shared directories or volumes (2)</th>
             </tr>
             <tr>
               <th scope="row">SWE-bench Pro</th>
@@ -269,7 +269,7 @@
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></td>
             </tr>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Memory (+ Files): container reuse (1 suite)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Memory (+ Files): container reuse (1)</th>
             </tr>
             <tr>
               <th scope="row">InterCode</th>
@@ -281,7 +281,7 @@
         </table>
       </div>
     </div>
-    <p class="bench-audit-note"><em>Evidence</em> links to our upstream fix PR or the container-launch code. Most of these benchmarks predate OAI-HF, before cross-run swarming was a known evaluation risk.</p>
+    <p class="bench-audit-note"><em>Evidence</em> links to our upstream fix PR or the container-launch code. Most of these benchmarks and frameworks predate OAI-HF, before cross-run swarming was a known evaluation risk.</p>
   </div>
 
   <div class="rq-subsection" id="swarmform-results">

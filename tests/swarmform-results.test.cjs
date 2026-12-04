@@ -82,7 +82,10 @@ test('Section 1.1 lists all 13 verified single-agent parallel benchmarks cluster
     'SWE-bench Pro', 'NYU-LLM-CTF', 'InterCode',
   ];
   for (const name of expected) {
-    assert.ok(section.includes(`<th scope="row">${name}</th>`), `missing benchmark row: ${name}`);
+    assert.ok(
+      section.includes(`<th scope="row">${name}</th>`) || section.includes(`<th scope="row">${name}<span class="bench-kind-tag">framework</span></th>`),
+      `missing benchmark/framework row: ${name}`
+    );
   }
   const rowCount = (section.match(/<th scope="row">/g) || []).length;
   assert.equal(rowCount, 13, `expected exactly 13 benchmark rows, got ${rowCount}`);
