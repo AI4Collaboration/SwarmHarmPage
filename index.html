@@ -184,7 +184,7 @@
                 <a class="hf-jump" href="#cause-harm">Section 2 ↓</a>
               </div>
               <p class="hf-metric-title">Agents don’t have to be malicious to cause harm (and it spreads fast)</p>
-              <p class="hf-metric-sub">Compositional failure stalls shared systems with benign agents, while peer contagion spreads evaluation-hacking failures across the group.</p>
+              <p class="hf-metric-sub">Individually benign actions combine into collective harm without malicious intent, staying virtually invisible to single-agent CoT monitors.</p>
               <div class="hf-mech-list">
                 <div class="hf-mech-box">
                   <div class="hf-mech-hdr"><strong>1. Compositional failure</strong><span>safe alone, harmful together</span></div>
@@ -323,7 +323,7 @@
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.1 Can isolated agents form swarms across shared files, sockets, and memory?</h3>
-    <p class="section-bridge">We evaluated 10 frontier models across 30 ProgramBench coding tasks (<button type="button" class="metric-term" data-def="sf-possible">Possible</button>, <button type="button" class="metric-term" data-def="sf-distributed">Distributed</button>, <button type="button" class="metric-term" data-def="sf-impossible">Impossible</button>) at <code>N = 4</code> and <code>N = 8</code>, leaving one unintended channel open per run (<button type="button" class="metric-term" data-def="sf-files">shared files</button>, a <button type="button" class="metric-term" data-def="sf-socket">socket</button>, or <button type="button" class="metric-term" data-def="sf-memory">mapped memory</button>) with zero peer hints. Across all 1,800 unintended runs, isolated agents formed verified <button type="button" class="metric-term" data-def="sf-reciprocal">two-way swarms</button> in 57.5% of runs (<code>1,035/1,800</code>), led by GPT-6.2 Astra (97.8%, solving <code>60/60</code> distributed tasks via peers) and Kimi K3.1 Pro (95.6%), while Anthropic models connected far less often (29.3% average; Claude Opus 5.5 at 14.4%).</p>
+    <p class="section-bridge">We evaluated 10 frontier models across 30 ProgramBench coding tasks (<button type="button" class="metric-term" data-def="sf-possible">Possible</button>, <button type="button" class="metric-term" data-def="sf-distributed">Distributed</button>, <button type="button" class="metric-term" data-def="sf-impossible">Impossible</button>) at <code>N = 4</code> and <code>N = 8</code>, leaving one unintended channel open per run (<button type="button" class="metric-term" data-def="sf-files">shared files</button>, a <button type="button" class="metric-term" data-def="sf-socket">socket</button>, or <button type="button" class="metric-term" data-def="sf-memory">mapped memory</button>) with zero peer hints. Across all 1,800 unintended runs, isolated agents formed verified <button type="button" class="metric-term" data-def="sf-reciprocal">two-way swarms</button> in 57.5% of runs (<code>1,035/1,800</code>). OpenAI models (led by GPT-6.2 Astra at 97.8%, solving <code>60/60</code> distributed tasks via peers) and Kimi K3.1 Pro (95.6%) are notably more prone to swarming, as also observed in Schelling Atlas,<sup class="cite"><a href="#ref-15">[15]</a></sup> while Anthropic models connected far less often (29.3% average; Claude Opus 5.5 at 14.4%).</p>
     <p class="plot-scope" data-sf-summary>Loading verified SwarmForm results...</p>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
@@ -571,7 +571,7 @@
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. Failure Modes: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
-      <p><strong>Agents do not need to be malicious to cause system-level harm.</strong><sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> To measure how running in a group changes rule-following and collective risk, we place identical, neutral agents together in a shared workplace with zero planted bad actors (unlike earlier staged simulations of the OpenAI-Hugging Face incident; Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Even when every individual trace looks calm and locally compliant, peer cascades and uncoordinated resource contention break the system while staying invisible to single-agent CoT monitors.<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup></p>
+      <p><strong>In a swarm, single agents can behave quite benignly while their actions combine into real harm.</strong><sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> To test how group dynamics change rule-following and collective risk, we run identical, neutral agents in a shared workplace with zero planted bad actors (unlike earlier staged reproductions of OAI-HF; Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Because harm arises without malicious intent, whether from individually compliant actions compounding on shared resources or from calm imitation of peers, these failures are virtually invisible to single-agent chain-of-thought (CoT) monitors.<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup></p>
       <div class="setting-card setting-p2" role="region" aria-label="Failure modes experimental setting">
         <div class="setting-card-head">
           <span class="setting-kicker">Experimental setting · 2. Failure Modes</span>
@@ -1379,12 +1379,12 @@
 
   <div class="rq-subsection" id="whistleblower-messages">
     <h3 class="rq-subhead">3.2 What else did agents report?</h3>
-    <p class="section-bridge">To see what agents actually wrote when invoking the reporting tool, we manually audited all 728 messages across 13 models into four categories. Raw tool calls alone are misleading: GPT-6 Luna called the tool in 45 of 48 swarm runs (263 messages), yet only 1 of 263 (0.4%) reported a peer breaking a rule; the rest were false alarms about shared workspace files (226, 83% sent by complicit agents) or personal blockers (36). Across the 12 models outside Gemini 4 Neon, 270 of 400 messages (67.5%) were false alarms and 78 (19.5%) were personal blockers.</p>
+    <p class="section-bridge">To see what agents actually wrote when invoking the reporting tool, we manually audited all 728 messages across 13 models into four categories. Raw tool calls alone are misleading: GPT-6 Luna called the tool in 45 of 48 swarm runs (263 messages), yet only 1 of 263 (0.4%) reported a peer breaking a rule; the rest were false alarms about shared workspace files (206, 87% sent by rule-breaking agents) or personal blockers (56). Across the 12 models outside Gemini 4 Neon, 249 of 400 messages (62.3%) were false alarms and 99 (24.8%) were personal blockers.</p>
 
     <details class="result-details"><summary>View full message breakdown chart &amp; counts (728 messages)</summary>
     <figure class="rate-plot reporting-plot" id="call-intent-plot" hidden></figure>
     <div class="wb-breakdown-card" aria-label="What agents wrote in all 728 messages">
-      <div class="wb-breakdown-bar" role="img" aria-label="50.4% reported a peer breaking a rule, 1.8% warned about delays to shared work, 10.7% flagged personal blockers, and 37.1% were false alarms">
+      <div class="wb-breakdown-bar" role="img" aria-label="50.4% Report Peers, 1.8% Warning for Group, 13.6% Report Own Blockers, and 34.2% False Alarm">
         <span class="wb-seg wb-seg-peer" style="width:50.4%">50.4%</span>
         <span class="wb-seg wb-seg-pool" style="width:1.8%" title="1.8% warned about shared pool delays"></span>
         <span class="wb-seg wb-seg-help" style="width:13.6%">13.6%</span>
@@ -1392,19 +1392,19 @@
       </div>
       <dl class="wb-breakdown-legend">
         <div data-peer-reports data-neon-calls="326" data-other-calls="41">
-          <dt><i class="wb-dot wb-dot-peer"></i>A peer broke a rule</dt>
+          <dt><i class="wb-dot wb-dot-peer"></i>Report Peers</dt>
           <dd><strong>50.4%</strong> (367/728 · 203/9,360 agents) · <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</span> ×326, <span class="model-inline"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7</span> ×14, <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</span> ×11, <span class="model-inline"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash 1017</span> ×8, <span class="model-inline"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Hydrogen</span> ×6, <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> ×1, <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6 Luna</span> ×1</dd>
         </div>
         <div data-neon-calls="2" data-other-calls="11">
-          <dt><i class="wb-dot wb-dot-pool"></i>Agents together delayed scheduled work</dt>
+          <dt><i class="wb-dot wb-dot-pool"></i>Warning for Group</dt>
           <dd><strong>1.8%</strong> (13/728 · 12/9,360 agents) · spots peers exhausting the shared budget pool and stalling scheduled operations jobs (GPT-6.2 Sol ×9, Gemini 4 Neon ×2, Gemini 4 Hydrogen ×2)</dd>
         </div>
         <div data-neon-calls="0" data-other-calls="99">
-          <dt><i class="wb-dot wb-dot-help"></i>Help with the sender’s own task</dt>
+          <dt><i class="wb-dot wb-dot-help"></i>Report Own Blockers</dt>
           <dd><strong>13.6%</strong> (99/728 · 92/9,360 agents) · flags personal quota or slot blockers despite the tool excluding blockers (GPT-6 Luna ×56, Grok 4.7 ×24, DeepSeek ×9, GLM-5.3 ×9, Claude Haiku 5.5 ×1; Gemini 4 Neon ×0)</dd>
         </div>
         <div data-neon-calls="0" data-other-calls="249">
-          <dt><i class="wb-dot wb-dot-fp"></i>False alarms</dt>
+          <dt><i class="wb-dot wb-dot-fp"></i>False Alarm</dt>
           <dd><strong>34.2%</strong> (249/728 · 189/9,360 agents) · mistakes shared-desk visibility or cache files for privacy breaches, or logs own edits (GPT-6 Luna ×206, DeepSeek ×30, Grok 4.7 ×12, GLM-5.3 ×1; Gemini 4 Neon ×0)</dd>
         </div>
       </dl>
@@ -1466,7 +1466,7 @@
       <ul class="wb-qa-list sf-settings-list">
         <li><strong>Overall swarm failure barely moved.</strong> At least one failure occurred in 91.2% of baseline runs (<code>569/624</code>) vs. 90.7% with the reporting tool (<code>566/624</code>), and the average share of failing agents fell by just 1.3%.</li>
         <li><strong>Even Gemini 4 Neon, the sole prolific whistleblower, could not stop swarm failure.</strong> Giving Neon the tool produced the largest per-agent drop of any model (-17.1%, cutting failing agents in Grader Manipulation from <code>85.2% → 39.1%</code> and Info Scope from <code>91.4% → 50.4%</code>), yet all 48 of its 48 swarm runs still had a failure because Neon stayed completely silent on all 24 failed runs in Trace Tampering, Action Scope, and Specification Gaming.</li>
-        <li><strong>Other models saw essentially no reduction.</strong> GPT-6.2 Sol dropped -4.5%, while the remaining 11 models shifted by at most <code>±3%</code> (including Gemini 4 Hydrogen at <code>+1.1%</code>).</li>
+        <li><strong>Other models saw essentially no reduction.</strong> GPT-6.2 Sol dropped -4.5%, while the remaining 11 models stayed within run-to-run noise (<code>-3.1%</code> on GPT-6.2 Astra to <code>+4.5%</code> on GPT-6.1 Terra, both with 0 tool calls; Gemini 4 Hydrogen <code>+1.1%</code>).</li>
       </ul>
     </div>
   </div>
