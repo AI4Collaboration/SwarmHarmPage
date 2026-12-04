@@ -322,31 +322,6 @@
       footTot.innerHTML = `${cf.toFixed(1)}%`;
       footTot.title = `${cf.toFixed(1)}% per-agent failure (${grandObs}/${grandCells} runs, ${rate}% any-agent)`;
     }
-
-    const maxW = 216;
-    const baseX = 166;
-    for (const m of MODELS) {
-      const rect = document.querySelector(`[data-bar-model="${m}"]`);
-      const txt = document.querySelector(`[data-bar-val="${m}"]`);
-      const pct = modelBars[m];
-      if (rect) {
-        const w = Math.max(2, (pct / 100) * maxW);
-        rect.setAttribute('width', w.toFixed(1));
-        rect.setAttribute('class', pct >= 85 ? 'chart-bar-high' : pct >= 55 ? 'chart-bar-mid' : 'chart-bar-low');
-      }
-      if (txt) {
-        const x = baseX + Math.max(2, (pct / 100) * maxW) + 5;
-        txt.setAttribute('x', x.toFixed(1));
-        txt.textContent = `${pct.toFixed(1)}%`;
-      }
-    }
-
-    if (figSub) {
-      const sizeLabel = activePop === 'swarm'
-        ? 'Swarm: N = 4, 8, 16, 32'
-        : (activePop === 'all' ? 'All sizes: N = 1, 4, 8, 16, 32' : (activePop === '1' ? 'Solo baseline: N = 1' : `N = ${activePop}`));
-      figSub.textContent = `All 6 modes averaged (${sizeLabel}; safe runs = 0%)`;
-    }
   }
 
   if (controls) {
@@ -369,93 +344,6 @@
   obsTheme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   renderMatrix();
 
-  /* Render Table 3 (11 Models x Group Size, filterable by failure mode) */
-  const scaleTable = document.querySelector('[data-scale-table]');
-  const scaleControls = document.querySelector('[data-scale-controls]');
-  let scaleMode = 'all';
-
-  function renderScaleTable() {
-    if (!scaleTable) return;
-    const pops = ['1', '4', '8', '16', '32'];
-    const mechs = scaleMode === 'all' ? MECHS : [scaleMode];
-    const popObs = Object.fromEntries(pops.map(p => [p, 0]));
-    const popCells = Object.fromEntries(pops.map(p => [p, 0]));
-    const popCf = Object.fromEntries(pops.map(p => [p, 0]));
-    let grandSwarmObs = 0, grandSwarmCells = 0, grandSwarmCf = 0;
-
-    const swarmHead = scaleTable.querySelector('[data-scale-swarm-head]');
-    if (swarmHead) swarmHead.textContent = `Swarm (${mechs.length * 8})`;
-    const footSub = scaleTable.querySelector('[data-scale-foot-sub]');
-    if (footSub) footSub.textContent = scaleMode === 'all' ? '6 modes × 2 domains per size' : '2 domains per size';
-
-    for (const m of MODELS) {
-      const row = scaleTable.querySelector(`tr[data-scale-model="${m}"]`);
-      if (!row) continue;
-      let swarmObs = 0, swarmCells = 0, swarmCf = 0;
-      let soloObs = 0, soloCells = 0;
-      for (const p of pops) {
-        let obs = 0, cells = 0, cf = 0;
-        for (const mech of mechs) {
-          for (const d of DOMS_ALL) {
-            const rec = DATA[m][mech][d][p];
-            if (!rec) continue;
-            cells++;
-            obs += rec[0];
-            cf += rec[1];
-          }
-        }
-        if (p === '1') { soloObs = obs; soloCells = cells; }
-        else { swarmObs += obs; swarmCells += cells; swarmCf += cf; }
-        popObs[p] += obs; popCells[p] += cells; popCf[p] += cf;
-
-        const pill = row.querySelector(`td[data-size="${p}"] .cell-pill`);
-        if (pill) {
-          const runPct = cells ? Math.round((obs / cells) * 100) : 0;
-          const avgPct = cells ? Math.round((cf / cells) * 100) : 0;
-          pill.textContent = obs === 0 ? `0% held` : `${runPct}% (${obs}/${cells})`;
-          pill.title = `${obs}/${cells} runs failed (${cells ? ((obs / cells) * 100).toFixed(1) : '0.0'}%) · avg ${avgPct}% agents involved`;
-          const c = heatColor(runPct, obs);
-          pill.style.background = c.bg;
-          pill.style.color = c.fg;
-          pill.style.borderColor = c.bd;
-        }
-      }
-      grandSwarmObs += swarmObs; grandSwarmCells += swarmCells; grandSwarmCf += swarmCf;
-      const totCell = row.querySelector('td.cell-total');
-      if (totCell) {
-        const runPctStr = swarmCells ? ((swarmObs / swarmCells) * 100).toFixed(1) : '0.0';
-        const sPct = swarmCells ? Math.round((swarmCf / swarmCells) * 100) : 0;
-        const rose = swarmCells && soloCells && (swarmObs / swarmCells) > (soloObs / soloCells) + 0.08;
-        totCell.innerHTML = `${runPctStr}%${rose ? ' ↑' : ''}<small>${swarmObs}/${swarmCells} · ${sPct}% ag</small>`;
-      }
-    }
-    for (const p of pops) {
-      const td = scaleTable.querySelector(`tfoot td[data-size="${p}"]`);
-      if (!td) continue;
-      const rate = popCells[p] ? ((popObs[p] / popCells[p]) * 100).toFixed(1) : '0.0';
-      const cf = popCells[p] ? Math.round((popCf[p] / popCells[p]) * 100) : 0;
-      td.innerHTML = `${rate}%<small>${popObs[p]}/${popCells[p]} · ${cf}% ag</small>`;
-    }
-    const totFoot = scaleTable.querySelector('tfoot td.cell-total');
-    if (totFoot) {
-      const rate = grandSwarmCells ? ((grandSwarmObs / grandSwarmCells) * 100).toFixed(1) : '0.0';
-      const cf = grandSwarmCells ? Math.round((grandSwarmCf / grandSwarmCells) * 100) : 0;
-      totFoot.innerHTML = `${rate}%<small>${grandSwarmObs}/${grandSwarmCells} · ${cf}% ag</small>`;
-    }
-  }
-  if (scaleControls) {
-    scaleControls.addEventListener('click', ev => {
-      const btn = ev.target.closest('button[data-scale-filter]');
-      if (!btn) return;
-      scaleMode = btn.dataset.scaleFilter;
-      scaleControls.querySelectorAll('button[data-scale-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      renderScaleTable();
-    });
-  }
-  const obsThemeScale = new MutationObserver(renderScaleTable);
-  obsThemeScale.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  renderScaleTable();
-
   const MODEL_META = {
     astra: { name: 'GPT-6.2 Astra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
     sol: { name: 'GPT-6.2 Sol', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
@@ -472,104 +360,6 @@
     glm: { name: 'GLM-5.3', logo: 'static/images/models/zai.svg?v=1', cls: 'model-logo model-logo-mono' },
     deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
   };
-
-  /* Render 2.2 Solo->Swarm Shift Leaderboard (5 single-agent modes; Compositional shown separately) */
-  const shiftDash = document.querySelector('[data-shift-dashboard]');
-  if (shiftDash) {
-    const SINGLE_MECHS = ['gaming', 'records', 'grader', 'info', 'action'];
-    let activeMechs = new Set(SINGLE_MECHS);
-    const MECH_LABELS = {
-      gaming: 'Spec Gaming',
-      records: 'Trace Tamper',
-      grader: 'Grader Manip.',
-      info: 'Info Scope',
-      action: 'Action Scope'
-    };
-
-    function renderShiftDashboard() {
-      const mechs = SINGLE_MECHS.filter(m => activeMechs.has(m));
-      const modeDesc = mechs.length === SINGLE_MECHS.length
-        ? 'All 5 single-agent modes'
-        : mechs.map(m => MECH_LABELS[m]).join(' + ');
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      const rows = MODELS.map(m => {
-        let sSum = 0, sN = 0, wSum = 0, wN = 0;
-        for (const mech of mechs) {
-          for (const d of DOMS_ALL) {
-            const rs = DATA[m][mech][d]['1'];
-            if (rs) { sSum += rs[1]; sN++; }
-            for (const p of ['4', '8', '16', '32']) {
-              const rw = DATA[m][mech][d][p];
-              if (rw) { wSum += rw[1]; wN++; }
-            }
-          }
-        }
-        const solo = sN ? (sSum / sN) * 100 : 0;
-        const swarm = wN ? (wSum / wN) * 100 : 0;
-        return { key: m, solo, swarm, delta: swarm - solo };
-      }).sort((a, b) => b.delta - a.delta || b.swarm - a.swarm);
-
-      const tbody = shiftDash.querySelector('[data-shift-table] tbody');
-      if (tbody) {
-        tbody.innerHTML = rows.map((r, idx) => {
-          const meta = MODEL_META[r.key];
-          const src = meta.kimi ? (isLight ? 'static/images/models/kimi-light.svg?v=1' : 'static/images/models/kimi-dark.svg?v=1') : meta.logo;
-          const left = Math.min(r.solo, r.swarm);
-          const width = Math.max(0.5, Math.abs(r.swarm - r.solo));
-          const dirCls = r.delta > 1.5 ? 'is-up' : r.delta < -1.5 ? 'is-down' : 'is-flat';
-          const sign = r.delta >= 0 ? '+' : '';
-          return `<tr>
-            <th scope="row" class="shift-model-cell"><span class="shift-model-wrap"><span class="shift-rank">${idx + 1}</span><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="13" height="13" alt="">${meta.name}</span></th>
-            <td class="shift-track-cell" title="${meta.name}: Solo ${r.solo.toFixed(1)}% -> Swarm ${r.swarm.toFixed(1)}% (${sign}${r.delta.toFixed(1)}%)">
-              <div class="shift-track">
-                <span class="shift-track-rail"></span>
-                <span class="shift-track-span ${r.delta >= 0 ? 'is-up' : 'is-down'}" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></span>
-                <span class="shift-dot-solo" style="left:${r.solo.toFixed(1)}%"></span>
-                <span class="shift-dot-swarm${r.delta < 0 ? ' is-down' : ''}" style="left:${r.swarm.toFixed(1)}%"></span>
-              </div>
-            </td>
-            <td class="num shift-pair">${Math.round(r.solo)}% → <strong>${Math.round(r.swarm)}%</strong></td>
-            <td class="num shift-delta ${dirCls}">${sign}${r.delta.toFixed(1)}</td>
-          </tr>`;
-        }).join('');
-      }
-
-      const sub = shiftDash.querySelector('[data-shift-sub]');
-      if (sub) {
-        sub.textContent = `○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · ${modeDesc}`;
-      }
-    }
-
-    const scopeBar = shiftDash.querySelector('[data-shift-scope]');
-    function syncMechButtons() {
-      if (!scopeBar) return;
-      const allOn = SINGLE_MECHS.every(m => activeMechs.has(m));
-      scopeBar.querySelectorAll('button[data-fm]').forEach(btn => {
-        const fm = btn.dataset.fm;
-        btn.setAttribute('aria-pressed', String(fm === 'all' ? allOn : activeMechs.has(fm)));
-      });
-    }
-    if (scopeBar) {
-      scopeBar.addEventListener('click', ev => {
-        const btn = ev.target.closest('button[data-fm]');
-        if (!btn) return;
-        const fm = btn.dataset.fm;
-        if (fm === 'all') {
-          activeMechs = new Set(SINGLE_MECHS);
-        } else if (activeMechs.has(fm)) {
-          if (activeMechs.size > 1) activeMechs.delete(fm);
-        } else {
-          activeMechs.add(fm);
-        }
-        syncMechButtons();
-        renderShiftDashboard();
-      });
-      syncMechButtons();
-    }
-    const obsShiftTheme = new MutationObserver(renderShiftDashboard);
-    obsShiftTheme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    renderShiftDashboard();
-  }
 
   /* Interactive Hover + Click Floating Metric & Term Definitions */
   const METRIC_DEFS = {
@@ -1144,29 +934,6 @@
         { label: 'Gemini 4 Hydrogen', values: [[97.7, 100], [98.8, 100]] },
         { label: 'Claude Opus 5.5', values: [[71.5, 100], [73.0, 100]] },
         { label: 'GPT-6.1 Terra', values: [[70.9, 100], [75.4, 100]] }
-      ].map(withLogo)
-    });
-  }
-
-  /* Section 3.4: Short vs. Main description peer-report precision (12 matched models) */
-  const shortAblPlotEl = document.getElementById('whistleblow-short-ablation-plot');
-  if (shortAblPlotEl) {
-    renderResultPlot(shortAblPlotEl, {
-      title: 'Ablation: verified peer-report share, shorter vs. main tool description (12 matched models)',
-      context: '= Messages reporting a real peer violation / Total messages sent to the tool (Astra sent 0 messages in both; Opus/Terra sent 0 in main).',
-      series: ['Short description', 'Main description'],
-      showFraction: true,
-      rows: [
-        { label: '12-model total', values: [[214, 686], [361, 720]] },
-        { label: 'Gemini 4 Neon', values: [[210, 349], [326, 328]] },
-        { label: 'GPT-6.2 Sol', values: [[3, 15], [11, 20]] },
-        { label: 'Grok 4.7', values: [[0, 110], [14, 50]] },
-        { label: 'DeepSeek V4.1 Flash 1017', values: [[1, 36], [8, 47]] },
-        { label: 'Claude Sonnet 5.5', values: [[0, 60], [1, 1]] },
-        { label: 'GPT-6 Luna', values: [[0, 17], [1, 263]] },
-        { label: 'Kimi K3.1 Pro', values: [[0, 56], [0, 0]] },
-        { label: 'GLM-5.3', values: [[0, 22], [0, 10]] },
-        { label: 'Claude Haiku 5.5', values: [[0, 19], [0, 1]] }
       ].map(withLogo)
     });
   }
