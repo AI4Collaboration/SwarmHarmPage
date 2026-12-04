@@ -218,14 +218,17 @@
         sfSummary.textContent = 'Impossible tasks have no solvable target. There are no eligible runs for this measure.';
       }
     }
+    const rankedRows = MODELS.map(m => {
+      const vals = pops.map(p => selectedRate(sumRecords([p], m.key, selectedChannels, regimes)));
+      const num = vals.reduce((s, [k]) => s + k, 0);
+      const den = vals.reduce((s, [, n]) => s + n, 0);
+      return { label: m.name, values: vals, avg: den ? num / den : -1 };
+    }).sort((a, b) => b.avg - a.avg);
     renderResultPlot(document.getElementById('formation-plot'), {
-      title: metricNames[activeMetric] + ' by model',
+      title: metricNames[activeMetric] + ' by model (ranked)',
       context: channel.selectedOptions[0].textContent + ' · ' + (activeRegime === 'all' ? 'All task types' : activeRegime + ' tasks') + ' · unprompted setting',
       series: pops.map(p => 'N = ' + p),
-      rows: MODELS.map(m => ({
-        label: m.name,
-        values: pops.map(p => selectedRate(sumRecords([p], m.key, selectedChannels, regimes)))
-      }))
+      rows: rankedRows
     });
     renderScaleSummary(regimes);
   }
