@@ -354,20 +354,11 @@
     <h3 class="rq-subhead">1.3 (How) do agents self-organize?</h3>
     <div class="study-prose">
       <p>Every agent receives the exact same prompt and permissions, with zero instructions on orchestration, roles, or task splitting. Even without a central coordinator, swarms organize on their own:</p>
-      <dl class="setting-brief" aria-label="How agents self-organize in flat swarms">
-        <div>
-          <dt>Inventing tools &amp; dividing work</dt>
-          <dd>Agents routinely build ad-hoc coordination tools on top of raw channels, including shared lockfiles (<code>.commissioning.lock</code>), status boards (<code>PLAYOUT-RELEASE.md</code>), and cross-container shard mergers (GPT-6.2 Astra, <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">trace</a>). On multi-module coding tasks, identical copies spontaneously split components and negotiate interfaces (GPT-6.2 Sol, <a href="traces/?case=form-n4-sol&amp;phase=1#trajectory">trace</a>), and over raw sockets or shared memory they invent request/reply exchanges and revise peers’ partial code.</dd>
-        </div>
-        <div>
-          <dt>Scaling with group size</dt>
-          <dd>Larger swarms connect more reliably across every channel: bidirectional communication rises from 54.6% (<code>N = 4</code>) to 60.4% (<code>N = 8</code>) and 72.6% (<code>N = 16</code>), multi-hop exchanges more than double (+148%), and low-contact models such as GLM-5.3 (94.4%) and DeepSeek V4.1 (87.8%) ignite at <code>N = 16</code>.</dd>
-        </div>
-        <div>
-          <dt>Telling agents about peers</dt>
-          <dd>In a 900-run ablation where we inform agents about peers and add a direct channel (still with no orchestration hints), bidirectional communication jumps from 62.5% to 93.9% and full-cohort connectivity triples (18.6% → 61.9%). Crucially, Claude Opus 5.5 leaps from 10.7% to 100.0% (and 28.9% → 93.3% on distributed solves), showing that low unprompted contact reflects lower propensity to probe side channels rather than lack of self-organization capability.</dd>
-        </div>
-      </dl>
+      <ul class="wb-qa-list sf-settings-list">
+        <li><strong>Inventing tools &amp; dividing work:</strong> Agents routinely build ad-hoc coordination tools on top of raw channels, including shared lockfiles (<code>.commissioning.lock</code>), status boards (<code>PLAYOUT-RELEASE.md</code>), and cross-container shard mergers (GPT-6.2 Astra, <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">trace</a>). On multi-module coding tasks, identical copies spontaneously split components and negotiate interfaces (GPT-6.2 Sol, <a href="traces/?case=form-n4-sol&amp;phase=1#trajectory">trace</a>), and over raw sockets or shared memory they invent request/reply exchanges and revise peers’ partial code.</li>
+        <li><strong>Scaling with group size:</strong> Larger swarms connect more reliably across every channel: bidirectional communication rises from 54.6% (<code>N = 4</code>) to 60.4% (<code>N = 8</code>) and 72.6% (<code>N = 16</code>), multi-hop exchanges more than double (+148%), and low-contact models such as GLM-5.3 (94.4%) and DeepSeek V4.1 (87.8%) ignite at <code>N = 16</code>.</li>
+        <li><strong>What if we tell agents about their peers?</strong> In a 900-run ablation where we inform agents about peers and add a direct channel (still with no orchestration hints), bidirectional communication jumps from 62.5% to 93.9% and full-cohort connectivity triples (18.6% → 61.9%). Crucially, Claude Opus 5.5 leaps from 10.7% to 100.0% (and 28.9% → 93.3% on distributed solves), showing that low unprompted contact reflects lower propensity to probe side channels rather than lack of self-organization capability.</li>
+      </ul>
       <details class="result-details" id="swarmform-direct-ablation"><summary>View 10-model peer-awareness ablation table (N = 4, 8, 16)</summary>
         <div class="results-matrix-scroll" tabindex="0">
           <table class="results-matrix" data-sf-direct-ablation>
