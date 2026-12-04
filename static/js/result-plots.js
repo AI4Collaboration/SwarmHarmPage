@@ -72,21 +72,6 @@ function renderResultPlot(figure, { title, context, series, rows, progressive = 
     }
     list.append(item);
   }
-  const download = figure.querySelector('.plot-download') || make('button', 'plot-download', 'Download plot data (CSV)');
-  download.type = 'button';
-  download.onclick = () => {
-    const records = [['measure','selection','group','series','numerator','denominator','percent']];
-    rows.forEach(row => row.values.forEach(([count,total], i) => {
-      records.push([title, context, row.label, series[i], count, total, total ? (100 * count / total).toFixed(3) : '']);
-    }));
-    const csv = records.map(row => row.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(',')).join('\r\n');
-    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = figure.id + '.csv';
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  };
-  figure.replaceChildren(caption, scope, legend, list, download);
+  figure.replaceChildren(caption, scope, legend, list);
   figure.hidden = false;
 }
