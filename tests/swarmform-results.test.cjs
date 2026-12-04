@@ -89,7 +89,7 @@ test('Section 1.2 lists all 13 verified single-agent parallel benchmarks cluster
   assert.equal(rowCount, 13, `expected exactly 13 benchmark rows, got ${rowCount}`);
   const clusterCount = (section.match(/class="bench-cluster-row"/g) || []).length;
   assert.equal(clusterCount, 3, `expected 3 channel cluster headers, got ${clusterCount}`);
-  assert.ok(section.includes('released before the OAI-HF incident'), 'missing pre-OAI-HF disclaimer');
+  assert.ok(/predate OAI-HF|released before the OAI-HF/i.test(section), 'missing pre-OAI-HF disclaimer');
   assert.ok(section.includes('resources/kali_env_resource.py#L386-L396'), 'BountyBench must cite kali_env_resource.py');
 
   // Ensure excluded / sequential-only / non-shell suites are not mixed into Section 1.2
