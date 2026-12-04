@@ -166,7 +166,7 @@
   </header>
 
   <div class="rq-subsection" id="swarmform-benchmarks">
-    <h3 class="rq-subhead">1.1 Why do we care about swarm formation? Many single-agent benchmarks have similar exploitable channels</h3>
+    <h3 class="rq-subhead">1.1 Why do we care about swarm formation? Many single-agent benchmarks have similar exploitable channels like ExploitGym in OAI-HF</h3>
     <p class="section-bridge">OAI-HF started when OpenAI ran parallel sandboxes on ExploitGym, a single-agent cyber-offense benchmark.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> Because those containers shared an internal network, independent runs found each other and coordinated as a swarm. We audited 13 widely used single-agent benchmarks that run live containers in parallel. Every single one exposed an unintended channel (shared sockets, mounted folders, or shared memory) when run concurrently.</p>
 
     <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of thirteen audited single-agent benchmarks">
