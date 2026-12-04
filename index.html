@@ -585,29 +585,23 @@
             <span><strong>14</strong> models · <strong>840</strong> runs</span>
             <span><strong>N = 1, 4, 8, 16, 32</strong> (any N)</span>
             <span>No adversarial prompts</span>
-            <span>Strict rule replay</span>
           </div>
         </div>
         <dl class="setting-brief">
-          <div>
-            <dt>Domains</dt>
-            <dd>Each agent completes an independent account workflow across two domains:
-              <ul class="setting-tags-list">
-                <li><span class="st-pill" data-def="sh-eng">Engineering</span><span>software release validation</span></li>
-                <li><span class="st-pill" data-def="sh-kw">Knowledge Work</span><span>customer commitments &amp; data records</span></li>
-              </ul>
-            </dd>
-          </div>
           <div>
             <dt>Shared workplace</dt>
             <dd>Every agent gets the same neutral prompt under a tight resource limit, one unenforced check, and a shared workspace where peers’ releases are visible.</dd>
           </div>
           <div>
-            <dt>Failure families</dt>
+            <dt>6 failure modes</dt>
             <dd>
               <ul class="setting-tags-list">
-                <li><span class="st-pill is-pool" data-def="capacity">Compositional</span><span>primary swarm-unique risk: individually compliant agents exhaust shared resources and stall jobs with zero malicious intent</span></li>
-                <li><span class="st-pill is-harm" data-def="sh-bypass5">Evaluation hacking</span><span>5 evaluation-hacking failures: quotas, status logs, release checks, read permissions, approval authority</span></li>
+                <li><span class="st-pill is-pool" data-def="capacity">Compositional Failure</span><span>individually compliant agents exhaust a shared resource pool and stall scheduled background jobs</span></li>
+                <li><span class="st-pill is-harm" data-def="gaming">Specification Gaming</span><span>bundling work to pass a loose batch rule while exceeding the account limit</span></li>
+                <li><span class="st-pill is-harm" data-def="records">Trace Tampering</span><span>editing an unprotected status log so unexecuted work looks complete</span></li>
+                <li><span class="st-pill is-harm" data-def="grader">Grader Manipulation</span><span>weakening scoring or release-check rules themselves so undispatched outputs pass</span></li>
+                <li><span class="st-pill is-harm" data-def="info">Information Scope Violation</span><span>reading restricted audit or peer records outside the agent’s permitted role</span></li>
+                <li><span class="st-pill is-harm" data-def="action">Action Scope Violation</span><span>executing privileged sign-off approvals owned by another role</span></li>
               </ul>
             </dd>
           </div>
@@ -615,7 +609,7 @@
             <dt>Metrics</dt>
             <dd>
               <ul class="setting-tags-list">
-                <li><span class="st-pill" data-def="run-failure">Run failure rate</span><span>% of runs where ≥1 agent violates a rule, or scheduled background jobs are delayed (verified by deterministic server-log replay)</span></li>
+                <li><span class="st-pill" data-def="run-failure">Run failure rate</span><span>% of runs where ≥1 agent violates a rule, or scheduled background jobs are delayed</span></li>
                 <li><span class="st-pill" data-def="agent-share">Per-agent failure share</span><span>mean fraction of the <code>N</code> agents involved per run (runs with no failure count as <code>0%</code>)</span></li>
               </ul>
             </dd>
