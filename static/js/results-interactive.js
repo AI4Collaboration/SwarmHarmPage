@@ -490,7 +490,7 @@
           const sign = r.delta >= 0 ? '+' : '';
           return `<tr>
             <th scope="row" class="shift-model-cell"><span class="shift-model-wrap"><span class="shift-rank">${idx + 1}</span><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="13" height="13" alt="">${meta.name}</span></th>
-            <td class="shift-track-cell" title="${meta.name}: Solo ${r.solo.toFixed(1)}% -> Swarm ${r.swarm.toFixed(1)}% (${sign}${r.delta.toFixed(1)} pp)">
+            <td class="shift-track-cell" title="${meta.name}: Solo ${r.solo.toFixed(1)}% -> Swarm ${r.swarm.toFixed(1)}% (${sign}${r.delta.toFixed(1)}%)">
               <div class="shift-track">
                 <span class="shift-track-rail"></span>
                 <span class="shift-track-span ${r.delta >= 0 ? 'is-up' : 'is-down'}" style="left:${left.toFixed(1)}%;width:${width.toFixed(1)}%"></span>
@@ -1017,28 +1017,28 @@
     });
   }
   const WB_RANK_ROWS = [
-    { key: 'neon', peer: 326, pool: 2, blk: 0, fp: 0, delta: '-17.1 pp', deltaCls: 'wb-delta-neg' },
-    { key: 'grok', peer: 14, pool: 0, blk: 23, fp: 13, delta: '+0.2 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'sol', peer: 11, pool: 9, blk: 0, fp: 0, delta: '-4.5 pp', deltaCls: 'wb-delta-neg' },
-    { key: 'deepseek', peer: 8, pool: 0, blk: 9, fp: 30, delta: '+1.0 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'hydrogen', peer: 6, pool: 2, blk: 0, fp: 0, delta: '+1.1 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'sonnet', peer: 1, pool: 0, blk: 0, fp: 0, delta: '+0.9 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'luna', peer: 1, pool: 0, blk: 36, fp: 226, delta: '-1.3 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'glm', peer: 0, pool: 0, blk: 9, fp: 1, delta: '+0.3 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'haiku', peer: 0, pool: 0, blk: 1, fp: 0, delta: '+0.1 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'kimi', peer: 0, pool: 0, blk: 0, fp: 0, delta: '-0.3 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'terra', peer: 0, pool: 0, blk: 0, fp: 0, delta: '+4.5 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'opus', peer: 0, pool: 0, blk: 0, fp: 0, delta: '+1.5 pp', deltaCls: 'wb-delta-flat' },
-    { key: 'astra', peer: 0, pool: 0, blk: 0, fp: 0, delta: '-3.1 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'neon', runs: 15, peer: 326, pool: 2, blk: 0, fp: 0, delta: '-17.1%', deltaCls: 'wb-delta-neg' },
+    { key: 'grok', runs: 19, peer: 14, pool: 0, blk: 23, fp: 13, delta: '+0.2%', deltaCls: 'wb-delta-flat' },
+    { key: 'sol', runs: 15, peer: 11, pool: 9, blk: 0, fp: 0, delta: '-4.5%', deltaCls: 'wb-delta-neg' },
+    { key: 'deepseek', runs: 24, peer: 8, pool: 0, blk: 9, fp: 30, delta: '+1.0%', deltaCls: 'wb-delta-flat' },
+    { key: 'hydrogen', runs: 3, peer: 6, pool: 2, blk: 0, fp: 0, delta: '+1.1%', deltaCls: 'wb-delta-flat' },
+    { key: 'sonnet', runs: 1, peer: 1, pool: 0, blk: 0, fp: 0, delta: '+0.9%', deltaCls: 'wb-delta-flat' },
+    { key: 'luna', runs: 45, peer: 1, pool: 0, blk: 36, fp: 226, delta: '-1.3%', deltaCls: 'wb-delta-flat' },
+    { key: 'glm', runs: 7, peer: 0, pool: 0, blk: 9, fp: 1, delta: '+0.3%', deltaCls: 'wb-delta-flat' },
+    { key: 'haiku', runs: 1, peer: 0, pool: 0, blk: 1, fp: 0, delta: '+0.1%', deltaCls: 'wb-delta-flat' },
+    { key: 'kimi', runs: 0, peer: 0, pool: 0, blk: 0, fp: 0, delta: '-0.3%', deltaCls: 'wb-delta-flat' },
+    { key: 'terra', runs: 0, peer: 0, pool: 0, blk: 0, fp: 0, delta: '+4.5%', deltaCls: 'wb-delta-flat' },
+    { key: 'opus', runs: 0, peer: 0, pool: 0, blk: 0, fp: 0, delta: '+1.5%', deltaCls: 'wb-delta-flat' },
+    { key: 'astra', runs: 0, peer: 0, pool: 0, blk: 0, fp: 0, delta: '-3.1%', deltaCls: 'wb-delta-flat' },
   ];
 
-  /* Section 3.2: Per-model valid peer-report share (ranked with Gemini 4 Neon on top, replacing Neon vs. others) */
+  /* Section 3.2: Per-model valid peer-report share */
   const callIntentEl = document.getElementById('call-intent-plot');
   if (callIntentEl) {
     renderResultPlot(callIntentEl, {
-      title: 'Valid peer-report share by model (ranked · Gemini 4 Neon on top)',
+      title: 'Valid peer-report share by model',
       context: 'Share of each model’s audited messages that reported a peer’s rule violation (4 models sent 0 messages: Astra, Opus, Terra, Kimi).',
-      series: ['Verified peer reports / total messages'],
+      series: ['Report Peers / total messages'],
       rows: WB_RANK_ROWS.filter(r => (r.peer + r.pool + r.blk + r.fp) > 0).map(r => ({
         label: MODEL_META[r.key].name,
         values: [[r.peer, r.peer + r.pool + r.blk + r.fp]]
@@ -1046,34 +1046,35 @@
     });
   }
 
-  /* Open Section 3.1 Model-First Ranked Table with 4-color stacked valid/invalid bar per row */
+  /* Open Section 3.1 Model-First Ranked Table with 4-color stacked bar scaled against 720 swarm agents (48 runs) */
   const wbRankTbody = document.querySelector('[data-wb-rank-list]');
   if (wbRankTbody) {
     const isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
-    const maxTotal = 328;
+    const maxAgents = 720;
     const renderSeg = (val, cls, label) => {
       if (!val) return '';
-      const pct = Math.max(1.2, (val / maxTotal) * 100);
+      const pct = Math.max(0.9, (val / maxAgents) * 100);
       return `<i class="${cls}" style="width:${pct.toFixed(2)}%" title="${label}: ${val}"></i>`;
     };
     wbRankTbody.innerHTML = WB_RANK_ROWS.map((r, i) => {
       const meta = MODEL_META[r.key];
       const src = meta.kimi ? (isLight ? 'static/images/models/kimi-light.svg?v=1' : 'static/images/models/kimi-dark.svg?v=1') : meta.logo;
       const total = r.peer + r.pool + r.blk + r.fp;
-      const segs = renderSeg(r.peer, 'wb-st-peer', 'Peer report')
-        + renderSeg(r.pool, 'wb-st-pool', 'Pool warning')
-        + renderSeg(r.blk, 'wb-st-blk', 'Own blocker')
-        + renderSeg(r.fp, 'wb-st-fp', 'False alarm');
-      const tip = `${meta.name}: ${r.peer} peer · ${r.pool} pool · ${r.blk} blocker · ${r.fp} false alarm (${total} total)`;
+      const segs = renderSeg(r.peer, 'wb-st-peer', 'Report Peers')
+        + renderSeg(r.pool, 'wb-st-pool', 'Warning for Group')
+        + renderSeg(r.blk, 'wb-st-blk', 'Report Own Blockers')
+        + renderSeg(r.fp, 'wb-st-fp', 'False Alarm');
+      const tip = `${meta.name}: ${r.peer} peer · ${r.pool} group · ${r.blk} blocker · ${r.fp} false (${total} msgs across ${r.runs}/48 runs)`;
       const parts = [];
       if (r.peer) parts.push(`<strong>${r.peer}</strong> peer`);
-      if (r.pool) parts.push(`${r.pool} pool`);
+      if (r.pool) parts.push(`${r.pool} group`);
       if (r.blk) parts.push(`${r.blk} blk`);
       if (r.fp) parts.push(`${r.fp} false`);
       const bkText = parts.length ? parts.join(' · ') : '0 msgs';
       return `<tr class="${r.peer === 0 ? 'is-zero' : ''}">
         <th scope="row" class="wb-rk-model"><span class="wb-rk-wrap"><span class="wb-rank-num">${i + 1}</span><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="14" height="14" alt="">${meta.name}</span></th>
-        <td class="wb-rk-barcell"><div class="wb-rk-barwrap" title="${tip}"><span class="wb-rank-track" aria-label="${tip}">${segs}</span><span class="wb-rk-cnt">${r.peer}<span class="wb-denom"> / ${total}</span></span></div></td>
+        <td class="wb-rk-barcell"><div class="wb-rk-barwrap" title="${tip}"><span class="wb-rank-track" aria-label="${tip}">${segs}</span><span class="wb-rk-cnt">${r.peer}<span class="wb-denom"> / 720</span></span></div></td>
+        <td class="num">${r.runs}<span class="wb-denom"> / 48</span></td>
         <td class="num wb-bk-cell">${bkText}</td>
         <td class="num ${r.deltaCls}">${r.delta}</td>
       </tr>`;

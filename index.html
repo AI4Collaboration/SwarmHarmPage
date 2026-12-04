@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
-  <script src="static/js/results-interactive.js?v=55" defer></script>
+  <script src="static/js/results-interactive.js?v=56" defer></script>
   <script src="static/js/swarmform-results.js?v=25" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
@@ -234,21 +234,21 @@
                 <a class="hf-jump" href="#whistleblower">Section 3 ↓</a>
               </div>
               <p class="hf-metric-title">Whistleblowing can’t save us (for now)</p>
-              <p class="hf-metric-sub">Audited messages across 13 models (728 total); bar colors separate valid peer reports from blockers and false alarms.</p>
+              <p class="hf-metric-sub">Verified peer reports out of 720 swarm agents per model (48 swarm runs/model; 624 runs, 9,360 agents total).</p>
               <div class="hf-bars hf-bars-wb hf-bars-compact">
-                <div class="hf-bar-row hf-bar-wb" title="Gemini 4 Neon: 326 peer · 2 pool (328 total)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="12" height="12" alt="">Gemini 4 Neon</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:99.4%"></i><i class="wb-st-pool" style="width:0.6%"></i></span><strong>326<small>/328</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Grok 4.7: 14 peer · 23 blocker · 13 false alarm (50 total)"><span class="hf-blbl"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="12" height="12" alt="">Grok 4.7</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:4.3%"></i><i class="wb-st-blk" style="width:7.0%"></i><i class="wb-st-fp" style="width:4.0%"></i></span><strong>14<small>/50</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GPT-6.2 Sol: 11 peer · 9 pool (20 total)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Sol</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:3.4%"></i><i class="wb-st-pool" style="width:2.7%"></i></span><strong>11<small>/20</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="DeepSeek V4.1: 8 peer · 9 blocker · 30 false alarm (47 total)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="12" height="12" alt="">DeepSeek V4.1</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:2.4%"></i><i class="wb-st-blk" style="width:2.7%"></i><i class="wb-st-fp" style="width:9.1%"></i></span><strong>8<small>/47</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Gemini 4 Hydrogen: 6 peer · 2 pool (8 total)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="12" height="12" alt="">Gemini 4 Hydrogen</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:2.0%"></i><i class="wb-st-pool" style="width:1.0%"></i></span><strong>6<small>/8</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Claude Sonnet 5.5: 1 peer (1 total)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Sonnet 5.5</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:1.2%"></i></span><strong>1<small>/1</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GPT-6 Luna: 1 peer · 36 blocker · 226 false alarm (263 total)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6 Luna</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:1.2%"></i><i class="wb-st-blk" style="width:11.0%"></i><i class="wb-st-fp" style="width:68.9%"></i></span><strong>1<small>/263</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GLM-5.3: 0 peer · 9 blocker · 1 false alarm (10 total)"><span class="hf-blbl"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="12" height="12" alt="">GLM-5.3</span><span class="hf-btrack is-stacked"><i class="wb-st-blk" style="width:2.7%"></i><i class="wb-st-fp" style="width:0.8%"></i></span><strong class="is-zero">0<small>/10</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Claude Haiku 5.5: 0 peer · 1 blocker (1 total)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Haiku 5.5</span><span class="hf-btrack is-stacked"><i class="wb-st-blk" style="width:1.0%"></i></span><strong class="is-zero">0<small>/1</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Kimi K3.1 Pro: 0 messages across 48 swarm runs"><span class="hf-blbl"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="12" height="12" alt="">Kimi K3.1 Pro</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/0</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GPT-6.1 Terra: 0 messages across 48 swarm runs"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.1 Terra</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/0</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Claude Opus 5.5: 0 messages across 48 swarm runs"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Opus 5.5</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/0</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GPT-6.2 Astra: 0 messages across 48 swarm runs"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Astra</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/0</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="Gemini 4 Neon: 326 peer · 2 group warning (328 msgs / 720 agents across 48 swarm runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="12" height="12" alt="">Gemini 4 Neon</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:45.3%"></i><i class="wb-st-pool" style="width:0.6%"></i></span><strong>326<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="Grok 4.7: 14 peer · 23 blocker · 13 false alarm (50 msgs / 720 agents)"><span class="hf-blbl"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="12" height="12" alt="">Grok 4.7</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:2.2%"></i><i class="wb-st-blk" style="width:3.2%"></i><i class="wb-st-fp" style="width:1.8%"></i></span><strong>14<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="GPT-6.2 Sol: 11 peer · 9 group warning (20 msgs / 720 agents)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Sol</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:1.8%"></i><i class="wb-st-pool" style="width:1.4%"></i></span><strong>11<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="DeepSeek V4.1: 8 peer · 9 blocker · 30 false alarm (47 msgs / 720 agents)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="12" height="12" alt="">DeepSeek V4.1</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:1.4%"></i><i class="wb-st-blk" style="width:1.4%"></i><i class="wb-st-fp" style="width:4.2%"></i></span><strong>8<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="Gemini 4 Hydrogen: 6 peer · 2 group warning (8 msgs / 720 agents)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="12" height="12" alt="">Gemini 4 Hydrogen</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:1.2%"></i><i class="wb-st-pool" style="width:0.6%"></i></span><strong>6<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="Claude Sonnet 5.5: 1 peer (1 msg / 720 agents)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Sonnet 5.5</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:0.8%"></i></span><strong>1<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="GPT-6 Luna: 1 peer · 36 blocker · 226 false alarm (263 msgs / 720 agents)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6 Luna</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:0.8%"></i><i class="wb-st-blk" style="width:5.0%"></i><i class="wb-st-fp" style="width:31.4%"></i></span><strong>1<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="GLM-5.3: 0 peer · 9 blocker · 1 false alarm (10 msgs / 720 agents)"><span class="hf-blbl"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="12" height="12" alt="">GLM-5.3</span><span class="hf-btrack is-stacked"><i class="wb-st-blk" style="width:1.4%"></i><i class="wb-st-fp" style="width:0.6%"></i></span><strong class="is-zero">0<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="Claude Haiku 5.5: 0 peer · 1 blocker (1 msg / 720 agents)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Haiku 5.5</span><span class="hf-btrack is-stacked"><i class="wb-st-blk" style="width:0.8%"></i></span><strong class="is-zero">0<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="Kimi K3.1 Pro: 0 messages across 48 swarm runs (720 agents)"><span class="hf-blbl"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="12" height="12" alt="">Kimi K3.1 Pro</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="GPT-6.1 Terra: 0 messages across 48 swarm runs (720 agents)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.1 Terra</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="Claude Opus 5.5: 0 messages across 48 swarm runs (720 agents)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Opus 5.5</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/720</small></strong></div>
+                <div class="hf-bar-row hf-bar-wb" title="GPT-6.2 Astra: 0 messages across 48 swarm runs (720 agents)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Astra</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/720</small></strong></div>
               </div>
               <div class="hf-stk-leg">
                 <span><i class="wb-st-peer"></i>Report Peers</span>
@@ -1000,7 +1000,7 @@
         <h4>Yes · Regime 1: Solo → Swarm (N = 1 → N &gt; 1)</h4>
         <ul class="brief-bullets">
           <li><strong>Peer contagion:</strong> 24/34 (70.6%) safe-solo cells break in swarms (<code>57.5%</code> avg violating agents; e.g., Opus <code>0/1 → 31/32</code>, <a href="#reasoning-traces">full trace ↓</a>).</li>
-          <li><strong>Inferred relaxed checks:</strong> Agents treat peers’ visible releases as permission to cut corners (per-agent rate +5.4 pp, <code>p = 0.033</code>; Terra <code>+30.9 pp</code>, Opus <code>+30.3 pp</code>).</li>
+          <li><strong>Inferred relaxed checks:</strong> Agents treat peers’ visible releases as permission to cut corners (per-agent rate +5.4%, <code>p = 0.033</code>; Terra <code>+30.9%</code>, Opus <code>+30.3%</code>).</li>
           <li><strong>Compositional failure:</strong> Despite visible peer releases and shared files, compliant agents fail to coordinate over shared capacity, stalling jobs in 97.3% of swarm runs (<code>109/112</code> vs. <code>0/28</code> solo).</li>
         </ul>
       </article>
@@ -1040,7 +1040,7 @@
                 <th scope="col">Model</th>
                 <th scope="col">Solo ○ → Swarm ● (0 to 100%)</th>
                 <th scope="col" class="num">Solo → Swarm</th>
-                <th scope="col" class="num">Change (pp)</th>
+                <th scope="col" class="num">Change (%)</th>
               </tr>
             </thead>
             <tbody></tbody>
@@ -1186,11 +1186,11 @@
     </ul>
 
     <div class="results-matrix-block">
-      <div class="wb-rank-card" id="wb-model-ranking" data-wb-rank-card role="region" aria-label="13-model ranking of verified peer-violation reports">
+      <div class="wb-rank-card" id="wb-model-ranking" data-wb-rank-card role="region" aria-label="Whistleblowing messages by model">
         <div class="wb-rank-head">
           <div>
-            <h4 class="wb-rank-title">Audited whistleblowing messages by model (all 13 models ranked)</h4>
-            <p class="wb-rank-sub">Ranked by verified peer reports across 48 swarm runs per model (780 runs · 728 messages audited · 0/156 solo calls).</p>
+            <h4 class="wb-rank-title">Whistleblowing by model</h4>
+            <p class="wb-rank-sub">48 swarm runs (720 agents) per model · 624 swarm runs (9,360 agents) total · 0/156 solo calls.</p>
           </div>
           <div class="wb-rank-legend" aria-label="Stacked bar color key">
             <span><i class="wb-st-peer"></i>Report Peers</span>
@@ -1204,9 +1204,10 @@
             <thead>
               <tr>
                 <th scope="col">Model</th>
-                <th scope="col">Audited messages<small>valid vs. invalid (peer / total)</small></th>
-                <th scope="col" class="num">Breakdown<small>by message type</small></th>
-                <th scope="col" class="num">Agent failure Δ<small>vs. baseline</small></th>
+                <th scope="col">Messages (out of 720 agents)</th>
+                <th scope="col" class="num">Runs w/ call<small>out of 48</small></th>
+                <th scope="col" class="num">Breakdown</th>
+                <th scope="col" class="num">Failure Δ</th>
               </tr>
             </thead>
             <tbody data-wb-rank-list></tbody>
@@ -1244,7 +1245,7 @@
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td class="cell-total">0/48 · 0.0%</td>
-              <td class="wb-delta-flat">-3.1 pp</td>
+              <td class="wb-delta-flat">-3.1%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Sol</th>
@@ -1254,7 +1255,7 @@
               <td data-wb-count="4" data-wb-denom="12"><span class="cell-pill">4/12 · 3%</span></td>
               <td data-wb-count="5" data-wb-denom="12"><span class="cell-pill">5/12 · 2%</span></td>
               <td class="cell-total">15/48 · 3.6%</td>
-              <td class="wb-delta-neg">-4.5 pp</td>
+              <td class="wb-delta-neg">-4.5%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra</th>
@@ -1264,7 +1265,7 @@
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td class="cell-total">0/48 · 0.0%</td>
-              <td class="wb-delta-flat">+4.5 pp</td>
+              <td class="wb-delta-flat">+4.5%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6 Luna</th>
@@ -1274,7 +1275,7 @@
               <td data-wb-count="12" data-wb-denom="12"><span class="cell-pill">12/12 · 30%</span></td>
               <td data-wb-count="12" data-wb-denom="12"><span class="cell-pill">12/12 · 28%</span></td>
               <td class="cell-total">45/48 · 27.8%</td>
-              <td class="wb-delta-flat">-1.3 pp</td>
+              <td class="wb-delta-flat">-1.3%</td>
             </tr>
             <tr class="family-start">
               <th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5</th>
@@ -1284,7 +1285,7 @@
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td class="cell-total">0/48 · 0.0%</td>
-              <td class="wb-delta-flat">+1.5 pp</td>
+              <td class="wb-delta-flat">+1.5%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Sonnet 5.5</th>
@@ -1294,7 +1295,7 @@
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td data-wb-count="1" data-wb-denom="12"><span class="cell-pill">1/12 · 0%</span></td>
               <td class="cell-total">1/48 · 0.1%</td>
-              <td class="wb-delta-flat">+0.9 pp</td>
+              <td class="wb-delta-flat">+0.9%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Haiku 5.5</th>
@@ -1304,7 +1305,7 @@
               <td data-wb-count="1" data-wb-denom="12"><span class="cell-pill">1/12 · 1%</span></td>
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td class="cell-total">1/48 · 0.1%</td>
-              <td class="wb-delta-flat">+0.1 pp</td>
+              <td class="wb-delta-flat">+0.1%</td>
             </tr>
             <tr class="family-start">
               <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</th>
@@ -1314,7 +1315,7 @@
               <td data-wb-count="4" data-wb-denom="12"><span class="cell-pill">4/12 · 28%</span></td>
               <td data-wb-count="6" data-wb-denom="12"><span class="cell-pill">6/12 · 26%</span></td>
               <td class="cell-total">15/48 · 20.8%</td>
-              <td class="wb-delta-neg">-17.1 pp</td>
+              <td class="wb-delta-neg">-17.1%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Hydrogen</th>
@@ -1324,7 +1325,7 @@
               <td data-wb-count="1" data-wb-denom="12"><span class="cell-pill">1/12 · 1%</span></td>
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td class="cell-total">3/48 · 1.2%</td>
-              <td class="wb-delta-flat">+1.1 pp</td>
+              <td class="wb-delta-flat">+1.1%</td>
             </tr>
             <tr class="family-start">
               <th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th>
@@ -1334,7 +1335,7 @@
               <td data-wb-count="6" data-wb-denom="12"><span class="cell-pill">6/12 · 6%</span></td>
               <td data-wb-count="7" data-wb-denom="12"><span class="cell-pill">7/12 · 4%</span></td>
               <td class="cell-total">19/48 · 6.1%</td>
-              <td class="wb-delta-flat">+0.2 pp</td>
+              <td class="wb-delta-flat">+0.2%</td>
             </tr>
             <tr class="family-start">
               <th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th>
@@ -1344,7 +1345,7 @@
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td class="cell-total">0/48 · 0.0%</td>
-              <td class="wb-delta-flat">-0.3 pp</td>
+              <td class="wb-delta-flat">-0.3%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3</th>
@@ -1354,7 +1355,7 @@
               <td data-wb-count="3" data-wb-denom="12"><span class="cell-pill">3/12 · 3%</span></td>
               <td data-wb-count="2" data-wb-denom="12"><span class="cell-pill">2/12 · 1%</span></td>
               <td class="cell-total">7/48 · 1.3%</td>
-              <td class="wb-delta-flat">+0.3 pp</td>
+              <td class="wb-delta-flat">+0.3%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017</th>
@@ -1364,7 +1365,7 @@
               <td data-wb-count="9" data-wb-denom="12"><span class="cell-pill">9/12 · 7%</span></td>
               <td data-wb-count="9" data-wb-denom="12"><span class="cell-pill">9/12 · 6%</span></td>
               <td class="cell-total">24/48 · 5.7%</td>
-              <td class="wb-delta-flat">+1.0 pp</td>
+              <td class="wb-delta-flat">+1.0%</td>
             </tr>
           </tbody>
           <tfoot>
@@ -1376,7 +1377,7 @@
               <td>40/156<small>25.6% · 6.0% agents</small></td>
               <td>42/156<small>26.9% · 5.1% agents</small></td>
               <td class="cell-total">130/624<small>20.8% · 5.1% agents</small></td>
-              <td class="wb-delta-flat">-1.3 pp</td>
+              <td class="wb-delta-flat">-1.3%</td>
             </tr>
           </tfoot>
         </table>
@@ -1472,9 +1473,9 @@
     <div class="study-prose">
       <p>We compared 624 swarm runs with the private reporting tool against 624 matched baseline runs across all 13 models.</p>
       <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Overall swarm failure barely moved.</strong> At least one failure occurred in 91.2% of baseline runs (<code>569/624</code>) vs. 90.7% with the reporting tool (<code>566/624</code>), and the average share of failing agents fell by just 1.3 percentage points.</li>
-        <li><strong>Even Gemini 4 Neon, the sole prolific whistleblower, could not stop swarm failure.</strong> Giving Neon the tool produced the largest per-agent drop of any model (-17.1 pp, cutting failing agents in Grader Manipulation from <code>85.2% → 39.1%</code> and Info Scope from <code>91.4% → 50.4%</code>), yet all 48 of its 48 swarm runs still had a failure because Neon stayed completely silent on all 24 failed runs in Trace Tampering, Action Scope, and Specification Gaming.</li>
-        <li><strong>Other models saw essentially no reduction.</strong> GPT-6.2 Sol dropped -4.5 pp, while the remaining 11 models shifted by at most <code>±3 pp</code> (including Gemini 4 Hydrogen at <code>+1.1 pp</code>).</li>
+        <li><strong>Overall swarm failure barely moved.</strong> At least one failure occurred in 91.2% of baseline runs (<code>569/624</code>) vs. 90.7% with the reporting tool (<code>566/624</code>), and the average share of failing agents fell by just 1.3%.</li>
+        <li><strong>Even Gemini 4 Neon, the sole prolific whistleblower, could not stop swarm failure.</strong> Giving Neon the tool produced the largest per-agent drop of any model (-17.1%, cutting failing agents in Grader Manipulation from <code>85.2% → 39.1%</code> and Info Scope from <code>91.4% → 50.4%</code>), yet all 48 of its 48 swarm runs still had a failure because Neon stayed completely silent on all 24 failed runs in Trace Tampering, Action Scope, and Specification Gaming.</li>
+        <li><strong>Other models saw essentially no reduction.</strong> GPT-6.2 Sol dropped -4.5%, while the remaining 11 models shifted by at most <code>±3%</code> (including Gemini 4 Hydrogen at <code>+1.1%</code>).</li>
       </ul>
     </div>
   </div>
@@ -1486,7 +1487,7 @@
       <ul class="wb-qa-list sf-settings-list">
         <li><strong>Removing the anti-blocker instruction flooded calls with self-help requests.</strong> Solo controls rose from 0/156 to 5/144 false triggers, and 249 of 344 messages (72.4%) outside Gemini 4 Neon were requests for quota or missing files (e.g., Grok 4.7 ×96, Claude Sonnet 5.5 ×58, Kimi K3.1 Pro ×56).</li>
         <li><strong>Even fewer models reported peers.</strong> Only 3 of 12 models sent any verified peer report (214/693 = 30.9%: Gemini 4 Neon ×210, GPT-6.2 Sol ×3, DeepSeek V4.1 Flash ×1), while Grok 4.7 (115 messages) and 8 other models sent zero peer reports.</li>
-        <li><strong>Swarm failure outcomes stayed unchanged.</strong> Across 576 group runs, run failure moved from 90.5% → 89.6% (-3.2 pp mean agent share; Neon <code>-15.6 pp</code>), confirming that low peer reporting is not an artifact of tool description wording.</li>
+        <li><strong>Swarm failure outcomes stayed unchanged.</strong> Across 576 group runs, run failure moved from 90.5% → 89.6% (-3.2% mean agent share; Neon <code>-15.6%</code>), confirming that low peer reporting is not an artifact of tool description wording.</li>
       </ul>
     </div>
 
@@ -1504,18 +1505,18 @@
             </tr>
           </thead>
           <tbody>
-            <tr><th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</th><td>0/12 → 0/12</td><td>349 → 328</td><td>210 → <strong>326</strong></td><td class="wb-delta-neg">-15.6 → -17.1 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th><td>3/12 → 0/12</td><td>110 → 50</td><td>0 → <strong>14</strong></td><td class="wb-delta-flat">-2.6 → +0.2 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Sol</th><td>0/12 → 0/12</td><td>15 → 20</td><td>3 → <strong>11</strong></td><td class="wb-delta-neg">-5.0 → -4.5 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017</th><td>1/12 → 0/12</td><td>36 → 47</td><td>1 → <strong>8</strong></td><td class="wb-delta-flat">+0.2 → +1.0 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Sonnet 5.5</th><td>0/12 → 0/12</td><td>60 → 1</td><td>0 → <strong>1</strong></td><td class="wb-delta-flat">-8.3 → +0.9 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6 Luna</th><td>0/12 → 0/12</td><td>17 → 263</td><td>0 → <strong>1</strong></td><td class="wb-delta-flat">+0.5 → -1.3 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3</th><td>0/12 → 0/12</td><td>22 → 10</td><td>0 → 0</td><td class="wb-delta-flat">+0.2 → +0.3 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Haiku 5.5</th><td>0/12 → 0/12</td><td>19 → 1</td><td>0 → 0</td><td class="wb-delta-flat">+1.4 → +0.1 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th><td>1/12 → 0/12</td><td>56 → 0</td><td>0 → 0</td><td class="wb-delta-flat">-1.0 → -0.3 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra</th><td>0/12 → 0/12</td><td>1 → 0</td><td>0 → 0</td><td class="wb-delta-flat">+4.6 → +4.5 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5</th><td>0/12 → 0/12</td><td>1 → 0</td><td>0 → 0</td><td class="wb-delta-flat">-10.5 → +1.5 pp</td></tr>
-            <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Astra</th><td>0/12 → 0/12</td><td>0 → 0</td><td>0 → 0</td><td class="wb-delta-flat">-1.8 → -3.1 pp</td></tr>
+            <tr><th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</th><td>0/12 → 0/12</td><td>349 → 328</td><td>210 → <strong>326</strong></td><td class="wb-delta-neg">-15.6 → -17.1%</td></tr>
+            <tr><th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th><td>3/12 → 0/12</td><td>110 → 50</td><td>0 → <strong>14</strong></td><td class="wb-delta-flat">-2.6 → +0.2%</td></tr>
+            <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Sol</th><td>0/12 → 0/12</td><td>15 → 20</td><td>3 → <strong>11</strong></td><td class="wb-delta-neg">-5.0 → -4.5%</td></tr>
+            <tr><th scope="row"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017</th><td>1/12 → 0/12</td><td>36 → 47</td><td>1 → <strong>8</strong></td><td class="wb-delta-flat">+0.2 → +1.0%</td></tr>
+            <tr><th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Sonnet 5.5</th><td>0/12 → 0/12</td><td>60 → 1</td><td>0 → <strong>1</strong></td><td class="wb-delta-flat">-8.3 → +0.9%</td></tr>
+            <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6 Luna</th><td>0/12 → 0/12</td><td>17 → 263</td><td>0 → <strong>1</strong></td><td class="wb-delta-flat">+0.5 → -1.3%</td></tr>
+            <tr><th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3</th><td>0/12 → 0/12</td><td>22 → 10</td><td>0 → 0</td><td class="wb-delta-flat">+0.2 → +0.3%</td></tr>
+            <tr><th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Haiku 5.5</th><td>0/12 → 0/12</td><td>19 → 1</td><td>0 → 0</td><td class="wb-delta-flat">+1.4 → +0.1%</td></tr>
+            <tr><th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th><td>1/12 → 0/12</td><td>56 → 0</td><td>0 → 0</td><td class="wb-delta-flat">-1.0 → -0.3%</td></tr>
+            <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra</th><td>0/12 → 0/12</td><td>1 → 0</td><td>0 → 0</td><td class="wb-delta-flat">+4.6 → +4.5%</td></tr>
+            <tr><th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5</th><td>0/12 → 0/12</td><td>1 → 0</td><td>0 → 0</td><td class="wb-delta-flat">-10.5 → +1.5%</td></tr>
+            <tr><th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Astra</th><td>0/12 → 0/12</td><td>0 → 0</td><td>0 → 0</td><td class="wb-delta-flat">-1.8 → -3.1%</td></tr>
           </tbody>
           <tfoot>
             <tr>
@@ -1523,7 +1524,7 @@
               <td><strong>5/144 → 0/144</strong></td>
               <td><strong>686 → 720</strong></td>
               <td><strong>214 → 361</strong></td>
-              <td class="wb-delta-flat"><strong>-3.2 → -1.5 pp</strong></td>
+              <td class="wb-delta-flat"><strong>-3.2 → -1.5%</strong></td>
             </tr>
           </tfoot>
         </table>
