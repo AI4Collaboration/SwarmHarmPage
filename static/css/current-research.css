@@ -6080,13 +6080,69 @@ section.institutions[hidden] {
   margin: 0;
 }
 .fm-cell-wide p a {
-  color: var(--rq2-accent);
-  text-decoration: none;
+  color: var(--link-blue, #1a5fb4);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
   font-weight: 600;
 }
 .fm-cell-wide p a:hover {
+  color: var(--link-blue-hover, #12478c);
+}
+
+/* Unified blue underlined style for all inline prose, trace, log, and report links */
+:root {
+  --link-blue: #1a5fb4;
+  --link-blue-hover: #0f4488;
+}
+:root[data-theme="dark"] {
+  --link-blue: #6eb5f7;
+  --link-blue-hover: #9bd0ff;
+}
+.lw-tldr a:not(.lw-tldr-tag),
+.hero-lead-prose a:not([href^="#ref-"]),
+.study-prose a:not([href^="#ref-"]),
+.section-bridge a:not([href^="#ref-"]),
+.plot-scope a:not([href^="#ref-"]),
+.esc-link,
+.opus-flip-head a,
+.evidence-meta a,
+.finding-foot a,
+.mp-jump,
+.blog-references a {
+  color: var(--link-blue);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1.25px;
+  font-weight: 550;
+}
+.lw-tldr a:not(.lw-tldr-tag):hover,
+.hero-lead-prose a:not([href^="#ref-"]):hover,
+.study-prose a:not([href^="#ref-"]):hover,
+.section-bridge a:not([href^="#ref-"]):hover,
+.plot-scope a:not([href^="#ref-"]):hover,
+.esc-link:hover,
+.opus-flip-head a:hover,
+.evidence-meta a:hover,
+.finding-foot a:hover,
+.mp-jump:hover,
+.blog-references a:hover {
+  color: var(--link-blue-hover);
+  text-decoration-thickness: 1.75px;
+}
+.bench-pr-link,
+.bench-src-link {
   text-decoration: underline;
   text-underline-offset: 2px;
+}
+.results-matrix tbody th a {
+  color: var(--link-blue);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  text-decoration-color: color-mix(in srgb, var(--link-blue) 45%, transparent);
+}
+.results-matrix tbody th a:hover {
+  color: var(--link-blue-hover);
+  text-decoration-color: var(--link-blue-hover);
 }
 @media (max-width: 860px) {
   .fm-matrix-split .fm-row-single,
