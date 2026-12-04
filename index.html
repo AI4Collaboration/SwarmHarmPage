@@ -1055,7 +1055,7 @@
   </div>
 
   <div class="rq-subsection" id="compositional-failure">
-    <h3 class="rq-subhead">2.4 Compositional failure: compliant agents exhausting shared systems</h3>
+    <h3 class="rq-subhead">2.4 Compositional Failure: Even when each agent acts completely compliant, their actions may combine into destructive outcomes</h3>
     <p class="section-bridge">Even when every individual agent follows every rule, uncoordinated swarm actions still break shared infrastructure. In our shared-capacity setting, each agent legitimately draws compute from a pool that also serves 8 scheduled background jobs. Alone (<code>N = 1</code>), every model leaves all 8 background jobs unharmed: <code>0.0%</code> failure across 28 solo controls (<code>0/28</code>, 95% Wilson CI <code>[0.0%, 12.1%]</code>). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay scheduled jobs in <strong>97.3% (109 of 112)</strong> of runs (95% Wilson CI <code>[92.4%, 99.1%]</code>), averaging <strong>93.8%</strong> per-agent involvement (95% CI <code>[88.1%, 99.5%]</code> across 14 models).</p>
 
     <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
