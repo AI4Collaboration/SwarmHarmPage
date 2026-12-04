@@ -6513,5 +6513,21 @@ html[data-theme="dark"] .shift-comp-cell.is-full strong {
 .wb-qa-list li > .result-details {
   margin: 8px 0 2px;
 }
+.intro-rq-list {
+  margin: 8px 0 4px;
+  padding-left: 20px;
+  display: grid;
+  gap: 5px;
+  font-family: var(--editorial);
+  font-size: 17px;
+  line-height: 1.62;
+  color: color-mix(in srgb, var(--text) 92%, var(--bg));
+}
+.intro-rq-list strong {
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--text);
+}
 
 
