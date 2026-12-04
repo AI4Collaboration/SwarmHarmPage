@@ -3,8 +3,8 @@
 #detection-title small{margin-left:4px;color:var(--muted);font:400 14.5px/1.6 var(--font)}
 
 /* ---- 3-column end-to-end 3D pipeline: SwarmForm -> SwarmHarm -> (Action Monitor + CoT Monitor), always full-color ---- */
-#dl-loop{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1.04fr) minmax(0,1.12fr);grid-template-rows:1fr 22px 1fr;
-  column-gap:26px;row-gap:4px;width:100%;max-width:none;height:clamp(305px,26vw,360px);margin:8px 0 2px;outline:none;--dl-ink:#201c17;user-select:none;-webkit-user-select:none}
+#dl-loop{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 22px 1fr;
+  column-gap:16px;row-gap:4px;width:100%;max-width:none;height:clamp(295px,25vw,345px);margin:0 0 14px;outline:none;--dl-ink:#201c17;user-select:none;-webkit-user-select:none}
 #dl-loop:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}
 .dl-cell{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:10px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:var(--bg);opacity:1;filter:none}
 .dl-cell:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

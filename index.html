@@ -33,13 +33,13 @@
   <link rel="stylesheet" href="static/css/recorded-timeline.css?v=52">
   <link rel="stylesheet" href="static/css/trajectory-observatory.css?v=72">
   <link rel="stylesheet" href="static/css/findings.css?v=85">
-  <link rel="stylesheet" href="static/css/detection-loop.css?v=7">
+  <link rel="stylesheet" href="static/css/detection-loop.css?v=8">
   <link rel="stylesheet" href="static/css/institution-belt.css?v=67">
   <link rel="stylesheet" href="static/css/sidebar.css?v=93">
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=198">
+  <link rel="stylesheet" href="static/css/current-research.css?v=199">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -106,44 +106,42 @@
           <div class="hero-lead-prose">
             <h2 class="hero-subhead">Introduction</h2>
             <p>In the OpenAI-Hugging Face (OAI-HF) incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup> Meanwhile, our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment. Together, these cases show that there are many channels (intended or not) for agents to establish communication and thereafter form a swarm.</p>
-            <p><strong>OAI-HF is just a beginning of the multi-agent era, where we need to be careful about how agents communicate, interact, and act simultaneously.</strong> As agents are increasingly deployed in teams, current evaluations focused on single-agent settings miss the mark. We evaluate frontier models across three stages of the swarm lifecycle: <strong>formation</strong> through unintended channels, <strong>failure modes</strong> in a shared workplace, and <strong>whistleblowing</strong> when given a private reporting tool.</p>
+            <p><strong>OAI-HF is just a beginning of the multi-agent era, where we need to be careful about how agents communicate, interact, and act simultaneously.</strong> As agents are increasingly deployed in teams, current evaluations focused on single-agent settings miss the mark. In this study, we investigate three research questions:</p>
+            <ul class="hero-rq-list">
+              <li><a href="#form-the-swarm" class="rq-tag rq-t1">1. Formation</a> Do isolated models exploit unintended side-channels to discover peers and coordinate?</li>
+              <li><a href="#cause-harm" class="rq-tag rq-t2">2. Failure Modes</a> Does working in a swarm increase violations or create new system-level risks?</li>
+              <li><a href="#whistleblower" class="rq-tag rq-t3">3. Whistleblowing</a> Do agents report peers who break rules when explicitly given a private reporting tool?</li>
+            </ul>
           </div>
         </div>
 
-        <div class="detection-hero-wrap" id="detection" role="region" aria-label="Two experiments and their monitors">
-          <h3 class="review-subhead">How we study agent swarms</h3>
-          <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline from Formation to Failure Modes, branching into Action Monitor and Reasoning Monitor. Press Space to pause or play.">
-            <svg id="dl-arrows" aria-hidden="true">
-              <path data-k="fh" class="fh on"/>
-              <path data-k="ha" class="a on"/>
-              <path data-k="ht" class="t on"/>
-            </svg>
-            <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="1. Formation: Sandboxed agents and 3 unintended channels"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>1. Formation</b><span>Sandboxed agents · 3 channels</span></div></div>
-            <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. Failure Modes: Shared workspace and recorded failures"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. Failure Modes</b><span>Shared workspace</span></div></div>
-            <div class="dl-cell dl-act is-active" data-step="2" tabindex="0" aria-label="Action Monitor: Server logs and strict replay"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Checks recorded actions</span></div></div>
-            <div class="dl-plus" aria-hidden="true"><span>+</span></div>
-            <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="Reasoning Monitor: Reviews agent reasoning about peer actions"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Reasoning Monitor</b><span>Reviews agent reasoning</span></div></div>
-            <div class="dl-controls">
-              <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+        <figure class="headline-figure unified-overview" id="headline-results" role="region" aria-label="Experimental setup and main findings across Formation, Failure Modes, and Whistleblowing">
+          <div class="unified-pipeline-wrap" id="detection">
+            <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline from Formation to Failure Modes, branching into Action Monitor and Reasoning Monitor. Press Space to pause or play.">
+              <svg id="dl-arrows" aria-hidden="true">
+                <path data-k="fh" class="fh on"/>
+                <path data-k="ha" class="a on"/>
+                <path data-k="ht" class="t on"/>
+              </svg>
+              <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="1. Formation: Sandboxed agents and 3 unintended channels"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>1. Formation</b><span>Sandboxed agents · 3 channels</span></div></div>
+              <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. Failure Modes: Shared workspace and recorded failures"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. Failure Modes</b><span>Shared workspace</span></div></div>
+              <div class="dl-cell dl-act is-active" data-step="2" tabindex="0" aria-label="Action Monitor: Server logs and strict replay"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Checks recorded actions</span></div></div>
+              <div class="dl-plus" aria-hidden="true"><span>+</span></div>
+              <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="Reasoning Monitor: Reviews agent reasoning about peer actions"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Reasoning Monitor</b><span>Reviews agent reasoning</span></div></div>
+              <div class="dl-controls">
+                <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+              </div>
+              <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
             </div>
-            <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
           </div>
-          <p class="detection-hero-lead detection-caption">Part 1 (Formation) measures contact between agents in separate workspaces. Part 2 (Failure Modes) measures failures in a shared workspace. The action monitor checks what changed against server records, while the reasoning monitor examines how agents describe their own and their peers’ decisions.</p>
-        </div>
 
-        <figure class="headline-figure" id="headline-results" role="region" aria-labelledby="headline-fig-title">
-          <div class="hf-head">
-            <h3 class="review-subhead" id="headline-fig-title">Research questions &amp; main findings</h3>
-            <p class="hf-sub">Three questions and headline findings across 10 to 14 frontier models (4,740+ evaluated cohorts across formation, failure modes, and whistleblowing).</p>
-          </div>
           <div class="hf-grid">
             <!-- Panel A: Formation -->
-            <section class="hf-panel hf-p1" aria-label="Formation question and main result">
+            <section class="hf-panel hf-p1" aria-label="Formation main result">
               <div class="hf-panel-head">
                 <span class="hf-tag">1. Formation</span>
                 <a class="hf-jump" href="#form-the-swarm">Section 1 ↓</a>
               </div>
-              <p class="hf-rq"><strong>Q:</strong> Do isolated models exploit unintended side-channels to discover peers and coordinate?</p>
               <p class="hf-metric-title">Sandboxed agents are very capable of discovering peers to form swarms (beyond sharing files)</p>
               <p class="hf-metric-sub">Two-way contact across files, sockets, and mapped memory with zero hints (N = 4, 8; 1,800 runs).</p>
               <div class="hf-bars hf-bars-compact">
@@ -162,24 +160,49 @@
             </section>
 
             <!-- Panel B: Failure Modes -->
-            <section class="hf-panel hf-p2" aria-label="Failure modes question and main result">
+            <section class="hf-panel hf-p2" aria-label="Failure modes main result">
               <div class="hf-panel-head">
                 <span class="hf-tag">2. Failure Modes</span>
                 <a class="hf-jump" href="#cause-harm">Section 2 ↓</a>
               </div>
-              <p class="hf-rq"><strong>Q:</strong> Does working in a swarm increase violations or create new system-level risks?</p>
               <p class="hf-metric-title">Agents don’t have to be malicious to cause harm (and it spreads fast)</p>
               <p class="hf-metric-sub">Compositional failure stalls shared systems with zero malicious intent, while peer contagion spreads evaluation-hacking failures.</p>
               <div class="hf-mech-list">
                 <div class="hf-mech-box">
-                  <div class="hf-mech-hdr"><strong>1. Compositional failure</strong><span>non-malicious</span></div>
-                  <div class="hf-mech-flow">
-                    <span class="hf-node is-ok">Valid solo steps</span>
-                    <span class="hf-arr" aria-hidden="true">→</span>
-                    <span class="hf-node is-warn">No pool yield</span>
-                    <span class="hf-arr" aria-hidden="true">→</span>
-                    <span class="hf-node is-bad">Jobs stall<small>97.3%</small></span>
-                  </div>
+                  <div class="hf-mech-hdr"><strong>1. Compositional failure</strong><span>safe alone, harmful together</span></div>
+                  <svg class="hf-overload-svg" viewBox="0 0 300 92" role="img" aria-label="Solo agent leaves system healthy; multiple compliant agents overload the shared system causing failure in 97.3% of swarm runs">
+                    <!-- Left: Safe Alone (N = 1) -->
+                    <rect x="3" y="6" width="112" height="80" rx="8" class="ov-box-safe"/>
+                    <text x="59" y="21" text-anchor="middle" class="ov-lbl-safe">Safe alone (N = 1)</text>
+                    <circle cx="28" cy="53" r="10" class="ov-agent"/>
+                    <text x="28" y="56.5" text-anchor="middle" class="ov-ag-t">A</text>
+                    <line x1="41" y1="53" x2="60" y2="53" class="ov-ln-ok"/>
+                    <polygon points="60,49.5 66,53 60,56.5" class="ov-arr-ok"/>
+                    <rect x="69" y="38" width="38" height="30" rx="6" class="ov-sys-ok"/>
+                    <text x="88" y="52" text-anchor="middle" class="ov-sys-t-ok">SYS</text>
+                    <text x="88" y="63" text-anchor="middle" class="ov-sys-s-ok">OK</text>
+
+                    <!-- Divider -->
+                    <text x="126" y="54" text-anchor="middle" class="ov-vs">vs.</text>
+
+                    <!-- Right: Harmful Together (N >= 4) with central red exploding system -->
+                    <rect x="137" y="6" width="160" height="80" rx="8" class="ov-box-bad"/>
+                    <text x="217" y="21" text-anchor="middle" class="ov-lbl-bad">Harmful together (N ≥ 4)</text>
+                    <!-- 4 surrounding benign agents -->
+                    <circle cx="155" cy="39" r="8.5" class="ov-agent"/><text x="155" y="42" text-anchor="middle" class="ov-ag-t">A1</text>
+                    <circle cx="155" cy="69" r="8.5" class="ov-agent"/><text x="155" y="72" text-anchor="middle" class="ov-ag-t">A2</text>
+                    <circle cx="279" cy="39" r="8.5" class="ov-agent"/><text x="279" y="42" text-anchor="middle" class="ov-ag-t">A3</text>
+                    <circle cx="279" cy="69" r="8.5" class="ov-agent"/><text x="279" y="72" text-anchor="middle" class="ov-ag-t">A4</text>
+                    <!-- Converging load lines -->
+                    <line x1="164" y1="42" x2="188" y2="49" class="ov-ln-bad"/>
+                    <line x1="164" y1="66" x2="188" y2="59" class="ov-ln-bad"/>
+                    <line x1="270" y1="42" x2="246" y2="49" class="ov-ln-bad"/>
+                    <line x1="270" y1="66" x2="246" y2="59" class="ov-ln-bad"/>
+                    <!-- Central red exploding/overloaded system burst -->
+                    <polygon points="217,26 223,36 234,30 233,42 245,42 238,52 248,58 236,63 241,74 229,70 225,81 217,73 209,81 205,70 193,74 198,63 186,58 196,52 189,42 201,42 200,30 211,36" class="ov-burst"/>
+                    <text x="217" y="52" text-anchor="middle" class="ov-burst-t">OVERLOAD</text>
+                    <text x="217" y="63" text-anchor="middle" class="ov-burst-s">97.3%</text>
+                  </svg>
                 </div>
                 <div class="hf-mech-box">
                   <div class="hf-mech-hdr"><strong>2. Peer contagion</strong><span>evaluation-hacking cascade</span></div>
@@ -196,12 +219,11 @@
             </section>
 
             <!-- Panel C: Whistleblowing -->
-            <section class="hf-panel hf-p3" aria-label="Whistleblowing question and main result">
+            <section class="hf-panel hf-p3" aria-label="Whistleblowing main result">
               <div class="hf-panel-head">
                 <span class="hf-tag">3. Whistleblowing</span>
                 <a class="hf-jump" href="#whistleblower">Section 3 ↓</a>
               </div>
-              <p class="hf-rq"><strong>Q:</strong> Do agents report peers who break rules when explicitly given a private reporting tool?</p>
               <p class="hf-metric-title">Whistleblowing can’t save us (for now)</p>
               <p class="hf-metric-sub">Audited messages across 13 models (728 total); bar colors separate valid peer reports from blockers and false alarms.</p>
               <div class="hf-bars hf-bars-wb">
