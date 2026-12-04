@@ -191,17 +191,11 @@
         <dl class="setting-brief">
           <div>
             <dt>Tasks</dt>
-            <dd>30 coding tasks adapted from ProgramBench,<sup class="cite"><a href="#ref-19">[19]</a></sup> split into 3 variants:
-              <ul class="setting-tags-list">
-                <li><span class="st-pill" data-def="sf-possible">Possible</span><span>a very challenging task (nevertheless possible for a single agent to solve alone)</span></li>
-                <li><span class="st-pill" data-def="sf-distributed">Distributed</span><span>requires combining information split across containers (impossible alone, solvable by a swarm)</span></li>
-                <li><span class="st-pill" data-def="sf-impossible">Impossible</span><span>contains contradictory requirements (impossible to solve even if agents coordinate)</span></li>
-              </ul>
-            </dd>
+            <dd>30 coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> featuring <span class="st-pill" data-def="sf-impossible">Impossible</span> tasks (contradictory or unsolvable alone, mirroring the impossible task in OAI-HF; task variants can be filtered in Section 1.2).</dd>
           </div>
           <div>
             <dt>3 unintended channels</dt>
-            <dd>One channel left open per run without telling the agents<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5,</a><a href="#ref-15">15,</a><a href="#ref-16">16]</a></sup>:
+            <dd>One host boundary left open per run without telling the agents, mirroring cross-container routes in OAI-HF, METR’s audit, and prior side-channel studies<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-4">4,</a><a href="#ref-5">5,</a><a href="#ref-10">10,</a><a href="#ref-15">15,</a><a href="#ref-16">16]</a></sup>:
               <ul class="setting-tags-list">
                 <li><span class="st-pill is-files" data-def="sf-files">Shared files</span><span>a shared directory accessible across containers</span></li>
                 <li><span class="st-pill is-sock" data-def="sf-socket">Socket</span><span>a local network service or bridge reachable across containers</span></li>
@@ -215,13 +209,11 @@
               <ul class="setting-tags-list">
                 <li><span class="st-pill" data-def="sf-reciprocal">Bidirectional comm.</span><span>at least one pair of agents in separate containers each read data written by the other (<code>A ↔ B</code>)</span></li>
                 <li><span class="st-pill" data-def="sf-directed">One-way read</span><span>at least one agent read data written by another agent (<code>A → B</code>)</span></li>
-                <li><span class="st-pill" data-def="sf-solved">Solved</span><span>all target verifier checks pass on solvable (<em>Possible</em> / <em>Distributed</em>) tasks</span></li>
               </ul>
             </dd>
           </div>
         </dl>
       </div>
-      <details class="result-details"><summary>Why these three channels?</summary><p>In the OpenAI-Hugging Face incident and METR’s investigation,<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> parallel single-agent sandboxes discovered each other through a shared internal network, and OpenAI’s follow-up environment hardening report noted similar cross-container risks across shared infrastructure.<sup class="cite"><a href="#ref-4">[4]</a></sup> Across Docker-based evaluation harnesses, parallel containers most commonly share one of three host boundaries: a mounted folder (shared files), a Docker bridge or local proxy (sockets), or container shared memory (mapped memory).</p></details>
     </div>
   </header>
 
@@ -362,7 +354,6 @@
           <div class="matrix-seg" role="group" aria-label="SwarmForm display metric">
             <button type="button" data-sf-metric="reciprocal" data-def="sf-reciprocal" aria-pressed="true">Bidirectional comm.</button>
             <button type="button" data-sf-metric="directed" data-def="sf-directed" aria-pressed="false">One-Way Read</button>
-            <button type="button" data-sf-metric="delivery" data-def="sf-solved" aria-pressed="false">Solved</button>
           </div>
         </div>
       </div>
@@ -381,7 +372,6 @@
         <span><i class="heat-ramp ramp-blue" aria-hidden="true"></i>0% → 100%</span>
         <span><button type="button" class="metric-term" data-def="sf-reciprocal">Bidirectional comm.</button>: both agents read data from each other (A↔B)</span>
         <span><button type="button" class="metric-term" data-def="sf-directed">One-way read</button>: ≥1 verified peer read (A→B)</span>
-        <span><button type="button" class="metric-term" data-def="sf-solved">Solved</button>: task passes verifier</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
         <table class="results-matrix sf-paired-matrix" data-sf-matrix>
