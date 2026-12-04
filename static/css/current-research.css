@@ -5034,7 +5034,70 @@ html[data-theme="dark"] .wb-st-fp { background: #f87171; }
   font-weight: 650;
 }
 
-/* Collapsed References disclosure */
+/* Unmistakable interactive toggle pills for ALL collapsible disclosures */
+.result-details {
+  margin: 14px 0;
+}
+.result-details > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--line) 95%, var(--text));
+  background: var(--surface-card);
+  color: var(--text);
+  font: 500 12.5px/1.3 var(--mono) !important;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.result-details > summary::-webkit-details-marker { display: none; }
+.result-details > summary::before {
+  content: "▸";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+  color: var(--text);
+  font: 600 11px/1 var(--font);
+  flex-shrink: 0;
+  transition: transform .16s ease, background .15s ease;
+}
+.result-details > summary::after {
+  content: "Show";
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 7%, transparent);
+  color: var(--muted);
+  font: 500 10.5px/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.result-details > summary:hover {
+  border-color: color-mix(in srgb, var(--text) 38%, var(--line));
+  background: color-mix(in srgb, var(--text) 5%, var(--surface-card));
+}
+.result-details[open] > summary {
+  margin-bottom: 12px;
+  border-color: color-mix(in srgb, var(--text) 30%, var(--line));
+}
+.result-details[open] > summary::before {
+  transform: rotate(90deg);
+}
+.result-details[open] > summary::after {
+  content: "Hide";
+}
+
+/* Collapsed References disclosure with clear Show/Hide toggle */
 .references-details {
   margin: 0 !important;
   border: 0 !important;
@@ -5042,83 +5105,148 @@ html[data-theme="dark"] .wb-st-fp { background: #f87171; }
   padding: 0 !important;
 }
 .references-details > summary.references-summary {
-  display: inline-flex;
+  display: flex !important;
   align-items: center;
-  gap: 8px;
-  padding: 2px 0;
+  justify-content: space-between;
+  width: 100% !important;
+  padding: 10px 14px !important;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface-card);
   cursor: pointer;
   list-style: none;
-  font: 700 clamp(19px, 1.55vw, 22px)/1.25 var(--editorial);
+  font: 500 clamp(20px, 1.8vw, 24px)/1.22 var(--display) !important;
+  font-variation-settings: "opsz" 48;
   letter-spacing: -0.012em;
   color: var(--text);
 }
 .references-details > summary.references-summary::-webkit-details-marker { display: none; }
 .references-details > summary.references-summary::before {
-  content: "▸";
-  font: 600 14px/1 var(--font);
-  color: var(--muted);
-  transition: transform .15s ease;
+  display: none !important;
 }
-.references-details[open] > summary.references-summary::before {
-  transform: rotate(90deg);
+.references-details > summary.references-summary::after {
+  content: "Show ▾";
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--line) 90%, var(--text));
+  background: var(--bg);
+  color: var(--text);
+  font: 500 11.5px/1.2 var(--mono);
+  letter-spacing: 0.02em;
+  text-transform: none;
 }
 .references-details[open] > summary.references-summary {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+}
+.references-details[open] > summary.references-summary::after {
+  content: "Hide ▴";
 }
 
-/* Unified Typography Alignment: ET Book serif for all section headings, Inter sans-serif for all body/UI/tables */
-h2.hero-subhead,
-#headline-fig-title,
-h3.review-subhead,
-h3.rq-subhead,
-.case-study-head h3,
-.blog-references h3,
-.citation-head h3 {
-  font-family: var(--editorial) !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.012em;
+/* Stolen-Thoughts-Aligned Typography System:
+   Fraunces (display serif) for ALL headings (1., 1.1, 2., 2.1, 3., 3.1, Background, Main results, References, Citation)
+   Newsreader (editorial serif) for ALL running prose, paragraphs, bullets, quotes
+   IBM Plex Mono for kickers, tags, labels, toggles, code, tabular figures
+   Inter for dense multi-column data tables & interactive controls */
+:root {
+  --display: "Fraunces", "ET Book", Georgia, serif;
+  --body-serif: "Newsreader", "ET Book", Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+h2.life-phase,
+.findings-primary .life-phase {
+  font-family: var(--display) !important;
+  font-size: clamp(27px, 2.6vw, 36px) !important;
+  font-weight: 480 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.015em !important;
+  font-variation-settings: "opsz" 60;
 }
 h2.hero-subhead,
 h3.rq-subhead {
-  font-size: clamp(19.5px, 1.65vw, 22px) !important;
-  line-height: 1.25 !important;
+  font-family: var(--display) !important;
+  font-size: clamp(20px, 1.85vw, 24px) !important;
+  font-weight: 500 !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.012em !important;
+  font-variation-settings: "opsz" 48;
 }
 #headline-fig-title,
 h3.review-subhead,
 .case-study-head h3,
 .citation-head h3 {
-  font-size: clamp(18.5px, 1.5vw, 21px) !important;
+  font-family: var(--display) !important;
+  font-size: clamp(19px, 1.6vw, 22px) !important;
+  font-weight: 500 !important;
   line-height: 1.25 !important;
+  letter-spacing: -0.012em !important;
+  font-variation-settings: "opsz" 48;
 }
 .hero-lead-prose p,
 .study-prose p,
 .section-bridge,
 .blog-prose p,
 .wb-qa-list li,
-.detection-hero-lead {
-  font-family: var(--font) !important;
-  font-size: 16px !important;
-  font-weight: 450 !important;
-  line-height: 1.66 !important;
+.detection-hero-lead,
+.hf-sub,
+.yesno-lead {
+  font-family: var(--body-serif) !important;
+  font-size: clamp(16.5px, 1.2vw, 18px) !important;
+  font-weight: 400 !important;
+  line-height: 1.64 !important;
+  font-variation-settings: "opsz" 30;
+}
+.hero-lead-prose p strong,
+.study-prose p strong,
+.section-bridge strong,
+.blog-prose p strong,
+.wb-qa-list li strong {
+  font-family: var(--body-serif) !important;
+  font-weight: 600 !important;
 }
 .hf-metric-title,
 .yesno-card h4,
 .shift-panel-title,
-.wb-rank-title {
-  font-family: var(--font) !important;
-  font-size: 15px !important;
-  font-weight: 680 !important;
-  line-height: 1.32 !important;
+.wb-rank-title,
+.fm-card h4 {
+  font-family: var(--display) !important;
+  font-size: 16px !important;
+  font-weight: 520 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.01em;
+  font-variation-settings: "opsz" 36;
 }
 .setting-brief dd,
+.setting-tags-list li > span:not(.st-pill),
 .yesno-card li,
+.sf-takeaway-note p,
 .sf-takeaway-note li,
 .wb-quote-card blockquote,
-.blog-references li {
-  font-family: var(--font) !important;
-  font-size: 14px !important;
-  font-weight: 450 !important;
-  line-height: 1.58 !important;
+.blog-references li,
+.hf-foot,
+.hf-metric-sub,
+.fm-card p,
+.bench-audit-note {
+  font-family: var(--body-serif) !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.56 !important;
+  font-variation-settings: "opsz" 24;
+}
+.sf-takeaway-note > p strong,
+.setting-brief dd strong,
+.yesno-card li strong,
+.sf-takeaway-note li strong,
+.hf-foot strong {
+  font-family: var(--body-serif) !important;
+  font-weight: 600 !important;
+}
+.setting-kicker,
+.hf-tag,
+.setting-brief dt,
+.matrix-control-label {
+  font-family: var(--mono) !important;
+  letter-spacing: 0.05em;
 }
 .results-matrix td,
 .bench-audit-table td {
