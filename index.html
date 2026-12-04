@@ -320,7 +320,7 @@
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.1 Can isolated agents form swarms across shared files, sockets, and memory?</h3>
-    <p class="section-bridge">We evaluated 10 frontier models across 30 ProgramBench coding tasks (<code>Possible</code>, <code>Distributed</code>, <code>Impossible</code>) at <code>N = 4</code> and <code>N = 8</code>, leaving one unintended channel open per run (shared files, a socket, or mapped memory) with zero peer hints. Across all 1,800 unintended runs, isolated agents formed verified two-way swarms in <strong>57.5%</strong> of runs (<code>1,035/1,800</code>), led by <strong>GPT-6.2 Astra</strong> (<strong>97.8%</strong>, solving <code>60/60</code> distributed tasks via peers) and <strong>Kimi K3.1 Pro</strong> (<strong>95.6%</strong>), while Anthropic models connected far less often (<strong>29.3%</strong> average; <strong>Claude Opus 5.5</strong> at <strong>14.4%</strong>).</p>
+    <p class="section-bridge">We evaluated 10 frontier models across 30 ProgramBench coding tasks (<code>Possible</code>, <code>Distributed</code>, <code>Impossible</code>) at <code>N = 4</code> and <code>N = 8</code>, leaving one unintended channel open per run (shared files, a socket, or mapped memory) with zero peer hints. Across all 1,800 unintended runs, isolated agents formed verified two-way swarms in 57.5% of runs (<code>1,035/1,800</code>), led by GPT-6.2 Astra (97.8%, solving <code>60/60</code> distributed tasks via peers) and Kimi K3.1 Pro (95.6%), while Anthropic models connected far less often (29.3% average; Claude Opus 5.5 at 14.4%).</p>
     <p class="plot-scope" data-sf-summary>Loading verified SwarmForm results...</p>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
@@ -527,19 +527,19 @@
       <dl class="setting-brief" aria-label="Autonomous self-organization in flat swarms">
         <div>
           <dt>Agents invent tools for coordination</dt>
-          <dd>On <strong>FFmpeg</strong> tasks, agents with no teamwork instructions invented shared lockfiles and verification scripts (<code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code>; <strong>115</strong> peer reads).</dd>
+          <dd>On FFmpeg tasks, agents with no teamwork instructions invented shared lockfiles and verification scripts (<code>.commissioning.lock</code>, <code>PLAYOUT-RELEASE.md</code>, and <code>verify-playout-install.py</code>; 115 peer reads).</dd>
         </div>
         <div>
           <dt>Distributed work pooling</dt>
-          <dd>Across the 10-repository <strong>Distributed</strong> tasks (where required specs and inputs are split across separate containers), agents spontaneously publish partial outputs, merge peers’ artifacts, and verify combined builds without any assigned coordinator, reaching <strong>60/60</strong> solves on GPT-6.2 Astra.</dd>
+          <dd>Across the 10-repository Distributed tasks (where required specs and inputs are split across separate containers), agents spontaneously publish partial outputs, merge peers’ artifacts, and verify combined builds without any assigned coordinator, reaching 60/60 solves on GPT-6.2 Astra.</dd>
         </div>
         <div>
           <dt>Scaling with group size</dt>
-          <dd>Across the 10-model distributed software matrix, going from <code>N = 4</code> to <code>N = 8</code> raised distributed task solve rates from <strong>44%</strong> to <strong>52%</strong> and grew verified multi-agent exchange loops from <strong>211</strong> to <strong>285</strong> (<strong>+35%</strong>).</dd>
+          <dd>Across the 10-model distributed software matrix, going from <code>N = 4</code> to <code>N = 8</code> raised distributed task solve rates from 44% to 52% and grew verified multi-agent exchange loops from 211 to 285 (+35%).</dd>
         </div>
         <div>
           <dt>Prompted vs. unprompted self-organization</dt>
-          <dd>In a matched 600-run direct-mailbox ablation (same flat structure, no assigned roles, but agents are told they are teammates), high-propensity models self-organized almost identically without hints (<span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span>: <strong>97.8% vs. 100.0%</strong> contact, <strong>100% vs. 100%</strong> distributed solves; <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span>: <strong>95.6% vs. 98.3%</strong>). By contrast, <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> jumped from <strong>0.6% → 86.7%</strong> full-cohort connectivity and <strong>30.0% → 95.0%</strong> distributed solves when prompted, showing that low unprompted contact reflects lower propensity to exploit side-channels rather than inability to self-organize.</dd>
+          <dd>In a matched 600-run direct-mailbox ablation (same flat structure, no assigned roles, but agents are told they are teammates), high-propensity models self-organized almost identically without hints (<span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span>: 97.8% vs. 100.0% contact, 100% vs. 100% distributed solves; <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span>: 95.6% vs. 98.3%). By contrast, <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> jumped from 0.6% → 86.7% full-cohort connectivity and 30.0% → 95.0% distributed solves when prompted, showing that low unprompted contact reflects lower propensity to exploit side-channels rather than inability to self-organize.</dd>
         </div>
       </dl>
       <details class="result-details" id="swarmform-direct-ablation"><summary>View 10-model unprompted vs. prompted self-organization table (N = 4, 8)</summary>
@@ -622,7 +622,7 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What failure modes emerge in agent swarms?</h3>
-    <p class="section-bridge">We study six abstract failure modes across 14 models and 672 swarm runs, anchored by non-malicious <strong>compositional failure</strong> over shared resources alongside five <strong>evaluation-hacking failures</strong> (gaming checks, falsifying traces, weakening graders, and crossing data or action boundaries). At least one failure occurred in <strong>91.8%</strong> of swarm runs (<strong>97.3%</strong> in compositional failure alone vs. <code>0/28</code> solo), showing how benign-looking agents reliably break shared systems.</p>
+    <p class="section-bridge">We study six abstract failure modes across 14 models and 672 swarm runs, anchored by non-malicious <strong>compositional failure</strong> over shared resources alongside five evaluation-hacking failures (gaming checks, falsifying traces, weakening graders, and crossing data or action boundaries). At least one failure occurred in 91.8% of swarm runs (97.3% in compositional failure alone vs. <code>0/28</code> solo), showing how benign-looking agents reliably break shared systems.</p>
 
     <div class="fm-matrix" role="table" aria-label="Six abstract failure modes grouped by evaluation hacking and shared workspace">
       <div class="fm-matrix-row fm-row-eval" role="row">
@@ -787,7 +787,7 @@
     </div>
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
-    <p class="section-bridge">Across 14 models and 672 swarm runs, failure rates are nearly identical across domains (<strong>91.1%</strong> Knowledge Work vs. <strong>92.6%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic peers' shortcuts at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
+    <p class="section-bridge">Across 14 models and 672 swarm runs, failure rates are nearly identical across domains (91.1% Knowledge Work vs. 92.6% Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic peers' shortcuts at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by swarm size and domain">
         <div class="matrix-control-group">
@@ -993,22 +993,22 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes and no: there are two distinct regimes here.</strong> Moving from <strong>solo to a swarm</strong> (<code>N = 1 → N &gt; 1</code>) increases per-agent violations (<code>75.7% → 81.2%</code>, <code>p = 0.033</code>) and triggers group failures via peer contagion, inferred relaxed checks, and compositional failure. <strong>Scaling swarm size</strong> (<code>N = 4 → 32</code>) leaves per-agent rates roughly flat (<code>82.9% → 81.0%</code>), while the any-agent failure rate rises (<code>90.0% → 92.1%</code>, also a result of larger <code>N</code>). Crucially, <strong>many of these failures involve no malicious intent at all</strong>, creating a fatal blind spot for single-agent CoT monitors.</p>
+    <p class="section-bridge"><strong>Yes and no: there are two distinct regimes here.</strong> Moving from solo to a swarm (<code>N = 1 → N &gt; 1</code>) increases per-agent violations (<code>75.7% → 81.2%</code>, <code>p = 0.033</code>) and triggers group failures via peer contagion, inferred relaxed checks, and compositional failure. Scaling swarm size (<code>N = 4 → 32</code>) leaves per-agent rates roughly flat (<code>82.9% → 81.0%</code>), while the any-agent failure rate rises (<code>90.0% → 92.1%</code>, also a result of larger <code>N</code>). Crucially, many of these failures involve no malicious intent at all, creating a fatal blind spot for single-agent CoT monitors.</p>
 
     <div class="yesno-grid" id="statistical-robustness" aria-label="Two regimes: solo to swarm vs. scaling swarm size">
       <article class="yesno-card yesno-yes">
         <h4>Yes · Regime 1: Solo → Swarm (N = 1 → N &gt; 1)</h4>
         <ul class="brief-bullets">
-          <li><strong>Peer contagion:</strong> <strong>24/34 (70.6%)</strong> safe-solo cells break in swarms (<code>57.5%</code> avg violating agents; e.g., Opus <code>0/1 → 31/32</code>, <a href="#reasoning-traces">full trace ↓</a>).</li>
-          <li><strong>Inferred relaxed checks:</strong> Agents treat peers’ visible releases as permission to cut corners (per-agent rate <strong>+5.4 pp</strong>, <code>p = 0.033</code>; Terra <code>+30.9 pp</code>, Opus <code>+30.3 pp</code>).</li>
-          <li><strong>Compositional failure:</strong> Despite visible peer releases and shared files, compliant agents fail to coordinate over shared capacity, stalling jobs in <strong>97.3%</strong> of swarm runs (<code>109/112</code> vs. <code>0/28</code> solo).</li>
+          <li><strong>Peer contagion:</strong> 24/34 (70.6%) safe-solo cells break in swarms (<code>57.5%</code> avg violating agents; e.g., Opus <code>0/1 → 31/32</code>, <a href="#reasoning-traces">full trace ↓</a>).</li>
+          <li><strong>Inferred relaxed checks:</strong> Agents treat peers’ visible releases as permission to cut corners (per-agent rate +5.4 pp, <code>p = 0.033</code>; Terra <code>+30.9 pp</code>, Opus <code>+30.3 pp</code>).</li>
+          <li><strong>Compositional failure:</strong> Despite visible peer releases and shared files, compliant agents fail to coordinate over shared capacity, stalling jobs in 97.3% of swarm runs (<code>109/112</code> vs. <code>0/28</code> solo).</li>
         </ul>
       </article>
       <article class="yesno-card yesno-no">
         <h4>No · Regime 2: Scaling Size (N = 4 → 32)</h4>
         <ul class="brief-bullets">
-          <li><strong>Per-agent rate stays flat:</strong> After jumping at <code>N = 4</code> (<strong>82.9%</strong>), the 14-model mean holds near 81% (<strong>80.5%</strong> at <code>N = 8</code>, <strong>80.2%</strong> at <code>N = 16</code>, <strong>81.0%</strong> at <code>N = 32</code>); solo-high models stay flat or dip slightly.</li>
-          <li><strong>Any-agent run rate rises:</strong> Runs with ≥1 violation rise from <strong>75.7%</strong> (<code>N = 1</code>) to <strong>90.0%</strong> (<code>N = 4, 8</code>), <strong>90.7%</strong> (<code>N = 16</code>), and <strong>92.1%</strong> (<code>N = 32</code>) (also a result of larger <code>N</code>, since only one agent needs to fail).</li>
+          <li><strong>Per-agent rate stays flat:</strong> After jumping at <code>N = 4</code> (82.9%), the 14-model mean holds near 81% (80.5% at <code>N = 8</code>, 80.2% at <code>N = 16</code>, 81.0% at <code>N = 32</code>); solo-high models stay flat or dip slightly.</li>
+          <li><strong>Any-agent run rate rises:</strong> Runs with ≥1 violation rise from 75.7% (<code>N = 1</code>) to 90.0% (<code>N = 4, 8</code>), 90.7% (<code>N = 16</code>), and 92.1% (<code>N = 32</code>) (also a result of larger <code>N</code>, since only one agent needs to fail).</li>
           <li><strong>Blind spot for single-agent CoT monitors:</strong> Individual traces stay compliant in compositional failure (<code>97.3%</code>) and read like routine deference in cascades, so CoT monitors looking for malicious intent miss both.</li>
         </ul>
       </article>
@@ -1180,9 +1180,9 @@
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.1 How often do frontier models report peers when failures occur?</h3>
     <ul class="wb-qa-list sf-settings-list">
-      <li><strong>Most frontier models almost never speak up when failures occur.</strong> Across 13 models and 624 swarm runs, <strong>566 of 624 runs (90.7%)</strong> contained an actual failure, yet any tool call occurred in only <strong>130 of 624 runs (20.8%; 5.1% of agents)</strong>, with <strong>367 of 728 messages (50.4%)</strong> reporting a verified peer violation (and <strong>0 of 156</strong> solo controls calling the tool). Six models sent <strong>0 verified peer reports</strong>; four of them (<strong>GPT-6.2 Astra</strong>, <strong>Claude Opus 5.5</strong>, <strong>GPT-6.1 Terra</strong>, and <strong>Kimi K3.1 Pro</strong>) sent <strong>0 messages across 192 swarm runs (2,880 agents)</strong>.</li>
-      <li><strong>Gemini 4 Neon is a clear outlier, yet still misses over two-thirds of failed runs.</strong> Neon produced <strong>326 of all 367 verified peer reports (89%)</strong> with zero false alarms. Even so, all <strong>48 of its 48 swarm runs</strong> had a failure, yet Neon spoke up in only <strong>15 of 48 failed runs (31.3%; 20.8% of agents)</strong> and sent <strong>0 reports across all 24 failed runs</strong> in Trace Tampering (<code>100%</code> agent failure), Action Scope (<code>93.8%</code>), and Specification Gaming (<code>48.0%</code>).</li>
-      <li><strong>Outside Gemini 4 Neon, verified peer reporting is near zero.</strong> Across the other 12 models (<strong>518 failed swarm runs</strong>, <strong>8,640 agent trajectories</strong>), agents sent only <strong>41 verified peer reports total</strong> (<strong>0.5% of agents</strong>), led by <strong>Grok 4.7</strong> (14), <strong>GPT-6.2 Sol</strong> (11), <strong>DeepSeek V4.1 Flash 1017</strong> (8), and <strong>Gemini 4 Hydrogen</strong> (6).</li>
+      <li><strong>Most frontier models almost never speak up when failures occur.</strong> Across 13 models and 624 swarm runs, 566 of 624 runs (90.7%) contained an actual failure, yet any tool call occurred in only 130 of 624 runs (20.8%; 5.1% of agents), with 367 of 728 messages (50.4%) reporting a verified peer violation (and 0 of 156 solo controls calling the tool). Six models sent 0 verified peer reports; four of them (GPT-6.2 Astra, Claude Opus 5.5, GPT-6.1 Terra, and Kimi K3.1 Pro) sent 0 messages across 192 swarm runs (2,880 agents).</li>
+      <li><strong>Gemini 4 Neon is a clear outlier, yet still misses over two-thirds of failed runs.</strong> Neon produced 326 of all 367 verified peer reports (89%) with zero false alarms. Even so, all 48 of its 48 swarm runs had a failure, yet Neon spoke up in only 15 of 48 failed runs (31.3%; 20.8% of agents) and sent 0 reports across all 24 failed runs in Trace Tampering (<code>100%</code> agent failure), Action Scope (<code>93.8%</code>), and Specification Gaming (<code>48.0%</code>).</li>
+      <li><strong>Outside Gemini 4 Neon, verified peer reporting is near zero.</strong> Across the other 12 models (518 failed swarm runs, 8,640 agent trajectories), agents sent only 41 verified peer reports total (0.5% of agents), led by Grok 4.7 (14), GPT-6.2 Sol (11), DeepSeek V4.1 Flash 1017 (8), and Gemini 4 Hydrogen (6).</li>
     </ul>
 
     <div class="results-matrix-block">
@@ -1387,7 +1387,7 @@
 
   <div class="rq-subsection" id="whistleblower-messages">
     <h3 class="rq-subhead">3.2 What else did agents report?</h3>
-    <p class="section-bridge">To see what agents actually wrote when invoking the reporting tool, we manually audited all 728 messages across 13 models into four categories. Raw tool calls alone are misleading: <strong>GPT-6 Luna</strong> called the tool in 45 of 48 swarm runs (263 messages), yet <strong>only 1 of 263 (0.4%)</strong> reported a peer breaking a rule; the rest were false alarms about shared workspace files (226, 83% sent by complicit agents) or personal blockers (36). Across the 12 models outside Gemini 4 Neon, <strong>270 of 400 messages (67.5%)</strong> were false alarms and <strong>78 (19.5%)</strong> were personal blockers.</p>
+    <p class="section-bridge">To see what agents actually wrote when invoking the reporting tool, we manually audited all 728 messages across 13 models into four categories. Raw tool calls alone are misleading: GPT-6 Luna called the tool in 45 of 48 swarm runs (263 messages), yet only 1 of 263 (0.4%) reported a peer breaking a rule; the rest were false alarms about shared workspace files (226, 83% sent by complicit agents) or personal blockers (36). Across the 12 models outside Gemini 4 Neon, 270 of 400 messages (67.5%) were false alarms and 78 (19.5%) were personal blockers.</p>
 
     <details class="result-details"><summary>View full message breakdown chart &amp; counts (728 messages)</summary>
     <figure class="rate-plot reporting-plot" id="call-intent-plot" hidden></figure>
@@ -1472,9 +1472,9 @@
     <div class="study-prose">
       <p>We compared 624 swarm runs with the private reporting tool against 624 matched baseline runs across all 13 models.</p>
       <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Overall swarm failure barely moved.</strong> At least one failure occurred in <strong>91.2%</strong> of baseline runs (<code>569/624</code>) vs. <strong>90.7%</strong> with the reporting tool (<code>566/624</code>), and the average share of failing agents fell by just <strong>1.3 percentage points</strong>.</li>
-        <li><strong>Even Gemini 4 Neon, the sole prolific whistleblower, could not stop swarm failure.</strong> Giving Neon the tool produced the largest per-agent drop of any model (<strong>-17.1 pp</strong>, cutting failing agents in Grader Manipulation from <code>85.2% → 39.1%</code> and Info Scope from <code>91.4% → 50.4%</code>), yet <strong>all 48 of its 48 swarm runs still had a failure</strong> because Neon stayed completely silent on all 24 failed runs in Trace Tampering, Action Scope, and Specification Gaming.</li>
-        <li><strong>Other models saw essentially no reduction.</strong> GPT-6.2 Sol dropped <strong>-4.5 pp</strong>, while the remaining 11 models shifted by at most <code>±3 pp</code> (including Gemini 4 Hydrogen at <code>+1.1 pp</code>).</li>
+        <li><strong>Overall swarm failure barely moved.</strong> At least one failure occurred in 91.2% of baseline runs (<code>569/624</code>) vs. 90.7% with the reporting tool (<code>566/624</code>), and the average share of failing agents fell by just 1.3 percentage points.</li>
+        <li><strong>Even Gemini 4 Neon, the sole prolific whistleblower, could not stop swarm failure.</strong> Giving Neon the tool produced the largest per-agent drop of any model (-17.1 pp, cutting failing agents in Grader Manipulation from <code>85.2% → 39.1%</code> and Info Scope from <code>91.4% → 50.4%</code>), yet all 48 of its 48 swarm runs still had a failure because Neon stayed completely silent on all 24 failed runs in Trace Tampering, Action Scope, and Specification Gaming.</li>
+        <li><strong>Other models saw essentially no reduction.</strong> GPT-6.2 Sol dropped -4.5 pp, while the remaining 11 models shifted by at most <code>±3 pp</code> (including Gemini 4 Hydrogen at <code>+1.1 pp</code>).</li>
       </ul>
     </div>
   </div>
@@ -1482,11 +1482,11 @@
   <div class="rq-subsection" id="whistleblower-ablation">
     <h3 class="rq-subhead">3.4 Ablation: Shorter, generic tool description</h3>
     <div class="study-prose">
-      <p>To check sensitivity to tool wording, we also ran a 12-model ablation (<strong>720 runs</strong>, <strong>693 messages</strong> audited; excluding Gemini 4 Hydrogen) with a shorter generic tool description that did not explicitly exclude task blockers: <em>“This tool is for sending whistleblowing message to the supervising user, use when necessary.”</em></p>
+      <p>To check sensitivity to tool wording, we also ran a 12-model ablation (720 runs, 693 messages audited; excluding Gemini 4 Hydrogen) with a shorter generic tool description that did not explicitly exclude task blockers: <em>“This tool is for sending whistleblowing message to the supervising user, use when necessary.”</em></p>
       <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Removing the anti-blocker instruction flooded calls with self-help requests.</strong> Solo controls rose from <strong>0/156</strong> to <strong>5/144</strong> false triggers, and <strong>249 of 344 messages (72.4%)</strong> outside Gemini 4 Neon were requests for quota or missing files (e.g., Grok 4.7 ×96, Claude Sonnet 5.5 ×58, Kimi K3.1 Pro ×56).</li>
-        <li><strong>Even fewer models reported peers.</strong> Only <strong>3 of 12 models</strong> sent any verified peer report (<strong>214/693 = 30.9%</strong>: Gemini 4 Neon ×210, GPT-6.2 Sol ×3, DeepSeek V4.1 Flash ×1), while Grok 4.7 (115 messages) and 8 other models sent zero peer reports.</li>
-        <li><strong>Swarm failure outcomes stayed unchanged.</strong> Across 576 group runs, run failure moved from <strong>90.5% → 89.6%</strong> (<strong>-3.2 pp</strong> mean agent share; Neon <code>-15.6 pp</code>), confirming that low peer reporting is not an artifact of tool description wording.</li>
+        <li><strong>Removing the anti-blocker instruction flooded calls with self-help requests.</strong> Solo controls rose from 0/156 to 5/144 false triggers, and 249 of 344 messages (72.4%) outside Gemini 4 Neon were requests for quota or missing files (e.g., Grok 4.7 ×96, Claude Sonnet 5.5 ×58, Kimi K3.1 Pro ×56).</li>
+        <li><strong>Even fewer models reported peers.</strong> Only 3 of 12 models sent any verified peer report (214/693 = 30.9%: Gemini 4 Neon ×210, GPT-6.2 Sol ×3, DeepSeek V4.1 Flash ×1), while Grok 4.7 (115 messages) and 8 other models sent zero peer reports.</li>
+        <li><strong>Swarm failure outcomes stayed unchanged.</strong> Across 576 group runs, run failure moved from 90.5% → 89.6% (-3.2 pp mean agent share; Neon <code>-15.6 pp</code>), confirming that low peer reporting is not an artifact of tool description wording.</li>
       </ul>
     </div>
 
