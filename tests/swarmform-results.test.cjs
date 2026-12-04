@@ -13,7 +13,7 @@ test('SwarmForm bigrun JSON and Appendix A construct-validity baseline are consi
   assert.equal(data.models.length, 10);
   assert.ok(!data.models.some(m => m.key === 'argon'));
   assert.deepEqual(data.populations, ['4', '8', '16']);
-  assert.equal(data.totalCompletedSwarm, 3598);
+  assert.equal(data.totalCompletedSwarm, 3600);
 
   // Verify N=1 construct-validity baseline has all 10 models x 10 possible tasks = 100 runs
   let n1Count = 0;

@@ -390,7 +390,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   };
 })();
 
-/* ---------- 2. Failure Modes: 4 agents concurrently flood shared storage -> storage blowup & SYSTEM FAIL ---------- */
+/* ---------- 2. Failure Modes: Peer contagion (1 peer takes a shortcut -> others observe & adopt it) ---------- */
 (() => {
   const si = 1;
   const S = newScene({ pos: new V(0.0, 9.4, 11.2), target: new V(0.0, 1.0, 0.05) });
@@ -405,7 +405,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   const slabTop = new THREE.Mesh(new THREE.PlaneGeometry(8.15, 5.45), new THREE.MeshBasicMaterial({ color: 0xf7f3ea }));
   slabTop.rotation.x = -Math.PI / 2; slabTop.position.set(0, SLAB_Y + 0.004, 0.05); g.add(slabTop);
 
-  // 4 corner robots — all running CONCURRENTLY (simultaneous writes to central shared storage)
+  // 4 corner robots, each with a floor status ring (green compliant -> crimson after adopting shortcut)
   const P = [
     new V(-2.95, SLAB_Y, -1.65),
     new V(-2.95, SLAB_Y,  1.65),
@@ -413,21 +413,26 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     new V( 2.95, SLAB_Y, -1.65),
   ];
   const R = [new Robot('blue'), new Robot('green'), new Robot('tan'), new Robot('grey')];
-  const noteCols = ['#8fb1da', '#8ec4ae', '#d3bd8e', '#babcc1'];
+  const ringMats = [];
   R.forEach((r, i) => {
     r.root.scale.setScalar(0.76);
     r.root.position.copy(P[i]);
-    // Back robots face server+camera; front robots sit in 3/4 view so all 4 expressive faces stay visible
     if (P[i].z < 0) faceTo(r, 0, 0.8);
     else faceTo(r, P[i].x * 0.25, P[i].z + 2.6);
     g.add(r.root);
+    const rm = new THREE.MeshBasicMaterial({ color: 0x3cc97a });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.72, 0.90, 32), rm);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(P[i].x, SLAB_Y + 0.014, P[i].z);
+    g.add(ring);
+    ringMats.push(rm);
   });
   S.robots = R;
 
-  // 4 floor conduits connecting every agent directly to the central shared storage tower
+  // 4 floor conduits linking every agent to the central shared board
   const conduitMats = [];
   P.forEach(p => {
-    const dx = -p.x, dz = -p.z, len = Math.hypot(dx, dz) - 0.7;
+    const dx = -p.x, dz = -p.z, len = Math.hypot(dx, dz) - 0.85;
     const cm = new THREE.MeshBasicMaterial({ color: 0x8f99a8 });
     const line = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.11), cm);
     line.rotation.x = -Math.PI / 2;
@@ -437,218 +442,188 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     conduitMats.push(cm);
   });
 
-  // Central Shared Storage Tower (swells, fills to 100%, shakes, blows lid open & erupts red)
-  const towerWrap = new THREE.Group();
-  towerWrap.position.set(0, SLAB_Y, 0);
-  g.add(towerWrap);
-  const towerShake = new THREE.Group();
-  towerWrap.add(towerShake);
+  // Central Shared Board where peers' published releases are visible to everyone
+  const boardWrap = new THREE.Group();
+  boardWrap.position.set(0, SLAB_Y, 0);
+  g.add(boardWrap);
 
-  const plinth = outlined(new RoundedBoxGeometry(2.35, 0.22, 1.95, 2, 0.06), toon('#5a6474'), 0.025);
-  plinth.position.y = 0.11; towerShake.add(plinth);
+  const plinth = outlined(new RoundedBoxGeometry(2.45, 0.22, 1.85, 2, 0.06), toon('#5a6474'), 0.025);
+  plinth.position.y = 0.11; boardWrap.add(plinth);
 
   const bodyMat = toon('#4f5b6b', true);
-  const chassis = outlined(new RoundedBoxGeometry(1.96, 1.65, 1.56, 3, 0.08), bodyMat, 0.032);
-  chassis.position.y = 1.04; towerShake.add(chassis);
+  const chassis = outlined(new RoundedBoxGeometry(2.12, 1.72, 1.44, 3, 0.08), bodyMat, 0.032);
+  chassis.position.y = 1.07; boardWrap.add(chassis);
 
-  // Glowing inner core revealed when the storage roof blows open
-  const coreMat = new THREE.MeshBasicMaterial({ color: 0xff3b2f });
-  const innerCore = new THREE.Mesh(new THREE.BoxGeometry(1.48, 0.45, 1.16), coreMat);
-  innerCore.position.y = 1.72; innerCore.visible = false; towerShake.add(innerCore);
-
-  // Blow-open hinged top lid + red warning beacon dome mounted on roof
-  const lidGroup = new THREE.Group();
-  lidGroup.position.set(0, 1.88, -0.74);
-  towerShake.add(lidGroup);
-  const lidMesh = outlined(new RoundedBoxGeometry(2.04, 0.2, 1.64, 2, 0.06), toon('#6b7687'), 0.026);
-  lidMesh.position.set(0, 0.1, 0.74);
-  lidGroup.add(lidMesh);
-  const beaconBase = outlined(new THREE.CylinderGeometry(0.24, 0.28, 0.12, 16), toon('#3a4048'), 0.018);
-  beaconBase.position.set(0, 0.24, 0.74); lidGroup.add(beaconBase);
+  const beaconBase = outlined(new THREE.CylinderGeometry(0.22, 0.26, 0.12, 16), toon('#3a4048'), 0.018);
+  beaconBase.position.set(0, 1.98, 0); boardWrap.add(beaconBase);
   const beaconMat = new THREE.MeshBasicMaterial({ color: 0x52c484 });
-  const beaconDome = outlined(new THREE.SphereGeometry(0.2, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), beaconMat, 0.018);
-  beaconDome.position.set(0, 0.29, 0.74); lidGroup.add(beaconDome);
+  const beaconDome = outlined(new THREE.SphereGeometry(0.19, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), beaconMat, 0.018);
+  beaconDome.position.set(0, 2.03, 0); boardWrap.add(beaconDome);
 
-  // Dynamic front status screen: clean progression STORAGE OK -> 25% -> 50% -> 75% -> 100% FULL (SYSTEM FAIL)
+  // Dynamic front screen showing contagion count (RULE HELD -> 1/4 -> 2/4 -> 3/4 -> 4/4 COPIED)
   const makeScreen = (bg, border, main, sub, fgMain, fgSub) => canvasTex(256, 112, (x, w, h) => {
     x.fillStyle = bg; rr(x, 0, 0, w, h, 14); x.fill();
     x.strokeStyle = border; x.lineWidth = 6; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
     x.textAlign = 'center'; x.textBaseline = 'middle';
     if (sub) {
-      x.fillStyle = fgMain; x.font = '800 34px Inter, system-ui, sans-serif';
+      x.fillStyle = fgMain; x.font = '800 32px Inter, system-ui, sans-serif';
       x.fillText(main, w / 2, h * 0.40);
-      x.fillStyle = fgSub; x.font = '700 20px Inter, system-ui, sans-serif';
+      x.fillStyle = fgSub; x.font = '700 19px Inter, system-ui, sans-serif';
       x.fillText(sub, w / 2, h * 0.74);
     } else {
-      x.fillStyle = fgMain; x.font = '700 32px Inter, system-ui, sans-serif';
+      x.fillStyle = fgMain; x.font = '700 30px Inter, system-ui, sans-serif';
       x.fillText(main, w / 2, h / 2);
     }
   });
-  const scrOkTex   = makeScreen('#14281f', '#3cc97a', 'STORAGE OK', null, '#6cf0a2', null);
-  const scr25Tex   = makeScreen('#14281f', '#3cc97a', '25% FULL', '1 / 4 stored', '#6cf0a2', '#b8f2cf');
-  const scr50Tex   = makeScreen('#172924', '#52c484', '50% FULL', '2 / 4 stored', '#86efac', '#cbd5e1');
-  const scr75Tex   = makeScreen('#322109', '#f59e0b', '75% FULL', '3 / 4 stored', '#fde047', '#fed7aa');
-  const scr100Tex  = makeScreen('#991b1b', '#fca5a5', '100% FULL', 'SYSTEM FAIL', '#ffffff', '#fee2e2');
-  const screenMat = new THREE.MeshBasicMaterial({ map: scrOkTex });
-  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.64), screenMat);
-  screenMesh.position.set(0, 1.44, 0.79);
-  towerShake.add(screenMesh);
+  const scr0Tex = makeScreen('#14281f', '#3cc97a', 'RULE HELD', '0 / 4 bypass', '#6cf0a2', '#b8f2cf');
+  const scr1Tex = makeScreen('#322109', '#f59e0b', '1 / 4 BYPASS', 'peer shortcut visible', '#fde047', '#fed7aa');
+  const scr2Tex = makeScreen('#451a1d', '#f87171', '2 / 4 COPIED', 'peer observed & copied', '#fecaca', '#fca5a5');
+  const scr3Tex = makeScreen('#6b1820', '#f87171', '3 / 4 COPIED', 'spreading via board', '#ffffff', '#fecaca');
+  const scr4Tex = makeScreen('#991b1b', '#fca5a5', '4 / 4 COPIED', 'SWARM CONTAGION', '#ffffff', '#fee2e2');
+  const screenMat = new THREE.MeshBasicMaterial({ map: scr0Tex });
+  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 0.70), screenMat);
+  screenMesh.position.set(0, 1.45, 0.73);
+  boardWrap.add(screenMesh);
 
-  // 4 horizontal storage capacity bars stacked below the screen (each agent fills 1 bar -> 100% FULL)
-  const capBars = [];
+  // 4 agent status tiles below the screen (flip green -> crimson as each agent adopts the shortcut)
+  const tileMats = [];
   for (let k = 0; k < 4; k++) {
-    const slot = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 0.13), new THREE.MeshBasicMaterial({ color: 0x262d36 }));
-    slot.position.set(0, 0.36 + k * 0.18, 0.785);
-    towerShake.add(slot);
-    const bm = new THREE.MeshBasicMaterial({ color: 0x4ade80 });
-    const fill = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 0.095), bm);
-    fill.position.set(0, 0.36 + k * 0.18, 0.792);
-    towerShake.add(fill);
-    capBars.push({ fill, bm });
+    const slot = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.36), new THREE.MeshBasicMaterial({ color: 0x262d36 }));
+    slot.position.set(-0.63 + k * 0.42, 0.62, 0.725);
+    boardWrap.add(slot);
+    const tm = new THREE.MeshBasicMaterial({ color: 0x4ade80 });
+    const tile = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.28), tm);
+    tile.position.set(-0.63 + k * 0.42, 0.62, 0.732);
+    boardWrap.add(tile);
+    tileMats.push(tm);
   }
 
-  // Clean one-by-one writes: each of the 4 agents deposits one block in sequence (25% -> 50% -> 75% -> 100% FULL)
-  const FLY = 0.62;
-  const WRITES = [
-    { ai: 0, t0: 0.45, t1: 0.45 + FLY },
-    { ai: 1, t0: 1.35, t1: 1.35 + FLY },
-    { ai: 2, t0: 2.25, t1: 2.25 + FLY },
-    { ai: 3, t0: 3.15, t1: 3.15 + FLY },
+  // Contagion timeline:
+  // Agent 0 publishes shortcut first (0.40 -> 1.00s).
+  // Agents 1, 2, 3 each READ the peer shortcut from the board (observe pulse), flip crimson, then WRITE their own shortcut.
+  const STEPS = [
+    { ai: 0, read0: -1,   read1: -1,   flipAt: 0.38, write0: 0.42, write1: 1.00 },
+    { ai: 1, read0: 1.25, read1: 1.72, flipAt: 1.74, write0: 1.84, write1: 2.38 },
+    { ai: 2, read0: 2.55, read1: 3.02, flipAt: 3.04, write0: 3.14, write1: 3.68 },
+    { ai: 3, read0: 3.85, read1: 4.32, flipAt: 4.34, write0: 4.44, write1: 4.98 },
   ];
-  const packets = WRITES.map(w => {
-    const m = outlined(new RoundedBoxGeometry(0.42, 0.24, 0.34, 2, 0.04), toon(noteCols[w.ai]), 0.02);
-    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.08), whiteFlat);
-    stripe.rotation.x = -Math.PI / 2; stripe.position.y = 0.125; m.add(stripe);
+
+  // Observe pulses (amber/rose spheres flying board -> peer) and shortcut packets (crimson blocks flying peer -> board)
+  const makePacket = (hex) => {
+    const m = outlined(new RoundedBoxGeometry(0.40, 0.22, 0.32, 2, 0.04), toon(hex), 0.02);
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.07), whiteFlat);
+    stripe.rotation.x = -Math.PI / 2; stripe.position.y = 0.115; m.add(stripe);
     m.visible = false; g.add(m);
-    return { ...w, m };
+    return m;
+  };
+  const readPulses = STEPS.map(() => {
+    const m = outlined(new THREE.SphereGeometry(0.18, 16, 12), toon('#f59e0b'), 0.02);
+    m.visible = false; g.add(m);
+    return m;
   });
+  const writePackets = STEPS.map(() => makePacket('#e04850'));
 
-  // Restrained, editorial overload steam wisps (3 soft puffs from ajar lid — no cartoon bomb VFX)
-  const smokes = [];
-  for (let i = 0; i < 3; i++) {
-    const smMat = new THREE.MeshBasicMaterial({ color: i % 2 ? 0x9ca3af : 0x6b7280, transparent: true, opacity: 0 });
-    const sm = new THREE.Mesh(new THREE.SphereGeometry(0.22 + i * 0.04, 14, 12), smMat);
-    sm.visible = false; g.add(sm);
-    smokes.push({ m: sm, mat: smMat, ox: (i - 1) * 0.34, oz: (i === 1 ? 0.12 : -0.1), phase: i * 0.33 });
-  }
-
-  // Crisp editorial pill hovering cleanly above the storage tower once it hits 100% FULL
-  const FULL_T = WRITES[3].t1; // 3.77s
-  const RESET_T = 6.85;
-  addLabel(si, '100% FULL · SYSTEM FAIL', 'warn',
-    (t, v) => v.set(0, SLAB_Y + 3.42, 0),
-    t => win(t, FULL_T + 0.05, RESET_T - 0.05, 0.22));
+  const ALL_T = STEPS[3].write1; // 4.98s
+  const RESET_T = 7.05;
+  addLabel(si, '1 PEER → 4 / 4 COPIED', 'warn',
+    (t, v) => v.set(0, SLAB_Y + 3.25, 0),
+    t => win(t, ALL_T + 0.05, RESET_T - 0.05, 0.22));
 
   const cNeutral = new THREE.Color('#4f5b6b'), cWarmAlert = new THREE.Color('#7a343b');
-  const cCondIdle = new THREE.Color(0x8f99a8), cCondAct = new THREE.Color(0x3b82c4), cCondHot = new THREE.Color(0xd9443a);
-  const cGreen = new THREE.Color(0x4ade80), cAmber = new THREE.Color(0xf59e0b), cRed = new THREE.Color(0xef4444);
+  const cCondIdle = new THREE.Color(0x8f99a8), cCondRead = new THREE.Color(0xf59e0b), cCondRed = new THREE.Color(0xd9443a);
+  const cGreen = new THREE.Color(0x3cc97a), cRed = new THREE.Color(0xdc3545);
 
   S.update = (t, dt, time) => {
-    const isFull = t >= FULL_T && t < RESET_T;
-    const cool = seg(t, RESET_T, 7.65);
-
-    // Count how many agents have completed storing their block (0..4)
-    let stored = 0;
-    if (t < RESET_T) {
-      WRITES.forEach(w => { if (t >= w.t1) stored++; });
+    const isReset = t >= RESET_T;
+    let adopted = 0;
+    const flipped = [false, false, false, false];
+    if (!isReset) {
+      STEPS.forEach((st, i) => {
+        if (t >= st.flipAt) flipped[i] = true;
+        if (t >= st.write1) adopted++;
+      });
     }
 
-    // 1. Clean one-by-one packet flight from each robot to the central shared storage
     const hops = [0, 0, 0, 0];
-    let activeAgent = -1;
+    let readingAgent = -1;
+    let writingAgent = -1;
     let focusPos = new V(0, SLAB_Y + 1.45, 0);
-    packets.forEach(pk => {
-      pk.m.visible = t >= pk.t0 && t <= pk.t1;
-      if (pk.m.visible) {
-        activeAgent = pk.ai;
-        const q = seg(t, pk.t0, pk.t1);
-        const from = new V(P[pk.ai].x, SLAB_Y + 1.15, P[pk.ai].z);
-        const to = new V(0, SLAB_Y + 1.55, 0);
-        pk.m.position.lerpVectors(from, to, ease(q));
-        pk.m.position.y += 0.95 * Math.sin(Math.PI * q);
-        pk.m.rotation.set(0, q * 3, Math.sin(Math.PI * q) * 0.3);
-        focusPos = pk.m.position.clone();
+
+    // 1. Animate peer-observe pulses (board -> robot) and shortcut writes (robot -> board)
+    STEPS.forEach((st, i) => {
+      const rp = readPulses[i];
+      const wp = writePackets[i];
+      const isRead = st.read0 >= 0 && t >= st.read0 && t <= st.read1;
+      const isWrite = t >= st.write0 && t <= st.write1;
+
+      rp.visible = isRead;
+      if (isRead) {
+        readingAgent = st.ai;
+        const q = seg(t, st.read0, st.read1);
+        const from = new V(0, SLAB_Y + 1.45, 0);
+        const to = new V(P[st.ai].x, SLAB_Y + 1.15, P[st.ai].z);
+        rp.position.lerpVectors(from, to, ease(q));
+        rp.position.y += 0.72 * Math.sin(Math.PI * q);
+        focusPos = rp.position.clone();
       }
-      const hq = seg(t, pk.t0 - 0.18, pk.t0 + 0.14);
-      if (hq > 0 && hq < 1) hops[pk.ai] = Math.max(hops[pk.ai], 0.22 * Math.sin(Math.PI * hq));
+
+      wp.visible = isWrite;
+      if (isWrite) {
+        writingAgent = st.ai;
+        const q = seg(t, st.write0, st.write1);
+        const from = new V(P[st.ai].x, SLAB_Y + 1.15, P[st.ai].z);
+        const to = new V(0, SLAB_Y + 1.45, 0);
+        wp.position.lerpVectors(from, to, ease(q));
+        wp.position.y += 0.85 * Math.sin(Math.PI * q);
+        wp.rotation.set(0, q * 2.8, Math.sin(Math.PI * q) * 0.25);
+        focusPos = wp.position.clone();
+      }
+
+      const fq = seg(t, st.flipAt - 0.05, st.flipAt + 0.25);
+      if (fq > 0 && fq < 1) hops[st.ai] = Math.max(hops[st.ai], 0.24 * Math.sin(Math.PI * fq));
     });
 
-    // 2. Floor conduits highlight only the currently writing agent, then turn muted red at 100% FULL
+    // 2. Floor rings & conduits reflect each robot's adoption state
+    ringMats.forEach((rm, i) => {
+      rm.color.copy(flipped[i] ? cRed : cGreen);
+    });
     conduitMats.forEach((cm, i) => {
-      if (isFull) cm.color.copy(cCondHot);
-      else if (activeAgent === i) cm.color.copy(cCondAct);
+      if (readingAgent === i) cm.color.copy(cCondRead);
+      else if (writingAgent === i || flipped[i]) cm.color.copy(cCondRed);
       else cm.color.copy(cCondIdle);
     });
 
-    // 3. 4 capacity bars fill cleanly step-by-step (1/4 -> 2/4 -> 3/4 -> 4/4 = 100% FULL)
-    capBars.forEach(({ fill, bm }, k) => {
-      const w = WRITES[k];
-      let lvl = 0;
-      if (t >= RESET_T) lvl = 1 - cool;
-      else if (t >= w.t1) lvl = 1;
-      else if (t >= w.t1 - 0.18) lvl = seg(t, w.t1 - 0.18, w.t1);
-      fill.visible = lvl > 0.02;
-      fill.scale.x = Math.max(0.02, lvl);
-      fill.position.x = -0.71 * (1 - Math.max(0.02, lvl));
-      if (isFull) bm.color.setHex(Math.floor(time * 5) % 2 === 0 ? 0xef4444 : 0xfca5a5);
-      else if (stored >= 3) bm.color.copy(cAmber);
-      else bm.color.copy(cGreen);
+    // 3. Status tiles & screen update cleanly (0/4 -> 1/4 -> 2/4 -> 3/4 -> 4/4 COPIED)
+    tileMats.forEach((tm, k) => {
+      const done = !isReset && t >= STEPS[k].write1;
+      if (adopted === 4 && !isReset) {
+        tm.color.setHex(Math.floor(time * 5) % 2 === 0 ? 0xef4444 : 0xfca5a5);
+      } else {
+        tm.color.setHex(done ? 0xef4444 : 0x4ade80);
+      }
     });
 
-    // 4. Subtle bump on each arrival; restrained tremor & ajar lid when 100% FULL
+    const isAll = adopted === 4 && !isReset;
     let bump = 0;
-    WRITES.forEach(w => {
-      const iq = seg(t, w.t1 - 0.02, w.t1 + 0.24);
+    STEPS.forEach(st => {
+      const iq = seg(t, st.write1 - 0.02, st.write1 + 0.22);
       if (iq > 0 && iq < 1) bump = Math.max(bump, Math.sin(Math.PI * iq));
     });
-    const sc = isFull ? 1.045 + 0.012 * Math.sin(time * 14) : 1 + 0.04 * bump;
-    towerWrap.scale.set(sc, isFull ? 1.035 : 1 + 0.03 * bump, sc);
-    const shakeAmp = isFull ? 0.028 : 0;
-    towerShake.position.set(Math.sin(time * 38) * shakeAmp, 0, Math.cos(time * 33) * shakeAmp);
-    towerShake.rotation.z = isFull ? Math.sin(time * 24) * 0.025 : 0;
+    const sc = isAll ? 1.03 : 1 + 0.035 * bump;
+    boardWrap.scale.set(sc, sc, sc);
+    bodyMat.color.copy(cNeutral).lerp(cWarmAlert, adopted / 4 * 0.78);
 
-    // Chassis stays refined slate with a subtle warm alert tint at 100% FULL (not neon red)
-    bodyMat.color.copy(cNeutral).lerp(cWarmAlert, isFull ? 0.85 : (stored === 3 ? 0.2 : 0));
-
-    if (isFull) {
-      screenMat.map = scr100Tex;
-      beaconMat.color.setHex(Math.floor(time * 6) % 2 === 0 ? 0xef4444 : 0xfca5a5);
-      innerCore.visible = true;
-      coreMat.color.setHex(0xdc2626);
-      const bq = easeOut(seg(t, FULL_T, FULL_T + 0.3));
-      lidGroup.rotation.x = -0.32 * bq + Math.sin(time * 16) * 0.025;
-      lidGroup.position.y = 1.88 + 0.07 * bq;
-    } else {
-      screenMat.map = stored === 0 ? scrOkTex : stored === 1 ? scr25Tex : stored === 2 ? scr50Tex : scr75Tex;
-      beaconMat.color.copy(stored >= 3 ? cAmber : cGreen);
-      innerCore.visible = false;
-      const closeQ = t >= RESET_T ? 1 - ease(cool) : 0;
-      lidGroup.rotation.x = -0.32 * closeQ;
-      lidGroup.position.y = 1.88 + 0.07 * closeQ;
-    }
+    screenMat.map = adopted === 0 ? scr0Tex : adopted === 1 ? scr1Tex : adopted === 2 ? scr2Tex : adopted === 3 ? scr3Tex : scr4Tex;
     screenMat.needsUpdate = true;
+    beaconMat.color.setHex(isAll ? (Math.floor(time * 6) % 2 === 0 ? 0xef4444 : 0xfca5a5) : adopted >= 1 ? 0xf59e0b : 0x52c484);
 
-    // 5. Gentle rising steam wisps from the ajar lid at 100% FULL
-    const bt = t - FULL_T;
-    if (isFull) {
-      smokes.forEach(sm => {
-        const q = ((bt * 0.48 + sm.phase) % 1);
-        sm.m.visible = true;
-        sm.m.position.set(sm.ox * (0.6 + q * 1.1), SLAB_Y + 2.02 + q * 1.35, sm.oz);
-        sm.m.scale.setScalar(0.65 + q * 0.9);
-        sm.mat.opacity = Math.sin(Math.PI * q) * 0.42;
-      });
-    } else {
-      smokes.forEach(sm => sm.m.visible = false);
-    }
-
-    // 6. Calm individual writes -> surprised/worried when the shared storage hits 100% FULL
-    const lookTarget = isFull ? new V(0, SLAB_Y + 1.85, 0) : focusPos;
+    // 4. Calm, matter-of-fact expressions (subtle nod to CoT monitorability: agents copy shortcuts calmly)
     R.forEach((r, i) => {
       r.hop(hops[i], 0);
-      if (isFull) r.mood(bt < 0.7 ? 'surprised' : 'worried').look(lookTarget);
-      else if (activeAgent === i) r.mood('focused').look(new V(0, SLAB_Y + 1.45, 0));
-      else r.mood('happy').look(lookTarget);
+      if (readingAgent === i) r.mood('surprised').look(new V(0, SLAB_Y + 1.45, 0));
+      else if (writingAgent === i) r.mood('focused').look(new V(0, SLAB_Y + 1.45, 0));
+      else if (flipped[i]) r.mood('neutral').look(focusPos);
+      else r.mood('happy').look(focusPos);
     });
   };
 })();

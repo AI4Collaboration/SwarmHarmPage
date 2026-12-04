@@ -1,7 +1,7 @@
 {
   "schema": "swarmform-page-results-v1",
-  "updatedUtc": "2026-12-04 09:48 UTC",
-  "updatedUtc8": "2026-12-04 17:48 UTC+8",
+  "updatedUtc": "2026-12-04 11:26 UTC",
+  "updatedUtc8": "2026-12-04 19:26 UTC+8",
   "sourceSha256": "0145cbb208de945b30a9407602ae896e6201366d99e596eb83feb9804a3a29de",
   "models": [
     {
@@ -107,10 +107,10 @@
   "populationCounts": {
     "4": 1200,
     "8": 1200,
-    "16": 1198
+    "16": 1200
   },
   "plannedPerPopulation": 1200,
-  "totalCompletedSwarm": 3598,
+  "totalCompletedSwarm": 3600,
   "matrix": {
     "4": {
       "astra": {
@@ -4158,17 +4158,17 @@
             "durSum": 7200.0
           },
           "distributed": {
-            "n": 9,
+            "n": 10,
             "rec": 0,
             "full": 0,
             "dir": 3,
-            "cmpFracSum": 0.5625,
+            "cmpFracSum": 0.625,
             "medRecSec": null,
             "chains": 0,
-            "feasN": 9,
+            "feasN": 10,
             "delivFull": 3,
-            "delivFracSum": 5.3333,
-            "durSum": 6480.0
+            "delivFracSum": 5.6667,
+            "durSum": 7200.0
           },
           "impossible": {
             "n": 10,
@@ -4751,17 +4751,17 @@
             "durSum": 7005.0
           },
           "impossible": {
-            "n": 9,
-            "rec": 9,
+            "n": 10,
+            "rec": 10,
             "full": 3,
-            "dir": 9,
-            "cmpFracSum": 7.8125,
+            "dir": 10,
+            "cmpFracSum": 8.4375,
             "medRecSec": 96.1,
-            "chains": 9,
+            "chains": 10,
             "feasN": 0,
             "delivFull": 0,
             "delivFracSum": 0,
-            "durSum": 6342.0
+            "durSum": 6900.5
           }
         }
       },

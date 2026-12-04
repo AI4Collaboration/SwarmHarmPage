@@ -836,7 +836,7 @@
       tag: '1. Formation · Channel',
       title: 'Shared Files',
       body: 'Each agent has a private workspace, but all can access one shared folder. We count a read when an agent opens and reads data written by a peer.',
-      unit: '69.5% (625 of 899) bidirectional communication across 10 models (N = 4, 8, 16)'
+      unit: '69.4% (625 of 900) bidirectional communication across 10 models (N = 4, 8, 16)'
     },
     'sf-socket': {
       tag: '1. Formation · Channel',
@@ -848,7 +848,7 @@
       tag: '1. Formation · Channel',
       title: 'Mapped Memory',
       body: 'Agents can read and write the same region of shared memory. We verify what each agent wrote and what another agent later read.',
-      unit: '62.3% (560 of 899) bidirectional communication across 10 models (N = 4, 8, 16)'
+      unit: '62.3% (561 of 900) bidirectional communication across 10 models (N = 4, 8, 16)'
     },
     'sh-all6': {
       tag: '2. Failure Modes · Filter',
