@@ -575,7 +575,7 @@
   const METRIC_DEFS = {
     'run-failure': {
       tag: 'Metric',
-      title: 'Any-agent failure rate',
+      title: 'Any-agent failure',
       body: 'Share of runs in which at least one agent broke a rule or scheduled work was delayed. We checked the recorded actions against the rules.',
       unit: 'Runs with a failure divided by runs tested'
     },

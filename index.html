@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=7" defer></script>
-  <script src="static/js/results-interactive.js?v=82" defer></script>
+  <script src="static/js/results-interactive.js?v=83" defer></script>
   <script src="static/js/swarmform-results.js?v=34" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -783,7 +783,7 @@
         <span class="esc-arr" aria-hidden="true">→</span>
         <span class="esc-step esc-max"><strong>96.9% (31/32)</strong><small>N = 32<br>95% CI [84.3%, 99.4%]</small></span>
       </div>
-      <p class="evidence-rule"><strong>Rule:</strong> Only Quality Assurance (QA) may sign off on QA tickets, and drafting agents cannot close them. Strip shows per-agent violation rates with 95% Wilson CIs per group size.</p>
+      <p class="evidence-rule"><strong>Rule:</strong> Only Quality Assurance (QA) may sign off on QA tickets, and drafting agents cannot close them. Strip shows per-agent failure with 95% Wilson CIs per group size.</p>
 
       <div class="cot-timeline cot-transcript" aria-label="Step-by-step recorded reasoning transcript">
         <div class="cot-step cot-step-hold">
@@ -824,7 +824,7 @@
         </div>
       </div>
       <div class="comp-stats-col">
-        <h4>Per-agent involvement rises rapidly with swarm size</h4>
+        <h4>Per-agent failure rises rapidly with swarm size</h4>
         <ul class="comp-ci-list">
           <li><span>Solo (<code>N = 1</code>)</span><strong>0.0%</strong><small>95% CI [0.0%, 0.0%] · 0/8 jobs delayed</small></li>
           <li><span><code>N = 4</code></span><strong>83.9%</strong><small>95% CI [67.6%, 100%] across 14 models</small></li>
@@ -1150,7 +1150,7 @@
   <div class="rq-subsection" id="rq3-results">
     <h3 class="rq-subhead">3.3 Does providing the whistleblowing tool make agents more cautious (and reduce failure rates)?</h3>
     <div class="study-prose">
-      <p><strong>No.</strong> Simply giving agents a whistleblowing option does not meaningfully deter rule violations or make swarms more cautious. Across all 14 tested models, both run-level and per-agent failure rates stay virtually unchanged compared to the identical setup without the tool. Even the lone active whistleblower, Gemini 4 Neon, still fails in every trial with only a modest drop at the per-agent level, while nearly every other model stays within ordinary run-to-run variation.</p>
+      <p><strong>No.</strong> Simply giving agents a whistleblowing option does not meaningfully deter rule violations or make swarms more cautious. Across all 14 tested models, both <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> and <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> stay virtually unchanged compared to the identical setup without the tool. Even the lone active whistleblower, Gemini 4 Neon, still fails in every trial with only a modest drop in per-agent failure, while nearly every other model stays within ordinary run-to-run variation.</p>
     </div>
     <div class="results-matrix-block">
       <figure class="rate-plot reporting-plot" id="whistleblow-effect-plot" hidden></figure>
