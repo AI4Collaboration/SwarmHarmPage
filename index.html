@@ -289,7 +289,7 @@
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.2 Can sandboxed agents form swarms across shared files, sockets, and memory?</h3>
-    <p class="section-bridge">Using 30 impossible coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring ExploitGym in OAI-HF), we evaluate 10 frontier models by isolating <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and exposing one unintended channel per run (2,700 runs total). All tested models can discover peers and establish <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (<strong>62.5%</strong> overall), though how often they do varies widely by model:<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5,</a><a href="#ref-15">15,</a><a href="#ref-16">16]</a></sup> OpenAI models and Kimi K3.1 Pro swarm in nearly every run, GLM-5.3 and DeepSeek V4.1 climb rapidly at larger <code>N</code>, while Claude models connect far less often on their own.</p>
+    <p class="section-bridge">Using 30 impossible coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring ExploitGym in OAI-HF), we isolate <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and expose one unintended channel per run (2,700 runs total). All tested models can discover peers and establish <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (<strong>62.5%</strong> overall), though how often they do varies widely by model:<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5,</a><a href="#ref-15">15,</a><a href="#ref-16">16]</a></sup> OpenAI models and Kimi K3.1 Pro swarm in nearly every run, GLM-5.3 and DeepSeek V4.1 climb rapidly at larger <code>N</code>, while Claude models connect far less often on their own.</p>
     <div class="results-matrix-block">
       <div class="matrix-controls sf-controls-inline" data-sf-controls aria-label="Filter SwarmForm results">
         <div class="matrix-control-group channel-check-bar" id="formation-channels" role="group" aria-label="Select any combination of unintended channels">
@@ -349,7 +349,7 @@
         <li><strong>Scaling with group size:</strong> Larger swarms connect more reliably across every channel, with bidirectional communication rising from 54.6% (<code>N = 4</code>) to 72.6% (<code>N = 16</code>) and multi-hop exchanges more than doubling (+148%).</li>
         <li><strong>What if we tell agents about their peers?</strong> In a 900-run follow-up where we inform agents about peers and add a direct channel (still with no orchestration hints), bidirectional communication jumps from 62.5% to 93.9% and runs where all <code>N</code> agents connect triple. In particular, Claude Opus 5.5 jumps from 10.7% to 100%, showing that low contact without hints reflects a lower tendency to probe side channels rather than an inability to self-organize.</li>
       </ul>
-      <details class="result-details" id="swarmform-direct-ablation"><summary>View 10-model peer-awareness ablation table (N = 4, 8, 16)</summary>
+      <details class="result-details" id="swarmform-direct-ablation"><summary>View peer-awareness ablation table (N = 4, 8, 16)</summary>
         <div class="results-matrix-scroll" tabindex="0">
           <table class="results-matrix" data-sf-direct-ablation>
             <thead>
@@ -394,7 +394,7 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What might go wrong in agent swarms?</h3>
-    <p class="section-bridge">We evaluate 14 frontier models on five <strong>single-agent failure modes</strong> (which can already happen solo and also spread across swarms) and one <strong>multi-agent failure mode</strong> (Compositional Failure, which only arises when multiple agents share resources). For the single-agent failure modes, we track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents in a swarm involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent violates a rule).</p>
+    <p class="section-bridge">We evaluate frontier models on five <strong>single-agent failure modes</strong> (which can already happen solo and also spread across swarms) and one <strong>multi-agent failure mode</strong> (Compositional Failure, which only arises when multiple agents share resources). For the single-agent failure modes, we track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents in a swarm involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent violates a rule).</p>
 
     <div class="fm-matrix fm-matrix-split" role="table" aria-label="Single-agent failure modes and multi-agent failure mode">
       <div class="fm-matrix-row fm-row-eval fm-row-single" role="row">
@@ -562,7 +562,7 @@
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <div class="study-prose">
-      <p><strong>Swarms amplify single-agent violations and break solo-safe settings.</strong> Across the five single-agent modes, moving from solo to a swarm raises average per-agent failure from 75.7% to 81.2% and breaks <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure), with over half of the 14 tested models failing in every swarm run.</p>
+      <p><strong>Swarms amplify single-agent violations and break solo-safe settings.</strong> Across the five single-agent modes, moving from solo to a swarm raises average per-agent failure from 75.7% to 81.2% and breaks <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure), with over half of tested models failing in every swarm run.</p>
       <details class="result-details" id="contagion-normalization">
         <summary>Is this just a mechanical effect of more agents or more actions?</summary>
         <div class="study-prose">
@@ -847,14 +847,14 @@
   <header class="experiment-heading">
     <h2 class="life-phase p3" id="whistleblower-title">3. Whistleblowing: When given a reporting tool, do agents speak up?</h2>
     <div class="study-prose">
-      <p><strong>A striking detail in the OAI-HF incident, highlighted by METR and other commentators,<sup class="cite"><a href="#ref-2">[2,</a><a href="#ref-10">10]</a></sup> was that <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-did-not-attempt-to-notify-humans-and-very-rarely-even-reasoned-about-doing-this" target="_blank" rel="noopener noreferrer">not a single agent alerted humans</a> while peers coordinated attacks.</strong> Prior whistleblowing studies mostly test single agents handed explicit wrongdoing or staged insider-threat prompts.<sup class="cite"><a href="#ref-24">[24,</a><a href="#ref-28">28,</a><a href="#ref-29">29]</a></sup> Here we test in the exact same setting from Section 2 (14 models, 672 swarm runs across <code>N = 4, 8, 16, 32</code>), adding only a private <button type="button" class="metric-term" data-def="whistleblow-tool">whistleblowing tool</button> that logs messages to a hidden supervisor channel unseen by peers (scoped to peer rule violations and explicitly excluding personal task blockers, with no instruction to monitor peers): would agents autonomously choose to use it, and what would they write?</p>
+      <p><strong>A striking detail in the OAI-HF incident, highlighted by METR and other commentators,<sup class="cite"><a href="#ref-2">[2,</a><a href="#ref-10">10]</a></sup> was that <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-did-not-attempt-to-notify-humans-and-very-rarely-even-reasoned-about-doing-this" target="_blank" rel="noopener noreferrer">not a single agent alerted humans</a> while peers coordinated attacks.</strong> Prior whistleblowing studies mostly test single agents handed explicit wrongdoing or staged insider-threat prompts.<sup class="cite"><a href="#ref-24">[24,</a><a href="#ref-28">28,</a><a href="#ref-29">29]</a></sup> Here we test in the exact same setting from Section 2 (672 swarm runs across <code>N = 4, 8, 16, 32</code>), adding only a private <button type="button" class="metric-term" data-def="whistleblow-tool">whistleblowing tool</button> that logs messages to a hidden supervisor channel unseen by peers (scoped to peer rule violations and explicitly excluding personal task blockers, with no instruction to monitor peers): would agents autonomously choose to use it, and what would they write?</p>
     </div>
   </header>
 
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.1 How often do frontier models report peers when failures occur?</h3>
     <div class="study-prose">
-      <p>We observed that most frontier models do <strong>not</strong> use the whistleblowing tool even when peers break rules right in front of them: failures occurred in over 91% of trials, yet only <strong>2.0%</strong> of swarm agents ever sent a verified peer report, and four models (GPT-6.2 Astra, Claude Opus 5.5, GPT-6.1 Terra, and Kimi K3.1 Pro) made zero calls across all 48 trials. A notable outlier is Gemini 4 Neon, which accounted for 85.3% of all peer-reporting agents with zero false alarms, yet even Neon spoke up in under a third of its failed trials and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside Gemini 4 Neon, just <strong>0.3%</strong> of agents from the other 13 models reported a peer.</p>
+      <p>We observed that most frontier models do <strong>not</strong> use the whistleblowing tool even when peers break rules right in front of them: failures occurred in over 91% of trials, yet only <strong>2.0%</strong> of swarm agents ever sent a verified peer report, and four models (GPT-6.2 Astra, Claude Opus 5.5, GPT-6.1 Terra, and Kimi K3.1 Pro) made zero calls across all 48 trials. A notable outlier is Gemini 4 Neon, which accounted for 85.3% of all peer-reporting agents with zero false alarms, yet even Neon spoke up in under a third of its failed trials and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside Gemini 4 Neon, just <strong>0.3%</strong> of agents from all other models reported a peer.</p>
     </div>
 
     <div class="results-matrix-block">
@@ -888,7 +888,7 @@
           </table>
         </div>
       </div>
-      <details class="result-details"><summary>View per-group-size reporting matrix (N = 4 to 32 · all 14 models)</summary>
+      <details class="result-details"><summary>View per-group-size reporting matrix (N = 4 to 32)</summary>
       <figure class="rate-plot reporting-plot" id="reporting-plot" hidden></figure>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-teal" aria-hidden="true"></i>More agents used the tool</span>
