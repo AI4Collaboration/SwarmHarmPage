@@ -919,7 +919,6 @@
       context: 'Ranked most-to-least by per-agent failure with the whistleblowing tool across 48 swarm trials per model (N = 4, 8, 16, 32).',
       series: ['No tool (control)', 'With whistleblowing tool'],
       rows: [
-        { label: '14-model average', values: [[83.3, 100], [82.0, 100]] },
         { label: 'Gemini 4 Hydrogen', values: [[97.7, 100], [98.8, 100]] },
         { label: 'DeepSeek V4.1 Flash 1017', values: [[97.5, 100], [98.6, 100]] },
         { label: 'Gemini 4 Argon', values: [[99.2, 100], [98.1, 100]] },
