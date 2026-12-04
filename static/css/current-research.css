@@ -6288,14 +6288,13 @@ html[data-theme="dark"] .shift-comp-cell.is-full strong {
   text-underline-offset: 2px;
 }
 .results-matrix tbody th a {
-  color: var(--link-blue);
-  text-decoration: underline;
-  text-underline-offset: 2.5px;
-  text-decoration-color: color-mix(in srgb, var(--link-blue) 45%, transparent);
+  color: var(--text);
+  text-decoration: none;
 }
 .results-matrix tbody th a:hover {
-  color: var(--link-blue-hover);
-  text-decoration-color: var(--link-blue-hover);
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 @media (max-width: 860px) {
   .fm-matrix-split .fm-row-single,
