@@ -1534,8 +1534,8 @@ html[data-theme="light"] .wb-seg-pool {
 }
 .bench-audit-table td.bench-ch-cell {
   white-space: normal;
-  width: 122px;
-  line-height: 1.5;
+  width: 96px;
+  line-height: 1.4;
 }
 .bench-ch-pill {
   display: inline-flex;
@@ -5049,8 +5049,7 @@ html[data-theme="dark"] .wb-st-fp { background: #f87171; }
   border: 1px solid color-mix(in srgb, var(--line) 95%, var(--text));
   background: var(--surface-card);
   color: var(--text);
-  font: 500 12.5px/1.3 var(--mono) !important;
-  letter-spacing: -0.005em;
+  font: 550 13px/1.3 var(--font) !important;
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -5078,7 +5077,7 @@ html[data-theme="dark"] .wb-st-fp { background: #f87171; }
   border-radius: 999px;
   background: color-mix(in srgb, var(--text) 7%, transparent);
   color: var(--muted);
-  font: 500 10.5px/1.4 var(--mono);
+  font: 600 10.5px/1.4 var(--font);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -5115,8 +5114,7 @@ html[data-theme="dark"] .wb-st-fp { background: #f87171; }
   background: var(--surface-card);
   cursor: pointer;
   list-style: none;
-  font: 500 clamp(20px, 1.8vw, 24px)/1.22 var(--display) !important;
-  font-variation-settings: "opsz" 48;
+  font: 700 clamp(19px, 1.55vw, 22px)/1.25 var(--editorial) !important;
   letter-spacing: -0.012em;
   color: var(--text);
 }
@@ -5132,7 +5130,7 @@ html[data-theme="dark"] .wb-st-fp { background: #f87171; }
   border: 1px solid color-mix(in srgb, var(--line) 90%, var(--text));
   background: var(--bg);
   color: var(--text);
-  font: 500 11.5px/1.2 var(--mono);
+  font: 600 11.5px/1.2 var(--font);
   letter-spacing: 0.02em;
   text-transform: none;
 }
@@ -5143,110 +5141,59 @@ html[data-theme="dark"] .wb-st-fp { background: #f87171; }
   content: "Hide ▴";
 }
 
-/* Stolen-Thoughts-Aligned Typography System:
-   Fraunces (display serif) for ALL headings (1., 1.1, 2., 2.1, 3., 3.1, Background, Main results, References, Citation)
-   Newsreader (editorial serif) for ALL running prose, paragraphs, bullets, quotes
-   IBM Plex Mono for kickers, tags, labels, toggles, code, tabular figures
-   Inter for dense multi-column data tables & interactive controls */
-:root {
-  --display: "Fraunces", "ET Book", Georgia, serif;
-  --body-serif: "Newsreader", "ET Book", Georgia, serif;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-}
-h2.life-phase,
-.findings-primary .life-phase {
-  font-family: var(--display) !important;
-  font-size: clamp(27px, 2.6vw, 36px) !important;
-  font-weight: 480 !important;
-  line-height: 1.15 !important;
-  letter-spacing: -0.015em !important;
-  font-variation-settings: "opsz" 60;
+/* Unified Typography: ET Book editorial serif for section headings, crisp Inter sans-serif for all body/UI/tables */
+h2.hero-subhead,
+#headline-fig-title,
+h3.review-subhead,
+h3.rq-subhead,
+.case-study-head h3,
+.blog-references h3,
+.citation-head h3 {
+  font-family: var(--editorial) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.012em;
 }
 h2.hero-subhead,
 h3.rq-subhead {
-  font-family: var(--display) !important;
-  font-size: clamp(20px, 1.85vw, 24px) !important;
-  font-weight: 500 !important;
-  line-height: 1.24 !important;
-  letter-spacing: -0.012em !important;
-  font-variation-settings: "opsz" 48;
+  font-size: clamp(19.5px, 1.65vw, 22px) !important;
+  line-height: 1.25 !important;
 }
 #headline-fig-title,
 h3.review-subhead,
 .case-study-head h3,
 .citation-head h3 {
-  font-family: var(--display) !important;
-  font-size: clamp(19px, 1.6vw, 22px) !important;
-  font-weight: 500 !important;
+  font-size: clamp(18.5px, 1.5vw, 21px) !important;
   line-height: 1.25 !important;
-  letter-spacing: -0.012em !important;
-  font-variation-settings: "opsz" 48;
 }
 .hero-lead-prose p,
 .study-prose p,
 .section-bridge,
 .blog-prose p,
 .wb-qa-list li,
-.detection-hero-lead,
-.hf-sub,
-.yesno-lead {
-  font-family: var(--body-serif) !important;
-  font-size: clamp(16.5px, 1.2vw, 18px) !important;
-  font-weight: 400 !important;
-  line-height: 1.64 !important;
-  font-variation-settings: "opsz" 30;
-}
-.hero-lead-prose p strong,
-.study-prose p strong,
-.section-bridge strong,
-.blog-prose p strong,
-.wb-qa-list li strong {
-  font-family: var(--body-serif) !important;
-  font-weight: 600 !important;
+.detection-hero-lead {
+  font-family: var(--font) !important;
+  font-size: 15.5px !important;
+  font-weight: 450 !important;
+  line-height: 1.65 !important;
 }
 .hf-metric-title,
 .yesno-card h4,
 .shift-panel-title,
-.wb-rank-title,
-.fm-card h4 {
-  font-family: var(--display) !important;
-  font-size: 16px !important;
-  font-weight: 520 !important;
-  line-height: 1.3 !important;
-  letter-spacing: -0.01em;
-  font-variation-settings: "opsz" 36;
+.wb-rank-title {
+  font-family: var(--font) !important;
+  font-size: 15px !important;
+  font-weight: 680 !important;
+  line-height: 1.32 !important;
 }
 .setting-brief dd,
-.setting-tags-list li > span:not(.st-pill),
 .yesno-card li,
-.sf-takeaway-note p,
 .sf-takeaway-note li,
 .wb-quote-card blockquote,
-.blog-references li,
-.hf-foot,
-.hf-metric-sub,
-.fm-card p,
-.bench-audit-note {
-  font-family: var(--body-serif) !important;
-  font-size: 15px !important;
-  font-weight: 400 !important;
-  line-height: 1.56 !important;
-  font-variation-settings: "opsz" 24;
-}
-.sf-takeaway-note > p strong,
-.setting-brief dd strong,
-.yesno-card li strong,
-.sf-takeaway-note li strong,
-.hf-foot strong {
-  font-family: var(--body-serif) !important;
-  font-weight: 600 !important;
-}
-.setting-kicker,
-.hf-tag,
-.setting-brief dt,
-.matrix-control-label {
-  font-family: var(--mono) !important;
-  letter-spacing: 0.05em;
+.blog-references li {
+  font-family: var(--font) !important;
+  font-size: 14px !important;
+  font-weight: 450 !important;
+  line-height: 1.58 !important;
 }
 .results-matrix td,
 .bench-audit-table td {

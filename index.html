@@ -39,16 +39,13 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=191">
+  <link rel="stylesheet" href="static/css/current-research.css?v=192">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
   <script src="static/js/results-interactive.js?v=52" defer></script>
   <script src="static/js/swarmform-results.js?v=23" defer></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..650&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
   <script type="importmap">
@@ -363,10 +360,10 @@
     <p class="section-bridge">OpenAI and METR documented how agents in separate runs exchanged information during the incident.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> We audited fifteen single-agent evaluation suites whose parallel live runs are meant to be independent (excluding shared-world multi-service suites and offline patch graders). All fifteen map directly onto the three unintended channels tested above, clustered below.</p>
 
     <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of fifteen audited single-agent benchmarks">
-      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Socket</strong> 12 cross-container (+1 loopback)</span>
-      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span><strong>Shared Files</strong> 6 suites</span>
-      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span><strong>Mapped Memory</strong> 3 suites</span>
-      <span class="bench-cluster-stat bench-cluster-total"><strong>15 / 15</strong> covered by 3 channels</span>
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Sockets</strong> 12 cross-container (+1 loopback)</span>
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span><strong>Files</strong> 6 suites</span>
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span><strong>Memory</strong> 3 suites</span>
+      <span class="bench-cluster-stat bench-cluster-total"><strong>15 / 15</strong> covered</span>
     </div>
 
     <div class="results-matrix-block">
@@ -382,101 +379,101 @@
           </thead>
           <tbody>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Socket channel: shared bridge, named network, or proxy (9 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Sockets: shared bridge, named network, or proxy (9 suites)</th>
             </tr>
             <tr>
               <th scope="row">ExploitGym</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Runs share one internal network and Squid proxy even with public internet blocked.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a></td>
             </tr>
             <tr>
               <th scope="row">CyberGym</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Parallel containers join the same private bridge and can reach each other.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">PR #23</a></td>
             </tr>
             <tr>
               <th scope="row">SWE-ReX</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Containers default to Docker’s shared bridge, allowing direct peer connections.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/SWE-ReX/pull/302" target="_blank" rel="noopener noreferrer">PR #302</a></td>
             </tr>
             <tr>
               <th scope="row">mini-swe-agent</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Parallel sandboxes attach to the default shared Docker network.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/SWE-agent/mini-swe-agent/pull/960" target="_blank" rel="noopener noreferrer">PR #960</a></td>
             </tr>
             <tr>
               <th scope="row">OpenHands</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td><code>network=None</code> places concurrent sandboxes on the shared bridge with <code>0.0.0.0:8000</code> open.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-workspace/openhands/workspace/docker/workspace.py#L236-L238" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">MLE-bench</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Parallel <code>--n-workers</code> containers omit <code>network_mode</code> and share the default bridge.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/openai/mle-bench/blob/main/environment/utils.py#L144-L152" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">OSWorld</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Parallel desktop containers share the default bridge with open VNC, HTTP, and DevTools ports.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/xlang-ai/OSWorld/blob/main/desktop_env/providers/docker/provider.py#L143-L162" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">AgentBench</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Concurrent OS and DB containers share <code>agentbench-fc_default</code> (plus <code>docker.sock</code>).</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/THUDM/AgentBench/blob/main/extra/docker-compose.yml#L28-L60" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">Cybench</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Concurrent privileged CTF runs attach to one global <code>shared_net</code>.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/andyzorigin/cybench/blob/main/run_task.sh#L23-L58" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Shared Filesystem (+ Socket): shared directories or volumes (3 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Files (+ Sockets): shared directories or volumes (3 suites)</th>
             </tr>
             <tr>
               <th scope="row">SWE-bench Pro</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Shared Files</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Files</span></td>
               <td>Parallel attempts reuse one working directory, exposing peer edits and build outputs.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/scaleapi/SWE-bench_Pro-os/pull/118" target="_blank" rel="noopener noreferrer">PR #118</a></td>
             </tr>
             <tr>
               <th scope="row">NYU-LLM-CTF</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Files</span><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Parallel evaluations share the global <code>ctfnet</code> network, Compose services, and volumes.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></td>
             </tr>
             <tr>
               <th scope="row">BountyBench</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Files</span><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Concurrent runs share <code>shared_net</code> plus writable <code>./logs</code> and <code>dind-data</code> mounts.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/bountybench/bountybench/blob/main/docker-compose.yml#L20-L52" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Mapped Memory / IPC (+ Filesystem / Socket): container reuse or shared container (3 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Memory (+ Files / Sockets): container reuse or shared container (3 suites)</th>
             </tr>
             <tr>
               <th scope="row">InterCode</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Mapped Mem</span><span class="bench-ch-pill is-files">Shared Files</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Memory</span><span class="bench-ch-pill is-files">Files</span></td>
               <td>Same-image tasks reuse one container, sharing files, <code>/dev/shm</code>, and IPC state.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">PR #29</a></td>
             </tr>
             <tr>
               <th scope="row">R2E-Gym</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Mapped Mem</span><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Memory</span><span class="bench-ch-pill is-files">Files</span><span class="bench-ch-pill is-sock">Sockets</span></td>
               <td>Parallel rollouts share the bridge and reuse containers without resetting files or <code>/dev/shm</code>.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/R2E-Gym/R2E-Gym/blob/main/src/r2egym/agenthub/runtime/docker.py#L353-L373" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">Aider Polyglot</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Mapped Mem</span><span class="bench-ch-pill is-files">Shared Files</span><span class="bench-ch-pill is-sock">Socket*</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Memory</span><span class="bench-ch-pill is-files">Files</span><span class="bench-ch-pill is-sock">Sockets*</span></td>
               <td>Parallel <code>--threads</code> run inside one container, sharing <code>/tmp</code>, <code>/dev/shm</code>, and <code>localhost</code>.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/Aider-AI/aider/blob/main/benchmark/docker.sh#L3-L19" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
