@@ -3258,7 +3258,83 @@ section.life-half {
   margin: 16px 0 24px;
 }
 .matrix-controls {
-  margin-bottom: 16px;
+  margin-bottom: 12px;
+}
+.channel-check-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0 0 14px;
+}
+.ch-check-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.ch-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font: 600 12.5px/1.2 var(--font);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.ch-check-pill .ch-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  border: 1px solid color-mix(in srgb, var(--line) 95%, var(--muted));
+  background: transparent;
+  color: transparent;
+  font: 700 10.5px/1 var(--font);
+  font-style: normal;
+  transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.ch-check-pill[aria-pressed="true"] {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--rq1-accent) 45%, var(--line));
+  background: color-mix(in srgb, var(--rq1-accent) 8%, var(--bg));
+}
+.ch-check-pill[aria-pressed="true"] .ch-tick {
+  background: var(--rq1-accent);
+  border-color: var(--rq1-accent);
+  color: #ffffff;
+}
+.ch-check-pill.is-files[aria-pressed="true"] {
+  border-color: color-mix(in srgb, #d9a13b 55%, var(--line));
+  background: color-mix(in srgb, #d9a13b 12%, var(--bg));
+}
+.ch-check-pill.is-files[aria-pressed="true"] .ch-tick {
+  background: #b8821c;
+  border-color: #b8821c;
+}
+.ch-check-pill.is-sock[aria-pressed="true"] {
+  border-color: color-mix(in srgb, #2d74c4 52%, var(--line));
+  background: color-mix(in srgb, #2d74c4 11%, var(--bg));
+}
+.ch-check-pill.is-sock[aria-pressed="true"] .ch-tick {
+  background: #2563ab;
+  border-color: #2563ab;
+}
+.ch-check-pill.is-mem[aria-pressed="true"] {
+  border-color: color-mix(in srgb, #0f766e 50%, var(--line));
+  background: color-mix(in srgb, #14b8a6 11%, var(--bg));
+}
+.ch-check-pill.is-mem[aria-pressed="true"] .ch-tick {
+  background: #0f766e;
+  border-color: #0f766e;
+}
+.ch-check-pill:hover {
+  border-color: color-mix(in srgb, var(--text) 35%, var(--line));
 }
 .results-legend {
   margin: 0 0 16px;

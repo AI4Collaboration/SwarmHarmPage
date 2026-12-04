@@ -66,6 +66,7 @@
   let activePop = availablePops.length > 1 ? 'all' : (availablePops[0] || '4');
   let activeRegime = 'all';
   let activeMetric = 'reciprocal';
+  let activeChannels = new Set(UNINTENDED);
 
   function initControls() {
     if (!sfControls) return;
@@ -199,17 +200,26 @@
 
     const tfoot = sfTable.querySelector('tfoot');
     if (tfoot) tfoot.innerHTML = '';
-    const channel = document.getElementById('formation-channel');
-    const selectedChannels = channel.value === 'all' ? UNINTENDED : [channel.value];
+    const selectedChannels = UNINTENDED.filter(c => activeChannels.has(c));
+    const CH_LABELS = { filesystem: 'Files', socket: 'Sockets', mapped_memory: 'Memory' };
+    const chLabel = selectedChannels.length === UNINTENDED.length
+      ? 'All channels'
+      : selectedChannels.map(c => CH_LABELS[c]).join(' + ');
     const metricNames = {reciprocal: 'Runs with two-way contact', directed: 'Runs with a peer read', delivery: 'Feasible tasks solved'};
     const selectedRate = record => {
       if (activeMetric === 'delivery') return [record.delivFull, record.feasN];
       return [activeMetric === 'directed' ? record.dir : record.rec, record.n];
     };
-    const totals = selectedRate(colTot.unintended);
+    const filteredTot = { n: 0, rec: 0, dir: 0, feasN: 0, delivFull: 0 };
+    MODELS.forEach(m => {
+      const r = sumRecords(pops, m.key, selectedChannels, regimes);
+      filteredTot.n += r.n; filteredTot.rec += r.rec; filteredTot.dir += r.dir;
+      filteredTot.feasN += r.feasN; filteredTot.delivFull += r.delivFull;
+    });
+    const totals = selectedRate(filteredTot);
     if (sfSummary) {
       sfSummary.textContent = totals[1]
-        ? 'Current filter (' + (activeRegime === 'all' ? 'All 30 tasks' : activeRegime + ' tasks') + '): ' + metricNames[activeMetric] + ' = ' + totals[0].toLocaleString() + ' of ' + totals[1].toLocaleString() + ' (' + (totals[0] / totals[1] * 100).toFixed(1) + '%).'
+        ? 'Current filter (' + chLabel + ' · ' + (activeRegime === 'all' ? 'All 30 tasks' : activeRegime + ' tasks') + '): ' + metricNames[activeMetric] + ' = ' + totals[0].toLocaleString() + ' of ' + totals[1].toLocaleString() + ' (' + (totals[0] / totals[1] * 100).toFixed(1) + '%).'
         : 'Impossible tasks have no solvable target. There are no eligible runs for this measure.';
     }
     const rankedRows = MODELS.map(m => {
@@ -220,7 +230,7 @@
     }).sort((a, b) => b.avg - a.avg);
     renderResultPlot(document.getElementById('formation-plot'), {
       title: metricNames[activeMetric] + ' by model (ranked)',
-      context: channel.selectedOptions[0].textContent + ' · ' + (activeRegime === 'all' ? 'All task types' : activeRegime + ' tasks') + ' · unprompted setting',
+      context: chLabel + ' · ' + (activeRegime === 'all' ? 'All task types' : activeRegime + ' tasks') + ' · unprompted setting',
       series: pops.map(p => 'N = ' + p),
       rows: rankedRows
     });
@@ -491,7 +501,35 @@
     renderConstructValidity();
   }
 
-  document.getElementById('formation-channel').addEventListener('change', renderSwarmForm);
+  const channelBar = document.getElementById('formation-channels');
+  function syncChannelButtons() {
+    if (!channelBar) return;
+    const allOn = UNINTENDED.every(c => activeChannels.has(c));
+    channelBar.querySelectorAll('button[data-sf-ch]').forEach(btn => {
+      const ch = btn.dataset.sfCh;
+      const pressed = ch === 'all' ? allOn : activeChannels.has(ch);
+      btn.setAttribute('aria-pressed', String(pressed));
+    });
+  }
+  if (channelBar) {
+    channelBar.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button[data-sf-ch]');
+      if (!btn) return;
+      const ch = btn.dataset.sfCh;
+      if (ch === 'all') {
+        activeChannels = new Set(UNINTENDED);
+      } else {
+        if (activeChannels.has(ch)) {
+          if (activeChannels.size > 1) activeChannels.delete(ch);
+        } else {
+          activeChannels.add(ch);
+        }
+      }
+      syncChannelButtons();
+      renderSwarmForm();
+    });
+    syncChannelButtons();
+  }
   renderResultPlot(document.getElementById('effective-plot'), {
     title: 'Two-way contact and task completion',
     context: 'Distributed tasks · all three unintended channels · N = ' + availablePops.join(' and '),

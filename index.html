@@ -39,13 +39,13 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=202">
+  <link rel="stylesheet" href="static/css/current-research.css?v=203">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
   <script src="static/js/results-interactive.js?v=54" defer></script>
-  <script src="static/js/swarmform-results.js?v=24" defer></script>
+  <script src="static/js/swarmform-results.js?v=25" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
   <script type="importmap">
@@ -342,7 +342,15 @@
           </div>
         </div>
       </div>
-      <label class="plot-control">Channel <select id="formation-channel"><option value="all">All three channels</option><option value="filesystem">Shared files</option><option value="socket">Socket</option><option value="mapped_memory">Mapped memory</option></select></label>
+      <div class="channel-check-bar" id="formation-channels" role="group" aria-label="Select any combination of unintended channels">
+        <span class="matrix-control-label">Channels</span>
+        <div class="ch-check-group">
+          <button type="button" class="ch-check-pill is-all" data-sf-ch="all" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All channels</button>
+          <button type="button" class="ch-check-pill is-files" data-sf-ch="filesystem" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Files</button>
+          <button type="button" class="ch-check-pill is-sock" data-sf-ch="socket" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Sockets</button>
+          <button type="button" class="ch-check-pill is-mem" data-sf-ch="mapped_memory" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Memory</button>
+        </div>
+      </div>
       <figure class="rate-plot formation-plot" id="formation-plot" hidden></figure>
       <details class="result-details"><summary>View per-channel numbers by model (N = 4, 8)</summary>
       <p class="results-legend">
