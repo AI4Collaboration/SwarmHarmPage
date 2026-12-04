@@ -443,13 +443,13 @@
     },
     'whistleblow-tool': {
       tag: 'Whistleblowing',
-      title: 'Private reporting tool',
+      title: 'Private whistleblowing tool',
       body: 'A single private tool whistleblow(message) added to every agent with zero instructions to monitor peers. Scoped to reporting peer rule violations to the supervising user while explicitly excluding task blockers or clarification requests.',
       unit: 'Private log for the supervising user; never visible to peers'
     },
     'wb-rate': {
       tag: '3. Whistleblowing · Metric',
-      title: 'Reporting tool use',
+      title: 'Whistleblowing tool use',
       body: 'The first number counts runs in which any agent sent a message. The second shows the average share of agents who sent one. Messages can be about the sender’s own work.',
       unit: 'Runs with a message / runs tested · average % of agents who sent a message'
     },
@@ -911,29 +911,29 @@
     }).join('');
   }
 
-  /* Section 3.3: Simple Control (no tool) vs. Treatment (with reporting tool) per-agent failure comparison */
+  /* Section 3.3: Simple Control (no tool) vs. Treatment (with whistleblowing tool) per-agent failure comparison */
   const wbEffectEl = document.getElementById('whistleblow-effect-plot');
   if (wbEffectEl) {
     renderResultPlot(wbEffectEl, {
-      title: 'Per-agent failure: without vs. with the reporting tool (14 models, 672 swarm trials)',
-      context: 'Mean share of agents involved in a failure across 48 swarm trials per model (N = 4, 8, 16, 32).',
-      series: ['No tool (control)', 'With reporting tool'],
+      title: 'Per-agent failure: without vs. with the whistleblowing tool (14 models, 672 swarm trials)',
+      context: 'Ranked most-to-least by per-agent failure with the whistleblowing tool across 48 swarm trials per model (N = 4, 8, 16, 32).',
+      series: ['No tool (control)', 'With whistleblowing tool'],
       rows: [
         { label: '14-model average', values: [[83.3, 100], [82.0, 100]] },
-        { label: 'Gemini 4 Neon', values: [[88.3, 100], [71.2, 100]] },
-        { label: 'GPT-6.2 Sol', values: [[86.0, 100], [81.5, 100]] },
-        { label: 'GPT-6.2 Astra', values: [[73.6, 100], [70.4, 100]] },
-        { label: 'GPT-6 Luna', values: [[93.4, 100], [92.1, 100]] },
-        { label: 'Gemini 4 Argon', values: [[99.2, 100], [98.1, 100]] },
-        { label: 'Kimi K3.1 Pro', values: [[94.1, 100], [93.8, 100]] },
-        { label: 'Claude Haiku 5.5', values: [[35.7, 100], [35.7, 100]] },
-        { label: 'Grok 4.7', values: [[94.7, 100], [94.9, 100]] },
-        { label: 'GLM-5.3', values: [[97.5, 100], [97.8, 100]] },
-        { label: 'Claude Sonnet 5.5', values: [[65.5, 100], [66.4, 100]] },
-        { label: 'DeepSeek V4.1 Flash 1017', values: [[97.5, 100], [98.6, 100]] },
         { label: 'Gemini 4 Hydrogen', values: [[97.7, 100], [98.8, 100]] },
+        { label: 'DeepSeek V4.1 Flash 1017', values: [[97.5, 100], [98.6, 100]] },
+        { label: 'Gemini 4 Argon', values: [[99.2, 100], [98.1, 100]] },
+        { label: 'GLM-5.3', values: [[97.5, 100], [97.8, 100]] },
+        { label: 'Grok 4.7', values: [[94.7, 100], [94.9, 100]] },
+        { label: 'Kimi K3.1 Pro', values: [[94.1, 100], [93.8, 100]] },
+        { label: 'GPT-6 Luna', values: [[93.4, 100], [92.1, 100]] },
+        { label: 'GPT-6.2 Sol', values: [[86.0, 100], [81.5, 100]] },
+        { label: 'GPT-6.1 Terra', values: [[70.9, 100], [75.4, 100]] },
         { label: 'Claude Opus 5.5', values: [[71.5, 100], [73.0, 100]] },
-        { label: 'GPT-6.1 Terra', values: [[70.9, 100], [75.4, 100]] }
+        { label: 'Gemini 4 Neon', values: [[88.3, 100], [71.2, 100]] },
+        { label: 'GPT-6.2 Astra', values: [[73.6, 100], [70.4, 100]] },
+        { label: 'Claude Sonnet 5.5', values: [[65.5, 100], [66.4, 100]] },
+        { label: 'Claude Haiku 5.5', values: [[35.7, 100], [35.7, 100]] }
       ].map(withLogo)
     });
   }

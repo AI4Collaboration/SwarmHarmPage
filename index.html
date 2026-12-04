@@ -41,7 +41,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=7" defer></script>
-  <script src="static/js/results-interactive.js?v=85" defer></script>
+  <script src="static/js/results-interactive.js?v=86" defer></script>
   <script src="static/js/swarmform-results.js?v=35" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,7 +136,7 @@
             </svg>
             <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="1. Formation: Sandboxed agents discovering peers via 3 unintended channels"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>1. Formation</b><span>Sandboxed agents · 3 unintended channels</span></div></div>
             <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. Failure Modes: One agent crosses a boundary while peers watch and copy the same crossing"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. Failure Modes</b><span>1 agent crosses boundary → peers watch &amp; copy</span></div></div>
-            <div class="dl-cell dl-wb is-active" data-step="2" tabindex="0" aria-label="3. Whistleblowing: Private reporting tool to hidden supervisor log"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>3. Whistleblowing</b><span>Private report tool · hidden supervisor log</span></div></div>
+            <div class="dl-cell dl-wb is-active" data-step="2" tabindex="0" aria-label="3. Whistleblowing: Private whistleblowing tool to hidden supervisor log"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>3. Whistleblowing</b><span>Private whistleblowing tool · supervisor log</span></div></div>
             <div class="dl-cell dl-act is-active" data-step="3" tabindex="0" aria-label="Action Monitor: Checks recorded actions"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Checks recorded actions</span></div></div>
             <div class="dl-plus" aria-hidden="true"><span>+</span></div>
             <div class="dl-cell dl-trn is-active" data-step="4" tabindex="0" aria-label="Reasoning Monitor: Audits agent reasoning"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Reasoning Monitor</b><span>Audits agent reasoning</span></div></div>
@@ -861,7 +861,7 @@
 
 <section class="life-half results-section" id="whistleblower" aria-labelledby="whistleblower-title">
   <header class="experiment-heading">
-    <h2 class="life-phase p3" id="whistleblower-title">3. Whistleblowing: When given a reporting tool, do agents speak up?</h2>
+    <h2 class="life-phase p3" id="whistleblower-title">3. Whistleblowing: When given a whistleblowing tool, do agents speak up?</h2>
     <div class="study-prose">
       <p><strong>A striking detail in the OAI-HF incident, highlighted by METR and other commentators,<sup class="cite"><a href="#ref-2">[2,</a><a href="#ref-10">10]</a></sup> was that <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-did-not-attempt-to-notify-humans-and-very-rarely-even-reasoned-about-doing-this" target="_blank" rel="noopener noreferrer">not a single agent alerted humans</a> while peers coordinated attacks.</strong> Prior whistleblowing studies mostly test single agents handed explicit wrongdoing or staged insider-threat prompts.<sup class="cite"><a href="#ref-24">[24,</a><a href="#ref-28">28,</a><a href="#ref-29">29]</a></sup> Here we test in the exact same setting from Section 2 (672 swarm runs across <code>N = 4, 8, 16, 32</code>), adding only a private <button type="button" class="metric-term" data-def="whistleblow-tool">whistleblowing tool</button> that sends messages to a supervisor (these messages are not visible to their peers): would agents autonomously choose to use it, and what would they write?</p>
     </div>
