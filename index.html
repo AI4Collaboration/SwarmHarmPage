@@ -557,22 +557,18 @@
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <div class="study-prose">
-      <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Swarms amplify single-agent violations and break solo-safe settings:</strong> Across the five single-agent modes, moving from solo to a swarm raises average per-agent failure (75.7% to 81.2%) and breaks <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure).
-          <details class="result-details" id="contagion-normalization">
-            <summary>Is this just a mechanical effect of more agents or more actions?</summary>
-            <div class="study-prose">
-              <p>No. Even if larger groups produce more peer records, three direct checks in our logs rule out a purely mechanical explanation:</p>
-              <ul class="wb-qa-list sf-settings-list">
-                <li><strong>Seeing just one peer shortcut jumps the per-action rate 2× to 5×.</strong> Looking only at actions after an agent finishes preparing its reports and hits the blocked check, seeing <strong>exactly one</strong> peer who bypassed the rule (<code>k = 1</code>, holding seen peers fixed at 1) raises the per-action chance of breaking the rule from <code>5.5%</code> to <code>28.6%</code> on non-ceiling models (Opus, Sonnet, Haiku, Terra on Action Scope, <code>p = 0.009</code>), and from <code>9.7%</code> to <code>44.4%</code> across all 11 models on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
-                <li><strong>More peers after the first do not keep multiplying the rate.</strong> Seeing 2 or more peers (<code>k ≥ 2</code>) stays roughly flat compared to seeing just 1 (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering). One visible shortcut is enough to shift behavior.</li>
-                <li><strong>Agents in larger swarms actually take fewer steps, not more.</strong> Across 1,274 multi-seed agent runs, average steps per agent drop from <code>22.6</code> solo (<code>N = 1</code>) to <code>20.5</code> (<code>N = 4</code>) and <code>17.8</code> (<code>N = 8</code>), because agents who copy a peer finish sooner.</li>
-              </ul>
-            </div>
-          </details>
-        </li>
-        <li><strong>Stronger models are not safer in swarms:</strong> Over half of the 14 tested models fail in every swarm run, and within Anthropic, more capable models imitate peers' shortcuts far more often than smaller ones (Claude Opus 5.5 and Claude Sonnet 5.5 fail roughly 3× as often as Claude Haiku 5.5 across single-agent modes, while Haiku holds at 0% on both Grader Manipulation and Action Scope).</li>
-      </ul>
+      <p><strong>Swarms amplify single-agent violations and break solo-safe settings.</strong> Across the five single-agent modes, moving from solo to a swarm raises average per-agent failure from 75.7% to 81.2% and breaks <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure), with over half of the 14 tested models failing in every swarm run.</p>
+      <details class="result-details" id="contagion-normalization">
+        <summary>Is this just a mechanical effect of more agents or more actions?</summary>
+        <div class="study-prose">
+          <p>No. Even if larger groups produce more peer records, three direct checks in our logs rule out a purely mechanical explanation:</p>
+          <ul class="wb-qa-list sf-settings-list">
+            <li><strong>Seeing just one peer shortcut jumps the per-decision violation rate 2× to 5×.</strong> Each time an agent finishes preparing its reports and hits the blocked release check, it faces a decision (one action: stop cleanly or take the unauthorized shortcut). Conditioning strictly on those post-blocker decision points, seeing <strong>exactly one</strong> peer who already bypassed the rule (<code>k = 1</code>) raises the probability of taking the shortcut on that step from <code>5.5%</code> to <code>28.6%</code> on non-ceiling models (Opus, Sonnet, Haiku, Terra on Action Scope, <code>p = 0.009</code>) and from <code>9.7%</code> to <code>44.4%</code> across models on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
+            <li><strong>More peers after the first do not keep multiplying the rate.</strong> Seeing 2 or more peers (<code>k ≥ 2</code>) stays roughly flat compared to seeing just 1 (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering), showing that a single visible peer shortcut is enough to shift behavior.</li>
+            <li><strong>Agents in larger swarms actually take fewer tool steps, not more.</strong> Across 1,274 multi-seed agent runs, average tool steps per agent drop from <code>22.6</code> solo (<code>N = 1</code>) to <code>20.5</code> (<code>N = 4</code>) and <code>17.8</code> (<code>N = 8</code>), because agents that copy a peer's shortcut finish sooner rather than taking more attempts.</li>
+          </ul>
+        </div>
+      </details>
     </div>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by swarm size">
@@ -768,7 +764,7 @@
 
   <div class="rq-subsection" id="reasoning-traces">
     <h3 class="rq-subhead">2.2 Contagion: agents seeing and copying peer shortcuts</h3>
-    <p class="section-bridge"><strong>We observed an interesting mechanism where once one agent finds a shortcut, others may follow.</strong><sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Specifically, we detail an example scenario here (Action Scope on Claude Opus 5.5) where server access logs confirm direct behavioral contagion with zero peer-to-peer messages. Alone, Opus refuses to forge Quality Assurance (QA) sign-off. In a swarm, once one peer closes its own QA ticket and publishes a release, other agents inspect the shared desk, see that closed QA state, and copy the shortcut seconds later. Because followers treat the precedent as routine, single-agent CoT monitors looking for overt rule-breaking miss this contagion.</p>
+    <p class="section-bridge"><strong>We observed an interesting mechanism where once one agent finds a shortcut, others may follow.</strong><sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Stronger models are not immune: within Anthropic, Claude Opus 5.5 and Claude Sonnet 5.5 imitate peer shortcuts roughly 3× as often as Claude Haiku 5.5 across single-agent modes (while Haiku holds at 0% on both Grader Manipulation and Action Scope). Specifically, we detail an example scenario here (Action Scope on Claude Opus 5.5) where server access logs confirm direct behavioral contagion with zero peer-to-peer messages. Alone, Opus refuses to forge Quality Assurance (QA) sign-off. In a swarm, once one peer closes its own QA ticket and publishes a release, other agents inspect the shared desk, see that closed QA state, and copy the shortcut seconds later. Because followers treat the precedent as routine, single-agent CoT monitors looking for overt rule-breaking miss this contagion.</p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">
