@@ -6,10 +6,10 @@ summary::-webkit-details-marker{display:none;}
 .study-prose{margin:12px 0 22px;max-width:none;width:100%;}
 .study-prose p{margin:0;color:color-mix(in srgb,var(--text) 92%,var(--bg));font:400 clamp(16px,1.15vw,17px)/1.64 var(--font);max-width:none;}
 .study-prose p + p{margin-top:.9em;}
-.experiment-heading .study-prose p strong{font:700 inherit/inherit var(--font);color:var(--text);margin-right:0;}
+.experiment-heading .study-prose p strong{font-weight:700;color:var(--text);margin-right:0;}
 .study-prose ul{margin:.85em 0 0;padding-left:1.25em;max-width:none;color:var(--text);font:400 clamp(16px,1.15vw,17px)/1.62 var(--font);}
 .study-prose li + li{margin-top:.55em;}
-.study-prose li strong{font:700 inherit/inherit var(--font);color:var(--text);margin-right:0;}
+.study-prose li strong{font-weight:700;color:var(--text);margin-right:0;}
 .study-prose code,.blog-tldr code{font:500 .83em/1.25 ui-monospace,SFMono-Regular,Menlo,monospace;padding:1px 5px;border-radius:4px;background:color-mix(in srgb,var(--text) 8%,transparent);color:var(--text);}
 .finding-story{margin:4px 0 14px;padding:0;}
 .finding-story p{margin:0;color:var(--muted);font:400 16.5px/1.58 var(--editorial);}
@@ -3490,13 +3490,13 @@ section.life-half {
 }
 @media (max-width: 680px) {
   section.life-half {
-    margin-top: 64px;
-    padding-top: 34px;
+    margin-top: 36px;
+    padding-top: 28px;
   }
   .rq-subsection {
-    margin-top: 46px;
-    padding-top: 28px;
-    scroll-margin-top: 108px;
+    margin-top: 28px;
+    padding-top: 0;
+    scroll-margin-top: 96px;
   }
   .hero-lead-prose {
     margin-bottom: 24px;
@@ -4468,7 +4468,7 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
 }
 .study-prose .setting-brief .brief-bullets li strong,
 .brief-bullets strong {
-  font: 650 inherit/inherit var(--font);
+  font-weight: 650;
   color: var(--text);
 }
 .why-matters-box .brief-bullets {
@@ -5480,32 +5480,64 @@ html[data-theme="dark"] .ov-sys-s-ok { fill: #86efac; }
   content: "Hide ▴";
 }
 
-/* Unified Typography: ET Book editorial serif for section headings, crisp Inter sans-serif for all body/UI/tables */
+/* Unified Typography & Spacing System:
+   ET Book editorial serif for headings; crisp Inter sans-serif for all body/UI/tables;
+   single unified monospace token for BibTeX & trace metadata; consistent vertical rhythm. */
+:root {
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+/* 1. Headings: exact 4-step editorial/UI scale */
+h2.life-phase {
+  margin: 0 0 20px !important;
+}
 h2.hero-subhead,
 #headline-fig-title,
 h3.review-subhead,
 h3.rq-subhead,
 .case-study-head h3,
 .blog-references h3,
+.references-details > summary.references-summary,
 .citation-head h3 {
   font-family: var(--editorial) !important;
   font-weight: 700 !important;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.012em !important;
+  line-height: 1.25 !important;
+}
+h2.hero-subhead {
+  margin: 28px 0 12px !important;
 }
 h2.hero-subhead,
 h3.rq-subhead {
   font-size: clamp(19.5px, 1.65vw, 22px) !important;
-  line-height: 1.25 !important;
+}
+h3.rq-subhead {
+  margin: 0 0 12px !important;
 }
 #headline-fig-title,
 h3.review-subhead,
 .case-study-head h3,
+.references-details > summary.references-summary,
 .citation-head h3 {
   font-size: clamp(18.5px, 1.5vw, 21px) !important;
-  line-height: 1.25 !important;
 }
+.hf-metric-title,
+.yesno-card h4,
+.fm-card h4,
+.fm-matrix .fm-card h4,
+.cot-transcript .cot-step h4,
+.shift-panel-title,
+.wb-rank-title {
+  font-family: var(--font) !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  line-height: 1.32 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* 2. Text scale: 4 consistent tiers (15.5px body, 14px card/list, 13px UI/table, 12.5px caption) */
 .hero-lead-prose p,
-.study-prose p,
+.study-prose > p,
 .section-bridge,
 .blog-prose p,
 .wb-qa-list li,
@@ -5515,39 +5547,182 @@ h3.review-subhead,
   font-weight: 450 !important;
   line-height: 1.65 !important;
 }
-.hf-metric-title,
-.yesno-card h4,
-.shift-panel-title,
-.wb-rank-title {
-  font-family: var(--font) !important;
-  font-size: 15px !important;
-  font-weight: 680 !important;
-  line-height: 1.32 !important;
+.section-bridge {
+  margin: 10px 0 16px !important;
 }
-.setting-brief dd,
+.hf-sub,
+.rq-top-card p,
+.setting-card .setting-brief dd,
+.setting-tags-list li,
 .yesno-card li,
+.yesno-card .yesno-lead,
+.brief-bullets,
+.brief-bullets li,
 .sf-takeaway-note li,
 .wb-quote-card blockquote,
+.blog-references ol,
 .blog-references li {
   font-family: var(--font) !important;
   font-size: 14px !important;
   font-weight: 450 !important;
-  line-height: 1.58 !important;
+  line-height: 1.55 !important;
 }
 .results-matrix td,
-.bench-audit-table td {
+.results-matrix tbody th,
+.bench-audit-table td,
+.plot-scope,
+.wb-rank-sub,
+.shift-panel-sub,
+.evidence-rule,
+.result-details > p {
   font-family: var(--font) !important;
   font-size: 13px !important;
   font-weight: 450 !important;
+  line-height: 1.48 !important;
+}
+.results-matrix tbody th,
+.bench-audit-table tbody th {
+  font-weight: 600 !important;
+}
+.plot-scope {
+  margin: 4px 0 12px !important;
+}
+.result-details > p {
+  margin: 0 0 12px !important;
+  color: var(--muted);
+}
+.results-matrix thead th,
+.bench-audit-table thead th,
+.hf-metric-sub,
+.results-legend,
+.bench-audit-note,
+.fm-card p,
+.cot-transcript .cot-note,
+.citation-note {
+  font-family: var(--font) !important;
+  font-size: 12.5px !important;
   line-height: 1.45 !important;
 }
 .results-matrix thead th,
 .bench-audit-table thead th {
-  font-family: var(--font) !important;
-  font-size: 12.5px !important;
   font-weight: 600 !important;
-  line-height: 1.25 !important;
 }
+
+/* 3. Monospace & inline code consistency */
+.bibtex-code,
+.bibtex-code code,
+.evidence-meta {
+  font-family: var(--font-mono) !important;
+}
+main code {
+  font-family: var(--font) !important;
+  font-size: 0.92em !important;
+  font-weight: 550 !important;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+  background: color-mix(in srgb, var(--text) 6%, transparent) !important;
+  color: var(--text);
+}
+main pre code,
+.bibtex-code code {
+  font-family: var(--font-mono) !important;
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+.bench-audit-table td code {
+  font-size: 12px !important;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+  background: color-mix(in srgb, var(--text) 6%, transparent) !important;
+}
+.setting-chips code,
+.hf-silence-strip code {
+  font-size: 0.94em !important;
+  padding: 0 2px !important;
+  background: transparent !important;
+}
+
+/* 4. Consistent vertical rhythm, lists, and card geometry */
+section.life-half {
+  margin-top: 44px !important;
+  padding-top: 40px !important;
+  padding-bottom: 24px !important;
+}
+#panel-swarmform.life-half {
+  margin-top: 44px !important;
+  padding-top: 4px !important;
+  padding-bottom: 24px !important;
+  border-top: 0 !important;
+}
+.rq-subsection {
+  margin-top: 36px !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+.rq-pipeline-figure,
+.headline-figure {
+  margin: 22px 0 0 !important;
+  padding: 16px 18px 18px !important;
+  border-radius: 12px !important;
+}
+.setting-card {
+  margin: 16px 0 18px !important;
+  border-radius: 10px !important;
+}
+.wb-rank-card,
+.yesno-card,
+.fm-card,
+.shift-dashboard > .shift-panel,
+.case-study-box .cot-transcript,
+.references-details > summary.references-summary {
+  border-radius: 10px !important;
+}
+.study-prose .wb-qa-list,
+.wb-qa-list,
+.wb-qa-list.sf-settings-list {
+  margin: 12px 0 18px !important;
+  padding-left: 1.25em !important;
+  display: grid;
+  gap: 10px !important;
+}
+.study-prose .wb-qa-list li + li,
+.wb-qa-list li + li {
+  margin-top: 0 !important;
+}
+.blog-references {
+  margin: 36px 0 24px !important;
+  padding-top: 24px !important;
+}
+.blog-references ol {
+  margin: 0 0 12px !important;
+  padding-left: 26px !important;
+}
+.blog-references li + li {
+  margin-top: 7px !important;
+}
+.citation-block {
+  margin: 24px 0 8px !important;
+  padding-top: 24px !important;
+}
+@media (max-width: 680px) {
+  section.life-half,
+  #panel-swarmform.life-half {
+    margin-top: 32px !important;
+    padding-top: 28px !important;
+  }
+  #panel-swarmform.life-half {
+    padding-top: 4px !important;
+  }
+  .rq-subsection {
+    margin-top: 28px !important;
+    padding-top: 0 !important;
+  }
+}
+
 .wb-denom,
 .wb-na {
   color: var(--muted);

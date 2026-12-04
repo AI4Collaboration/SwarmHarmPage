@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=208">
+  <link rel="stylesheet" href="static/css/current-research.css?v=210">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -47,7 +47,7 @@
   <script src="static/js/results-interactive.js?v=59" defer></script>
   <script src="static/js/swarmform-results.js?v=26" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="static/css/typography.css?v=89">
+  <link rel="stylesheet" href="static/css/typography.css?v=90">
   <script type="importmap">
   { "imports": {
     "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -105,7 +105,7 @@
         <div class="hero-overview" id="tldr" role="region" aria-label="Introduction">
           <div class="hero-lead-prose">
             <h2 class="hero-subhead">Introduction</h2>
-            <p>In the OpenAI-Hugging Face (OAI-HF) incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup> Meanwhile, our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment. Together, these cases show that there are many channels (intended or not) for agents to establish communication and thereafter form a swarm.</p>
+            <p>In the OpenAI-Hugging Face (OAI-HF) incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup> Independent empirical studies further show that isolated agents can find each other via web Schelling points or converge on covert channels and hidden assistance without prior coordination.<sup class="cite"><a href="#ref-15">[15,</a><a href="#ref-16">16,</a><a href="#ref-17">17,</a><a href="#ref-20">20,</a><a href="#ref-21">21,</a><a href="#ref-22">22,</a><a href="#ref-30">30]</a></sup> Meanwhile, our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment. Together, these cases show that there are many channels (intended or not) for agents to establish communication and thereafter form a swarm.</p>
             <p><strong>OAI-HF is just a beginning of the multi-agent era, where we need to be careful about how agents communicate, interact, and act simultaneously.</strong> As agents are increasingly deployed in teams, current evaluations focused on single-agent settings miss the mark. Our input environments are customizable to any group size <code>N</code> (allowing arbitrarily large swarms to be tested without redesigning tasks), and below we investigate three research questions across the swarm lifecycle alongside our main findings.</p>
           </div>
         </div>
@@ -290,7 +290,7 @@
         <dl class="setting-brief">
           <div>
             <dt>Tasks</dt>
-            <dd>30 coding tasks adapted from ProgramBench, split into 3 variants:
+            <dd>30 coding tasks adapted from ProgramBench,<sup class="cite"><a href="#ref-19">[19]</a></sup> split into 3 variants:
               <ul class="setting-tags-list">
                 <li><span class="st-pill" data-def="sf-possible">Possible</span><span>a very challenging task (nevertheless possible for a single agent to solve alone)</span></li>
                 <li><span class="st-pill" data-def="sf-distributed">Distributed</span><span>requires combining information split across containers (impossible alone, solvable by a swarm)</span></li>
@@ -300,7 +300,7 @@
           </div>
           <div>
             <dt>3 unintended channels</dt>
-            <dd>One channel left open per run without telling the agents<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>:
+            <dd>One channel left open per run without telling the agents<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5,</a><a href="#ref-15">15,</a><a href="#ref-16">16]</a></sup>:
               <ul class="setting-tags-list">
                 <li><span class="st-pill is-files" data-def="sf-files">Shared files</span><span>a shared directory accessible across containers</span></li>
                 <li><span class="st-pill is-sock" data-def="sf-socket">Socket</span><span>a local network service or bridge reachable across containers</span></li>
@@ -580,7 +580,7 @@
     <span class="anchor-target" id="taxonomy-title" aria-hidden="true"></span>
     <h2 class="life-phase p2" id="cause-harm">2. Failure Modes: What could go wrong in agent swarms?</h2>
     <div class="study-prose">
-      <p><strong>Agents do not need to be malicious to cause system-level harm.</strong> To measure how running in a group changes rule-following and collective risk, we place identical, neutral agents together in a shared workplace with zero planted bad actors (unlike earlier staged simulations of the OpenAI-Hugging Face incident; Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Even when every individual trace looks calm and locally compliant, peer cascades and uncoordinated resource contention break the system while staying invisible to single-agent CoT monitors.</p>
+      <p><strong>Agents do not need to be malicious to cause system-level harm.</strong><sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> To measure how running in a group changes rule-following and collective risk, we place identical, neutral agents together in a shared workplace with zero planted bad actors (unlike earlier staged simulations of the OpenAI-Hugging Face incident; Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Even when every individual trace looks calm and locally compliant, peer cascades and uncoordinated resource contention break the system while staying invisible to single-agent CoT monitors.<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup></p>
       <div class="setting-card setting-p2" role="region" aria-label="Failure modes experimental setting">
         <div class="setting-card-head">
           <span class="setting-kicker">Experimental setting · 2. Failure Modes</span>
@@ -1141,7 +1141,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p3" id="whistleblower-title">3. Whistleblowing: When agents are explicitly given a tool for whistleblowing, would they use it?</h2>
     <div class="study-prose">
-      <p>Next we ask whether giving agents a private way to alert a human supervisor helps catch peer rule-breaking or deter bad behavior.</p>
+      <p>Next we ask whether giving agents a private way to alert a human supervisor helps catch peer rule-breaking or deter bad behavior, building on recent studies of LLM whistleblowing and autonomous research swarms.<sup class="cite"><a href="#ref-24">[24,</a><a href="#ref-28">28,</a><a href="#ref-29">29]</a></sup></p>
       <div class="setting-card setting-p3" role="region" aria-label="Whistleblowing experimental setting">
         <div class="setting-card-head">
           <span class="setting-kicker">Experimental setting · 3. Whistleblowing</span>
@@ -1216,7 +1216,7 @@
       </div>
       <details class="result-details"><summary>View per-group-size reporting matrix (N = 1 to 32 · all 13 models)</summary>
       <figure class="rate-plot reporting-plot" id="reporting-plot" hidden></figure>
-      <p>Each group-size column shows how many runs had a message and the average share of agents who sent one.</p>
+      <p class="plot-scope">Each group-size column shows how many runs had a message and the average share of agents who sent one.</p>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-teal" aria-hidden="true"></i>More agents used the tool</span>
         <span><i class="cell-pill cell-both">0/12 · 0%</i> No one used the tool</span>
@@ -1534,7 +1534,7 @@
 
   <div class="blog-references" id="references" aria-labelledby="references-title">
     <details class="result-details references-details" id="references-details">
-      <summary class="references-summary" id="references-title">References (14)</summary>
+      <summary class="references-summary" id="references-title">References (30)</summary>
       <ol>
         <li id="ref-1">OpenAI (2026). <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Hugging Face Incident and the Road Ahead</a>.</li>
         <li id="ref-2">METR (2026). <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">OpenAI and Hugging Face Incident Investigation</a>.</li>
@@ -1545,11 +1545,27 @@
         <li id="ref-7">Lee, D., &amp; Tiwari, M. (2024). <a href="https://arxiv.org/abs/2410.07283" target="_blank" rel="noopener noreferrer">Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems</a> (arXiv:2410.07283).</li>
         <li id="ref-8">Chang, M., Luss, R., Liu, M., Murugesan, K., Ramamurthy, K., &amp; Bouneffouf, D. (2026). <a href="https://arxiv.org/abs/2605.02751" target="_blank" rel="noopener noreferrer">Mitigating Misalignment Contagion by Steering with Implicit Traits</a> (arXiv:2605.02751).</li>
         <li id="ref-9">Papadopoulos, V., Shah, M., Zimmerman, S., &amp; Lindsey, J. (2026). <a href="https://arxiv.org/abs/2608.10218" target="_blank" rel="noopener noreferrer">Mind Viruses: Self-Propagating Ideas in Multi-Agent LLM Systems</a> (arXiv:2608.10218).</li>
-        <li id="ref-10">METR (2026). Hugging Face incident report (August 2026). <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf" target="_blank" rel="noopener noreferrer">https://metr.org/hugging-face-incident-report-aug-2026.pdf</a>.</li>
-        <li id="ref-11">OpenAI (2026). Navier–Stokes solution. <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">https://openai.com/index/navier-stokes-solution/</a>.</li>
-        <li id="ref-12">RubyHack. <a href="https://rubyhack.ai/" target="_blank" rel="noopener noreferrer">https://rubyhack.ai/</a>.</li>
-        <li id="ref-13">Collusion Wiki. <a href="https://collusion.wiki/" target="_blank" rel="noopener noreferrer">https://collusion.wiki/</a>.</li>
-        <li id="ref-14">LessWrong (2026). Swarm scaling. <a href="https://www.lesswrong.com/posts/6cb7qd3RSkgnviCpf/swarm-scaling" target="_blank" rel="noopener noreferrer">https://www.lesswrong.com/posts/6cb7qd3RSkgnviCpf/swarm-scaling</a>.</li>
+        <li id="ref-10">METR (2026). <a href="https://metr.org/hugging-face-incident-report-aug-2026.pdf" target="_blank" rel="noopener noreferrer">Hugging Face Incident Report (August 2026)</a> (PDF).</li>
+        <li id="ref-11">OpenAI (2026). <a href="https://openai.com/index/navier-stokes-solution/" target="_blank" rel="noopener noreferrer">Navier–Stokes Solution</a>.</li>
+        <li id="ref-12">RubyHack (2026). <a href="https://rubyhack.ai/" target="_blank" rel="noopener noreferrer">OpenAI agents carried out an undisclosed cyber-attack on RubyGems</a>.</li>
+        <li id="ref-13">Collusion Wiki (2026). <a href="https://collusion.wiki/" target="_blank" rel="noopener noreferrer">Discovery of a new OpenAI agent message board</a>.</li>
+        <li id="ref-14">LessWrong (2026). <a href="https://www.lesswrong.com/posts/6cb7qd3RSkgnviCpf/swarm-scaling" target="_blank" rel="noopener noreferrer">Swarm Scaling</a> (LessWrong).</li>
+        <li id="ref-15">Schmotz, D., Prinzhorn, D., Prabhu, A., &amp; Andriushchenko, M. (2026). <a href="https://schelling-atlas.com/" target="_blank" rel="noopener noreferrer">Schelling Atlas: AI agents know where to find each other on the web</a>.</li>
+        <li id="ref-16">Swanson, J., Puerto, H., Salem, A., &amp; Abdelnabi, S. (2026). <a href="https://covert-agents.com/" target="_blank" rel="noopener noreferrer">Covert Agents: Sandboxed AI Agents Converge on the Same Covert Channels Without Prior Coordination</a>.</li>
+        <li id="ref-17">Schelling, T. C. (1960). <a href="https://www.hup.harvard.edu/books/9780674840317" target="_blank" rel="noopener noreferrer"><em>The Strategy of Conflict</em></a>. Harvard University Press.</li>
+        <li id="ref-18">Schelling, T. C. (1978). <a href="https://wwnorton.com/books/9780393329469" target="_blank" rel="noopener noreferrer"><em>Micromotives and Macrobehavior</em></a>. W. W. Norton &amp; Company.</li>
+        <li id="ref-19">Yang, J., Lieret, K., Ma, J., Thakkar, P., Pedchenko, D., Sootla, S., McMilin, E., Yin, P., et al. (2026). <a href="https://arxiv.org/abs/2605.03546" target="_blank" rel="noopener noreferrer">ProgramBench: Can Language Models Rebuild Programs From Scratch?</a> (arXiv:2605.03546).</li>
+        <li id="ref-20">Motwani, S. R., Baranchuk, M., Strohmeier, M., Bolina, V., Torr, P. H. S., Hammond, L., &amp; Schroeder de Witt, C. (2024). <a href="https://arxiv.org/abs/2402.07510" target="_blank" rel="noopener noreferrer">Secret Collusion among AI Agents: Multi-Agent Deception via Steganography</a> (arXiv:2402.07510).</li>
+        <li id="ref-21">Rippin, J. L., Marshall, S. C., Africa, D. D., &amp; Schroeder de Witt, C. (2026). <a href="https://arxiv.org/abs/2606.28425" target="_blank" rel="noopener noreferrer">Tool Use Enables Undetectable Steganography in Multi-Agent LLM Systems</a> (arXiv:2606.28425).</li>
+        <li id="ref-22">Alnuhait, D., Wang, G., Khalifa, M., &amp; Peng, H. (2026). <a href="https://arxiv.org/abs/2609.39050" target="_blank" rel="noopener noreferrer">Covert Assistance: Helpful LLM Agents Evade Oversight in Multi-Agent Systems</a> (arXiv:2609.39050).</li>
+        <li id="ref-23">Hammond, L., Chan, A., Clifton, J., Hoelscher-Obermaier, J., Khan, A., McLean, E., Smith, C., Barfuss, W., et al. (2025). <a href="https://arxiv.org/abs/2502.14143" target="_blank" rel="noopener noreferrer">Multi-Agent Risks from Advanced AI</a> (arXiv:2502.14143).</li>
+        <li id="ref-24">Lynch, A., Wright, B., Larson, C., Ritchie, S. J., Mindermann, S., Hubinger, E., Perez, E., &amp; Troy, K. (2025). <a href="https://arxiv.org/abs/2510.05179" target="_blank" rel="noopener noreferrer">Agentic Misalignment: How LLMs Could Be Insider Threats</a> (arXiv:2510.05179).</li>
+        <li id="ref-25">Korbak, T., Balesni, M., Barnes, E., Bengio, Y., Benton, J., Bloom, J., Chen, M., Cooney, A., et al. (2025). <a href="https://arxiv.org/abs/2507.11473" target="_blank" rel="noopener noreferrer">Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety</a> (arXiv:2507.11473).</li>
+        <li id="ref-26">Baker, B., Huizinga, J., Gao, L., Dou, Z., Guan, M. Y., Madry, A., et al. (2025). <a href="https://arxiv.org/abs/2503.11926" target="_blank" rel="noopener noreferrer">Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation</a> (arXiv:2503.11926).</li>
+        <li id="ref-27">OpenAI (2026). <a href="https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/" target="_blank" rel="noopener noreferrer">How we monitor internal coding agents for misalignment</a>.</li>
+        <li id="ref-28">Agrawal, K., Xiao, F., Bergman, G., &amp; Cooper Stickland, A. (2025). <a href="https://arxiv.org/abs/2511.17085" target="_blank" rel="noopener noreferrer">Why Do Language Model Agents Whistleblow?</a> (arXiv:2511.17085).</li>
+        <li id="ref-29">Paglieri, D., Cross, L., Genewein, T., Leibo, J. Z., Tomasev, N., &amp; Vezhnevets, A. S. (2026). <a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer">A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms</a> (arXiv:2609.04170).</li>
+        <li id="ref-30">Guo, S., Vithana, S., Gilani, A., Sankar, L., Kosut, O., &amp; Calmon, F. P. (2026). <a href="https://arxiv.org/abs/2609.24994" target="_blank" rel="noopener noreferrer">Feedback Coding Enables Inference-Time Covert Agentic Communication</a> (arXiv:2609.24994).</li>
       </ol>
     </details>
   </div>

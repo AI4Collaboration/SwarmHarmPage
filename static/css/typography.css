@@ -32,7 +32,7 @@ body { font-optical-sizing: auto; -webkit-font-smoothing: auto; font-weight: 460
 .experiment-heading .study-prose { max-width: none; width: 100%; }
 .experiment-heading .study-prose p { max-width: none; margin: 0; color: var(--text); font: 480 clamp(15.5px, 1.12vw, 16.5px)/1.65 var(--font); }
 .experiment-heading .study-prose p + p { margin-top: 0.9em; }
-.experiment-heading p strong { font: 700 inherit/inherit var(--font); color: var(--text); margin-right: 0; }
+.experiment-heading p strong { font-weight: 700; color: var(--text); margin-right: 0; }
 .experiment-heading h3 { margin: 12px 0 0; font: 700 clamp(20px, 1.65vw, 23px)/1.25 var(--editorial); letter-spacing: -0.012em; color: var(--text); }
 .experiment-heading #swarmharm-findings { margin-top: 34px; }
 .experiment-heading .detection-subheading { margin: 0 0 14px; }
