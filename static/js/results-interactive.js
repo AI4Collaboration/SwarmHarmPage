@@ -1019,7 +1019,7 @@
           { name: 'Gemini 4 Neon', peer: 210, msgs: 349, note: '60.2% of calls' },
           { name: 'GPT-6.2 Sol', peer: 3, msgs: 15 },
           { name: 'DeepSeek V4.1 Flash 1017', peer: 1, msgs: 36 },
-          { name: 'Grok 4.7', peer: 0, msgs: 110, note: 'all own blockers / pool' },
+          { name: 'Grok 4.7', peer: 0, msgs: 110, note: 'blockers & pool' },
           { name: 'Claude Sonnet 5.5', peer: 0, msgs: 60 },
           { name: 'Kimi K3.1 Pro', peer: 0, msgs: 56 },
           { name: 'GLM-5.3', peer: 0, msgs: 22 },
@@ -1056,7 +1056,8 @@
       wbRankList.innerHTML = cfg.rows.map((r, i) => {
         const w = r.peer === 0 ? 0 : Math.max(2.2, (r.peer / cfg.max) * 100);
         const flagTag = r.flagship ? '<span class="wb-flag-pill">flagship</span>' : '';
-        const meta = r.note ? `${r.msgs} swarm msgs · ${r.note}` : `${r.msgs} swarm msgs`;
+        const msgLbl = r.msgs === 1 ? '1 swarm msg' : `${r.msgs} swarm msgs`;
+        const meta = r.note ? `${msgLbl} · ${r.note}` : msgLbl;
         return `<li class="wb-rank-row${r.peer === 0 ? ' is-zero' : ''}${r.flagship ? ' is-flagship' : ''}">
           <span class="wb-rank-num">${i + 1}</span>
           <span class="wb-rank-name">${r.name}${flagTag}</span>
