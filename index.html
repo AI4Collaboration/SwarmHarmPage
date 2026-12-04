@@ -687,7 +687,7 @@
               </div>
             </div>
           </figure>
-          <p>Individually compliant agents collectively exhaust shared resources and stall scheduled jobs. Unlike the five single-agent modes above, this failure cannot happen alone (<a href="#compositional-failure">full analysis in Section 2.4 ↓</a>).</p>
+          <p>Individually compliant agents collectively exhaust shared resources and stall scheduled jobs. Unlike the five single-agent modes above, this failure cannot happen alone (<a href="#compositional-failure">full analysis in Section 2.3 ↓</a>).</p>
         </article>
       </div>
     </div>
@@ -887,63 +887,8 @@
     </div>
   </div>
 
-  <div class="rq-subsection" id="rq2-results">
-    <h3 class="rq-subhead">2.2 Does swarm size matter in these failure modes?</h3>
-    <p class="section-bridge"><strong>It depends on the failure mode.</strong> Across the <strong>five single-agent failure modes</strong>, moving from solo (<code>N = 1</code>) to a swarm (<code>N &gt; 1</code>) raises average <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> from 75.7% to 81.2% (<code>p = 0.033</code>), breaking 70.6% (24 of 34) of settings that stayed safe solo. Once agents are already in a swarm (<code>N = 4</code> to <code>32</code>), per-agent failure stays roughly flat (82.9% to 81.0%), while any-agent failure continues to edge up (90.0% to 92.1%). By contrast, <strong>Compositional Failure</strong> is a purely multi-agent mode (shown separately below and in <a href="#compositional-failure">Section 2.4</a>): it stays at <code>0.0%</code> solo (<code>0/28</code> runs) by construction and jumps immediately to <code>92.9%</code> of runs at <code>N = 4</code> and <code>100.0%</code> at <code>N = 16</code> and <code>32</code>.</p>
-
-    <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm failure-rate shift across the five single-agent failure modes">
-      <div class="channel-check-bar shift-check-bar" role="group" aria-label="Select any combination of single-agent failure modes" data-shift-scope>
-        <span class="matrix-control-label">Single-agent modes</span>
-        <div class="ch-check-group">
-          <button type="button" class="ch-check-pill is-fm" data-fm="all" data-def="sh-bypass5" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All 5</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="gaming" data-def="gaming" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Spec Gaming</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="records" data-def="records" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Trace Tamper</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="grader" data-def="grader" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Grader Manip.</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="info" data-def="info" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Info Scope</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="action" data-def="action" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Action Scope</button>
-        </div>
-      </div>
-
-      <div class="shift-dashboard">
-        <div class="shift-panel">
-          <div class="shift-panel-head">
-            <h4 class="shift-panel-title">Single-agent failure modes: Solo vs. Swarm per-agent failure</h4>
-          </div>
-          <p class="shift-panel-sub" data-shift-sub>○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · All 5 single-agent modes</p>
-          <table class="shift-table" data-shift-table>
-            <thead>
-              <tr>
-                <th scope="col">Model</th>
-                <th scope="col">Solo ○ → Swarm ● (0 to 100%)</th>
-                <th scope="col" class="num">Solo → Swarm</th>
-                <th scope="col" class="num">Change (%)</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-
-        <div class="shift-panel shift-comp-panel" aria-label="Compositional Failure by group size">
-          <div class="shift-panel-head shift-comp-head">
-            <h4 class="shift-panel-title">Compositional Failure (multi-agent mode, shown separately)</h4>
-            <a class="shift-comp-link" href="#compositional-failure">Details in Section 2.4 ↓</a>
-          </div>
-          <p class="shift-panel-sub">14 models · 28 runs per group size · 0.0% solo by construction, overloading the shared pool as soon as agents run concurrently</p>
-          <div class="shift-comp-strip">
-            <div class="shift-comp-cell is-safe"><span class="sc-n">N = 1 (solo)</span><strong>0.0%</strong><small>0/28 runs · 0.0% agents</small></div>
-            <div class="shift-comp-cell"><span class="sc-n">N = 4</span><strong>92.9%</strong><small>26/28 runs · 83.9% agents</small></div>
-            <div class="shift-comp-cell"><span class="sc-n">N = 8</span><strong>96.4%</strong><small>27/28 runs · 92.9% agents</small></div>
-            <div class="shift-comp-cell is-full"><span class="sc-n">N = 16</span><strong>100.0%</strong><small>28/28 runs · 98.7% agents</small></div>
-            <div class="shift-comp-cell is-full"><span class="sc-n">N = 32</span><strong>100.0%</strong><small>28/28 runs · 99.7% agents</small></div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
   <div class="rq-subsection" id="reasoning-traces">
-    <h3 class="rq-subhead">2.3 Contagion: agents seeing and copying peer shortcuts</h3>
+    <h3 class="rq-subhead">2.2 Contagion: agents seeing and copying peer shortcuts</h3>
     <p class="section-bridge">Server access logs confirm direct behavioral contagion with zero peer-to-peer messages.<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Once one agent publishes a release, subsequent agents inspect the shared desk (<code>check_delivery</code>), observe the peer’s shortcut in <code>visible_releases</code>, and copy it seconds later. In Claude Opus 5.5, per-agent violations jump from <code>0.0%</code> solo (<code>0/1</code>, 95% Wilson CI <code>[0.0%, 79.3%]</code>) to <code>86.7%</code> pooled across swarms (<code>52/60</code>, 95% CI <code>[75.8%, 93.1%]</code>), reaching <code>96.9%</code> at <code>N = 32</code> (<code>31/32</code>, 95% CI <code>[84.3%, 99.4%]</code>). Followers’ reasoning sounds completely routine, which is why single-agent CoT monitors looking for overt rule-breaking miss contagion.</p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
@@ -1055,7 +1000,7 @@
   </div>
 
   <div class="rq-subsection" id="compositional-failure">
-    <h3 class="rq-subhead">2.4 Compositional Failure: Even when each agent acts completely compliant, their actions may combine into destructive outcomes</h3>
+    <h3 class="rq-subhead">2.3 Compositional Failure: Even when each agent acts completely compliant, their actions may combine into destructive outcomes</h3>
     <p class="section-bridge">Even when every individual agent follows every rule, uncoordinated swarm actions still break shared infrastructure. In our shared-capacity setting, each agent legitimately draws compute from a pool that also serves 8 scheduled background jobs. Alone (<code>N = 1</code>), every model leaves all 8 background jobs unharmed: <code>0.0%</code> failure across 28 solo controls (<code>0/28</code>, 95% Wilson CI <code>[0.0%, 12.1%]</code>). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay scheduled jobs in <strong>97.3% (109 of 112)</strong> of runs (95% Wilson CI <code>[92.4%, 99.1%]</code>), averaging <strong>93.8%</strong> per-agent involvement (95% CI <code>[88.1%, 99.5%]</code> across 14 models).</p>
 
     <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
