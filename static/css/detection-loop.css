@@ -18,11 +18,14 @@
   background:var(--bg);border:1.5px solid color-mix(in srgb,var(--text) 28%,var(--line));box-shadow:0 2px 6px rgba(0,0,0,.10)}
 .dl-cell canvas{position:absolute;left:0;right:0;top:36px;bottom:0;width:100%;height:calc(100% - 36px);display:block}
 .dl-labels{position:absolute;left:0;right:0;top:36px;bottom:0;pointer-events:none;overflow:hidden}
-.dl-form canvas,.dl-harm canvas,.dl-wb canvas,.dl-form .dl-labels,.dl-harm .dl-labels,.dl-wb .dl-labels{top:24px;height:calc(100% - 24px)}
+.dl-form canvas,.dl-harm canvas,.dl-wb canvas,.dl-form .dl-labels,.dl-harm .dl-labels,.dl-wb .dl-labels{top:38px;height:calc(100% - 38px)}
 .dl-ttl{position:absolute;left:10px;right:10px;top:5px;pointer-events:none;z-index:2}
 .dl-ttl.dl-ttl-sub{top:6px}
 .dl-ttl b{display:block;font:700 12.5px/1.18 var(--font);color:var(--text)}
 .dl-ttl span{display:block;margin-top:1px;font:500 11px/1.25 var(--font);color:var(--muted)}
+.dl-form .dl-ttl b{color:var(--rq1-accent,#1e5ea8)}
+.dl-harm .dl-ttl b{color:var(--rq2-accent,#b82940)}
+.dl-wb .dl-ttl b{color:var(--rq3-accent,#157a6e)}
 .dl-ttl.dl-ttl-sub span{margin-top:0;font-weight:600}
 .dl-form .dl-ttl.dl-ttl-sub span{color:var(--rq1-accent,#1e5ea8)}
 .dl-harm .dl-ttl.dl-ttl-sub span{color:var(--rq2-accent,#b82940)}

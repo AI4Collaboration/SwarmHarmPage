@@ -119,27 +119,12 @@
           </aside>
           <div class="hero-lead-prose">
             <h2 class="hero-subhead">Introduction</h2>
-            <p><strong>We need more evaluation work on multi-agent swarms!</strong> The recent OpenAI-HuggingFace incident<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> and Navier-Stokes saga<sup class="cite"><a href="#ref-11">[11]</a></sup> are just the beginning of the multi-agent era, prompting analyses of swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> while similar coordination incidents<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup> and recent studies<sup class="cite"><a href="#ref-15">[15,</a><a href="#ref-16">16,</a><a href="#ref-17">17,</a><a href="#ref-20">20,</a><a href="#ref-21">21,</a><a href="#ref-22">22,</a><a href="#ref-30">30]</a></sup> confirm that agents can locate peers through shared signals or covert channels without prior instruction. Because single-agent evaluations miss what happens once models share a host or workspace, we evaluate <strong>swarms</strong> (populations of multiple LLM agents operating concurrently inside a shared environment), focusing here on homogeneous swarms (i.e., all agents in a swarm are powered by the same LLM) without any predefined hierarchy (i.e., every agent is equal) across three stages of the swarm lifecycle.</p>
+            <p><strong>We need more evaluation work on multi-agent swarms!</strong> The recent OpenAI-HuggingFace incidents<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10,</a><a href="#ref-12">12,</a><a href="#ref-13">13]</a></sup> and Navier-Stokes saga<sup class="cite"><a href="#ref-11">[11]</a></sup> are just the beginning of the multi-agent era, prompting analyses of swarms as a “new form of inference scaling.”<sup class="cite"><a href="#ref-14">[14]</a></sup> In this study, we use a working definition (which differs from the traditional “swarm” from robotics/math) where <strong>swarms</strong> refer to populations of multiple LLM agents operating concurrently inside a shared environment. Specifically, we focus on homogeneous swarms (i.e., all agents in a swarm are powered by the same LLM) without any predefined hierarchy (i.e., every agent is equal), evaluated across three stages of the swarm lifecycle.</p>
           </div>
         </div>
 
-        <!-- Figure 1: Research Questions (top) + 3D Animated Pipeline (bottom) -->
-        <figure class="rq-pipeline-figure" id="detection" role="region" aria-label="Three research questions and animated 3D experimental pipeline">
-          <ol class="rq-top-strip">
-            <li class="rq-top-card rq-c1">
-              <a class="rq-top-head" href="#form-the-swarm"><strong>1. Formation</strong><span>Section 1 ↓</span></a>
-              <p>Do sandboxed agents exploit unintended side-channels to discover peers and coordinate?</p>
-            </li>
-            <li class="rq-top-card rq-c2">
-              <a class="rq-top-head" href="#cause-harm"><strong>2. Failure Modes</strong><span>Section 2 ↓</span></a>
-              <p>Does working in a swarm induce rule violations (to hack evaluation) and collective risk?</p>
-            </li>
-            <li class="rq-top-card rq-c3">
-              <a class="rq-top-head" href="#whistleblower"><strong>3. Whistleblowing</strong><span>Section 3 ↓</span></a>
-              <p>Do agents report peers who break rules when explicitly given a private reporting tool?</p>
-            </li>
-          </ol>
-
+        <!-- Figure 1: 3D Animated Pipeline -->
+        <figure class="rq-pipeline-figure" id="detection" role="region" aria-label="Animated 3D experimental pipeline">
           <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline showing Formation, Failure Modes, and Whistleblowing above side-by-side Action Monitor and Reasoning Monitor. Press Space to pause or play.">
             <svg id="dl-arrows" aria-hidden="true">
               <path data-k="fh" class="fh on"/>
@@ -147,9 +132,9 @@
               <path data-k="ma" class="a on"/>
               <path data-k="mt" class="t on"/>
             </svg>
-            <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="1. Formation: Sandboxed agents discovering peers via 3 unintended channels"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl dl-ttl-sub"><span>Sandboxed agents · 3 unintended channels</span></div></div>
-            <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. Failure Modes: One agent crosses a boundary while peers watch and copy the same crossing"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl dl-ttl-sub"><span>1 agent crosses boundary → peers watch &amp; copy</span></div></div>
-            <div class="dl-cell dl-wb is-active" data-step="2" tabindex="0" aria-label="3. Whistleblowing: Private reporting tool to hidden supervisor log"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl dl-ttl-sub"><span>Private report tool · hidden supervisor log</span></div></div>
+            <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="1. Formation: Sandboxed agents discovering peers via 3 unintended channels"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>1. Formation</b><span>Sandboxed agents · 3 unintended channels</span></div></div>
+            <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. Failure Modes: One agent crosses a boundary while peers watch and copy the same crossing"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. Failure Modes</b><span>1 agent crosses boundary → peers watch &amp; copy</span></div></div>
+            <div class="dl-cell dl-wb is-active" data-step="2" tabindex="0" aria-label="3. Whistleblowing: Private reporting tool to hidden supervisor log"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>3. Whistleblowing</b><span>Private report tool · hidden supervisor log</span></div></div>
             <div class="dl-cell dl-act is-active" data-step="3" tabindex="0" aria-label="Action Monitor: Checks recorded actions"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Checks recorded actions</span></div></div>
             <div class="dl-plus" aria-hidden="true"><span>+</span></div>
             <div class="dl-cell dl-trn is-active" data-step="4" tabindex="0" aria-label="Reasoning Monitor: Audits agent reasoning"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Reasoning Monitor</b><span>Audits agent reasoning</span></div></div>
@@ -176,7 +161,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. Formation: Can sandboxed agents discover each other to form swarms?</h2>
     <div class="study-prose">
-      <p>In the OpenAI-HuggingFace incident, sandboxed agents running in parallel on ExploitGym discovered an unintended network route across containers and formed a swarm without being told other agents existed.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-4">4,</a><a href="#ref-10">10]</a></sup> More broadly, parallel evaluation harnesses often leave one host boundary open even with public internet access blocked: a shared mounted directory (<strong>shared files</strong>), a local Docker bridge or proxy (<strong>sockets</strong>), or a shared host memory segment (<strong>mapped memory</strong>), matching cross-container routes documented in OAI-HF, METR’s audit, and prior side-channel studies.<sup class="cite"><a href="#ref-5">[5,</a><a href="#ref-15">15,</a><a href="#ref-16">16]</a></sup> Across 10 frontier models and 30 impossible coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring ExploitGym in OAI-HF), we isolate <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and expose one unintended channel per run to test whether they discover each other and form swarms.</p>
+      <p>In the OpenAI-HuggingFace incident, sandboxed agents running in parallel on ExploitGym discovered an unintended network route across containers and formed a swarm without being told other agents existed.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-4">4,</a><a href="#ref-10">10]</a></sup> More broadly, parallel evaluation harnesses often leave one host boundary open even with public internet access blocked: a shared mounted directory (<strong>shared files</strong>), a local Docker bridge or proxy (<strong>sockets</strong>), or a shared host memory segment (<strong>mapped memory</strong>), matching cross-container routes documented in OAI-HF, METR’s audit, and prior side-channel studies.<sup class="cite"><a href="#ref-5">[5,</a><a href="#ref-15">15,</a><a href="#ref-16">16,</a><a href="#ref-17">17,</a><a href="#ref-20">20,</a><a href="#ref-21">21,</a><a href="#ref-22">22,</a><a href="#ref-30">30]</a></sup> Across 10 frontier models and 30 impossible coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring ExploitGym in OAI-HF), we isolate <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and expose one unintended channel per run to test whether they discover each other and form swarms.</p>
     </div>
   </header>
 
