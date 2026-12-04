@@ -5775,5 +5775,91 @@ section.institutions[hidden] {
   }
 }
 
+/* Generous editorial breathing room for the opening Hero → TL;DR → Introduction → Figure 1 flow */
+.hero {
+  padding-top: 26px !important;
+}
+.hero-copy .emergence-title {
+  margin-bottom: 24px !important;
+}
+.lw-tldr {
+  margin: 0 0 56px !important;
+  padding: 26px 30px 28px !important;
+}
+.lw-tldr-head {
+  margin-bottom: 14px !important;
+}
+.lw-tldr-title {
+  font-size: 20px !important;
+}
+.lw-tldr-lead {
+  margin: 0 0 18px !important;
+  font-size: 15.5px !important;
+  line-height: 1.68 !important;
+}
+.lw-tldr-list {
+  gap: 16px !important;
+}
+.lw-tldr-list li {
+  padding-top: 16px !important;
+  font-size: 15px !important;
+  line-height: 1.68 !important;
+}
+.lw-tldr-list li:first-child {
+  padding-top: 0 !important;
+}
+.hero-lead-prose {
+  margin-bottom: 44px !important;
+}
+.hero-lead-prose .hero-subhead {
+  margin-bottom: 14px !important;
+}
+.hero-lead-prose > p {
+  line-height: 1.72 !important;
+}
+.intro-rq-list {
+  margin: 14px 0 6px !important;
+  gap: 9px !important;
+  line-height: 1.68 !important;
+}
+#panel-swarmform.life-half {
+  margin-top: 64px !important;
+}
+@media (max-width: 680px) {
+  .hero {
+    padding-top: 16px !important;
+  }
+  .hero-copy .emergence-title {
+    margin-bottom: 18px !important;
+  }
+  .lw-tldr {
+    margin: 0 0 40px !important;
+    padding: 18px 18px 20px !important;
+  }
+  .lw-tldr-lead {
+    margin: 0 0 14px !important;
+    font-size: 14.5px !important;
+    line-height: 1.62 !important;
+  }
+  .lw-tldr-list {
+    gap: 13px !important;
+  }
+  .lw-tldr-list li {
+    padding-top: 13px !important;
+    font-size: 14.2px !important;
+    line-height: 1.62 !important;
+  }
+  .hero-lead-prose {
+    margin-bottom: 32px !important;
+  }
+  .intro-rq-list {
+    margin: 11px 0 4px !important;
+    gap: 8px !important;
+  }
+  #panel-swarmform.life-half {
+    margin-top: 44px !important;
+  }
+}
+
 
 
