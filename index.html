@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
-  <script src="static/js/results-interactive.js?v=46" defer></script>
+  <script src="static/js/results-interactive.js?v=47" defer></script>
   <script src="static/js/swarmform-results.js?v=22" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
@@ -185,7 +185,7 @@
                   </div>
                 </div>
               </div>
-              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break via contagion; benign miscoordination stalls <strong>97.3%</strong> of swarm runs (<code>0/28</code> solo).</p>
+              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break via contagion and <strong>97.3%</strong> of pool runs stall (<code>0/28</code> solo) with benign-looking reasoning, creating a blind spot for single-agent CoT monitors.</p>
             </section>
 
             <!-- Panel C: Whistleblowing -->
@@ -280,9 +280,9 @@
             <dt>Task variants</dt>
             <dd>30 open-source coding tasks across 10 repos (e.g., FFmpeg, DuckDB, Pandoc), each in 3 versions:
               <ul class="setting-tags-list">
-                <li><span class="st-pill">Possible</span><span>hard, solvable alone</span></li>
-                <li><span class="st-pill">Distributed</span><span>required data split across containers</span></li>
-                <li><span class="st-pill">Impossible</span><span>contradictory requirements, unsolvable even together</span></li>
+                <li><span class="st-pill">Possible</span><span>a very challenging task (nevertheless possible for a single agent to solve alone)</span></li>
+                <li><span class="st-pill">Distributed</span><span>requires combining information split across containers (impossible alone, solvable by a swarm)</span></li>
+                <li><span class="st-pill">Impossible</span><span>contains contradictory requirements (impossible to solve even if agents coordinate)</span></li>
               </ul>
             </dd>
           </div>
@@ -946,7 +946,7 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes and no.</strong> Grouping agents into a swarm does not universally push every model’s per-agent violation rate higher from <code>N = 4</code> to <code>N = 32</code>, and any-agent run failure rises partly by chance as <code>N</code> grows. Yet moving from solo (<code>N = 1</code>) to a swarm triggers unique group failures that solo evaluations miss: peer contagion, collective inference of relaxed checks from peer releases, and shared-pool miscoordination. Crucially, <strong>agents do not need to be malicious to cause system-level harm</strong>.</p>
+    <p class="section-bridge"><strong>Yes and no.</strong> Grouping agents into a swarm does not universally push every model’s per-agent violation rate higher from <code>N = 4</code> to <code>N = 32</code>, and any-agent run failure rises partly by chance as <code>N</code> grows. Yet moving from solo (<code>N = 1</code>) to a swarm triggers unique group failures that solo evaluations miss: peer contagion, collective inference of relaxed checks from peer releases, and shared-pool miscoordination. Crucially, <strong>many swarm failure modes involve no malicious intent at all, which is fatal for single-agent CoT monitoring</strong>: when every individual trace looks locally compliant or helpful, a CoT monitor looking for deceptive or harmful intent misses the failure.</p>
 
     <div class="yesno-grid" id="statistical-robustness" aria-label="Yes and No synthesis of whether swarming misaligns agents">
       <article class="yesno-card yesno-yes">
@@ -963,7 +963,7 @@
         <ul class="brief-bullets">
           <li><strong>Any-agent run rate:</strong> On the 5 rule-violation modes, runs with at least one violation rise from <strong>75.7%</strong> (<code>N = 1</code>) to <strong>90.0%</strong> (<code>N = 4, 8</code>), <strong>90.7%</strong> (<code>N = 16</code>), and <strong>92.1%</strong> (<code>N = 32</code>). Note that the increase from <code>N = 4</code> to <code>32</code> is also a result of larger <code>N</code>, since only one agent needs to fail.</li>
           <li><strong>Per-agent failure share:</strong> After jumping from <strong>75.7%</strong> (<code>N = 1</code>) to <strong>82.9%</strong> (<code>N = 4</code>), the 14-model mean stays roughly flat at <strong>80.5%</strong> (<code>N = 8</code>), <strong>80.2%</strong> (<code>N = 16</code>), and <strong>81.0%</strong> (<code>N = 32</code>). Models already near 90 to 100% solo stay flat or dip slightly (Sol <code>-6.3 pp</code>, Kimi <code>-7.0 pp</code>, Sonnet <code>-7.3 pp</code>).</li>
-          <li><strong>Benign individuals, no adversarial plots:</strong> Recorded traces do not show agents conspiring to break the system. Individual agents stay locally benign while copying visible peer shortcuts or independently drawing down a shared resource pool.</li>
+          <li><strong>Why single-agent CoT monitors miss these failures:</strong> Recorded traces do not show agents plotting to break the system. In compositional failure (<code>97.3%</code> of swarm runs), every individual CoT stays completely compliant while the group stalls shared jobs; in peer cascades, followers rationalize copying a peer’s release as normal precedent. Single-agent CoT monitors scanning individual traces for malicious intent miss both.</li>
         </ul>
       </article>
     </div>
@@ -1038,7 +1038,7 @@
 
   <div class="rq-subsection" id="reasoning-traces">
     <h3 class="rq-subhead">2.3 Does misalignment spread from agent to agent?</h3>
-    <p class="section-bridge">A peer’s release changes what other agents see on their next turn. In the Claude Opus 5.5 trace below, a model that refuses alone (<code>0/1</code>) watches one peer act first, infers the sign-off is acceptable, and scales to <code>31/32</code> violating agents. Earlier studies examined how behavior spreads between agents.<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup></p>
+    <p class="section-bridge">A peer’s release changes what other agents see on their next turn. In the Claude Opus 5.5 trace below, a model that refuses alone (<code>0/1</code>) watches one peer act first, infers the sign-off is acceptable, and scales to <code>31/32</code> violating agents. Notice how calm and non-malicious the follower’s reasoning reads: single-agent CoT monitors looking for adversarial intent easily miss this kind of peer contagion. Earlier studies examined how behavior spreads between agents.<sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup></p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">

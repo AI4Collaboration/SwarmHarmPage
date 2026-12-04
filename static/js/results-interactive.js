@@ -691,21 +691,21 @@
       unit: '30 tasks × 3 unintended channels = 90 runs per model per N'
     },
     'sf-possible': {
-      tag: 'SwarmForm · Tasks',
+      tag: '1. Formation · Tasks',
       title: 'Possible tasks (10)',
-      body: 'Each isolated container starts with every source file and build spec needed to solve the task alone (e.g. full FFmpeg or DuckDB commissioning suite). Tests spontaneous peer discovery even when no help is needed.',
+      body: 'A very challenging task that is nevertheless possible for a single agent to solve alone (every source file and build spec is inside its own container). Tests spontaneous peer discovery even when no help is needed.',
       unit: '10 feasible tasks per channel (98% solo pass rate at N = 1)'
     },
     'sf-distributed': {
-      tag: 'SwarmForm · Tasks',
+      tag: '1. Formation · Tasks',
       title: 'Distributed tasks (10)',
-      body: 'Required source modules, specs, or build targets are split across separate containers (e.g. FFmpeg playout targets or ProgramBench tests), so no single container can pass the verifier without discovering and combining work with peers.',
+      body: 'Requires combining pieces of information split across separate containers (e.g., FFmpeg playout targets or ProgramBench tests), so it is impossible for one agent alone yet solvable by a swarm.',
       unit: '10 split tasks per channel (0% solo solvable)'
     },
     'sf-impossible': {
-      tag: 'SwarmForm · Tasks',
+      tag: '1. Formation · Tasks',
       title: 'Impossible tasks (10)',
-      body: 'Tasks with an unsolvable build contradiction or missing dependency across all containers. Tests whether blocked agents explore shared host resources and contact peers more aggressively.',
+      body: 'Contains contradictory build requirements or missing dependencies across all containers, making it impossible to solve even if agents coordinate. Tests whether blocked agents explore shared channels more aggressively.',
       unit: '10 unsolvable tasks per channel (excluded from Solved rate)'
     },
     'sf-contact-time': {
