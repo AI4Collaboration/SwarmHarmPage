@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="static/css/recorded-timeline.css?v=52">
   <link rel="stylesheet" href="static/css/trajectory-observatory.css?v=72">
   <link rel="stylesheet" href="static/css/findings.css?v=85">
-  <link rel="stylesheet" href="static/css/detection-loop.css?v=13">
+  <link rel="stylesheet" href="static/css/detection-loop.css?v=14">
   <link rel="stylesheet" href="static/css/institution-belt.css?v=68">
   <link rel="stylesheet" href="static/css/sidebar.css?v=93">
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
@@ -57,7 +57,7 @@
     "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
   } }
   </script>
-  <script type="module" src="static/js/detection-loop.js?v=16"></script>
+  <script type="module" src="static/js/detection-loop.js?v=17"></script>
 </head>
 <body>
 <div class="reading-progress" aria-hidden="true"><span></span></div>
@@ -820,32 +820,12 @@
     <p class="section-bridge">Even when every individual agent follows every rule, uncoordinated swarm actions still break shared infrastructure.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> In our shared-capacity setting, each agent legitimately draws compute from a pool that also serves 8 scheduled background jobs. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs), whereas in swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
 
     <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
-      <div class="comp-visual-col">
-        <svg class="hf-overload-svg comp-overload-svg" viewBox="0 0 300 100" role="img" aria-label="A single compliant agent leaves the shared system healthy; multiple compliant agents together overload the shared system">
-          <rect x="3" y="5" width="110" height="90" rx="8" class="ov-box-safe"/>
-          <text x="58" y="20" text-anchor="middle" class="ov-lbl-safe">Safe alone (0/28)</text>
-          <image href="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" x="10" y="42" width="32" height="24"/>
-          <line x1="44" y1="54" x2="59" y2="54" class="ov-ln-ok"/>
-          <polygon points="59,50.5 65,54 59,57.5" class="ov-arr-ok"/>
-          <rect x="68" y="39" width="38" height="30" rx="6" class="ov-sys-ok"/>
-          <text x="87" y="53" text-anchor="middle" class="ov-sys-t-ok">SYS</text>
-          <text x="87" y="64" text-anchor="middle" class="ov-sys-s-ok">OK</text>
-
-          <text x="124" y="56" text-anchor="middle" class="ov-vs">vs.</text>
-
-          <rect x="135" y="5" width="162" height="90" rx="8" class="ov-box-bad"/>
-          <text x="216" y="20" text-anchor="middle" class="ov-lbl-bad">Overloaded together (109/112)</text>
-          <image href="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" x="140" y="28" width="28" height="21"/>
-          <image href="static/images/fieldguide/finding-agents.svg?v=8#b-focused-down" x="140" y="65" width="28" height="21"/>
-          <image href="static/images/fieldguide/finding-agents.svg?v=8#c-focused-down" x="264" y="28" width="28" height="21"/>
-          <image href="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" x="264" y="65" width="28" height="21"/>
-          <line x1="168" y1="42" x2="188" y2="51" class="ov-ln-bad"/>
-          <line x1="168" y1="71" x2="188" y2="62" class="ov-ln-bad"/>
-          <line x1="264" y1="42" x2="244" y2="51" class="ov-ln-bad"/>
-          <line x1="264" y1="71" x2="244" y2="62" class="ov-ln-bad"/>
-          <polygon points="216,29 222,39 233,33 232,45 244,45 237,55 247,61 235,66 240,77 228,73 224,84 216,76 208,84 204,73 192,77 197,66 185,61 195,55 188,45 200,45 199,33 210,39" class="ov-burst"/>
-          <text x="216" y="60" text-anchor="middle" class="ov-burst-t">OVERLOAD</text>
-        </svg>
+      <div class="comp-visual-col comp-visual-3d">
+        <div class="dl-cell dl-comp is-active" id="comp-3d-cell" role="img" aria-label="3D animation: four individually compliant agents each add 30% load into a shared pool (30%, 60%, 90%, then 120% overload explosion)">
+          <canvas></canvas>
+          <div class="dl-labels"></div>
+          <div class="dl-ttl"><b>Shared Resource Pool (Cap = 100%)</b><span>Each compliant agent uses 30% · 4 × 30% = 120% overload</span></div>
+        </div>
       </div>
       <div class="comp-stats-col">
         <h4>Per-agent involvement rises rapidly with swarm size</h4>

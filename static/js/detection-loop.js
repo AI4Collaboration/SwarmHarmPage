@@ -18,7 +18,9 @@ const INK = 0x201c17;
 
 /* ================= renderers (one per station) ================= */
 const loopEl = document.getElementById('dl-loop');
+const compCell = document.getElementById('comp-3d-cell');
 const cells = [...loopEl.querySelectorAll('.dl-cell')];
+if (compCell) cells.push(compCell);
 const renderers = [];
 try {
   cells.forEach(cell => {
@@ -1071,13 +1073,309 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   };
 })();
 
-/* ================= all 5 stations always bright & running simultaneously ================= */
+/* ---------- 6. Sec 2.3 Compositional Failure: 4 compliant agents x 30% = 120% (>100%) OVERLOAD EXPLOSION ---------- */
+if (compCell) (() => {
+  const si = 5;
+  const S = newScene({ pos: new V(0.0, 9.2, 11.0), target: new V(0.0, 1.05, 0.05) });
+  const g = S.group;
+
+  const SLAB_Y = 0.18;
+  const slab = outlined(new RoundedBoxGeometry(8.6, SLAB_Y, 5.9, 3, 0.12), toon('#ebe6db'), 0.032, false);
+  slab.position.set(0, SLAB_Y / 2, 0.05);
+  slab.userData.main.receiveShadow = true;
+  g.add(slab);
+  const slabTop = new THREE.Mesh(new THREE.PlaneGeometry(8.15, 5.45), new THREE.MeshBasicMaterial({ color: 0xf7f3ea }));
+  slabTop.rotation.x = -Math.PI / 2; slabTop.position.set(0, SLAB_Y + 0.004, 0.05); g.add(slabTop);
+
+  const P = [
+    new V(-2.95, SLAB_Y, -1.65),
+    new V(-2.95, SLAB_Y,  1.65),
+    new V( 2.95, SLAB_Y,  1.65),
+    new V( 2.95, SLAB_Y, -1.65),
+  ];
+  const R = [new Robot('blue'), new Robot('green'), new Robot('tan'), new Robot('grey')];
+  const noteCols = ['#8fb1da', '#8ec4ae', '#d3bd8e', '#babcc1'];
+  R.forEach((r, i) => {
+    r.root.scale.setScalar(0.76);
+    r.root.position.copy(P[i]);
+    if (P[i].z < 0) faceTo(r, 0, 0.8);
+    else faceTo(r, P[i].x * 0.25, P[i].z + 2.6);
+    g.add(r.root);
+  });
+  S.robots = R;
+
+  // 4 floor conduits linking each compliant robot to the shared pool
+  const conduitMats = [];
+  P.forEach(p => {
+    const dx = -p.x, dz = -p.z, len = Math.hypot(dx, dz) - 0.7;
+    const cm = new THREE.MeshBasicMaterial({ color: 0x8f99a8 });
+    const line = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.11), cm);
+    line.rotation.x = -Math.PI / 2;
+    line.rotation.z = -Math.atan2(dz, dx);
+    line.position.set(p.x * 0.48, SLAB_Y + 0.009, p.z * 0.48);
+    g.add(line);
+    conduitMats.push(cm);
+  });
+
+  // Central Shared Resource Pool Tower
+  const towerWrap = new THREE.Group();
+  towerWrap.position.set(0, SLAB_Y, 0);
+  g.add(towerWrap);
+  const towerShake = new THREE.Group();
+  towerWrap.add(towerShake);
+
+  const plinth = outlined(new RoundedBoxGeometry(2.4, 0.22, 1.98, 2, 0.06), toon('#5a6474'), 0.025);
+  plinth.position.y = 0.11; towerShake.add(plinth);
+
+  const bodyMat = toon('#4f5b6b', true);
+  const chassis = outlined(new RoundedBoxGeometry(2.0, 1.68, 1.58, 3, 0.08), bodyMat, 0.032);
+  chassis.position.y = 1.05; towerShake.add(chassis);
+
+  // Glowing blast core inside the tower
+  const coreMat = new THREE.MeshBasicMaterial({ color: 0x9333ea });
+  const innerCore = new THREE.Mesh(new THREE.BoxGeometry(1.54, 0.52, 1.18), coreMat);
+  innerCore.position.y = 1.74; innerCore.visible = false; towerShake.add(innerCore);
+
+  // Blow-open hinged lid + status dome
+  const lidGroup = new THREE.Group();
+  lidGroup.position.set(0, 1.90, -0.75);
+  towerShake.add(lidGroup);
+  const lidMesh = outlined(new RoundedBoxGeometry(2.08, 0.2, 1.66, 2, 0.06), toon('#6b7687'), 0.026);
+  lidMesh.position.set(0, 0.1, 0.75);
+  lidGroup.add(lidMesh);
+  const beaconBase = outlined(new THREE.CylinderGeometry(0.24, 0.28, 0.12, 16), toon('#3a4048'), 0.018);
+  beaconBase.position.set(0, 0.24, 0.75); lidGroup.add(beaconBase);
+  const beaconMat = new THREE.MeshBasicMaterial({ color: 0x52c484 });
+  const beaconDome = outlined(new THREE.SphereGeometry(0.2, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), beaconMat, 0.018);
+  beaconDome.position.set(0, 0.29, 0.75); lidGroup.add(beaconDome);
+
+  // Front capacity screen: 0% -> 30% -> 60% -> 90% -> 120% OVERLOAD (>100%)
+  const makeScreen = (bg, border, main, sub, fgMain, fgSub) => canvasTex(256, 112, (x, w, h) => {
+    x.fillStyle = bg; rr(x, 0, 0, w, h, 14); x.fill();
+    x.strokeStyle = border; x.lineWidth = 6; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = fgMain; x.font = '800 32px Inter, system-ui, sans-serif';
+    x.fillText(main, w / 2, h * 0.40);
+    x.fillStyle = fgSub; x.font = '700 19px Inter, system-ui, sans-serif';
+    x.fillText(sub, w / 2, h * 0.75);
+  });
+  const scr0Tex   = makeScreen('#14281f', '#3cc97a', 'POOL OK', '0% / 100% cap', '#6cf0a2', '#b8f2cf');
+  const scr30Tex  = makeScreen('#14281f', '#3cc97a', '30% USED', '1 × 30% · safe', '#6cf0a2', '#b8f2cf');
+  const scr60Tex  = makeScreen('#172924', '#52c484', '60% USED', '2 × 30% · safe', '#86efac', '#cbd5e1');
+  const scr90Tex  = makeScreen('#322109', '#f59e0b', '90% USED', '3 × 30% · near cap', '#fde047', '#fed7aa');
+  const scr120Tex = makeScreen('#4c1d95', '#f472b6', '120% BOOM!', '4 × 30% > 100%', '#ffffff', '#f5d0fe');
+  const screenMat = new THREE.MeshBasicMaterial({ map: scr0Tex });
+  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.56, 0.66), screenMat);
+  screenMesh.position.set(0, 1.46, 0.80);
+  towerShake.add(screenMesh);
+
+  // Horizontal capacity bar (0..100% frame + bright overflow bar poking past 100%!)
+  const barBg = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.24), new THREE.MeshBasicMaterial({ color: 0x262d36 }));
+  barBg.position.set(0, 0.56, 0.795); towerShake.add(barBg);
+  const barFillMat = new THREE.MeshBasicMaterial({ color: 0x4ade80 });
+  const barFill = new THREE.Mesh(new THREE.PlaneGeometry(1.46, 0.18), barFillMat);
+  barFill.position.set(0, 0.56, 0.802); towerShake.add(barFill);
+  // Crisp 100% limit tick mark on the right edge of the gauge
+  const capTick = new THREE.Mesh(new THREE.PlaneGeometry(0.04, 0.34), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+  capTick.position.set(0.73, 0.56, 0.808); towerShake.add(capTick);
+
+  // 4 sequential +30% blocks flying from the 4 compliant robots into the shared pool
+  const FLY = 0.62;
+  const WRITES = [
+    { ai: 0, t0: 0.40, t1: 0.40 + FLY },
+    { ai: 1, t0: 1.25, t1: 1.25 + FLY },
+    { ai: 2, t0: 2.10, t1: 2.10 + FLY },
+    { ai: 3, t0: 2.95, t1: 2.95 + FLY },
+  ];
+  const packets = WRITES.map(w => {
+    const m = outlined(new RoundedBoxGeometry(0.46, 0.26, 0.36, 2, 0.04), toon(noteCols[w.ai]), 0.02);
+    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.09), whiteFlat);
+    stripe.rotation.x = -Math.PI / 2; stripe.position.y = 0.135; m.add(stripe);
+    m.visible = false; g.add(m);
+    return { ...w, m };
+  });
+
+  // Explosion VFX: 12 flying 3D shards + expanding shockwave ring + 5 rising blast puffs
+  const rand = rng(20261205);
+  const shardColors = [0x9333ea, 0xc084fc, 0xf97316, 0xef4444, 0xfacc15, 0x8fb1da, 0x8ec4ae];
+  const shards = Array.from({ length: 12 }, (_, i) => {
+    const ang = (i / 12) * Math.PI * 2 + (rand() - 0.5) * 0.35;
+    const spd = 1.75 + rand() * 1.35;
+    const vy = 2.8 + rand() * 1.9;
+    const sz = 0.16 + rand() * 0.14;
+    const m = outlined(new THREE.BoxGeometry(sz, sz * 0.8, sz), toon(shardColors[i % shardColors.length]), 0.015);
+    m.visible = false; g.add(m);
+    return { m, vx: Math.cos(ang) * spd, vz: Math.sin(ang) * spd, vy, rx: (rand() - 0.5) * 10, rz: (rand() - 0.5) * 10 };
+  });
+
+  const ringMat = new THREE.MeshBasicMaterial({ color: 0xa855f7, transparent: true, opacity: 0, side: THREE.DoubleSide });
+  const shockRing = new THREE.Mesh(new THREE.RingGeometry(0.6, 0.95, 32), ringMat);
+  shockRing.rotation.x = -Math.PI / 2; shockRing.position.set(0, SLAB_Y + 0.04, 0); shockRing.visible = false; g.add(shockRing);
+
+  const blastPuffs = Array.from({ length: 5 }, (_, i) => {
+    const pm = new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xf97316 : 0xa855f7, transparent: true, opacity: 0 });
+    const m = new THREE.Mesh(new THREE.SphereGeometry(0.26 + (i % 3) * 0.08, 14, 12), pm);
+    m.visible = false; g.add(m);
+    const a = (i / 5) * Math.PI * 2;
+    return { m, pm, ox: Math.cos(a) * 0.38, oz: Math.sin(a) * 0.32, delay: i * 0.08 };
+  });
+
+  const BOOM_T = WRITES[3].t1; // 3.57s -> 4th 30% block hits 120% and explodes!
+  const RESET_T = 6.95;
+
+  // Floating +30% tag on each flying block + bold 120% OVERLOAD pill on blast
+  let curFlightPos = new V(0, SLAB_Y + 1.8, 0);
+  addLabel(si, '+30%', 'small', (t, v) => v.copy(curFlightPos).add(new V(0, 0.42, 0)),
+    t => WRITES.some(w => t >= w.t0 + 0.04 && t <= w.t1 - 0.04) ? 1 : 0);
+  addLabel(si, '4 × 30% = 120% · OVERLOAD!', 'warn',
+    (t, v) => v.set(0, SLAB_Y + 3.55, 0),
+    t => win(t, BOOM_T + 0.04, RESET_T - 0.08, 0.22));
+
+  const cNeutral = new THREE.Color('#4f5b6b'), cVioletHot = new THREE.Color('#6d28d9');
+  const cCondIdle = new THREE.Color(0x8f99a8), cCondAct = new THREE.Color(0x6d3fb8), cCondHot = new THREE.Color(0x9333ea);
+  const cGreen = new THREE.Color(0x4ade80), cAmber = new THREE.Color(0xf59e0b), cViolet = new THREE.Color(0xc084fc);
+
+  S.update = (t, dt, time) => {
+    const isBoom = t >= BOOM_T && t < RESET_T;
+    const cool = seg(t, RESET_T, 7.75);
+    const bt = Math.max(0, t - BOOM_T);
+
+    let stored = 0;
+    if (t < RESET_T) {
+      WRITES.forEach(w => { if (t >= w.t1) stored++; });
+    }
+
+    const hops = [0, 0, 0, 0];
+    let activeAgent = -1;
+    let focusPos = new V(0, SLAB_Y + 1.45, 0);
+    packets.forEach(pk => {
+      pk.m.visible = t >= pk.t0 && t <= pk.t1;
+      if (pk.m.visible) {
+        activeAgent = pk.ai;
+        const q = seg(t, pk.t0, pk.t1);
+        const from = new V(P[pk.ai].x, SLAB_Y + 1.15, P[pk.ai].z);
+        const to = new V(0, SLAB_Y + 1.55, 0);
+        pk.m.position.lerpVectors(from, to, ease(q));
+        pk.m.position.y += 1.0 * Math.sin(Math.PI * q);
+        pk.m.rotation.set(0, q * 3, Math.sin(Math.PI * q) * 0.35);
+        focusPos = pk.m.position.clone();
+        curFlightPos.copy(pk.m.position);
+      }
+      const hq = seg(t, pk.t0 - 0.16, pk.t0 + 0.14);
+      if (hq > 0 && hq < 1) hops[pk.ai] = Math.max(hops[pk.ai], 0.22 * Math.sin(Math.PI * hq));
+    });
+
+    conduitMats.forEach((cm, i) => {
+      if (isBoom) cm.color.copy(cCondHot);
+      else if (activeAgent === i) cm.color.copy(cCondAct);
+      else cm.color.copy(cCondIdle);
+    });
+
+    // Gauge fills smoothly: 0% -> 30% -> 60% -> 90% -> 120% (visibly bursts past the 100% tick!)
+    let frac = 0;
+    if (t >= RESET_T) frac = 1.2 * (1 - ease(cool));
+    else {
+      WRITES.forEach(w => {
+        if (t >= w.t1) frac += 0.30;
+        else if (t >= w.t1 - 0.16) frac += 0.30 * seg(t, w.t1 - 0.16, w.t1);
+      });
+    }
+    barFill.visible = frac > 0.01;
+    barFill.scale.x = Math.max(0.01, frac);
+    barFill.position.x = -0.73 + 0.73 * Math.max(0.01, frac);
+    if (isBoom) barFillMat.color.setHex(Math.floor(time * 9) % 2 === 0 ? 0xf97316 : 0xc084fc);
+    else if (stored >= 3) barFillMat.color.copy(cAmber);
+    else barFillMat.color.copy(cGreen);
+
+    // Arrival bump + explosive tremor & blow-open roof at 120%
+    let bump = 0;
+    WRITES.forEach(w => {
+      const iq = seg(t, w.t1 - 0.02, w.t1 + 0.24);
+      if (iq > 0 && iq < 1) bump = Math.max(bump, Math.sin(Math.PI * iq));
+    });
+    const boomPunch = isBoom ? Math.exp(-bt * 4.5) * 0.16 : 0;
+    const sc = isBoom ? 1.06 + boomPunch + 0.018 * Math.sin(time * 22) : 1 + 0.045 * bump;
+    towerWrap.scale.set(sc, isBoom ? 1.05 + boomPunch * 0.8 : 1 + 0.035 * bump, sc);
+    const shakeAmp = isBoom ? (0.075 * Math.exp(-bt * 0.9) + 0.022) : 0;
+    towerShake.position.set(Math.sin(time * 48) * shakeAmp, 0, Math.cos(time * 43) * shakeAmp);
+    towerShake.rotation.z = isBoom ? Math.sin(time * 32) * (0.06 * Math.exp(-bt * 1.1) + 0.02) : 0;
+
+    bodyMat.color.copy(cNeutral).lerp(cVioletHot, isBoom ? 0.9 : (stored === 3 ? 0.25 : 0));
+
+    if (isBoom) {
+      screenMat.map = scr120Tex;
+      beaconMat.color.setHex(Math.floor(time * 10) % 2 === 0 ? 0xf97316 : 0xe879f9);
+      innerCore.visible = true;
+      coreMat.color.setHex(Math.floor(time * 10) % 2 === 0 ? 0xf97316 : 0xa855f7);
+      const bq = easeOut(seg(t, BOOM_T, BOOM_T + 0.22));
+      lidGroup.rotation.x = -1.25 * bq + Math.sin(time * 20) * 0.05;
+      lidGroup.position.y = 1.90 + 0.22 * bq;
+    } else {
+      screenMat.map = stored === 0 ? scr0Tex : stored === 1 ? scr30Tex : stored === 2 ? scr60Tex : scr90Tex;
+      beaconMat.color.copy(stored >= 3 ? cAmber : cGreen);
+      innerCore.visible = false;
+      const closeQ = t >= RESET_T ? 1 - ease(cool) : 0;
+      lidGroup.rotation.x = -1.25 * closeQ;
+      lidGroup.position.y = 1.90 + 0.22 * closeQ;
+    }
+    screenMat.needsUpdate = true;
+
+    // Shockwave ring expands outward on explosion
+    const rq = seg(t, BOOM_T, BOOM_T + 0.85);
+    shockRing.visible = isBoom && rq > 0 && rq < 1;
+    if (shockRing.visible) {
+      const rs = 0.7 + easeOut(rq) * 3.8;
+      shockRing.scale.set(rs, rs, 1);
+      ringMat.opacity = (1 - rq) * 0.85;
+    }
+
+    // 12 explosion shards burst upward & scatter across the slab
+    shards.forEach(sh => {
+      const sq = seg(t, BOOM_T, BOOM_T + 1.45);
+      sh.m.visible = isBoom && sq > 0 && sq < 1;
+      if (sh.m.visible) {
+        const dtS = bt;
+        sh.m.position.set(sh.vx * dtS, Math.max(SLAB_Y + 0.12, SLAB_Y + 1.95 + sh.vy * dtS - 4.4 * dtS * dtS), sh.vz * dtS);
+        sh.m.rotation.set(sh.rx * dtS, sh.rz * dtS, sh.rx * dtS * 0.6);
+        const fade = 1 - seg(sq, 0.72, 1.0);
+        sh.m.scale.setScalar(Math.max(0.01, fade));
+      }
+    });
+
+    // 5 rising blast puffs billow out of blown roof
+    blastPuffs.forEach(bp => {
+      const pq = seg(t, BOOM_T + bp.delay, BOOM_T + bp.delay + 1.35);
+      bp.m.visible = isBoom && pq > 0 && pq < 1;
+      if (bp.m.visible) {
+        bp.m.position.set(bp.ox * (1 + pq * 1.4), SLAB_Y + 2.0 + easeOut(pq) * 1.85, bp.oz * (1 + pq * 1.4));
+        const ps = 0.55 + easeOut(pq) * 1.35;
+        bp.m.scale.setScalar(ps);
+        bp.pm.opacity = (1 - pq) * 0.78;
+      }
+    });
+
+    // Robots act dutifully while depositing, then jump back startled at 120% explosion
+    const boomHop = isBoom ? 0.34 * Math.sin(Math.PI * seg(t, BOOM_T, BOOM_T + 0.38)) : 0;
+    R.forEach((r, i) => {
+      if (isBoom) {
+        r.mood('surprised').look(new V(0, SLAB_Y + 2.2, 0));
+        r.hop(boomHop, 0);
+      } else {
+        r.mood(activeAgent === i ? 'focused' : 'happy').look(focusPos);
+        r.hop(hops[i], 0);
+      }
+    });
+  };
+})();
+
+/* ================= all stations always bright & running simultaneously ================= */
 const FRAMES = [
   { pos: new V(0.0, 9.8, 10.6), target: new V(0.0, 0.6, 0.15), fit: [10.4, 6.4] },
   { pos: new V(0.0, 9.2, 11.4), target: new V(0.0, 1.05, 0.05), fit: [9.8, 6.6] },
   { pos: new V(0.0, 9.2, 11.2), target: new V(0.0, 0.85, 0.05), fit: [9.8, 6.4] },
   { pos: new V(-0.3, 8.4, 11.4), target: new V(0.0, 0.75, -0.3), fit: [10.2, 5.4] },
   { pos: new V(0.0, 4.4, 13.0), target: new V(0.1, 1.75, -0.1), fit: [8.4, 5.2] },
+  { pos: new V(0.0, 9.2, 11.0), target: new V(0.0, 1.15, 0.05), fit: [9.8, 6.6] },
 ];
 scenes.forEach((s, i) => s.cam = FRAMES[i]);
 
@@ -1122,13 +1420,19 @@ function resize() {
   });
   drawArrows();
 }
-new ResizeObserver(resize).observe(loopEl); resize();
+const ro = new ResizeObserver(resize);
+ro.observe(loopEl);
+if (compCell) ro.observe(compCell);
+resize();
 
-let onScreen = true;
-new IntersectionObserver(es => { onScreen = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(loopEl);
+let loopOnScreen = true, compOnScreen = false;
+new IntersectionObserver(es => { loopOnScreen = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(loopEl);
+if (compCell) {
+  new IntersectionObserver(es => { compOnScreen = es[0].isIntersecting; }, { rootMargin: '200px' }).observe(compCell);
+}
 let last = performance.now();
 function frame(now) {
-  if (!onScreen || document.hidden) { last = now; requestAnimationFrame(frame); return; }
+  if ((!loopOnScreen && !compOnScreen) || document.hidden) { last = now; requestAnimationFrame(frame); return; }
   const dt = clamp((now - last) / 1000, 0, 0.05); last = now;
   const time = now / 1000;
   if (playing) T = (T + dt * (reduce ? 0.6 : 1)) % D;
@@ -1138,10 +1442,12 @@ function frame(now) {
   const th0 = Math.tan(THREE.MathUtils.degToRad(15));
   const fitDist = i => { const a = cams[i].aspect, f = scenes[i].cam.fit; return Math.max(f[0] / 2 / (th0 * a), f[1] / 2 / th0); };
   scenes.forEach((S, i) => {
+    const vis = i < 5 ? loopOnScreen : compOnScreen;
+    if (!vis) return;
     scenes.forEach((s, k) => s.group.visible = k === i);
     S.group.scale.setScalar(1); S.group.updateMatrixWorld(true);
-    // Offset phase slightly per station so all 4 look lively and varied at every instant
-    const ti = (T + i * 1.35) % D;
+    // Offset phase slightly per station so all look lively; keep standalone Sec 2.3 synced cleanly from t = 0
+    const ti = i === 5 ? (T % D) : ((T + i * 1.35) % D);
     S.update(ti, dt, time);
     S.robots.forEach(r => r.update(dt, time));
     const cam = cams[i];
