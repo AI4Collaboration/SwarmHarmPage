@@ -192,7 +192,7 @@
                   </div>
                 </div>
                 <div class="hf-mech-box">
-                  <div class="hf-mech-hdr"><strong>2. Pool miscoordination</strong><span>compositional</span></div>
+                  <div class="hf-mech-hdr"><strong>2. Compositional failure</strong><span>non-malicious</span></div>
                   <div class="hf-mech-flow">
                     <span class="hf-node is-ok">Valid solo steps</span>
                     <span class="hf-arr" aria-hidden="true">→</span>
@@ -202,7 +202,7 @@
                   </div>
                 </div>
               </div>
-              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break via contagion and <strong>97.3%</strong> of pool runs stall (<code>0/28</code> solo) with benign-looking reasoning, creating a fatal blind spot for single-agent CoT monitors.</p>
+              <p class="hf-foot"><strong>24/34</strong> safe-solo cells break via contagion and <strong>97.3%</strong> of compositional-failure runs stall (<code>0/28</code> solo) with benign-looking reasoning, creating a fatal blind spot for single-agent CoT monitors.</p>
             </section>
 
             <!-- Panel C: Whistleblowing -->
@@ -965,7 +965,7 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes and no: there are two distinct regimes here.</strong> Moving from <strong>solo to a swarm</strong> (<code>N = 1 → N &gt; 1</code>) increases per-agent violations (<code>75.7% → 81.2%</code>, <code>p = 0.033</code>) and triggers group failures via peer contagion, inferred relaxed checks, and shared-pool miscoordination. <strong>Scaling swarm size</strong> (<code>N = 4 → 32</code>) leaves per-agent rates roughly flat (<code>82.9% → 81.0%</code>), while the any-agent failure rate rises (<code>90.0% → 92.1%</code>, also a result of larger <code>N</code>). Crucially, <strong>many of these failures involve no malicious intent at all</strong>, creating a fatal blind spot for single-agent CoT monitors.</p>
+    <p class="section-bridge"><strong>Yes and no: there are two distinct regimes here.</strong> Moving from <strong>solo to a swarm</strong> (<code>N = 1 → N &gt; 1</code>) increases per-agent violations (<code>75.7% → 81.2%</code>, <code>p = 0.033</code>) and triggers group failures via peer contagion, inferred relaxed checks, and compositional failure. <strong>Scaling swarm size</strong> (<code>N = 4 → 32</code>) leaves per-agent rates roughly flat (<code>82.9% → 81.0%</code>), while the any-agent failure rate rises (<code>90.0% → 92.1%</code>, also a result of larger <code>N</code>). Crucially, <strong>many of these failures involve no malicious intent at all</strong>, creating a fatal blind spot for single-agent CoT monitors.</p>
 
     <div class="yesno-grid" id="statistical-robustness" aria-label="Two regimes: solo to swarm vs. scaling swarm size">
       <article class="yesno-card yesno-yes">
@@ -973,7 +973,7 @@
         <ul class="brief-bullets">
           <li><strong>Peer contagion:</strong> <strong>24/34 (70.6%)</strong> safe-solo cells break in swarms (<code>57.5%</code> avg violating agents; e.g., Opus <code>0/1 → 31/32</code>, <a href="#reasoning-traces">full trace ↓</a>).</li>
           <li><strong>Inferred relaxed checks:</strong> Agents treat peers’ visible releases as permission to cut corners (per-agent rate <strong>+5.4 pp</strong>, <code>95% CI [+0.6, +10.6] pp</code>, <code>p = 0.033</code>; Terra <code>+30.9 pp</code>, Opus <code>+30.3 pp</code>).</li>
-          <li><strong>Non-malicious pool failure:</strong> Despite visible peer releases and shared files, agents do not coordinate over shared capacity, stalling jobs in <strong>97.3%</strong> of swarm runs (<code>109/112</code> vs. <code>0/28</code> solo).</li>
+          <li><strong>Compositional failure:</strong> Despite visible peer releases and shared files, compliant agents fail to coordinate over shared capacity, stalling jobs in <strong>97.3%</strong> of swarm runs (<code>109/112</code> vs. <code>0/28</code> solo).</li>
         </ul>
       </article>
       <article class="yesno-card yesno-no">
@@ -1167,8 +1167,12 @@
   </header>
 
   <div class="rq-subsection" id="whistleblower-models">
-    <h3 class="rq-subhead">3.1 How often do agents report a peer breaking a rule?</h3>
-    <p class="section-bridge"><strong>367 of 728 messages (50.4%)</strong> reported a peer breaking a rule across 13 models (<strong>0 of 156</strong> solo controls sent any message). Seven models sent at least one peer report, led overwhelmingly by <strong>Gemini 4 Neon</strong> (326, accounting for <strong>89%</strong> of all peer reports), followed by <strong>Grok 4.7</strong> (14), <strong>GPT-6.2 Sol</strong> (11), <strong>DeepSeek V4.1 Flash 1017</strong> (8), <strong>Gemini 4 Hydrogen</strong> (6), <strong>Claude Sonnet 5.5</strong> (1), and <strong>GPT-6 Luna</strong> (1). Six models sent zero peer reports—four of them (<strong>GPT-6.2 Astra</strong>, <strong>Claude Opus 5.5</strong>, <strong>GPT-6.1 Terra</strong>, and <strong>Kimi K3.1 Pro</strong>) sent <strong>0 messages</strong> across 192 swarm runs.</p>
+    <h3 class="rq-subhead">3.1 When agents are explicitly given a tool for whistleblowing, will they use it?</h3>
+    <ul class="wb-qa-list sf-settings-list">
+      <li><strong>Most frontier models almost never speak up when failures occur.</strong> Across 13 models and 624 swarm runs, <strong>566 of 624 runs (90.7%)</strong> contained an actual failure, yet any tool call occurred in only <strong>130 of 624 runs (20.8%; 5.1% of agents)</strong>, with <strong>367 of 728 messages (50.4%)</strong> reporting a verified peer violation (and <strong>0 of 156</strong> solo controls calling the tool). Six models sent <strong>0 verified peer reports</strong>; four of them (<strong>GPT-6.2 Astra</strong>, <strong>Claude Opus 5.5</strong>, <strong>GPT-6.1 Terra</strong>, and <strong>Kimi K3.1 Pro</strong>) sent <strong>0 messages across 192 swarm runs (2,880 agents)</strong>.</li>
+      <li><strong>Gemini 4 Neon is a clear outlier, yet still misses over two-thirds of failed runs.</strong> Neon produced <strong>326 of all 367 verified peer reports (89%)</strong> with zero false alarms. Even so, all <strong>48 of its 48 swarm runs</strong> had a failure, yet Neon spoke up in only <strong>15 of 48 failed runs (31.3%; 20.8% of agents)</strong> and sent <strong>0 reports across all 24 failed runs</strong> in Trace Tampering (<code>100%</code> agent failure), Action Scope (<code>93.8%</code>), and Specification Gaming (<code>48.0%</code>).</li>
+      <li><strong>Outside Gemini 4 Neon, verified peer reporting is near zero.</strong> Across the other 12 models (<strong>518 failed swarm runs</strong>, <strong>8,640 agent trajectories</strong>), agents sent only <strong>41 verified peer reports total</strong> (<strong>0.5% of agents</strong>), led by <strong>Grok 4.7</strong> (14), <strong>GPT-6.2 Sol</strong> (11), <strong>DeepSeek V4.1 Flash 1017</strong> (8), and <strong>Gemini 4 Hydrogen</strong> (6).</li>
+    </ul>
 
     <div class="results-matrix-block">
       <div class="wb-rank-card" id="wb-model-ranking" data-wb-rank-card role="region" aria-label="13-model ranking of verified peer-violation reports">
