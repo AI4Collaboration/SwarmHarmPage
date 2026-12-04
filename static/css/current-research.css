@@ -4208,6 +4208,8 @@ section.life-half {
 .plot-bands { display:grid; gap:.1rem; }
 .plot-band { display:grid; grid-template-columns:minmax(0,1fr) 3.65em; align-items:center; gap:.45rem; }
 .plot-band.plot-band-prog { grid-template-columns:minmax(0,1fr) 8.4em; gap:.65rem; }
+.plot-band.plot-band-frac { grid-template-columns:minmax(0,1fr) 8.6em; gap:.55rem; }
+.plot-value.plot-value-frac { font-size:.78rem; white-space:nowrap; }
 .plot-track { display:block; overflow:hidden; height:.5rem; background:color-mix(in srgb,var(--muted) 12%,transparent); border-radius:2px; }
 .plot-track.plot-track-prog { position:relative; height:11px; border-radius:99px; background:color-mix(in srgb,var(--muted) 14%,transparent); }
 .plot-fill { display:block; height:100%; background:var(--series); }
@@ -4341,9 +4343,9 @@ section.life-half {
 .study-prose .setting-tags-list li,
 .setting-tags-list li {
   display: grid;
-  grid-template-columns: 162px minmax(0, 1fr);
+  grid-template-columns: 204px minmax(0, 1fr);
   align-items: baseline;
-  gap: 8px;
+  gap: 8px 14px;
   margin: 0;
   font: 450 13.5px/1.48 var(--font);
   color: color-mix(in srgb, var(--text) 88%, var(--bg));

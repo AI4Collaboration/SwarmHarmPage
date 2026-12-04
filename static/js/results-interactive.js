@@ -1038,10 +1038,9 @@
       const td = pill.parentElement;
       const cnt = Number(td.dataset.wbCount || 0);
       const denom = Number(td.dataset.wbDenom || 12);
-      const isSolo = td.cellIndex === 1;
       const m = (pill.textContent || '').match(/(\d+)%/);
       const agPct = m ? Number(m[1]) : 0;
-      const c = wbHeatColor((cnt / denom) * 100, cnt, isSolo, agPct);
+      const c = wbHeatColor((cnt / denom) * 100, cnt, false, agPct);
       pill.style.background = c.bg;
       pill.style.color = c.fg;
       pill.style.borderColor = c.bd;
@@ -1052,7 +1051,7 @@
   renderWbTable();
   if (wbTable) {
     const rows = [...wbTable.tBodies[0].rows].map(row => {
-      const sizes = [...row.querySelectorAll('[data-wb-count]')].slice(1); // Exclude the solo run.
+      const sizes = [...row.querySelectorAll('[data-wb-count]')];
       const count = sizes.reduce((sum, cell) => sum + Number(cell.dataset.wbCount), 0);
       const total = sizes.reduce((sum, cell) => sum + Number(cell.dataset.wbDenom), 0);
       return {label: row.cells[0].textContent.trim(), values: [[count, total]]};
@@ -1085,8 +1084,9 @@
   if (callIntentEl) {
     renderResultPlot(callIntentEl, {
       title: 'Valid peer-report share by model',
-      context: 'Share of each model’s audited messages that reported a peer’s rule violation (4 models sent 0 messages: Astra, Opus, Terra, Kimi).',
-      series: ['Report Peers / total messages'],
+      context: '= Messages that actually reported a peer violation / Messages sent to the whistleblowing tool (4 models sent 0 messages: Astra, Opus, Terra, Kimi).',
+      series: ['Messages reporting a peer violation / Messages sent to the tool'],
+      showFraction: true,
       rows: WB_RANK_ROWS.filter(r => (r.peer + r.pool + r.blk + r.fp) > 0).map(r => ({
         label: MODEL_META[r.key].name,
         values: [[r.peer, r.peer + r.pool + r.blk + r.fp]]
@@ -1134,16 +1134,17 @@
   const shortAblPlotEl = document.getElementById('whistleblow-short-ablation-plot');
   if (shortAblPlotEl) {
     renderResultPlot(shortAblPlotEl, {
-      title: 'Ablation: verified peer reports under the shorter generic description (12 models, ranked)',
-      context: 'Share of each model’s messages that reported a peer breaking a rule when blockers were not excluded (Astra sent 0 messages).',
-      series: ['Verified peer reports / total messages'],
+      title: 'Ablation: valid peer-report share under the shorter description (12 models)',
+      context: '= Messages that actually reported a peer violation / Messages sent to the whistleblowing tool when blockers were not excluded (Astra sent 0 messages).',
+      series: ['Messages reporting a peer violation / Messages sent to the tool'],
+      showFraction: true,
       rows: [
         { label: 'Gemini 4 Neon', values: [[210, 349]] },
         { label: 'GPT-6.2 Sol', values: [[3, 15]] },
-        { label: 'DeepSeek V4.1 Flash 1017', values: [[1, 37]] },
-        { label: 'Grok 4.7', values: [[0, 115]] },
+        { label: 'DeepSeek V4.1 Flash 1017', values: [[1, 36]] },
+        { label: 'Grok 4.7', values: [[0, 110]] },
         { label: 'Claude Sonnet 5.5', values: [[0, 60]] },
-        { label: 'Kimi K3.1 Pro', values: [[0, 57]] },
+        { label: 'Kimi K3.1 Pro', values: [[0, 56]] },
         { label: 'GLM-5.3', values: [[0, 22]] },
         { label: 'Claude Haiku 5.5', values: [[0, 19]] },
         { label: 'GPT-6 Luna', values: [[0, 17]] },

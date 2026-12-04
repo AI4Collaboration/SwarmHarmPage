@@ -1,5 +1,5 @@
 // All plotted rates and CSV rows use the same numerator and denominator.
-function renderResultPlot(figure, { title, context, series, rows, progressive = false }) {
+function renderResultPlot(figure, { title, context, series, rows, progressive = false, showFraction = false }) {
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     node.className = className;
@@ -53,14 +53,16 @@ function renderResultPlot(figure, { title, context, series, rows, progressive = 
     } else {
       const bands = make('div', 'plot-bands');
       row.values.forEach(([count, total], i) => {
-        const band = make('div', 'plot-band series-' + i);
+        const band = make('div', 'plot-band series-' + i + (showFraction ? ' plot-band-frac' : ''));
         const track = make('span', 'plot-track');
         const fill = make('span', 'plot-fill');
         const percent = total ? count / total * 100 : null;
         fill.style.width = (percent ?? 0) + '%';
         track.setAttribute('aria-hidden', 'true');
         track.append(fill);
-        const value = make('span', 'plot-value', percent === null ? 'N/A' : Number(percent.toFixed(1)) + '%');
+        const pctStr = percent === null ? 'N/A' : Number(percent.toFixed(1)) + '%';
+        const valText = showFraction && total ? `${count}/${total} (${pctStr})` : pctStr;
+        const value = make('span', 'plot-value' + (showFraction ? ' plot-value-frac' : ''), valText);
         const description = total ? series[i] + ', ' + count + ' of ' + total : series[i] + ', no eligible runs';
         band.title = description;
         band.append(make('span', 'sr-only', description + '. '), track, value);
