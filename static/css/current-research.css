@@ -6487,5 +6487,8 @@ html[data-theme="dark"] .shift-comp-cell.is-full strong {
   color: var(--text);
   font-weight: 650;
 }
+.wb-qa-list li > .result-details {
+  margin: 8px 0 2px;
+}
 
 

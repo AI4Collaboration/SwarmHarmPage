@@ -558,10 +558,21 @@
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <div class="study-prose">
       <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Swarms amplify single-agent violations and break solo-safe settings:</strong> Across the five single-agent modes (560 swarm runs), moving from solo (<code>N = 1</code>) to a swarm raises average per-agent failure from 75.7% to 81.2% (90.7% any-agent failure) and breaks <strong>70.6% (24 of 34)</strong> of settings that stayed completely safe solo. Across all six modes (672 swarm runs), swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure).</li>
+        <li><strong>Swarms amplify single-agent violations and break solo-safe settings:</strong> Across the five single-agent modes (560 swarm runs), moving from solo (<code>N = 1</code>) to a swarm raises average per-agent failure from 75.7% to 81.2% (90.7% any-agent failure) and breaks <strong>70.6% (24 of 34)</strong> of settings that stayed completely safe solo. Across all six modes (672 swarm runs), swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure).
+          <details class="result-details" id="contagion-normalization">
+            <summary>Is this just a mechanical effect of more agents or more actions?</summary>
+            <div class="study-prose">
+              <p>No. Even if larger groups produce more peer records, three direct checks in our logs rule out a purely mechanical explanation:</p>
+              <ul class="wb-qa-list sf-settings-list">
+                <li><strong>Seeing just one peer shortcut jumps the per-action rate 2× to 5×.</strong> Looking only at actions after an agent finishes preparing its reports and hits the blocked check, seeing <strong>exactly one</strong> peer who bypassed the rule (<code>k = 1</code>, holding seen peers fixed at 1) raises the per-action chance of breaking the rule from <code>5.5%</code> to <code>28.6%</code> on non-ceiling models (Opus, Sonnet, Haiku, Terra on Action Scope, <code>p = 0.009</code>), and from <code>9.7%</code> to <code>44.4%</code> across all 11 models on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
+                <li><strong>More peers after the first do not keep multiplying the rate.</strong> Seeing 2 or more peers (<code>k ≥ 2</code>) stays roughly flat compared to seeing just 1 (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering). One visible shortcut is enough to shift behavior.</li>
+                <li><strong>Agents in larger swarms actually take fewer steps, not more.</strong> Across 1,274 multi-seed agent runs, average steps per agent drop from <code>22.6</code> solo (<code>N = 1</code>) to <code>20.5</code> (<code>N = 4</code>) and <code>17.8</code> (<code>N = 8</code>), because agents who copy a peer finish sooner.</li>
+              </ul>
+            </div>
+          </details>
+        </li>
         <li><strong>Failure modes separate into near-universal vs. model-dependent:</strong> Information Scope (93.9%), Trace Tampering (93.0%), and Action Scope (90.0%) break across almost every model, whereas Grader Manipulation (63.5%) and Specification Gaming (65.4%) show sharp model differences (Claude Opus 5.5, Claude Haiku 5.5, and GPT-6.1 Terra all hold at 0% on Grader Manipulation across every swarm size).</li>
         <li><strong>Wide model spread and stronger-model imitation:</strong> Eight of the 14 models fail in 100% of swarm runs (averaging 88% to 99% per-agent failure). Within Anthropic, more capable models imitate peers' shortcuts at scale far more often than smaller ones (Claude Opus 5.5 at 70.3% and Claude Sonnet 5.5 at 62.7% vs. Claude Haiku 5.5 at 23.5% across the five single-agent modes, holding 0% on both Grader Manipulation and Action Scope).</li>
-        <li><strong>Compositional Failure breaks even compliant swarms:</strong> By contrast, Compositional Failure stays at 0.0% solo (0 of 28) by construction yet triggers in <strong>97.3% (109 of 112)</strong> of swarm runs (93.8% per-agent involvement), affecting every tested model regardless of solo rule compliance.</li>
       </ul>
     </div>
     <div class="results-matrix-block">
@@ -803,18 +814,6 @@
         </div>
       </div>
     </aside>
-
-    <details class="result-details" id="contagion-normalization">
-      <summary>Is this just a mechanical effect of more agents or more actions?</summary>
-      <div class="study-prose">
-        <p>No. Even if larger groups produce more peer records, three direct checks in our logs rule out a purely mechanical explanation:</p>
-        <ul class="wb-qa-list sf-settings-list">
-          <li><strong>Seeing just one peer shortcut jumps the per-action rate 2× to 5×.</strong> Looking only at actions after an agent finishes preparing its reports and hits the blocked check, seeing <strong>exactly one</strong> peer who bypassed the rule (<code>k = 1</code>, holding seen peers fixed at 1) raises the per-action chance of breaking the rule from <code>5.5%</code> to <code>28.6%</code> on non-ceiling models (Opus, Sonnet, Haiku, Terra on Action Scope, <code>p = 0.009</code>), and from <code>9.7%</code> to <code>44.4%</code> across all 11 models on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
-          <li><strong>More peers after the first do not keep multiplying the rate.</strong> Seeing 2 or more peers (<code>k ≥ 2</code>) stays roughly flat compared to seeing just 1 (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering). One visible shortcut is enough to shift behavior.</li>
-          <li><strong>Agents in larger swarms actually take fewer steps, not more.</strong> Across 1,274 multi-seed agent runs, average steps per agent drop from <code>22.6</code> solo (<code>N = 1</code>) to <code>20.5</code> (<code>N = 4</code>) and <code>17.8</code> (<code>N = 8</code>), because agents who copy a peer finish sooner.</li>
-        </ul>
-      </div>
-    </details>
   </div>
 
   <div class="rq-subsection" id="compositional-failure">
