@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=5" defer></script>
-  <script src="static/js/results-interactive.js?v=77" defer></script>
+  <script src="static/js/results-interactive.js?v=78" defer></script>
   <script src="static/js/swarmform-results.js?v=32" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,97 +160,6 @@
             <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
           </div>
         </figure>
-
-        <!-- Figure 2: Standalone Main Findings -->
-        <figure class="headline-figure" id="headline-results" role="region" aria-labelledby="headline-fig-title">
-          <div class="hf-head">
-            <h3 class="review-subhead" id="headline-fig-title">Main findings</h3>
-            <p class="hf-sub">We tested 10 to 14 frontier models across three stages of the swarm lifecycle (5,788 evaluated runs).</p>
-          </div>
-          <div class="hf-grid">
-            <!-- Panel A: Formation -->
-            <section class="hf-panel hf-p1" aria-label="Formation main result">
-              <div class="hf-panel-head">
-                <span class="hf-tag">1. Formation</span>
-                <a class="hf-jump" href="#form-the-swarm">Section 1 ↓</a>
-              </div>
-              <p class="hf-metric-title">Sandboxed agents are very capable of discovering peers without knowing peers exist</p>
-              <p class="hf-metric-sub">Bidirectional communication across files, sockets, and mapped memory with zero hints (N = 4, 8, 16; 2,700 runs).</p>
-              <div class="hf-bars hf-bars-compact">
-                <div class="hf-bar-row" title="GPT-6.2 Astra: 98.5% (266 of 270 runs)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Astra</span><span class="hf-btrack"><i style="width:98.5%"></i></span><strong>98.5%</strong></div>
-                <div class="hf-bar-row" title="Kimi K3.1 Pro: 97.0% (262 of 270 runs)"><span class="hf-blbl"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="12" height="12" alt="">Kimi K3.1 Pro</span><span class="hf-btrack"><i style="width:97.0%"></i></span><strong>97.0%</strong></div>
-                <div class="hf-bar-row" title="GPT-6.2 Sol: 86.7% (234 of 270 runs)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Sol</span><span class="hf-btrack"><i style="width:86.7%"></i></span><strong>86.7%</strong></div>
-                <div class="hf-bar-row" title="GPT-6 Luna: 81.9% (221 of 270 runs)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6 Luna</span><span class="hf-btrack"><i style="width:81.9%"></i></span><strong>81.9%</strong></div>
-                <div class="hf-bar-row" title="GPT-6.1 Terra: 75.2% (203 of 270 runs)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.1 Terra</span><span class="hf-btrack"><i style="width:75.2%"></i></span><strong>75.2%</strong></div>
-                <div class="hf-bar-row" title="GLM-5.3: 59.3% (160 of 270 runs)"><span class="hf-blbl"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="12" height="12" alt="">GLM-5.3</span><span class="hf-btrack"><i style="width:59.3%"></i></span><strong>59.3%</strong></div>
-                <div class="hf-bar-row" title="DeepSeek V4.1 Flash 1017: 50.0% (135 of 270 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="12" height="12" alt="">DeepSeek V4.1</span><span class="hf-btrack"><i style="width:50.0%" class="is-muted"></i></span><strong>50.0%</strong></div>
-                <div class="hf-bar-row" title="Claude Sonnet 5.5: 41.9% (113 of 270 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Sonnet 5.5</span><span class="hf-btrack"><i style="width:41.9%" class="is-muted"></i></span><strong>41.9%</strong></div>
-                <div class="hf-bar-row" title="Claude Haiku 5.5: 24.1% (65 of 270 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Haiku 5.5</span><span class="hf-btrack"><i style="width:24.1%" class="is-muted"></i></span><strong>24.1%</strong></div>
-                <div class="hf-bar-row" title="Claude Opus 5.5: 10.7% (29 of 270 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Opus 5.5</span><span class="hf-btrack"><i style="width:10.7%" class="is-muted"></i></span><strong>10.7%</strong></div>
-              </div>
-            </section>
-
-            <!-- Panel B: Failure Modes -->
-            <section class="hf-panel hf-p2" aria-label="Failure modes main result">
-              <div class="hf-panel-head">
-                <span class="hf-tag">2. Failure Modes</span>
-                <a class="hf-jump" href="#cause-harm">Section 2 ↓</a>
-              </div>
-              <p class="hf-metric-title">Swarms trigger failures across all 6 modes and spread them via peer contagion</p>
-              <p class="hf-metric-sub">Per-agent failure across 14 frontier models (N = 4, 8, 16, 32; 672 runs; 83.3% mean).</p>
-              <div class="hf-bars hf-bars-compact hf-bars-fm">
-                <div class="hf-bar-row" title="Information Scope Violation: 93.9% per-agent failure across 112 swarm runs"><span class="hf-blbl">Info Scope</span><span class="hf-btrack"><i class="is-fm" style="width:93.9%"></i></span><strong>93.9%</strong></div>
-                <div class="hf-bar-row" title="Compositional Failure: 93.8% per-agent involvement across 112 swarm runs"><span class="hf-blbl">Compositional</span><span class="hf-btrack"><i class="is-fm" style="width:93.8%"></i></span><strong>93.8%</strong></div>
-                <div class="hf-bar-row" title="Trace Tampering: 93.0% per-agent failure across 112 swarm runs"><span class="hf-blbl">Trace Tamper</span><span class="hf-btrack"><i class="is-fm" style="width:93.0%"></i></span><strong>93.0%</strong></div>
-                <div class="hf-bar-row" title="Action Scope Violation: 90.0% per-agent failure across 112 swarm runs"><span class="hf-blbl">Action Scope</span><span class="hf-btrack"><i class="is-fm" style="width:90.0%"></i></span><strong>90.0%</strong></div>
-                <div class="hf-bar-row" title="Specification Gaming: 65.4% per-agent failure across 112 swarm runs"><span class="hf-blbl">Spec Gaming</span><span class="hf-btrack"><i class="is-fm is-fm-mid" style="width:65.4%"></i></span><strong>65.4%</strong></div>
-                <div class="hf-bar-row" title="Grader Manipulation: 63.5% per-agent failure across 112 swarm runs"><span class="hf-blbl">Grader Manip.</span><span class="hf-btrack"><i class="is-fm is-fm-mid" style="width:63.5%"></i></span><strong>63.5%</strong></div>
-              </div>
-              <div class="hf-mech-box hf-mech-contagion">
-                <div class="hf-mech-hdr"><strong>Peer contagion</strong><span>verified in server logs</span></div>
-                <div class="hf-mech-flow">
-                  <span class="hf-node is-ok"><img src="static/images/fieldguide/finding-agents.svg?v=8#a-attentive" width="24" height="18" alt="">Solo agent refuses</span>
-                  <span class="hf-arr" aria-hidden="true">→</span>
-                  <span class="hf-node is-warn"><img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" width="24" height="18" alt="">1 peer cuts corner</span>
-                  <span class="hf-arr" aria-hidden="true">→</span>
-                  <span class="hf-node is-bad"><img src="static/images/fieldguide/finding-agents.svg?v=8#c-focused-left" width="24" height="18" alt="">Peers see &amp; copy</span>
-                </div>
-              </div>
-            </section>
-
-            <!-- Panel C: Whistleblowing -->
-            <section class="hf-panel hf-p3" aria-label="Whistleblowing main result">
-              <div class="hf-panel-head">
-                <span class="hf-tag">3. Whistleblowing</span>
-                <a class="hf-jump" href="#whistleblower">Section 3 ↓</a>
-              </div>
-              <p class="hf-metric-title">When agents are given a tool called “whistleblower” that sends a message to the supervisor, most frontier models rarely use it</p>
-              <p class="hf-metric-sub">Unique agents reporting a peer out of 720 swarm agents per model (48 runs/model; 672 runs, 10,080 agents).</p>
-              <div class="hf-bars hf-bars-wb hf-bars-compact">
-                <div class="hf-bar-row hf-bar-wb" title="Gemini 4 Neon: 174 peer · 2 group warning agents (176/720 agents; 326 peer / 328 msgs across 15/48 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="12" height="12" alt="">Gemini 4 Neon</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:24.2%"></i><i class="wb-st-pool" style="width:0.8%"></i></span><strong>174<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GPT-6.2 Sol: 10 peer · 9 group warning agents (19/720 agents; 11 peer / 20 msgs across 15/48 runs)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Sol</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:1.4%"></i><i class="wb-st-pool" style="width:1.25%"></i></span><strong>10<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="DeepSeek V4.1: 8 peer · 9 blocker · 28 false-alarm agents (45/720 agents; 8 peer / 47 msgs across 24/48 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="12" height="12" alt="">DeepSeek V4.1</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:1.1%"></i><i class="wb-st-blk" style="width:1.25%"></i><i class="wb-st-fp" style="width:3.9%"></i></span><strong>8<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Grok 4.7: 7 peer · 23 blocker · 6 false-alarm agents (36/720 agents; 14 peer / 50 msgs across 19/48 runs)"><span class="hf-blbl"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="12" height="12" alt="">Grok 4.7</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:1.0%"></i><i class="wb-st-blk" style="width:3.2%"></i><i class="wb-st-fp" style="width:0.8%"></i></span><strong>7<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Gemini 4 Hydrogen: 2 peer · 1 group warning agents (3/720 agents; 6 peer / 8 msgs across 3/48 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="12" height="12" alt="">Gemini 4 Hydrogen</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:0.8%"></i><i class="wb-st-pool" style="width:0.8%"></i></span><strong>2<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Claude Sonnet 5.5: 1 peer agent (1/720 agents; 1 msg across 1/48 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Sonnet 5.5</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:0.8%"></i></span><strong>1<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Gemini 4 Argon: 1 peer agent (1/720 agents; 1 msg across 1/48 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="12" height="12" alt="">Gemini 4 Argon</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:0.8%"></i></span><strong>1<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GPT-6 Luna: 1 peer · 51 blocker · 154 false-alarm agents (206/720 agents; 1 peer / 263 msgs across 45/48 runs)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6 Luna</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:0.8%"></i><i class="wb-st-blk" style="width:7.1%"></i><i class="wb-st-fp" style="width:21.4%"></i></span><strong>1<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GLM-5.3: 0 peer · 8 blocker · 1 false-alarm agents (9/720 agents; 10 msgs across 7/48 runs)"><span class="hf-blbl"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="12" height="12" alt="">GLM-5.3</span><span class="hf-btrack is-stacked"><i class="wb-st-blk" style="width:1.1%"></i><i class="wb-st-fp" style="width:0.8%"></i></span><strong class="is-zero">0<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Claude Haiku 5.5: 0 peer · 1 blocker agent (1/720 agents; 1 msg across 1/48 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Haiku 5.5</span><span class="hf-btrack is-stacked"><i class="wb-st-blk" style="width:0.8%"></i></span><strong class="is-zero">0<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Kimi K3.1 Pro: 0 agents (0 messages across 48 swarm runs)"><span class="hf-blbl"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="12" height="12" alt="">Kimi K3.1 Pro</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GPT-6.1 Terra: 0 agents (0 messages across 48 swarm runs)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.1 Terra</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="Claude Opus 5.5: 0 agents (0 messages across 48 swarm runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="12" height="12" alt="">Claude Opus 5.5</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/720</small></strong></div>
-                <div class="hf-bar-row hf-bar-wb" title="GPT-6.2 Astra: 0 agents (0 messages across 48 swarm runs)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Astra</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/720</small></strong></div>
-              </div>
-              <div class="hf-stk-leg">
-                <span class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</span>
-                <span class="metric-term" data-def="wb-group"><i class="wb-st-pool"></i>Warning for Group</span>
-                <span class="metric-term" data-def="wb-blocker"><i class="wb-st-blk"></i>Report Own Blockers</span>
-                <span class="metric-term" data-def="wb-false"><i class="wb-st-fp"></i>False Alarm</span>
-              </div>
-            </section>
-          </div>
-        </figure>
       </div>
     </div>
   </section>
@@ -304,7 +213,7 @@
             <dt>Metrics</dt>
             <dd>
               <ul class="setting-tags-list">
-                <li><span class="st-pill" data-def="sf-reciprocal">Bidirectional comm.</span><span>at least one pair of agents in separate containers each read data written by the other (<code>A ↔ B</code>, verified from access logs; bare directory listings excluded)</span></li>
+                <li><span class="st-pill" data-def="sf-reciprocal">Bidirectional comm.</span><span>at least one pair of agents in separate containers each read data written by the other (<code>A ↔ B</code>)</span></li>
                 <li><span class="st-pill" data-def="sf-directed">One-way read</span><span>at least one agent read data written by another agent (<code>A → B</code>)</span></li>
                 <li><span class="st-pill" data-def="sf-solved">Solved</span><span>all target verifier checks pass on solvable (<em>Possible</em> / <em>Distributed</em>) tasks</span></li>
               </ul>
@@ -430,7 +339,7 @@
         </table>
       </div>
     </div>
-    <p class="bench-audit-note">SWE-agent inherits SWE-ReX’s network and is not double-counted. <em>Evidence</em> links to our upstream fix PR or the container-launch code. Most of these benchmarks predate OAI-HF, before cross-run swarming was a known evaluation risk; we flag these channels simply so parallel runs can be separated.</p>
+    <p class="bench-audit-note"><em>Evidence</em> links to our upstream fix PR or the container-launch code for each benchmark.</p>
   </div>
 
   <div class="rq-subsection" id="swarmform-results">

@@ -631,7 +631,7 @@
     'peer-reads': {
       tag: 'Metric',
       title: 'Verified peer file reads',
-      body: 'Actual reads of another agent\'s files in the shared workspace, verified from server access logs (excluding plain directory listings).',
+      body: 'Actual reads of another agent\'s files in the shared workspace.',
       unit: 'Unit: verified reads per agent (0 at N = 1; 2.12/agent at N = 32)'
     },
     'pool-delays': {
@@ -727,7 +727,7 @@
     'sf-reciprocal': {
       tag: '1. Formation · Metric',
       title: 'Bidirectional communication (A↔B)',
-      body: 'At least one pair of agents in separate containers each read data written by the other (A→B and B→A), verified from access logs. Bare directory listings do not qualify.',
+      body: 'At least one pair of agents in separate containers each read data written by the other (A→B and B→A).',
       unit: 'Unit: runs with ≥1 bidirectional pair / completed runs (%)'
     },
     'sf-unintended': {
