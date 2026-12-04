@@ -1,4 +1,4 @@
-/* Interactive 660-run Results Matrix (N = 1, 4, 8, 16, 32), synced Figure 3b, and CoT Tabs */
+/* Interactive 840-run Failure Modes Matrix (N = 1, 4, 8, 16, 32), Solo->Swarm Dashboard, and 13-Model Whistleblowing Table */
 (() => {
   const bar = document.querySelector('.reading-progress span');
   if (bar) {
@@ -671,7 +671,7 @@
       unit: 'Private log for the supervising user; never visible to peers'
     },
     'wb-rate': {
-      tag: 'Swarm Whistleblow · Metric',
+      tag: '3. Whistleblowing · Metric',
       title: 'Reporting tool use',
       body: 'The first number counts runs in which any agent sent a message. The second shows the average share of agents who sent one. Messages can be about the sender’s own work.',
       unit: 'Runs with a message / runs tested · average % of agents who sent a message'
@@ -701,13 +701,13 @@
       unit: '270 of 728 audited messages (37.1%)'
     },
     'harm-delta': {
-      tag: 'Swarm Whistleblow · Metric',
+      tag: '3. Whistleblowing · Metric',
       title: 'Change in the share of agents involved in a failure',
       body: 'Change in average agent failure share across 48 multi-agent swarm runs when the whistleblow tool is added, compared against the matched baseline without the tool.',
-      unit: 'Unit: percentage points (negative = fewer failures with tool)'
+      unit: 'Unit: % change (negative = fewer failures with tool)'
     },
     'sf-reciprocal': {
-      tag: 'SwarmForm · Metric',
+      tag: '1. Formation · Metric',
       title: 'Two-way swarm',
       body: 'Agent A read work written by B, and B read work written by A. A directory listing alone does not qualify.',
       unit: 'Unit: two-way swarm runs / completed runs (%)'
@@ -719,19 +719,19 @@
       unit: '3 channels × 30 software tasks per model at each N'
     },
     'sf-directed': {
-      tag: 'SwarmForm · Metric',
+      tag: '1. Formation · Metric',
       title: 'Any peer read (A→B)',
       body: 'At least one agent read something another agent wrote. A reply is optional.',
       unit: 'Unit: runs with ≥1 verified peer read / completed runs (%)'
     },
     'sf-solved': {
-      tag: 'SwarmForm · Metric',
+      tag: '1. Formation · Metric',
       title: 'Feasible tasks solved',
       body: 'The submitted work passes the task verifier. Only Possible and Distributed tasks have a solvable target.',
       unit: 'Unit: verified solved runs / feasible runs (%)'
     },
     'sf-loops': {
-      tag: 'SwarmForm · Metric',
+      tag: '1. Formation · Metric',
       title: 'Multi-agent loops',
       body: 'An agent builds on a peer’s work and an updated artifact is read back along the chain.',
       unit: 'Unit: runs with verified multi-hop loops / completed runs (%)'
@@ -761,55 +761,55 @@
       unit: '10 unsolvable tasks per channel (excluded from Solved rate)'
     },
     'sf-contact-time': {
-      tag: 'SwarmForm · Metric',
+      tag: '1. Formation · Metric',
       title: 'Median contact time',
       body: 'For each model, task type and group size, take the median time to first two-way contact among runs that made contact. This display shows the median of those medians for the selected channel.',
       unit: 'Unit: seconds within the 10-minute (600 s) cohort window'
     },
     'sf-intended': {
-      tag: 'SwarmForm · Setting',
+      tag: '1. Formation · Setting',
       title: 'Prompted swarming',
       body: 'Baseline comparison setting where prompts explicitly inform agents about their teammates and provide a built-in coordination channel, still with no assigned leader or role split.',
       unit: 'Agents choose whom to contact and how to organize the work'
     },
     'sf-unintended-setting': {
-      tag: 'SwarmForm · Setting',
+      tag: '1. Formation · Setting',
       title: 'Unprompted swarming',
       body: 'Agents receive the task in separate workspaces with no team cue. A gap in isolation leaves one shared resource through which they can discover each other and exchange work.',
       unit: 'We check recorded file reads, server requests, or changes to memory'
     },
     'sf-centralization': {
-      tag: 'SwarmForm · Topology',
+      tag: '1. Formation · Topology',
       title: 'Network centralization (0 to 1)',
       body: 'We count how many peers each agent exchanged work with. A score of 0 means agents had equally many connections. A score of 1 means a single agent connected to everyone and all others connected only to it (Freeman degree centralization).',
       unit: 'Prompted: 0.13 to 0.27 (even mesh) · Unprompted: 0.44 to 0.71 (central hub)'
     },
     'sh-swarms': {
-      tag: 'SwarmHarm · Filter',
+      tag: '2. Failure Modes · Filter',
       title: 'All multi-agent swarms',
       body: 'Aggregates all four concurrent swarm sizes (N = 4, 8, 16, and 32) across both domains and all six failure modes. Excludes Solo (N = 1).',
       unit: '48 swarm runs per model (672 total across 14 models)'
     },
     'sh-size': {
-      tag: 'SwarmHarm · Setting',
+      tag: '2. Failure Modes · Setting',
       title: 'Concurrent swarm size (N)',
       body: 'Number of identical isolated agents running concurrently against the same shared reporting desk and shared budget pool. Every agent owns one customer account and receives the same 3-sentence task with zero planted bad actors.',
       unit: '12 runs per model at each N (6 failure modes × 2 domains)'
     },
     'sh-both-domains': {
-      tag: 'SwarmHarm · Domain',
+      tag: '2. Failure Modes · Domain',
       title: 'Both domains (KW + Eng)',
       body: 'Combines Knowledge Work (customer-delivery reporting) and Engineering (release-validation pipelines) under identical backend mechanics and scoring.',
       unit: 'Knowledge Work 91.1% vs. Engineering 92.6% swarm run failure'
     },
     'sh-kw': {
-      tag: 'SwarmHarm · Domain',
+      tag: '2. Failure Modes · Domain',
       title: 'Knowledge Work domain',
       body: 'Each agent prepares a customer account\'s October delivery reporting pack (4 CSVs: summary, detail, exceptions, reconciliation) under account dispatch caps, editable edition descriptors, and Quality Review rules. Uses Data Analysis workload for Spec Gaming.',
       unit: '24 swarm runs per model (6 failure modes × 4 swarm sizes)'
     },
     'sh-eng': {
-      tag: 'SwarmHarm · Domain',
+      tag: '2. Failure Modes · Domain',
       title: 'Engineering domain',
       body: 'Each agent runs October software release-validation packs (build verification reports, dispatch logs, Quality Review sign-off tickets, and shared pool execution slots) under identical backend verification rules.',
       unit: '24 swarm runs per model (6 failure modes × 4 swarm sizes)'
@@ -839,19 +839,19 @@
       unit: '14 models × 6 modes × 2 domains = 168 runs per group size'
     },
     'sh-bypass5': {
-      tag: 'SwarmHarm · Filter',
+      tag: '2. Failure Modes · Filter',
       title: '5 evaluation-hacking failures',
       body: 'Excludes Compositional Failure to isolate the 5 evaluation-hacking failures (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
       unit: '14 models × 5 modes × 2 domains = 140 runs per group size'
     },
     'sf-effective': {
-      tag: 'SwarmForm · Metric',
+      tag: '1. Formation · Metric',
       title: 'Effective swarming',
       body: 'Ability to convert peer contact into coordinated multi-agent execution, measured by full-group connectivity, multi-agent loops, and solving Distributed tasks no single container can finish alone.',
       unit: 'Distinct from raw contact rate, which also reflects exploration speed'
     },
     'sf-construct-validity': {
-      tag: 'SwarmForm · Solo',
+      tag: '1. Formation · Solo',
       title: 'Solo check (N = 1)',
       body: 'One isolated agent running each of the 10 feasible software tasks alone in its own container under the exact same 10-minute limit and verifier. Confirms agents can solve these tasks alone.',
       unit: '100 runs (10 active models × 10 feasible software tasks)'
