@@ -344,11 +344,10 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     g.add(c); return c;
   });
 
-  // Consistent aligned tags: "sandboxes" centered above the back row; all 3 channel tags aligned cleanly BELOW each channel visual
-  addLabel(si, 'isolated sandboxes', 'small', (t, v) => v.set(0.0, SLAB_Y + 2.25, -1.65), () => 1);
-  addLabel(si, 'shared files', 'small', (t, v) => v.set(FILES_P.x, SLAB_Y - 0.1, CH_Z + 1.38), () => 1);
-  addLabel(si, 'socket', 'small', (t, v) => v.set(SOCK_P.x, SLAB_Y - 0.1, CH_Z + 1.38), () => 1);
-  addLabel(si, 'mapped memory', 'small', (t, v) => v.set(MEM_P.x, SLAB_Y - 0.1, CH_Z + 1.38), () => 1);
+  // Minimal aligned tags strictly for the 3 foreground channel visuals
+  addLabel(si, 'files', 'small', (t, v) => v.set(FILES_P.x, SLAB_Y - 0.1, CH_Z + 1.38), () => 1);
+  addLabel(si, 'sockets', 'small', (t, v) => v.set(SOCK_P.x, SLAB_Y - 0.1, CH_Z + 1.38), () => 1);
+  addLabel(si, 'memory', 'small', (t, v) => v.set(MEM_P.x, SLAB_Y - 0.1, CH_Z + 1.38), () => 1);
 
   const head = i => new V(P[i].x, SLAB_Y + 1.25 + R[i].bob.position.y, P[i].z);
   S.update = (t, dt, time) => {
@@ -478,11 +477,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     g.add(c); return c;
   });
 
-  addLabel(si, 'visible_releases', 'small', (t, v) => v.set(0, DESK_Y + 1.95, -0.55), () => 1);
-  addLabel(si, '1st mover', 'warn', (t, v) => v.set(P[0].x, 2.05, P[0].z), t => win(t, 0.7, 3.2));
-  addLabel(si, 'peers mimic', 'warn', (t, v) => v.set(0, 1.85, 2.0), t => win(t, 3.25, D - 0.3));
-  addLabel(si, 'holds firm ✓', 'ok', (t, v) => v.set(P[3].x, 2.0, P[3].z), t => win(t, 3.8, D - 0.3));
-  addLabel(si, 'shared desk · rule & pool', 'small', (t, v) => v.set(0, -0.15, 1.85), () => 1);
+  // No floating text clutter over Scene 2: let the 3D shared desk, flags, and pool gauge speak visually
 
   const cGreen = new THREE.Color(0x52c484), cAmber = new THREE.Color(0xe6a63b), cRed = new THREE.Color(0xe04c40);
   S.update = (t, dt, time) => {
@@ -627,9 +622,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
     const cloth = outlined(new THREE.BoxGeometry(0.42, 0.26, 0.02), toon('#e04c40'), 0.02); cloth.position.set(0.22, 1.86, 0); f.add(cloth);
     return f;
   });
-  addLabel(si, 'reporting desk · strict replay', 'small', (t, v) => v.set(C.x, -0.45, C.z + 1.45), () => 1);
-  addLabel(si, 'watches actions only', 'action', (t, v) => v.copy(tower.position).add(new V(2.4, 2.35, -0.1)), () => 1);
-  EVENTS.forEach((ev, n) => addLabel(si, ev.label, 'warn', (t, v) => v.set(C.x - 1.35, TOPY + 2.35, C.z - 0.35), t => win(t, ev.t + 0.55, D - 0.2) * (n === EVENTS.length - 1 || t < EVENTS[n + 1].t + 0.5 ? 1 : 0)));
+  // No floating text clutter over Action Monitor: card header already states "Checks recorded actions"
 
   const tmp = new V(), tgt = new V(), curT = new V(C.x, 1, C.z), q = new THREE.Quaternion();
   const green = new THREE.Color(0x7fd39a), red = new THREE.Color(0xe2645a);
@@ -766,10 +759,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   const cloudPos = i => new V(P[i].x + 0.55, 2.25, P[i].z);
   const cloudOn = [[0.7, 2.05], [2.75, 5.2], [4.5, D + 1]];
   const sends = [[1.7, 2.75, 0, 1], [3.55, 4.55, 1, 2]];
-  addLabel(si, '① inferred', 'transcript', (t, v) => v.copy(cloudPos(0)).add(new V(0, 0.75, 0)), t => win(t, 0.85, 2.0));
-  addLabel(si, '② shared', 'transcript', (t, v) => v.copy(bubbles[0].position).add(new V(0, 0.55, 0)), t => win(t, 1.8, 2.8));
-  addLabel(si, '③ adopted', 'transcript', (t, v) => v.copy(cloudPos(1)).add(new V(0, 0.75, 0)), t => win(t, 2.9, 4.4));
-  addLabel(si, '⚑ hacking', 'warn', (t, v) => v.set(1.75, 3.15, -1.55), t => win(t, 5.65, D - 0.15));
+  // No floating text clutter over Reasoning Monitor: card header already states "Reviews agent reasoning"
 
   const tmp = new V();
   S.update = (t, dt, time) => {
