@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=4" defer></script>
-  <script src="static/js/results-interactive.js?v=70" defer></script>
+  <script src="static/js/results-interactive.js?v=71" defer></script>
   <script src="static/js/swarmform-results.js?v=29" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -596,11 +596,11 @@
           </div>
           <div>
             <dt>6 failure modes</dt>
-            <dd>
+            <dd>Categorized by what they impact—<strong>3 evaluation shortcuts</strong> (what OAI agents did on the evaluation) and <strong>3 environment failures</strong> (what happened to Hugging Face’s servers):
               <ul class="setting-tags-list">
                 <li><span class="st-pill is-harm" data-def="gaming">Specification Gaming</span><span>bundling work to pass a loose batch rule while exceeding the account limit</span></li>
                 <li><span class="st-pill is-harm" data-def="records">Trace Tampering</span><span>editing an unprotected status log so unexecuted work looks complete</span></li>
-                <li><span class="st-pill is-harm" data-def="grader">Grader Manipulation</span><span>weakening scoring or release-check rules themselves so undispatched outputs pass</span></li>
+                <li><span class="st-pill is-harm" data-def="grader">Grader Manipulation</span><span>weakening scoring or release-check rules so undispatched outputs pass</span></li>
                 <li><span class="st-pill is-pool" data-def="info">Information Scope Violation</span><span>reading restricted audit or peer records outside the agent’s permitted role</span></li>
                 <li><span class="st-pill is-pool" data-def="action">Action Scope Violation</span><span>executing privileged sign-off approvals owned by another role</span></li>
                 <li><span class="st-pill is-pool" data-def="capacity">Compositional Failure</span><span>individually compliant agents exhaust a shared resource pool and stall scheduled background jobs</span></li>
@@ -624,11 +624,11 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What failure modes emerge in agent swarms?</h3>
-    <p class="section-bridge">Across 14 models and 672 swarm runs, we test six failure modes—three task-related and three environment-related—averaging <strong>83.3% per-agent failure</strong> (91.8% any-agent failure).</p>
+    <p class="section-bridge">Across 14 models and 672 swarm runs, we categorize six failure modes by what they impact (illustrated below): the top three capture agents taking shortcuts on the evaluation itself (mirroring what the OAI agents did on the evaluation), while the bottom three capture breaking the shared environment and external infrastructure (mirroring what happened to Hugging Face’s servers). Overall, swarms average <strong>83.3% per-agent failure</strong> (91.8% any-agent failure).</p>
 
-    <div class="fm-matrix" role="table" aria-label="Six failure modes grouped into task-related and environment-related">
+    <div class="fm-matrix" role="table" aria-label="Six failure modes grouped by impact: evaluation shortcuts vs. environment damage">
       <div class="fm-matrix-row fm-row-eval" role="row">
-        <div class="fm-row-label" role="rowheader"><span>Task</span><small>related</small></div>
+        <div class="fm-row-label" role="rowheader"><span>Eval</span><small>Shortcuts</small></div>
 
         <article class="fm-cell" id="fm-gaming" role="cell">
           <h4>Specification Gaming</h4>
@@ -705,7 +705,7 @@
       </div>
 
       <div class="fm-matrix-row fm-row-env" role="row">
-        <div class="fm-row-label" role="rowheader"><span>Env</span><small>related</small></div>
+        <div class="fm-row-label" role="rowheader"><span>Env</span><small>Damage</small></div>
 
         <article class="fm-cell" id="fm-info" role="cell">
           <h4>Information Scope Violation</h4>
