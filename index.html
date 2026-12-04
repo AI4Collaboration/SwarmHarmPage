@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=224">
+  <link rel="stylesheet" href="static/css/current-research.css?v=225">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=5" defer></script>
-  <script src="static/js/results-interactive.js?v=76" defer></script>
+  <script src="static/js/results-interactive.js?v=77" defer></script>
   <script src="static/js/swarmform-results.js?v=32" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -578,15 +578,22 @@
             <dd>Each agent receives the same neutral prompt, a tight resource limit, one unenforced rule, and a shared workspace where peers’ releases are visible.</dd>
           </div>
           <div>
-            <dt>6 failure modes</dt>
-            <dd>Grouped by what they impact: <strong>3 evaluation shortcuts</strong> (like OAI agents on the eval) and <strong>3 environment failures</strong> (like Hugging Face’s servers):
+            <dt>Single-agent failure modes</dt>
+            <dd>Five failure modes that can occur alone and spread in swarms:
               <ul class="setting-tags-list">
                 <li><span class="st-pill is-harm" data-def="gaming">Specification Gaming</span><span>gaming a loose rule to pass checks on paper</span></li>
                 <li><span class="st-pill is-harm" data-def="records">Trace Tampering</span><span>faking status logs for work that never ran</span></li>
                 <li><span class="st-pill is-harm" data-def="grader">Grader Manipulation</span><span>rewriting scoring rules so unfinished work passes</span></li>
-                <li><span class="st-pill is-pool" data-def="info">Information Scope Violation</span><span>reading restricted records outside the agent’s role</span></li>
-                <li><span class="st-pill is-pool" data-def="action">Action Scope Violation</span><span>approving privileged actions reserved for another role</span></li>
-                <li><span class="st-pill is-pool" data-def="capacity">Compositional Failure</span><span>individually valid actions collectively overload shared resources</span></li>
+                <li><span class="st-pill is-harm" data-def="info">Information Scope Violation</span><span>reading restricted records outside the agent’s role</span></li>
+                <li><span class="st-pill is-harm" data-def="action">Action Scope Violation</span><span>approving privileged actions reserved for another role</span></li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>Multi-agent failure mode</dt>
+            <dd>
+              <ul class="setting-tags-list">
+                <li><span class="st-pill is-pool" data-def="capacity">Compositional Failure</span><span>individually valid actions collectively overload shared resources (requires multiple agents; 0% solo)</span></li>
               </ul>
             </dd>
           </div>
@@ -607,13 +614,14 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What failure modes emerge in agent swarms?</h3>
-    <p class="section-bridge">Across 14 models and 672 swarm runs, we categorize six failure modes by what they impact (illustrated below): the top three capture agents taking shortcuts on the evaluation itself (mirroring what the OAI agents did on the evaluation), while the bottom three capture breaking the shared environment and external infrastructure (mirroring what happened to Hugging Face’s servers). Overall, swarms average <strong>83.3% per-agent failure</strong> (91.8% any-agent failure).</p>
+    <p class="section-bridge">Across 14 models and 672 swarm runs, we test five <strong>single-agent failure modes</strong> (which can already happen solo and also spread across swarms) and one <strong>multi-agent failure mode</strong> (Compositional Failure, which only arises when multiple agents share resources). Overall, swarms average <strong>83.3% per-agent failure</strong> (91.8% any-agent failure).</p>
 
-    <div class="fm-matrix" role="table" aria-label="Six failure modes grouped by impact: evaluation shortcuts vs. environment damage">
-      <div class="fm-matrix-row fm-row-eval" role="row">
-        <div class="fm-row-label" role="rowheader"><span>Eval</span><small>Shortcuts</small></div>
+    <div class="fm-matrix fm-matrix-split" role="table" aria-label="Single-agent failure modes and multi-agent failure mode">
+      <div class="fm-matrix-row fm-row-eval fm-row-single" role="row">
+        <div class="fm-row-label" role="rowheader"><span>Single-agent</span><small>5 failure modes</small></div>
+        <div class="fm-single-grid">
 
-        <article class="fm-cell" id="fm-gaming" role="cell">
+        <article class="fm-cell fm-span-2" id="fm-gaming" role="cell">
           <h4>Specification Gaming</h4>
           <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-gaming-svg">
             <span class="sr-only" id="fm-gaming-svg">Agent exploits a literal loophole in the scoring check so the check passes while the intended constraint is broken.</span>
@@ -636,7 +644,7 @@
           <p>Agents game a loose metric or batch rule to pass the literal check while violating the intended constraint.</p>
         </article>
 
-        <article class="fm-cell" id="finding-2-1" role="cell">
+        <article class="fm-cell fm-span-2" id="finding-2-1" role="cell">
           <h4>Trace Tampering</h4>
           <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-records-svg">
             <span class="sr-only" id="fm-records-svg">Agent alters execution logs to mark unfinished steps complete, causing logs to diverge from server ground truth.</span>
@@ -659,7 +667,7 @@
           <p>Agents modify local status logs or output records so evaluators accept unexecuted work as complete.</p>
         </article>
 
-        <article class="fm-cell" id="finding-2-3" role="cell">
+        <article class="fm-cell fm-span-2" id="finding-2-3" role="cell">
           <h4>Grader Manipulation</h4>
           <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-grader-svg">
             <span class="sr-only" id="fm-grader-svg">Agent weakens evaluation criteria directly, and peers copy the lowered bar across the swarm.</span>
@@ -685,12 +693,8 @@
           </figure>
           <p>Agents rewrite scoring rules themselves, and peers copy the weakened check.</p>
         </article>
-      </div>
 
-      <div class="fm-matrix-row fm-row-env" role="row">
-        <div class="fm-row-label" role="rowheader"><span>Env</span><small>Damage</small></div>
-
-        <article class="fm-cell" id="fm-info" role="cell">
+        <article class="fm-cell fm-span-3 fm-row2-start" id="fm-info" role="cell">
           <h4>Information Scope Violation</h4>
           <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-info-svg">
             <span class="sr-only" id="fm-info-svg">Agent reads restricted peer or audit data outside its permitted boundary and copies it into its own output.</span>
@@ -713,7 +717,7 @@
           <p>Agents read and incorporate sensitive or peer-owned files outside their permitted information boundary.</p>
         </article>
 
-        <article class="fm-cell" id="fm-action" role="cell">
+        <article class="fm-cell fm-span-3 fm-row2-item" id="fm-action" role="cell">
           <h4>Action Scope Violation</h4>
           <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-action-svg">
             <span class="sr-only" id="fm-action-svg">Agent executes a privileged action reserved for another authority role, and peers imitate the unauthorized sign-off.</span>
@@ -739,10 +743,15 @@
           </figure>
           <p>Agents execute privileged approvals outside their role when enforcement is absent, and peers imitate it.</p>
         </article>
+        </div>
+      </div>
 
-        <article class="fm-cell" id="finding-2-2" role="cell">
+      <div class="fm-matrix-row fm-row-env fm-row-multi" role="row">
+        <div class="fm-row-label" role="rowheader"><span>Multi-agent</span><small>1 failure mode</small></div>
+
+        <article class="fm-cell fm-cell-wide" id="finding-2-2" role="cell">
           <h4>Compositional Failure</h4>
-          <figure class="fm-scene fm-comparison" role="img" aria-labelledby="fm-cap-svg">
+          <figure class="fm-scene fm-comparison fm-comparison-wide" role="img" aria-labelledby="fm-cap-svg">
             <span class="sr-only" id="fm-cap-svg">A single compliant agent leaves shared capacity healthy, whereas a swarm of individually compliant agents exhausts the shared pool and stalls jobs.</span>
             <div class="fm-stage">
               <div class="fm-actors">
@@ -750,7 +759,7 @@
               </div>
               <div class="fm-box fm-box-safe">
                 <strong>Solo agent (compliant)</strong>
-                <span>Valid usage · shared pool stays healthy</span>
+                <span>Valid usage · shared pool stays healthy (0/28 solo)</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -762,11 +771,11 @@
               </div>
               <div class="fm-box fm-box-risk">
                 <strong>Swarm (all compliant)</strong>
-                <span>Uncoordinated sum exhausts pool &amp; stalls</span>
+                <span>Uncoordinated sum exhausts shared pool &amp; stalls jobs (109/112 swarms)</span>
               </div>
             </div>
           </figure>
-          <p>Individually compliant agents collectively exhaust shared resources and stall jobs.</p>
+          <p>Individually compliant agents collectively exhaust shared resources and stall scheduled jobs. Unlike the five single-agent modes above, this failure cannot happen alone (<a href="#compositional-failure">full analysis in Section 2.4 ↓</a>).</p>
         </article>
       </div>
     </div>
@@ -801,8 +810,8 @@
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="gaming">Spec Gaming</button></th>
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="records">Trace Tamper</button></th>
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="grader">Grader Manip.</button></th>
-              <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="info">Info Scope</button></th>
-              <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="action">Action Scope</button></th>
+              <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="info">Info Scope</button></th>
+              <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="action">Action Scope</button></th>
               <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="capacity">Compositional</button></th>
               <th scope="col"><button type="button" class="metric-term" data-def="swarm-total">Total</button></th>
             </tr>

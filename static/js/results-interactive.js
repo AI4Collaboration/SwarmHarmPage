@@ -853,13 +853,13 @@
     'sh-all6': {
       tag: '2. Failure Modes · Filter',
       title: 'All 6 failure modes',
-      body: 'Three modes impact the evaluation itself (taking shortcuts in eval: Spec Gaming, Trace Tampering, Grader Manipulation) and three impact the shared environment (Info Scope, Action Scope, Compositional Failure).',
+      body: 'Combines the 5 single-agent failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) and 1 multi-agent failure mode (Compositional Failure).',
       unit: '168 runs per group size (14 models × 6 modes × 2 scenarios)'
     },
     'sh-bypass5': {
       tag: '2. Failure Modes · Filter',
-      title: '5 rule-violation modes',
-      body: 'Excludes Compositional Failure to focus on the 5 rule-violation modes (the 3 eval shortcuts plus Info Scope and Action Scope) where solo and swarm face identical rules.',
+      title: '5 single-agent failure modes',
+      body: 'Excludes Compositional Failure to focus on the 5 single-agent failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
       unit: '140 runs per group size (14 models × 5 modes × 2 scenarios)'
     },
     'sf-effective': {
