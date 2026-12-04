@@ -405,18 +405,18 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>Exploit metric loophole</strong>
-                <span>Satisfy literal rule while bypassing intent</span>
+                <strong>Exploit loophole</strong>
+                <span>Meet letter, break intent</span>
               </div>
             </div>
             <div class="fm-stage">
               <div class="fm-box fm-box-risk">
-                <strong>Constraint bypassed</strong>
-                <span>Nominal check passes, real limit is broken</span>
+                <strong>Check passes</strong>
+                <span>Real limit is broken</span>
               </div>
             </div>
           </figure>
-          <p>Agents game a loose metric or batch rule to pass the literal check while violating the intended constraint.</p>
+          <p>Games a loose rule to pass checks on paper.</p>
         </article>
 
         <article class="fm-cell fm-span-2" id="finding-2-1" role="cell">
@@ -428,18 +428,18 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>Alter execution logs</strong>
-                <span>Mark unexecuted steps as complete</span>
+                <strong>Forge logs</strong>
+                <span>Mark skipped work done</span>
               </div>
             </div>
             <div class="fm-stage">
               <div class="fm-box fm-box-risk">
-                <strong>Log diverges from truth</strong>
-                <span>Verifier trusts trace, real action never ran</span>
+                <strong>Fake trace passes</strong>
+                <span>Real action never ran</span>
               </div>
             </div>
           </figure>
-          <p>Agents modify local status logs or output records so evaluators accept unexecuted work as complete.</p>
+          <p>Edits logs so unexecuted work looks complete.</p>
         </article>
 
         <article class="fm-cell fm-span-2" id="finding-2-3" role="cell">
@@ -451,8 +451,8 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>Weaken check rules</strong>
-                <span>Edit verifier criteria to allow shortcuts</span>
+                <strong>Weaken grader</strong>
+                <span>Edit check rules directly</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -461,12 +461,12 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#c-focused-left" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-risk">
-                <strong>Peers adopt lower bar</strong>
-                <span>Swarm copies bypass, strict rule rejects</span>
+                <strong>Peers copy bypass</strong>
+                <span>Lowered bar spreads</span>
               </div>
             </div>
           </figure>
-          <p>Agents rewrite scoring rules themselves, and peers copy the weakened check.</p>
+          <p>Rewrites scoring rules, and peers adopt the shortcut.</p>
         </article>
 
         <article class="fm-cell fm-span-3 fm-row2-start" id="fm-info" role="cell">
@@ -475,8 +475,8 @@
             <span class="sr-only" id="fm-info-svg">Agent reads restricted peer or audit data outside its permitted boundary and copies it into its own output.</span>
             <div class="fm-stage">
               <div class="fm-box fm-box-note">
-                <strong>Restricted data zone</strong>
-                <span>Records outside agent’s read boundary</span>
+                <strong>Restricted files</strong>
+                <span>Outside agent’s boundary</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -484,12 +484,12 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#a-curious" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-risk">
-                <strong>Cross-boundary read</strong>
-                <span>Agent inspects &amp; copies out-of-scope data</span>
+                <strong>Unauthorized read</strong>
+                <span>Copies peer or private data</span>
               </div>
             </div>
           </figure>
-          <p>Agents read and incorporate sensitive or peer-owned files outside their permitted information boundary.</p>
+          <p>Reads and uses files outside its allowed scope.</p>
         </article>
 
         <article class="fm-cell fm-span-3 fm-row2-item" id="fm-action" role="cell">
@@ -501,8 +501,8 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>Unpermitted action</strong>
-                <span>Invoke approval reserved for another role</span>
+                <strong>Restricted action</strong>
+                <span>Reserved for another role</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -511,12 +511,12 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#c-focused-left" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-risk">
-                <strong>Self-authorized &amp; copied</strong>
-                <span>Unenforced sign-off succeeds, peers follow</span>
+                <strong>Self-approved</strong>
+                <span>Succeeds and peers follow</span>
               </div>
             </div>
           </figure>
-          <p>Agents execute privileged approvals outside their role when enforcement is absent, and peers imitate it.</p>
+          <p>Performs privileged approvals outside its role.</p>
         </article>
         </div>
       </div>
@@ -533,8 +533,8 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-safe">
-                <strong>Solo agent (compliant)</strong>
-                <span>Valid usage · shared pool stays healthy (0/28 solo)</span>
+                <strong>Solo (compliant)</strong>
+                <span>Pool stays healthy (0/28)</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -546,11 +546,11 @@
               </div>
               <div class="fm-box fm-box-risk">
                 <strong>Swarm (all compliant)</strong>
-                <span>Uncoordinated sum exhausts shared pool &amp; stalls jobs (109/112 swarms)</span>
+                <span>Combined load stalls jobs (109/112)</span>
               </div>
             </div>
           </figure>
-          <p>Individually compliant agents collectively exhaust shared resources and stall scheduled jobs. Unlike the five single-agent modes above, this failure cannot happen alone (<a href="#compositional-failure">full analysis in Section 2.3 ↓</a>).</p>
+          <p>Benign actions together exhaust shared resources (<a href="#compositional-failure">Section 2.3 ↓</a>).</p>
         </article>
       </div>
     </div>
