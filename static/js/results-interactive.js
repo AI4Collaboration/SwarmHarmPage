@@ -1116,7 +1116,7 @@
     const bibText = codeEl.textContent.trim() + '\n';
     const risText = [
       'TY  - GEN',
-      'TI  - SwarmHarm: Uncovering Collective Failure Modes and Whistleblowing in Emergent Agent Swarms',
+      'TI  - SwarmHarm: Uncovering Collective Failure Modes and Whistleblowing in Agent Swarms',
       'AU  - SwarmHarm Team',
       'PY  - 2026',
       'UR  - https://swarmharm.com/',

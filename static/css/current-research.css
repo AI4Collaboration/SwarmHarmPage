@@ -1269,16 +1269,19 @@ sup.cite a:hover { text-decoration: underline; }
   font-weight: 650;
 }
 .wb-report-hl {
-  background: color-mix(in srgb, #c93b52 14%, transparent);
-  color: var(--text);
+  background: rgba(200, 42, 68, 0.06);
+  color: inherit;
   font-weight: 600;
-  padding: 1px 4px;
+  padding: 0 2px;
   border-radius: 3px;
-  text-decoration: none;
+  text-decoration: underline;
+  text-decoration-color: #c82a44;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
-html[data-theme="light"] .wb-report-hl {
-  background: color-mix(in srgb, #b81d38 11%, transparent);
-  color: #6b0f1e;
+:root[data-theme="dark"] .wb-report-hl {
+  background: rgba(244, 114, 132, 0.12);
+  text-decoration-color: #f47284;
 }
 
 /* 3.2 Whistleblow 229-call Intent & False-Positive Breakdown Bar */
