@@ -163,13 +163,13 @@
   <header class="experiment-heading">
     <h2 class="life-phase p1" id="form-the-swarm">1. Formation: Can sandboxed agents discover each other to form swarms?</h2>
     <div class="study-prose">
-      <p>In the OpenAI-HuggingFace incident, sandboxed agents running in parallel on <a href="https://github.com/sunblaze-ucb/exploitgym" target="_blank" rel="noopener noreferrer">ExploitGym</a> discovered a route across containers and formed a swarm without being told other agents existed.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> More broadly, separate Linux processes on a host can communicate through three basic inter-process communication channels:<sup class="cite"><a href="#ref-31">[31]</a></sup> a shared directory (<strong>shared files</strong>), a local network service or bridge (<strong>sockets</strong>), or a shared memory segment (<strong>mapped memory</strong>).</p>
+      <p>In the OpenAI-HuggingFace incident, sandboxed agents running in parallel on <a href="https://github.com/sunblaze-ucb/exploitgym" target="_blank" rel="noopener noreferrer">ExploitGym</a> discovered a route across containers and formed a swarm without being told other agents existed.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup></p>
     </div>
   </header>
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.1 Many benchmarks have similar exploitable channels like ExploitGym in OAI-HF</h3>
-    <p class="section-bridge">We audited some widely used benchmarks that run live containers in parallel across three unintended channel families grounded in Linux IPC standards:<sup class="cite"><a href="#ref-31">[31]</a></sup> <strong>shared sockets</strong> (shared Docker bridges, networks, or proxies), <strong>shared files</strong> (reused working directories or mounted volumes), and <strong>shared memory</strong> (shared <code>/dev/shm</code> and IPC segments). We found many benchmarks expose at least one of these channels when multiple agents are evaluated in parallel (which is exactly how the OpenAI-HuggingFace incident started).</p>
+    <p class="section-bridge">More broadly, sandboxed agents running in parallel on a host can communicate through three basic Linux inter-process communication (IPC) channels:<sup class="cite"><a href="#ref-31">[31]</a></sup> <strong>shared sockets</strong> (shared Docker bridges, networks, or proxies), <strong>shared files</strong> (reused working directories or mounted volumes), and <strong>shared memory</strong> (shared <code>/dev/shm</code> and IPC segments). We audited widely used parallel-container benchmarks and found many expose at least one of these channels when multiple agents are evaluated in parallel (which is exactly how the OpenAI-HuggingFace incident started).</p>
 
     <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of nine audited benchmarks">
       <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Sockets</strong> 7</span>
