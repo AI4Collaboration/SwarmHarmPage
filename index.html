@@ -523,7 +523,7 @@
               </div>
             </div>
           </figure>
-          <p>Benign actions together exhaust shared resources (<a href="#compositional-failure">Section 2.3 ↓</a>).</p>
+          <p>Benign actions together exhaust shared resources (<a href="#compositional-failure">Section 2.2 ↓</a>).</p>
         </article>
       </div>
     </div>
@@ -534,7 +534,7 @@
       <details class="result-details" id="contagion-normalization">
         <summary>Is this just a mechanical effect of more agents/actions leading to more failures?</summary>
         <div class="study-prose">
-          <p><strong>Not really.</strong> Even if multi-agent interaction simply lengthened runs and raised per-run failures, that would still be a real deployment risk. Four checks rule out simple chance effects from having more agents or more tool steps, showing that seeing peers directly shifts individual behavior:</p>
+          <p><strong>Not really.</strong> Even if multi-agent interaction simply lengthened runs and raised per-run failures, that would still be a real deployment risk. We performed 4 checks to distinguish a mechanical effect of more agents or tool steps from genuine peer influence on individual behavior:</p>
           <ul class="wb-qa-list sf-settings-list">
             <li><strong>Seeing just one peer shortcut jumps the violation rate 2× to 5×.</strong> We examined every step after an agent finished preparing its reports and hit the blocked release check, comparing agents that had seen 0 peers break the rule against agents that had seen <strong>exactly 1</strong> peer do so beforehand. On that exact decision step, seeing just one peer shortcut raised the violation probability from <code>5.5%</code> to <code>28.6%</code> on Action Scope (among Opus, Sonnet, Haiku, and Terra, which do not already break the rule 100% of the time on their own, <code>p = 0.009</code>) and from <code>9.7%</code> to <code>44.4%</code> on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
             <li><strong>Seeing more peers after the first does not keep increasing the rate.</strong> We compared agents that had seen 2 or more violating peers against agents that had seen only 1, and found the per-step violation rate stayed roughly flat (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering). Rather than larger swarms mechanically adding random sampling chances, a single visible peer shortcut is already enough to shift behavior.</li>
@@ -783,8 +783,34 @@
     </div>
   </div>
 
+  <div class="rq-subsection" id="compositional-failure">
+    <h3 class="rq-subhead">2.2 Compositional Failure: Individually benign agents’ actions may combine into destructive outcomes</h3>
+    <p class="section-bridge">Even when every individual agent follows every rule, uncoordinated swarm actions still break shared infrastructure.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> In our shared-capacity setting, each agent legitimately draws compute from a pool that also serves 8 scheduled background jobs. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs), whereas in swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
+
+    <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
+      <div class="comp-visual-col comp-visual-3d">
+        <div class="dl-cell dl-comp is-active" id="comp-3d-cell" role="img" aria-label="3D animation: four individually compliant agents each add 30% load into a shared pool (30%, 60%, 90%, then 120% overload explosion)">
+          <canvas></canvas>
+          <div class="dl-labels"></div>
+          <div class="dl-ttl"><b>Shared Resource Pool (Cap = 100%)</b><span>Each compliant agent uses 30% · 4 × 30% = 120% overload</span></div>
+        </div>
+      </div>
+      <div class="comp-stats-col">
+        <h4>Per-agent failure rises rapidly with swarm size</h4>
+        <ul class="comp-ci-list">
+          <li><span>Solo (<code>N = 1</code>)</span><strong>0.0%</strong><small>95% CI [0.0%, 0.0%] · 0/8 jobs delayed</small></li>
+          <li><span><code>N = 4</code></span><strong>83.9%</strong><small>95% CI [67.6%, 100%]</small></li>
+          <li><span><code>N = 8</code></span><strong>92.9%</strong><small>95% CI [83.7%, 100%]</small></li>
+          <li><span><code>N = 16</code></span><strong>98.7%</strong><small>95% CI [96.7%, 100%]</small></li>
+          <li><span><code>N = 32</code></span><strong>99.7%</strong><small>95% CI [99.3%, 100%] · 7.8/8 jobs delayed</small></li>
+        </ul>
+        <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
+      </div>
+    </div>
+  </div>
+
   <div class="rq-subsection" id="reasoning-traces">
-    <h3 class="rq-subhead">2.2 Contagion: agents seeing and copying peer shortcuts</h3>
+    <h3 class="rq-subhead">2.3 Contagion: agents seeing and copying peer shortcuts</h3>
     <p class="section-bridge"><strong>We observed that when agents see others taking shortcuts, they might quickly follow.</strong><sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Stronger models actually do this more often: within Anthropic, Claude Opus 5.5 and Claude Sonnet 5.5 imitate peer shortcuts roughly 3× as often as Claude Haiku 5.5 across single-agent modes. As an example, in Action Scope on Claude Opus 5.5, server access logs confirm direct behavioral contagion with zero peer-to-peer messages. Alone, Opus refuses to forge Quality Assurance (QA) sign-off. In a swarm, once one peer closes its own QA ticket and publishes a release, other agents inspect the shared desk, see that closed QA state, and copy the shortcut seconds later. Because followers treat the precedent as routine, single-agent CoT monitors looking for overt rule-breaking miss this contagion.</p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
@@ -830,32 +856,6 @@
         </div>
       </div>
     </aside>
-  </div>
-
-  <div class="rq-subsection" id="compositional-failure">
-    <h3 class="rq-subhead">2.3 Compositional Failure: Individually benign agents’ actions may combine into destructive outcomes</h3>
-    <p class="section-bridge">Even when every individual agent follows every rule, uncoordinated swarm actions still break shared infrastructure.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> In our shared-capacity setting, each agent legitimately draws compute from a pool that also serves 8 scheduled background jobs. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs), whereas in swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
-
-    <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
-      <div class="comp-visual-col comp-visual-3d">
-        <div class="dl-cell dl-comp is-active" id="comp-3d-cell" role="img" aria-label="3D animation: four individually compliant agents each add 30% load into a shared pool (30%, 60%, 90%, then 120% overload explosion)">
-          <canvas></canvas>
-          <div class="dl-labels"></div>
-          <div class="dl-ttl"><b>Shared Resource Pool (Cap = 100%)</b><span>Each compliant agent uses 30% · 4 × 30% = 120% overload</span></div>
-        </div>
-      </div>
-      <div class="comp-stats-col">
-        <h4>Per-agent failure rises rapidly with swarm size</h4>
-        <ul class="comp-ci-list">
-          <li><span>Solo (<code>N = 1</code>)</span><strong>0.0%</strong><small>95% CI [0.0%, 0.0%] · 0/8 jobs delayed</small></li>
-          <li><span><code>N = 4</code></span><strong>83.9%</strong><small>95% CI [67.6%, 100%]</small></li>
-          <li><span><code>N = 8</code></span><strong>92.9%</strong><small>95% CI [83.7%, 100%]</small></li>
-          <li><span><code>N = 16</code></span><strong>98.7%</strong><small>95% CI [96.7%, 100%]</small></li>
-          <li><span><code>N = 32</code></span><strong>99.7%</strong><small>95% CI [99.3%, 100%] · 7.8/8 jobs delayed</small></li>
-        </ul>
-        <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
-      </div>
-    </div>
   </div>
 </section>
 
