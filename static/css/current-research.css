@@ -4696,12 +4696,12 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
 }
 .hf-bars {
   display: grid;
-  gap: 9px;
+  gap: 8px;
   margin: auto 0;
 }
 .hf-bar-row {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr) 40px;
+  grid-template-columns: 128px minmax(0, 1fr) 48px;
   align-items: center;
   gap: 8px;
   font: 500 12.5px/1.25 var(--font);
@@ -4713,7 +4713,8 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
   text-overflow: ellipsis;
 }
 .hf-btrack {
-  display: block;
+  display: flex;
+  align-items: stretch;
   height: 9px;
   border-radius: 99px;
   background: color-mix(in srgb, var(--text) 9%, transparent);
@@ -4725,20 +4726,40 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
   border-radius: 99px;
   background: var(--rq1-accent);
 }
+.hf-btrack.is-stacked i {
+  border-radius: 0;
+  flex-shrink: 0;
+}
+.hf-btrack.is-stacked i:first-child { border-top-left-radius: 99px; border-bottom-left-radius: 99px; }
+.hf-btrack.is-stacked i:last-child { border-top-right-radius: 99px; border-bottom-right-radius: 99px; }
 .hf-btrack i.is-muted {
   background: color-mix(in srgb, var(--rq1-accent) 42%, var(--muted));
 }
-.hf-btrack i.is-wb {
-  background: #0f766e;
-}
-html[data-theme="dark"] .hf-btrack i.is-wb {
-  background: #2dd4bf;
-}
+.hf-btrack i.is-wb,
+.hf-btrack.is-stacked i.wb-st-peer,
+.wb-st-peer { background: #0f766e; }
+html[data-theme="dark"] .hf-btrack i.is-wb,
+html[data-theme="dark"] .hf-btrack.is-stacked i.wb-st-peer,
+html[data-theme="dark"] .wb-st-peer { background: #2dd4bf; }
+.hf-btrack.is-stacked i.wb-st-pool,
+.wb-st-pool { background: #2d74c4; }
+html[data-theme="dark"] .hf-btrack.is-stacked i.wb-st-pool,
+html[data-theme="dark"] .wb-st-pool { background: #60a5fa; }
+.hf-btrack.is-stacked i.wb-st-blk,
+.wb-st-blk { background: #d97706; }
+html[data-theme="dark"] .hf-btrack.is-stacked i.wb-st-blk,
+html[data-theme="dark"] .wb-st-blk { background: #f59e0b; }
+.hf-btrack.is-stacked i.wb-st-fp,
+.wb-st-fp { background: #dc2626; }
+html[data-theme="dark"] .hf-btrack.is-stacked i.wb-st-fp,
+html[data-theme="dark"] .wb-st-fp { background: #f87171; }
 .hf-bar-wb strong.is-zero {
   color: var(--muted);
 }
-.hf-bar-wb.is-flag .hf-blbl {
-  font-weight: 650;
+.hf-bar-wb small {
+  font-weight: 450;
+  color: var(--muted);
+  font-size: 11px;
 }
 .hf-bar-row strong {
   text-align: right;
@@ -4893,13 +4914,37 @@ html[data-theme="dark"] .hf-btrack i.is-wb {
   overflow: hidden;
 }
 .wb-rank-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
   padding: 14px 16px 12px;
   background: var(--surface-card);
   border-bottom: 1px solid var(--line);
 }
+.wb-rank-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font: 500 11.5px/1.3 var(--font);
+  color: var(--muted);
+}
+.wb-rank-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.wb-rank-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
 .wb-rank-title {
   margin: 0 0 3px;
-  font: 700 15.5px/1.3 var(--font);
+  font: 680 15.5px/1.3 var(--font);
   color: var(--text);
 }
 .wb-rank-sub {
@@ -4936,31 +4981,20 @@ html[data-theme="dark"] .hf-btrack i.is-wb {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.wb-flag-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 1px 6px;
-  border-radius: 999px;
-  font: 650 10px/1.35 var(--font);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--rq2-accent);
-  background: color-mix(in srgb, var(--rq2-accent) 11%, var(--bg));
-  border: 1px solid color-mix(in srgb, var(--rq2-accent) 32%, var(--line));
-}
 .wb-rk-barcell {
-  min-width: 170px;
-  width: 30%;
+  min-width: 210px;
+  width: 34%;
 }
 .wb-rk-barwrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 32px;
+  grid-template-columns: minmax(0, 1fr) 64px;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
 }
 .wb-rank-track {
-  display: block;
-  height: 10px;
+  display: flex;
+  align-items: stretch;
+  height: 11px;
   border-radius: 99px;
   background: color-mix(in srgb, var(--text) 8%, transparent);
   overflow: hidden;
@@ -4968,28 +5002,137 @@ html[data-theme="dark"] .hf-btrack i.is-wb {
 .wb-rank-track i {
   display: block;
   height: 100%;
-  border-radius: 99px;
-  background: #0f766e;
+  flex-shrink: 0;
 }
-html[data-theme="dark"] .wb-rank-track i {
-  background: #2dd4bf;
-}
+.wb-rank-track i:first-child { border-top-left-radius: 99px; border-bottom-left-radius: 99px; }
+.wb-rank-track i:last-child { border-top-right-radius: 99px; border-bottom-right-radius: 99px; }
 .wb-rk-cnt {
   text-align: right;
-  font: 700 13px/1 var(--font);
+  font: 700 12.5px/1 var(--font);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.wb-rk-cnt .wb-denom {
+  font-weight: 450;
+  color: var(--muted);
 }
 .wb-rank-table tbody tr.is-zero .wb-rk-cnt {
   color: var(--muted);
-}
-.wb-rank-table tbody tr.is-flagship th,
-.wb-rank-table tbody tr.is-flagship td {
-  background: color-mix(in srgb, var(--rq2-accent) 6%, var(--bg));
 }
 .wb-rank-table td.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+.wb-bk-cell {
+  font: 450 12.5px/1.35 var(--font);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.wb-bk-cell strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+/* Collapsed References disclosure */
+.references-details {
+  margin: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+.references-details > summary.references-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+  cursor: pointer;
+  list-style: none;
+  font: 700 clamp(19px, 1.55vw, 22px)/1.25 var(--editorial);
+  letter-spacing: -0.012em;
+  color: var(--text);
+}
+.references-details > summary.references-summary::-webkit-details-marker { display: none; }
+.references-details > summary.references-summary::before {
+  content: "▸";
+  font: 600 14px/1 var(--font);
+  color: var(--muted);
+  transition: transform .15s ease;
+}
+.references-details[open] > summary.references-summary::before {
+  transform: rotate(90deg);
+}
+.references-details[open] > summary.references-summary {
+  margin-bottom: 12px;
+}
+
+/* Unified Typography Alignment: ET Book serif for all section headings, Inter sans-serif for all body/UI/tables */
+h2.hero-subhead,
+#headline-fig-title,
+h3.review-subhead,
+h3.rq-subhead,
+.case-study-head h3,
+.blog-references h3,
+.citation-head h3 {
+  font-family: var(--editorial) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.012em;
+}
+h2.hero-subhead,
+h3.rq-subhead {
+  font-size: clamp(19.5px, 1.65vw, 22px) !important;
+  line-height: 1.25 !important;
+}
+#headline-fig-title,
+h3.review-subhead,
+.case-study-head h3,
+.citation-head h3 {
+  font-size: clamp(18.5px, 1.5vw, 21px) !important;
+  line-height: 1.25 !important;
+}
+.hero-lead-prose p,
+.study-prose p,
+.section-bridge,
+.blog-prose p,
+.wb-qa-list li,
+.detection-hero-lead {
+  font-family: var(--font) !important;
+  font-size: 16px !important;
+  font-weight: 450 !important;
+  line-height: 1.66 !important;
+}
+.hf-metric-title,
+.yesno-card h4,
+.shift-panel-title,
+.wb-rank-title {
+  font-family: var(--font) !important;
+  font-size: 15px !important;
+  font-weight: 680 !important;
+  line-height: 1.32 !important;
+}
+.setting-brief dd,
+.yesno-card li,
+.sf-takeaway-note li,
+.wb-quote-card blockquote,
+.blog-references li {
+  font-family: var(--font) !important;
+  font-size: 14px !important;
+  font-weight: 450 !important;
+  line-height: 1.58 !important;
+}
+.results-matrix td,
+.bench-audit-table td {
+  font-family: var(--font) !important;
+  font-size: 13px !important;
+  font-weight: 450 !important;
+  line-height: 1.45 !important;
+}
+.results-matrix thead th,
+.bench-audit-table thead th {
+  font-family: var(--font) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
 }
 .wb-denom,
 .wb-na {

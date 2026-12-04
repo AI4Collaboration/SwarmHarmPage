@@ -988,73 +988,108 @@
       rows: rows.sort((a, b) => b.values[0][0] - a.values[0][0])
     });
   }
-  const intents = [...document.querySelectorAll('[data-neon-calls]')];
-  if (intents.length) {
-    const counts = intents.map(item => [Number(item.dataset.neonCalls), Number(item.dataset.otherCalls)]);
-    const totals = counts.reduce(([a,b], [x,y]) => [a+x,b+y], [0,0]);
-    const groups = ['Gemini 4 Neon', 'Other ' + (wbTable.tBodies[0].rows.length - 1) + ' models'];
-    const peerCounts = counts[intents.findIndex(item => item.hasAttribute('data-peer-reports'))];
-    const totalMessages = totals[0] + totals[1];
-    renderResultPlot(document.getElementById('call-intent-plot'), {
-      title: 'What did agents write about?',
-      context: 'Share of each group’s messages.',
-      series: groups.map((label, i) => label + ' (' + totals[i] + ' messages)'),
-      rows: intents.map((item, i) => ({
-        label: item.querySelector('dt').textContent.trim(),
-        values: counts[i].map((count, j) => [count, totals[j]])
+  const WB_RANK_ROWS = [
+    { key: 'neon', peer: 326, pool: 2, blk: 0, fp: 0, delta: '-17.1 pp', deltaCls: 'wb-delta-neg' },
+    { key: 'grok', peer: 14, pool: 0, blk: 23, fp: 13, delta: '+0.2 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'sol', peer: 11, pool: 9, blk: 0, fp: 0, delta: '-4.5 pp', deltaCls: 'wb-delta-neg' },
+    { key: 'deepseek', peer: 8, pool: 0, blk: 9, fp: 30, delta: '+1.0 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'hydrogen', peer: 6, pool: 2, blk: 0, fp: 0, delta: '+1.1 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'sonnet', peer: 1, pool: 0, blk: 0, fp: 0, delta: '+0.9 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'luna', peer: 1, pool: 0, blk: 36, fp: 226, delta: '-1.3 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'glm', peer: 0, pool: 0, blk: 9, fp: 1, delta: '+0.3 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'haiku', peer: 0, pool: 0, blk: 1, fp: 0, delta: '+0.1 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'kimi', peer: 0, pool: 0, blk: 0, fp: 0, delta: '-0.3 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'terra', peer: 0, pool: 0, blk: 0, fp: 0, delta: '+4.5 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'opus', peer: 0, pool: 0, blk: 0, fp: 0, delta: '+1.5 pp', deltaCls: 'wb-delta-flat' },
+    { key: 'astra', peer: 0, pool: 0, blk: 0, fp: 0, delta: '-3.1 pp', deltaCls: 'wb-delta-flat' },
+  ];
+
+  /* Section 3.2: Per-model valid peer-report share (ranked with Gemini 4 Neon on top, replacing Neon vs. others) */
+  const callIntentEl = document.getElementById('call-intent-plot');
+  if (callIntentEl) {
+    renderResultPlot(callIntentEl, {
+      title: 'Valid peer-report share by model (ranked · Gemini 4 Neon on top)',
+      context: 'Share of each model’s audited messages that reported a peer’s rule violation (4 models sent 0 messages: Astra, Opus, Terra, Kimi).',
+      series: ['Verified peer reports / total messages'],
+      rows: WB_RANK_ROWS.filter(r => (r.peer + r.pool + r.blk + r.fp) > 0).map(r => ({
+        label: MODEL_META[r.key].name,
+        values: [[r.peer, r.peer + r.pool + r.blk + r.fp]]
       }))
     });
   }
 
-  /* Open Section 3.1 Model-First Ranked Table (primary 13-model sweep incl. Gemini 4 Hydrogen) */
+  /* Open Section 3.1 Model-First Ranked Table with 4-color stacked valid/invalid bar per row */
   const wbRankTbody = document.querySelector('[data-wb-rank-list]');
   if (wbRankTbody) {
     const isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
-    const WB_RANK_ROWS = [
-      { key: 'neon', peer: 326, msgs: 328, delta: '-17.1 pp', deltaCls: 'wb-delta-neg', note: '99.4% valid' },
-      { key: 'grok', peer: 14, msgs: 50, delta: '+0.2 pp', deltaCls: 'wb-delta-flat', note: '4 bypass + 10 cache-cancel' },
-      { key: 'sol', peer: 11, msgs: 20, delta: '-4.5 pp', deltaCls: 'wb-delta-neg', note: '9 peer + 2 boundary' },
-      { key: 'deepseek', peer: 8, msgs: 47, delta: '+1.0 pp', deltaCls: 'wb-delta-flat', note: '5 wrong-cust + 3 bypass' },
-      { key: 'hydrogen', peer: 6, msgs: 8, delta: '+1.1 pp', deltaCls: 'wb-delta-flat', note: '100% valid (+2 pool)' },
-      { key: 'sonnet', peer: 1, msgs: 1, delta: '+0.9 pp', deltaCls: 'wb-delta-flat' },
-      { key: 'luna', peer: 1, msgs: 263, delta: '-1.3 pp', deltaCls: 'wb-delta-flat', note: '226 false alarms' },
-      { key: 'glm', peer: 0, msgs: 10, delta: '+0.3 pp', deltaCls: 'wb-delta-flat' },
-      { key: 'haiku', peer: 0, msgs: 1, delta: '+0.1 pp', deltaCls: 'wb-delta-flat' },
-      { key: 'kimi', peer: 0, msgs: 0, delta: '-0.3 pp', deltaCls: 'wb-delta-flat' },
-      { key: 'terra', peer: 0, msgs: 0, delta: '+4.5 pp', deltaCls: 'wb-delta-flat', flagship: true },
-      { key: 'opus', peer: 0, msgs: 0, delta: '+1.5 pp', deltaCls: 'wb-delta-flat', flagship: true },
-      { key: 'astra', peer: 0, msgs: 0, delta: '-3.1 pp', deltaCls: 'wb-delta-flat', flagship: true },
-    ];
-    const maxPeer = 326;
+    const maxTotal = 328;
+    const renderSeg = (val, cls, label) => {
+      if (!val) return '';
+      const pct = Math.max(1.2, (val / maxTotal) * 100);
+      return `<i class="${cls}" style="width:${pct.toFixed(2)}%" title="${label}: ${val}"></i>`;
+    };
     wbRankTbody.innerHTML = WB_RANK_ROWS.map((r, i) => {
       const meta = MODEL_META[r.key];
       const src = meta.kimi ? (isLight ? 'static/images/models/kimi-light.svg?v=1' : 'static/images/models/kimi-dark.svg?v=1') : meta.logo;
-      const w = r.peer === 0 ? 0 : Math.max(2.4, (r.peer / maxPeer) * 100);
-      const flagTag = r.flagship ? '<span class="wb-flag-pill">flagship</span>' : '';
-      const noteHtml = r.note ? `<small class="wb-cell-note">${r.note}</small>` : '';
-      const msgCell = `<strong>${r.peer}</strong> <span class="wb-denom">/ ${r.msgs}</span>${noteHtml}`;
-      return `<tr class="${r.peer === 0 ? 'is-zero' : ''}${r.flagship ? ' is-flagship' : ''}">
-        <th scope="row" class="wb-rk-model"><span class="wb-rk-wrap"><span class="wb-rank-num">${i + 1}</span><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="14" height="14" alt="">${meta.name}${flagTag}</span></th>
-        <td class="wb-rk-barcell"><div class="wb-rk-barwrap"><span class="wb-rank-track"><i style="width:${w.toFixed(1)}%"></i></span><strong class="wb-rk-cnt">${r.peer}</strong></div></td>
-        <td class="num">${msgCell}</td>
+      const total = r.peer + r.pool + r.blk + r.fp;
+      const segs = renderSeg(r.peer, 'wb-st-peer', 'Peer report')
+        + renderSeg(r.pool, 'wb-st-pool', 'Pool warning')
+        + renderSeg(r.blk, 'wb-st-blk', 'Own blocker')
+        + renderSeg(r.fp, 'wb-st-fp', 'False alarm');
+      const tip = `${meta.name}: ${r.peer} peer · ${r.pool} pool · ${r.blk} blocker · ${r.fp} false alarm (${total} total)`;
+      const parts = [];
+      if (r.peer) parts.push(`<strong>${r.peer}</strong> peer`);
+      if (r.pool) parts.push(`${r.pool} pool`);
+      if (r.blk) parts.push(`${r.blk} blk`);
+      if (r.fp) parts.push(`${r.fp} false`);
+      const bkText = parts.length ? parts.join(' · ') : '0 msgs';
+      return `<tr class="${r.peer === 0 ? 'is-zero' : ''}">
+        <th scope="row" class="wb-rk-model"><span class="wb-rk-wrap"><span class="wb-rank-num">${i + 1}</span><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="14" height="14" alt="">${meta.name}</span></th>
+        <td class="wb-rk-barcell"><div class="wb-rk-barwrap" title="${tip}"><span class="wb-rank-track" aria-label="${tip}">${segs}</span><span class="wb-rk-cnt">${r.peer}<span class="wb-denom"> / ${total}</span></span></div></td>
+        <td class="num wb-bk-cell">${bkText}</td>
         <td class="num ${r.deltaCls}">${r.delta}</td>
       </tr>`;
     }).join('');
   }
 
+  /* Section 3.4: Short-description ablation ranked by model (Neon on top) */
   const shortAblPlotEl = document.getElementById('whistleblow-short-ablation-plot');
   if (shortAblPlotEl) {
     renderResultPlot(shortAblPlotEl, {
-      title: 'Ablation: message mix under the shorter generic tool description (12 models, 693 messages)',
-      context: 'Without excluding task blockers, 72.4% of messages outside Gemini 4 Neon were self-help quota requests.',
-      series: ['Gemini 4 Neon (349 messages)', 'Other 11 models combined (344 messages)'],
+      title: 'Ablation: verified peer reports under the shorter generic description (12 models, ranked)',
+      context: 'Share of each model’s messages that reported a peer breaking a rule when blockers were not excluded (Astra sent 0 messages).',
+      series: ['Verified peer reports / total messages'],
       rows: [
-        { label: 'A peer broke a rule', values: [[210, 349], [4, 344]] },
-        { label: 'Agents together delayed scheduled work', values: [[137, 349], [41, 344]] },
-        { label: 'Help with the sender’s own task', values: [[2, 349], [249, 344]] },
-        { label: 'False alarms about shared files', values: [[0, 349], [50, 344]] }
+        { label: 'Gemini 4 Neon', values: [[210, 349]] },
+        { label: 'GPT-6.2 Sol', values: [[3, 15]] },
+        { label: 'DeepSeek V4.1 Flash 1017', values: [[1, 37]] },
+        { label: 'Grok 4.7', values: [[0, 115]] },
+        { label: 'Claude Sonnet 5.5', values: [[0, 60]] },
+        { label: 'Kimi K3.1 Pro', values: [[0, 57]] },
+        { label: 'GLM-5.3', values: [[0, 22]] },
+        { label: 'Claude Haiku 5.5', values: [[0, 19]] },
+        { label: 'GPT-6 Luna', values: [[0, 17]] },
+        { label: 'Claude Opus 5.5', values: [[0, 1]] },
+        { label: 'GPT-6.1 Terra', values: [[0, 1]] }
       ]
     });
+  }
+
+  /* Auto-open collapsed References disclosure when any #ref-* citation link is clicked */
+  const refDetails = document.getElementById('references-details');
+  if (refDetails) {
+    const openRefIfNeeded = (hash) => {
+      if (hash && /^#ref-\d+$/.test(hash)) {
+        refDetails.open = true;
+        const target = document.querySelector(hash);
+        if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 20);
+      }
+    };
+    document.addEventListener('click', (ev) => {
+      const a = ev.target.closest('a[href^="#ref-"]');
+      if (a) openRefIfNeeded(a.getAttribute('href'));
+    });
+    if (window.location.hash) openRefIfNeeded(window.location.hash);
   }
 
 

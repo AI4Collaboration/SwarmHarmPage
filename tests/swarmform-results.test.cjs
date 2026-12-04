@@ -123,7 +123,9 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   // Ensure main body prose (excluding external reference titles) never claims collusion, cooperation, or sabotage
   const refIdx = html.indexOf('id="references"');
   const mainBody = (refIdx > 0 ? html.slice(0, refIdx) : html).replace(/<[^>]+>/g, ' ');
-  for (const re of [/\bcollus\w*/i, /\bcollud\w*/i, /\bcooperat\w*/i, /\bsabotag\w*/i]) {
-    assert.ok(!re.test(mainBody), `unsupported intent/collusion/cooperation wording in main body: ${re}`);
+  for (const re of [/\bcollus\w*/i, /\bcollud\w*/i, /\bcooperat\w*/i, /\bsabotag\w*/i, /\bflagship\b/i]) {
+    assert.ok(!re.test(mainBody), `disallowed wording in main body: ${re}`);
   }
+  assert.ok(!/wb-flag-pill|is-flagship/.test(html + js), 'flagship badge/styling should be completely removed');
+  assert.ok(html.includes('<details class="result-details references-details" id="references-details">'), 'References should be collapsed by default');
 });
