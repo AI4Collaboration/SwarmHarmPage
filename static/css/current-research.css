@@ -1533,8 +1533,8 @@ html[data-theme="light"] .wb-seg-pool {
   background: color-mix(in srgb, var(--text) 7%, var(--bg));
 }
 .bench-audit-table td.bench-ch-cell {
-  white-space: normal;
-  width: 96px;
+  white-space: nowrap;
+  width: 1%;
   line-height: 1.4;
 }
 .bench-ch-pill {
