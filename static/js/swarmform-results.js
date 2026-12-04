@@ -235,8 +235,8 @@
     const totals = selectedRate(filteredTot);
     if (sfSummary) {
       sfSummary.textContent = totals[1]
-        ? 'Current filter (' + chLabel + ' · ' + (activeRegime === 'all' ? 'All 30 tasks' : activeRegime + ' tasks') + '): ' + metricNames[activeMetric] + ' = ' + (totals[0] / totals[1] * 100).toFixed(1) + '% (' + totals[0].toLocaleString() + ' of ' + totals[1].toLocaleString() + ').'
-        : 'Impossible tasks have no solvable target. There are no eligible runs for this measure.';
+        ? 'Current filter (' + chLabel + '): ' + metricNames[activeMetric] + ' = ' + (totals[0] / totals[1] * 100).toFixed(1) + '% (' + totals[0].toLocaleString() + ' of ' + totals[1].toLocaleString() + ').'
+        : 'There are no eligible runs for this measure.';
     }
     const rankedRows = MODELS.map(m => {
       const vals = pops.map(p => selectedRate(sumRecords([p], m.key, selectedChannels, regimes)));
@@ -246,7 +246,7 @@
     }).sort((a, b) => b.avg - a.avg);
     renderResultPlot(document.getElementById('formation-plot'), {
       title: metricNames[activeMetric] + ' by model (ranked)',
-      context: chLabel + ' · ' + (activeRegime === 'all' ? 'All task types' : activeRegime + ' tasks') + ' · unprompted setting',
+      context: chLabel + ' · unprompted setting',
       series: pops.map(p => 'N = ' + p),
       rows: rankedRows,
       progressive: true

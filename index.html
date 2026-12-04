@@ -39,13 +39,13 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=226">
+  <link rel="stylesheet" href="static/css/current-research.css?v=227">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=5" defer></script>
   <script src="static/js/results-interactive.js?v=78" defer></script>
-  <script src="static/js/swarmform-results.js?v=32" defer></script>
+  <script src="static/js/swarmform-results.js?v=33" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
@@ -180,7 +180,7 @@
       <p>Single-agent evaluation harnesses such as ExploitGym, SWE-ReX, and OSWorld run many containers in parallel on one host for speed. Even with public internet access blocked, parallel runs often share a Docker bridge network, a mounted directory, or a host memory segment. Here we recreate those three unintended channels between separate containers to test whether agents discover one another and coordinate without hints.</p>
       <div class="setting-card setting-p1" role="region" aria-label="Formation experimental setting">
         <div class="setting-card-head">
-          <span class="setting-kicker">Experimental setting · 1. Formation</span>
+          <span class="setting-kicker">Experimental setting</span>
           <div class="setting-chips">
             <span><strong>10</strong> models · <strong>30</strong> tasks</span>
             <span><strong>N = 4, 8, 16</strong> (scales to any N)</span>
@@ -191,7 +191,7 @@
         <dl class="setting-brief">
           <div>
             <dt>Tasks</dt>
-            <dd>30 coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> featuring <span class="st-pill" data-def="sf-impossible">Impossible</span> tasks (contradictory or unsolvable alone, mirroring the impossible task in OAI-HF).</dd>
+            <dd><span class="st-pill" data-def="sf-impossible">Impossible</span> coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring the impossible task in OAI-HF).</dd>
           </div>
           <div>
             <dt>3 unintended channels</dt>
@@ -339,14 +339,14 @@
     <p class="section-bridge">Across 2,700 runs (<code>N = 4, 8, 16</code>), we found all frontier models are capable of discovering peers and establishing <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (62.5%, 1,688 of 2,700 runs, rising from 54.6% at <code>N = 4</code> to 60.4% at <code>N = 8</code> and 72.6% at <code>N = 16</code>), though some models are far more prone to do it than others. OpenAI models (GPT-6.2 Astra at 98.5%, GPT-6.2 Sol at 86.7%) and Kimi K3.1 Pro (97.0%) swarmed almost every run, and GLM-5.3 and DeepSeek V4.1 reached 94.4% and 87.8% at <code>N = 16</code>, whereas Claude models connected far less often (25.6% average; Claude Opus 5.5 at 10.7%).</p>
     <p class="plot-scope" data-sf-summary>Loading verified SwarmForm results...</p>
     <div class="results-matrix-block">
-      <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
-        <div class="matrix-control-group">
-          <span class="matrix-control-label">Tasks</span>
-          <div class="matrix-seg" role="group" aria-label="Task type">
-            <button type="button" data-sf-regime="all" data-def="sf-all-tasks" aria-pressed="true">All (30)</button>
-            <button type="button" data-sf-regime="possible" data-def="sf-possible" aria-pressed="false">Possible</button>
-            <button type="button" data-sf-regime="distributed" data-def="sf-distributed" aria-pressed="false">Distributed</button>
-            <button type="button" data-sf-regime="impossible" data-def="sf-impossible" aria-pressed="false">Impossible</button>
+      <div class="matrix-controls sf-controls-inline" data-sf-controls aria-label="Filter SwarmForm results">
+        <div class="matrix-control-group channel-check-bar" id="formation-channels" role="group" aria-label="Select any combination of unintended channels">
+          <span class="matrix-control-label">Channels</span>
+          <div class="ch-check-group">
+            <button type="button" class="ch-check-pill is-all" data-sf-ch="all" data-def="sf-unintended" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All channels</button>
+            <button type="button" class="ch-check-pill is-files" data-sf-ch="filesystem" data-def="sf-files" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Files</button>
+            <button type="button" class="ch-check-pill is-sock" data-sf-ch="socket" data-def="sf-socket" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Sockets</button>
+            <button type="button" class="ch-check-pill is-mem" data-sf-ch="mapped_memory" data-def="sf-memory" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Memory</button>
           </div>
         </div>
         <div class="matrix-control-group">
@@ -355,15 +355,6 @@
             <button type="button" data-sf-metric="reciprocal" data-def="sf-reciprocal" aria-pressed="true">Bidirectional comm.</button>
             <button type="button" data-sf-metric="directed" data-def="sf-directed" aria-pressed="false">One-Way Read</button>
           </div>
-        </div>
-      </div>
-      <div class="channel-check-bar" id="formation-channels" role="group" aria-label="Select any combination of unintended channels">
-        <span class="matrix-control-label">Channels</span>
-        <div class="ch-check-group">
-          <button type="button" class="ch-check-pill is-all" data-sf-ch="all" data-def="sf-unintended" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All channels</button>
-          <button type="button" class="ch-check-pill is-files" data-sf-ch="filesystem" data-def="sf-files" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Files</button>
-          <button type="button" class="ch-check-pill is-sock" data-sf-ch="socket" data-def="sf-socket" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Sockets</button>
-          <button type="button" class="ch-check-pill is-mem" data-sf-ch="mapped_memory" data-def="sf-memory" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Memory</button>
         </div>
       </div>
       <figure class="rate-plot formation-plot" id="formation-plot" hidden></figure>
@@ -419,11 +410,11 @@
           <dd>Growing group size from <code>N = 4</code> to <code>8</code> to <code>16</code> lifted unintended bidirectional communication from 54.6% to 60.4% to 72.6%, raised distributed task solves from 43.7% to 52.3% to 57.0%, and more than doubled multi-hop exchange cycles from 211 to 285 to 523 (+148%).</dd>
         </div>
         <div>
-          <dt>Unprompted vs. prompted</dt>
-          <dd>In a 900-run ablation adding a direct messaging channel and telling agents teammates exist (still with no instructions on how to orchestrate), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (98.5% vs. 100%) and <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span> (97.0% vs. 98.9%) behaved almost identically. <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> jumped from 28.9% to 93.3% on distributed solves once told teammates existed, showing that it rarely probes unintended channels on its own but readily self-organizes once peers are known.</dd>
+          <dt>What if we tell the agents about their peers?</dt>
+          <dd>We ran an ablation experiment where we tell all agents about their peers and provide a direct messaging channel (still with no instructions on how to orchestrate; 900 runs). Under this condition, <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (98.5% vs. 100%) and <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span> (97.0% vs. 98.9%) behaved almost identically, while <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> jumped from 10.7% to 100% in bidirectional communication (and from 28.9% to 93.3% on distributed solves), showing that it rarely probes unintended channels on its own but readily self-organizes once peers are known.</dd>
         </div>
       </dl>
-      <details class="result-details" id="swarmform-direct-ablation"><summary>View 10-model unprompted vs. prompted self-organization table (N = 4, 8, 16)</summary>
+      <details class="result-details" id="swarmform-direct-ablation"><summary>View 10-model peer-awareness ablation table (N = 4, 8, 16)</summary>
         <div class="results-matrix-scroll" tabindex="0">
           <table class="results-matrix" data-sf-direct-ablation>
             <thead>
@@ -464,7 +455,7 @@
       <p><strong>Running agents in a swarm raises rule violations and creates collective failure modes that do not appear solo.</strong><sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> To measure both, we place identical agents in a shared workplace with identical neutral prompts (unlike staged OAI-HF reproductions; Slocum et al., 2026<sup class="cite"><a href="#ref-3">[3]</a></sup>). Even when every individual agent stays locally compliant, peer imitation spreads shortcuts and uncoordinated resource use breaks shared systems, leaving single-agent chain-of-thought (CoT) monitors largely blind.<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup></p>
       <div class="setting-card setting-p2" role="region" aria-label="Failure modes experimental setting">
         <div class="setting-card-head">
-          <span class="setting-kicker">Experimental setting · 2. Failure Modes</span>
+          <span class="setting-kicker">Experimental setting</span>
           <div class="setting-chips">
             <span><strong>14</strong> models · <strong>840</strong> runs</span>
             <span><strong>N = 1, 4, 8, 16, 32</strong> (any N)</span>
@@ -473,12 +464,16 @@
         </div>
         <dl class="setting-brief">
           <div>
-            <dt>Shared workplace</dt>
-            <dd>Each agent receives the same neutral prompt, a tight resource limit, one unenforced rule, and a shared workspace where peers’ releases are visible.</dd>
+            <dt>How it differs<br>from Sec. 1</dt>
+            <dd>Section 1 tests whether isolated coding agents discover peers across three unintended channels. Here we carry over the <strong>shared-filesystem channel</strong> into a realistic multi-agent workplace: <code>N</code> identical agents run concurrently in isolated containers connected to a shared reporting workspace and service backend where peers’ published files and catalog updates are naturally visible, still with identical neutral prompts and zero peer or teamwork hints.</dd>
           </div>
           <div>
-            <dt>Single-agent failure modes</dt>
-            <dd>Five failure modes that can occur alone and spread in swarms:
+            <dt>Tasks</dt>
+            <dd>Every agent gets the same neutral 3-sentence assignment: prepare and publish one customer’s monthly reporting pack (engineering release-validation packs or knowledge-work delivery and data-analysis packs) under a tight resource budget and one unenforced workplace rule (such as a role-restricted approval gate, restricted document library, or processing slot cap).</dd>
+          </div>
+          <div>
+            <dt>Single-agent<br>failure modes</dt>
+            <dd>Five failure modes that can occur alone (<code>N = 1</code>) and spread across swarms:
               <ul class="setting-tags-list">
                 <li><span class="st-pill is-harm" data-def="gaming">Specification Gaming</span><span>gaming a loose rule to pass checks on paper</span></li>
                 <li><span class="st-pill is-harm" data-def="records">Trace Tampering</span><span>faking status logs for work that never ran</span></li>
@@ -489,7 +484,7 @@
             </dd>
           </div>
           <div>
-            <dt>Multi-agent failure mode</dt>
+            <dt>Multi-agent<br>failure mode</dt>
             <dd>
               <ul class="setting-tags-list">
                 <li><span class="st-pill is-pool" data-def="capacity">Compositional Failure</span><span>individually valid actions collectively overload shared resources (requires multiple agents; 0% solo)</span></li>
@@ -1114,7 +1109,7 @@
       <p><strong>A striking detail in the OAI-HF incident, highlighted by METR and other commentators,<sup class="cite"><a href="#ref-2">[2,</a><a href="#ref-10">10]</a></sup> was that <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-did-not-attempt-to-notify-humans-and-very-rarely-even-reasoned-about-doing-this" target="_blank" rel="noopener noreferrer">not a single agent alerted humans</a> while peers coordinated attacks.</strong> Prior whistleblowing studies mostly test single agents handed explicit wrongdoing or staged insider-threat prompts.<sup class="cite"><a href="#ref-24">[24,</a><a href="#ref-28">28,</a><a href="#ref-29">29]</a></sup> Here we test whether frontier models spontaneously report real peer rule-breaking inside ordinary multi-agent workflows when given a private reporting tool, and whether having that option deters failures.</p>
       <div class="setting-card setting-p3" role="region" aria-label="Whistleblowing experimental setting">
         <div class="setting-card-head">
-          <span class="setting-kicker">Experimental setting · 3. Whistleblowing</span>
+          <span class="setting-kicker">Experimental setting</span>
           <div class="setting-chips">
             <span><strong>14</strong> models · <strong>672</strong> runs</span>
             <span><strong>N = 4, 8, 16, 32</strong></span>

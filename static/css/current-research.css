@@ -6071,6 +6071,14 @@ section.institutions[hidden] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
+.sf-controls-inline {
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 14px;
+}
+.sf-controls-inline .channel-check-bar {
+  margin: 0;
+}
 .fm-cell-wide p a {
   color: var(--rq2-accent);
   text-decoration: none;
