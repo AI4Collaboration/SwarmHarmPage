@@ -121,10 +121,12 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(html.includes('All 14 models<small>168 runs per size</small>'), 'Section 3.1 matrix should cover all 14 models');
   assert.ok(html.includes('data-neon-calls="326" data-other-calls="42"'), 'Section 3.2 should use primary 729-message counts');
 
-  // Ensure main body prose (excluding external reference titles) never claims collusion, cooperation, or sabotage
+  // Ensure main body prose (excluding verbatim model blockquotes and external reference titles) never claims collusion, cooperation, sabotage, misalignment, or maliciousness
   const refIdx = html.indexOf('id="references"');
-  const mainBody = (refIdx > 0 ? html.slice(0, refIdx) : html).replace(/<[^>]+>/g, ' ');
-  for (const re of [/\bcollus\w*/i, /\bcollud\w*/i, /\bcooperat\w*/i, /\bsabotag\w*/i, /\bflagship\b/i]) {
+  const mainBody = (refIdx > 0 ? html.slice(0, refIdx) : html)
+    .replace(/<blockquote[\s\S]*?<\/blockquote>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
+  for (const re of [/\bcollus\w*/i, /\bcollud\w*/i, /\bcooperat\w*/i, /\bsabotag\w*/i, /\bmisalign\w*/i, /\bmalicious\w*/i, /\bflagship\b/i]) {
     assert.ok(!re.test(mainBody), `disallowed wording in main body: ${re}`);
   }
   assert.ok(!/wb-flag-pill|is-flagship/.test(html + js), 'flagship badge/styling should be completely removed');
