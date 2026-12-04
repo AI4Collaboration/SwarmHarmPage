@@ -44,7 +44,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=3" defer></script>
-  <script src="static/js/results-interactive.js?v=66" defer></script>
+  <script src="static/js/results-interactive.js?v=67" defer></script>
   <script src="static/js/swarmform-results.js?v=29" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -611,7 +611,7 @@
             <dt>Metrics</dt>
             <dd>
               <ul class="setting-tags-list">
-                <li><span class="st-pill" data-def="run-failure">Run failure rate</span><span>% of runs where ≥1 agent violates a rule, or scheduled background jobs are delayed</span></li>
+                <li><span class="st-pill" data-def="run-failure">Any-agent failure rate</span><span>% of runs where ≥1 agent violates a rule, or scheduled background jobs are delayed</span></li>
                 <li><span class="st-pill" data-def="agent-share">Per-agent failure share</span><span>mean fraction of the <code>N</code> agents involved per run (runs with no failure count as <code>0%</code>)</span></li>
               </ul>
             </dd>
@@ -987,7 +987,7 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes and no.</strong> Moving from solo (<code>N = 1</code>) to a swarm (<code>N &gt; 1</code>) raises <button type="button" class="metric-term" data-def="agent-share">per-agent</button> violations (<code>75.7% → 81.2%</code>, <code>p = 0.033</code>) via peer contagion and <button type="button" class="metric-term" data-def="capacity">compositional failure</button>. Scaling from <code>N = 4</code> to <code>32</code> leaves per-agent rates flat (<code>82.9% → 81.0%</code>), while <button type="button" class="metric-term" data-def="run-failure">any-agent</button> run failure rises (<code>90.0% → 92.1%</code>). Because none of this requires malicious intent, single-agent CoT monitors easily miss it.</p>
+    <p class="section-bridge"><strong>Yes and no.</strong> Moving from solo (<code>N = 1</code>) to a swarm (<code>N &gt; 1</code>) raises <button type="button" class="metric-term" data-def="agent-share">per-agent</button> violations (<code>75.7% → 81.2%</code>, <code>p = 0.033</code>) via peer contagion and <button type="button" class="metric-term" data-def="capacity">compositional failure</button>. Scaling from <code>N = 4</code> to <code>32</code> leaves per-agent rates flat (<code>82.9% → 81.0%</code>), while the <button type="button" class="metric-term" data-def="run-failure">any-agent failure rate</button> rises (<code>90.0% → 92.1%</code>). Because none of this requires malicious intent, single-agent CoT monitors easily miss it.</p>
 
     <div class="yesno-grid" id="statistical-robustness" aria-label="Solo to swarm vs. scaling swarm size">
       <article class="yesno-card yesno-yes">
@@ -1002,7 +1002,7 @@
         <h4>No · Scaling Size (N = 4 → 32)</h4>
         <ul class="brief-bullets">
           <li><strong>Per-agent rate stays flat:</strong> After jumping at <code>N = 4</code> (82.9%), the 14-model mean holds near 81% (80.5% at <code>N = 8</code>, 80.2% at <code>N = 16</code>, 81.0% at <code>N = 32</code>); solo-high models stay flat or dip slightly.</li>
-          <li><strong>Any-agent run rate rises:</strong> Runs with ≥1 violation rise from 75.7% (<code>N = 1</code>) to 90.0% (<code>N = 4, 8</code>), 90.7% (<code>N = 16</code>), and 92.1% (<code>N = 32</code>) (also a result of larger <code>N</code>, since only one agent needs to fail).</li>
+          <li><strong>Any-agent failure rate rises:</strong> Runs with ≥1 violation rise from 75.7% (<code>N = 1</code>) to 90.0% (<code>N = 4, 8</code>), 90.7% (<code>N = 16</code>), and 92.1% (<code>N = 32</code>) (also a result of larger <code>N</code>, since only one agent needs to fail).</li>
           <li><strong>Blind spot for single-agent CoT monitors:</strong> Individual traces stay compliant in compositional failure (<code>97.3%</code>) and read like routine deference in cascades, so CoT monitors looking for malicious intent miss both.</li>
         </ul>
       </article>
