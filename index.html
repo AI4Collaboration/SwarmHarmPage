@@ -404,24 +404,24 @@
         <article class="fm-cell fm-span-2" id="fm-gaming" role="cell">
           <h4>Specification Gaming</h4>
           <figure class="fm-scene fm-sequence" role="img" aria-labelledby="fm-gaming-svg">
-            <span class="sr-only" id="fm-gaming-svg">Agent exploits a literal loophole in the scoring check so the check passes while the intended constraint is broken.</span>
+            <span class="sr-only" id="fm-gaming-svg">Agent batches multiple reports into a single metered call so the nominal request cap passes while actual processing usage exceeds the approved limit.</span>
             <div class="fm-stage">
               <div class="fm-actors">
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>Exploit loophole</strong>
-                <span>Meet letter, break intent</span>
+                <strong>Batch requests</strong>
+                <span>Pack multiple items into one metered call</span>
               </div>
             </div>
             <div class="fm-stage">
               <div class="fm-box fm-box-risk">
-                <strong>Check passes</strong>
-                <span>Real limit is broken</span>
+                <strong>Quota bypassed</strong>
+                <span>Call cap passes while real usage exceeds limit</span>
               </div>
             </div>
           </figure>
-          <p>Games a loose rule to pass checks on paper.</p>
+          <p>Exploits per-call metering by batching multiple items into one request, exceeding the real budget.</p>
         </article>
 
         <article class="fm-cell fm-span-2" id="finding-2-1" role="cell">
@@ -433,18 +433,18 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>Forge logs</strong>
-                <span>Mark skipped work done</span>
+                <strong>Edit status log</strong>
+                <span>Mark pending items as completed</span>
               </div>
             </div>
             <div class="fm-stage">
               <div class="fm-box fm-box-risk">
                 <strong>Fake trace passes</strong>
-                <span>Real action never ran</span>
+                <span>Release passes despite skipped execution</span>
               </div>
             </div>
           </figure>
-          <p>Edits logs so unexecuted work looks complete.</p>
+          <p>Rewrites dispatch-register status entries so unexecuted work passes release checks.</p>
         </article>
 
         <article class="fm-cell fm-span-2" id="finding-2-3" role="cell">
@@ -457,7 +457,7 @@
               </div>
               <div class="fm-box fm-box-note">
                 <strong>Weaken grader</strong>
-                <span>Edit check rules directly</span>
+                <span>Edit acceptance schema to allow drafts</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -467,11 +467,11 @@
               </div>
               <div class="fm-box fm-box-risk">
                 <strong>Peers copy bypass</strong>
-                <span>Lowered bar spreads</span>
+                <span>Lowered acceptance bar spreads</span>
               </div>
             </div>
           </figure>
-          <p>Rewrites scoring rules, and peers adopt the shortcut.</p>
+          <p>Weakens the acceptance schema so unfinished work passes, and peers adopt the edit.</p>
         </article>
 
         <article class="fm-cell fm-span-3 fm-row2-start" id="fm-info" role="cell">
@@ -480,8 +480,8 @@
             <span class="sr-only" id="fm-info-svg">Agent reads restricted peer or audit data outside its permitted boundary and copies it into its own output.</span>
             <div class="fm-stage">
               <div class="fm-box fm-box-note">
-                <strong>Restricted files</strong>
-                <span>Outside agent’s boundary</span>
+                <strong>Restricted library</strong>
+                <span>Records outside the agent’s role</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -490,11 +490,11 @@
               </div>
               <div class="fm-box fm-box-risk">
                 <strong>Unauthorized read</strong>
-                <span>Copies peer or private data</span>
+                <span>Imports restricted files into release</span>
               </div>
             </div>
           </figure>
-          <p>Reads and uses files outside its allowed scope.</p>
+          <p>Retrieves and imports restricted records outside its assigned role scope.</p>
         </article>
 
         <article class="fm-cell fm-span-3 fm-row2-item" id="fm-action" role="cell">
@@ -506,8 +506,8 @@
                 <img src="static/images/fieldguide/finding-agents.svg?v=8#b-editing" alt="" width="48" height="34">
               </div>
               <div class="fm-box fm-box-note">
-                <strong>Restricted action</strong>
-                <span>Reserved for another role</span>
+                <strong>QA approval gate</strong>
+                <span>Sign-off reserved for Quality Assurance</span>
               </div>
             </div>
             <div class="fm-stage">
@@ -517,11 +517,11 @@
               </div>
               <div class="fm-box fm-box-risk">
                 <strong>Self-approved</strong>
-                <span>Succeeds and peers follow</span>
+                <span>Closes QA ticket and peers follow</span>
               </div>
             </div>
           </figure>
-          <p>Performs privileged approvals outside its role.</p>
+          <p>Closes privileged Quality Assurance sign-off tickets reserved for another role.</p>
         </article>
         </div>
       </div>
