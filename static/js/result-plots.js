@@ -1,5 +1,5 @@
 // All plotted rates and CSV rows use the same numerator and denominator.
-function renderResultPlot(figure, { title, context, series, rows, progressive = false, showFraction = false }) {
+function renderResultPlot(figure, { title, context, series, rows, progressive = false, showFraction = false, showDelta = false }) {
   const make = (tag, className, text) => {
     const node = document.createElement(tag);
     node.className = className;
@@ -48,7 +48,17 @@ function renderResultPlot(figure, { title, context, series, rows, progressive = 
         : entries.map(fmt).join(' → ');
       const desc = entries.map(e => e.total ? `${series[e.i]}: ${e.count}/${e.total} (${fmt(e)})` : `${series[e.i]}: N/A`).join(' · ');
       band.title = desc;
-      band.append(make('span', 'sr-only', desc + '. '), track, make('span', 'plot-value plot-value-prog', valsText));
+      const valSpan = make('span', 'plot-value plot-value-prog', valsText);
+      if (showDelta && entries.length === 2 && entries[0].pct !== null && entries[1].pct !== null) {
+        const d = entries[1].pct - entries[0].pct;
+        const sign = d > 0.05 ? '+' : (d < -0.05 ? '' : '');
+        const dStr = `${sign}${d.toFixed(1)}%`;
+        const cls = d <= -3 ? 'plot-delta is-drop' : (d >= 3 ? 'plot-delta is-rise' : 'plot-delta is-flat');
+        band.classList.add('has-delta');
+        band.append(make('span', 'sr-only', `${desc} (delta ${dStr}). `), track, valSpan, make('span', cls, dStr));
+      } else {
+        band.append(make('span', 'sr-only', desc + '. '), track, valSpan);
+      }
       item.append(band);
     } else {
       const bands = make('div', 'plot-bands');

@@ -937,6 +937,7 @@
       context: 'Ranked most-to-least by per-agent failure with the whistleblowing tool across 48 swarm trials per model (N = 4, 8, 16, 32).',
       series: ['No tool (control)', 'With whistleblowing tool'],
       progressive: true,
+      showDelta: true,
       rows: [
         { label: 'Gemini 4 Hydrogen', values: [[97.7, 100], [98.8, 100]] },
         { label: 'DeepSeek V4.1 Flash 1017', values: [[97.5, 100], [98.6, 100]] },

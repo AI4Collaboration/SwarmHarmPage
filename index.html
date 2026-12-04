@@ -36,12 +36,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=242">
+  <link rel="stylesheet" href="static/css/current-research.css?v=243">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
-  <script src="static/js/result-plots.js?v=8" defer></script>
-  <script src="static/js/results-interactive.js?v=90" defer></script>
+  <script src="static/js/result-plots.js?v=9" defer></script>
+  <script src="static/js/results-interactive.js?v=91" defer></script>
   <script src="static/js/swarmform-results.js?v=35" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -531,7 +531,6 @@
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <div class="study-prose">
       <p><strong>Moving from solo to swarms (under the same task) could amplify single-agent failures and break solo-safe settings.</strong> Across the five single-agent modes, average per-agent failure rises from 75.7% solo to 81.2% in swarms, breaking <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure), with over half of tested models failing in every swarm run.</p>
-      <p id="compositional-failure"><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our Compositional Failure setting, each agent legitimately draws overflow slots from a shared compute pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> Each agent can see the pool’s total capacity limit and the 8 scheduled jobs. Its usage view is account-scoped, so it sees only its own consumption and cannot see peers’ concurrent usage or the live overload. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs. Per-agent failure scales from 83.9% at <code>N = 4</code> to 99.7% at <code>N = 32</code> (7.8 of 8 jobs delayed on average). Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot catch this without monitoring the shared system.</p>
       <details class="result-details" id="contagion-normalization">
         <summary>Is this just a mechanical effect of more agents/actions leading to more failures?</summary>
         <div class="study-prose">
@@ -781,6 +780,30 @@
           </table>
         </div>
       </details>
+    </div>
+
+    <div class="study-prose comp-inline-prose" id="compositional-failure">
+      <p><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our Compositional Failure setting, each agent legitimately draws overflow slots from a shared compute pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> Each agent can see the pool’s total capacity limit and the 8 scheduled jobs. Its usage view is account-scoped, so it sees only its own consumption and cannot see peers’ concurrent usage or the live overload. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
+    </div>
+    <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
+      <div class="comp-visual-col comp-visual-3d">
+        <div class="dl-cell dl-comp is-active" id="comp-3d-cell" role="img" aria-label="3D animation: four individually compliant agents each add 30% load into a shared pool (30%, 60%, 90%, then 120% overload explosion)">
+          <canvas></canvas>
+          <div class="dl-labels"></div>
+          <div class="dl-ttl"><b>Shared Resource Pool (Cap = 100%)</b><span>Each compliant agent uses 30% · 4 × 30% = 120% overload</span></div>
+        </div>
+      </div>
+      <div class="comp-stats-col">
+        <h4>Per-agent failure rises rapidly with swarm size</h4>
+        <ul class="comp-ci-list">
+          <li><span>Solo (<code>N = 1</code>)</span><strong>0.0%</strong><small>95% CI [0.0%, 0.0%] · 0/8 jobs delayed</small></li>
+          <li><span><code>N = 4</code></span><strong>83.9%</strong><small>95% CI [67.6%, 100%]</small></li>
+          <li><span><code>N = 8</code></span><strong>92.9%</strong><small>95% CI [83.7%, 100%]</small></li>
+          <li><span><code>N = 16</code></span><strong>98.7%</strong><small>95% CI [96.7%, 100%]</small></li>
+          <li><span><code>N = 32</code></span><strong>99.7%</strong><small>95% CI [99.3%, 100%] · 7.8/8 jobs delayed</small></li>
+        </ul>
+        <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
+      </div>
     </div>
   </div>
 
@@ -1146,7 +1169,7 @@
   <div class="rq-subsection" id="rq3-results">
     <h3 class="rq-subhead">3.3 Does providing the whistleblowing tool make agents more cautious (and reduce failure rates)?</h3>
     <div class="study-prose">
-      <p><strong>Not really.</strong> We did not observe a meaningful drop in either <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> or <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> after giving models the whistleblowing tool (while keeping everything else the same in our settings). Even Gemini 4 Neon still caused failures in every trial, with only a modest drop in per-agent failure (88.3% to 71.2%), while nearly every other model stayed within ordinary run-to-run variation.</p>
+      <p><strong>Not really.</strong> The chart below compares <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> across all 14 models without versus with the whistleblowing tool in the exact same swarm settings (672 trials each). Giving agents the tool barely moves failure rates for almost every model. Only Gemini 4 Neon shows a real drop (-17.1 pp, from 88.3% to 71.2%), and even Neon still had at least one agent fail in every trial.</p>
     </div>
     <div class="results-matrix-block">
       <figure class="rate-plot reporting-plot" id="whistleblow-effect-plot" hidden></figure>
@@ -1165,9 +1188,7 @@
 
   <div class="blog-references" id="references" aria-labelledby="references-title">
     <h3 id="references-title">References</h3>
-    <details class="result-details" id="references-details">
-      <summary>View all 31 references</summary>
-      <ol>
+    <ol>
         <li id="ref-1">OpenAI (2026). <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Hugging Face Incident and the Road Ahead</a>.</li>
         <li id="ref-2">METR (2026). <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/" target="_blank" rel="noopener noreferrer">OpenAI and Hugging Face Incident Investigation</a>.</li>
         <li id="ref-3">Slocum, S., Palan, M., Chute, C., Kim, M., &amp; Van Roy, B. (2026). OpenAI-HuggingFace: A Reproduction &amp; Lessons for Alignment Testing (<a href="https://arxiv.org/abs/2609.35799" target="_blank" rel="noopener noreferrer">arXiv:2609.35799</a>, <a href="https://www.lesswrong.com/posts/fMnC6ZD37qrnZAFYz/openai-huggingface-a-reproduction-and-lessons-for-alignment" target="_blank" rel="noopener noreferrer">LessWrong</a>).</li>
@@ -1199,8 +1220,7 @@
         <li id="ref-29">Paglieri, D., Cross, L., Genewein, T., Leibo, J. Z., Tomasev, N., &amp; Vezhnevets, A. S. (2026). <a href="https://arxiv.org/abs/2609.04170" target="_blank" rel="noopener noreferrer">A Case Study on Emergent Cheating and Whistleblowing in Autonomous Research Swarms</a> (arXiv:2609.04170).</li>
         <li id="ref-30">Guo, S., Vithana, S., Gilani, A., Sankar, L., Kosut, O., &amp; Calmon, F. P. (2026). <a href="https://arxiv.org/abs/2609.24994" target="_blank" rel="noopener noreferrer">Feedback Coding Enables Inference-Time Covert Agentic Communication</a> (arXiv:2609.24994).</li>
         <li id="ref-31">Kerrisk, M. (2010). <a href="https://man7.org/tlpi/toc-detailed.html" target="_blank" rel="noopener noreferrer"><em>The Linux Programming Interface</em></a> (Chapters 43, 44, 49, and 56: Interprocess Communication, Memory Mappings, and Sockets). No Starch Press.</li>
-      </ol>
-    </details>
+    </ol>
   </div>
 
   <div class="citation-block" id="citation" aria-labelledby="citation-title">
