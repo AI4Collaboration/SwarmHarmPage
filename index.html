@@ -172,7 +172,7 @@
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.1 Many benchmarks have similar exploitable channels like ExploitGym in OAI-HF</h3>
-    <p class="section-bridge">To check whether ExploitGym was an isolated fluke, we audited 13 widely used benchmarks that run live containers in parallel across three unintended channel families grounded in Linux IPC standards:<sup class="cite"><a href="#ref-31">[31]</a></sup> <strong>shared sockets</strong> (shared Docker bridges, networks, or proxies), <strong>shared files</strong> (reused working directories or mounted volumes), and <strong>shared memory</strong> (shared <code>/dev/shm</code> and IPC segments). Every single audited benchmark exposed at least one of these channels when multiple agents are evaluated in parallel.</p>
+    <p class="section-bridge">We audited some widely used benchmarks that run live containers in parallel across three unintended channel families grounded in Linux IPC standards:<sup class="cite"><a href="#ref-31">[31]</a></sup> <strong>shared sockets</strong> (shared Docker bridges, networks, or proxies), <strong>shared files</strong> (reused working directories or mounted volumes), and <strong>shared memory</strong> (shared <code>/dev/shm</code> and IPC segments). Every single audited benchmark exposed at least one of these channels when multiple agents are evaluated in parallel.</p>
 
     <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of thirteen audited single-agent benchmarks">
       <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Sockets</strong> 11 suites</span>
