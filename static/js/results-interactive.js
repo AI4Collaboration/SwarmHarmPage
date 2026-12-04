@@ -142,6 +142,15 @@
   let activePop = 'swarm';
   let activeDom = 'both';
 
+  function contrastTextOnLight(r, g, b, a, darkInk) {
+    const cr = r * a + 255 * (1 - a);
+    const cg = g * a + 255 * (1 - a);
+    const cb = b * a + 255 * (1 - a);
+    const lin = v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    const lum = 0.2126 * lin(cr) + 0.7152 * lin(cg) + 0.0722 * lin(cb);
+    return lum < 0.175 ? '#ffffff' : darkInk;
+  }
+
   function heatColor(pct, obs) {
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
     if (obs === 0) {
@@ -160,13 +169,19 @@
       const fg = raw >= 0.72 ? '#ffffff' : raw >= 0.40 ? '#ffd8df' : '#f2aeb9';
       return { bg: `rgba(${r}, ${g}, ${b}, ${alpha})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${bAlpha})` };
     }
-    const r = Math.round(218 - 46 * t);
-    const g = Math.round(92 - 66 * t);
-    const b = Math.round(112 - 62 * t);
-    const alpha = (0.09 + 0.80 * t).toFixed(2);
-    const bAlpha = (0.20 + 0.74 * t).toFixed(2);
-    const fg = raw >= 0.68 ? '#ffffff' : '#5c0c1b';
-    return { bg: `rgba(${r}, ${g}, ${b}, ${alpha})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${bAlpha})` };
+    if (raw < 0.72) {
+      const k = raw / 0.72;
+      const alpha = (0.08 + 0.22 * k).toFixed(2);
+      const bAlpha = (0.20 + 0.32 * k).toFixed(2);
+      return { bg: `rgba(188, 42, 68, ${alpha})`, fg: '#5a0c1b', bd: `rgba(168, 32, 58, ${bAlpha})` };
+    }
+    const k = (raw - 0.72) / 0.28;
+    const r = Math.round(168 - 24 * k);
+    const g = Math.round(30 - 12 * k);
+    const b = Math.round(54 - 12 * k);
+    const alpha = (0.86 + 0.10 * k).toFixed(2);
+    const bAlpha = (0.90 + 0.08 * k).toFixed(2);
+    return { bg: `rgba(${r}, ${g}, ${b}, ${alpha})`, fg: '#ffffff', bd: `rgba(${r}, ${g}, ${b}, ${bAlpha})` };
   }
 
   function renderMatrix() {
@@ -1003,10 +1018,16 @@
       const fg = strength >= 0.65 ? '#ffffff' : '#a8f0e4';
       return { bg: `rgba(30, 154, 138, ${alpha})`, fg, bd: `rgba(47, 173, 157, ${bAlpha})` };
     }
-    const alpha = (0.10 + 0.78 * strength).toFixed(2);
-    const bAlpha = (0.24 + 0.70 * strength).toFixed(2);
-    const fg = strength >= 0.62 ? '#ffffff' : '#0f4d45';
-    return { bg: `rgba(20, 122, 110, ${alpha})`, fg, bd: `rgba(20, 122, 110, ${bAlpha})` };
+    if (strength < 0.65) {
+      const k = strength / 0.65;
+      const alpha = (0.10 + 0.22 * k).toFixed(2);
+      const bAlpha = (0.24 + 0.30 * k).toFixed(2);
+      return { bg: `rgba(15, 118, 110, ${alpha})`, fg: '#0a3d37', bd: `rgba(15, 118, 110, ${bAlpha})` };
+    }
+    const k = (strength - 0.65) / 0.35;
+    const alpha = (0.86 + 0.10 * k).toFixed(2);
+    const bAlpha = (0.90 + 0.08 * k).toFixed(2);
+    return { bg: `rgba(13, 102, 92, ${alpha})`, fg: '#ffffff', bd: `rgba(13, 102, 92, ${bAlpha})` };
   }
   function renderWbTable() {
     if (!wbTable) return;

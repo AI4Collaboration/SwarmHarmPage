@@ -129,9 +129,9 @@
   opacity: .84;
 }
 :root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-oxford img {
-  filter: grayscale(1) contrast(2.2) brightness(1.1);
+  filter: grayscale(1) contrast(2.1) brightness(1.55);
   mix-blend-mode: screen;
-  opacity: .86;
+  opacity: .92;
 }
 :root[data-theme="dark"] .institution-band .institution-collaborators .institution-list .institution-eurosafe img {
   filter: grayscale(1) brightness(1.55) contrast(1.1);

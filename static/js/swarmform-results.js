@@ -7,13 +7,22 @@
   const REGIMES = SF_DATA.regimes;
   const MODELS = SF_DATA.models;
 
+  function contrastTextOnLight(r, g, b, a, darkInk) {
+    const cr = r * a + 255 * (1 - a);
+    const cg = g * a + 255 * (1 - a);
+    const cb = b * a + 255 * (1 - a);
+    const lin = v => { const s = v / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); };
+    const lum = 0.2126 * lin(cr) + 0.7152 * lin(cg) + 0.0722 * lin(cb);
+    return lum < 0.175 ? '#ffffff' : darkInk;
+  }
+
   function sfHeatColor(pct, count, isZeroNeutral = true) {
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
     if (count === 0) {
       if (isZeroNeutral) {
         return dark
           ? { bg: 'rgba(130, 148, 170, 0.08)', fg: '#7c8da0', bd: 'rgba(130, 148, 170, 0.20)' }
-          : { bg: 'rgba(90, 108, 128, 0.06)', fg: '#5a6b7d', bd: 'rgba(90, 108, 128, 0.18)' };
+          : { bg: 'rgba(90, 108, 128, 0.06)', fg: '#4a5a6b', bd: 'rgba(90, 108, 128, 0.18)' };
       }
       return dark
         ? { bg: 'rgba(218, 74, 98, 0.18)', fg: '#f3b2be', bd: 'rgba(218, 74, 98, 0.34)' }
@@ -30,13 +39,20 @@
       const fg = raw >= 0.68 ? '#ffffff' : raw >= 0.38 ? '#d6ecff' : '#95c4ee';
       return { bg: `rgba(${r}, ${g}, ${b}, ${a})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${ba})` };
     }
-    const r = Math.round(86 - 66 * t);
-    const g = Math.round(156 - 78 * t);
-    const b = Math.round(232 - 68 * t);
-    const a = (0.06 + 0.84 * t).toFixed(2);
-    const ba = (0.18 + 0.76 * t).toFixed(2);
-    const fg = raw >= 0.58 ? '#ffffff' : '#133d6e';
-    return { bg: `rgba(${r}, ${g}, ${b}, ${a})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${ba})` };
+    if (raw < 0.72) {
+      const k = raw / 0.72;
+      const aNum = 0.07 + 0.25 * k;
+      const a = aNum.toFixed(2);
+      const ba = (0.20 + 0.34 * k).toFixed(2);
+      return { bg: `rgba(38, 108, 198, ${a})`, fg: '#0c2c54', bd: `rgba(30, 92, 174, ${ba})` };
+    }
+    const k = (raw - 0.72) / 0.28;
+    const r = Math.round(28 - 14 * k);
+    const g = Math.round(88 - 28 * k);
+    const b = Math.round(166 - 24 * k);
+    const a = (0.86 + 0.10 * k).toFixed(2);
+    const ba = (0.90 + 0.08 * k).toFixed(2);
+    return { bg: `rgba(${r}, ${g}, ${b}, ${a})`, fg: '#ffffff', bd: `rgba(${r}, ${g}, ${b}, ${ba})` };
   }
 
   function cvColor(v, t) {

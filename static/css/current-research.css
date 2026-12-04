@@ -5709,6 +5709,44 @@ section.life-half {
   padding-top: 24px !important;
 }
 @media (max-width: 680px) {
+  html {
+    scroll-padding-top: 64px;
+  }
+  /* Sleek single-row mobile sticky header (~48px instead of 109px two-row wrap) */
+  .site-header .nav-inner {
+    padding-block: 6px !important;
+    padding-inline: 12px !important;
+    min-height: 46px;
+  }
+  #primary-navigation {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    justify-content: flex-start !important;
+    gap: 14px !important;
+    font-size: 13px !important;
+    padding: 2px 44px 2px 2px !important;
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 48px), transparent calc(100% - 34px));
+    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 48px), transparent calc(100% - 34px));
+  }
+  #primary-navigation::-webkit-scrollbar {
+    display: none;
+  }
+  #primary-navigation a {
+    white-space: nowrap !important;
+    flex: 0 0 auto;
+    padding-block: 4px !important;
+  }
+  .site-header .subpage-theme-toggle {
+    right: 10px !important;
+    width: 34px !important;
+    height: 34px !important;
+    background: var(--bg);
+    z-index: 2;
+  }
+
+  /* Compact mobile figures, setting cards, escalation strip, and charts */
   section.life-half,
   #panel-swarmform.life-half {
     margin-top: 32px !important;
@@ -5720,7 +5758,83 @@ section.life-half {
   .rq-subsection {
     margin-top: 28px !important;
     padding-top: 0 !important;
+    scroll-margin-top: 66px !important;
   }
+  .rq-pipeline-figure,
+  .headline-figure {
+    padding: 12px 12px 14px !important;
+  }
+  .study-prose .setting-tags-list li,
+  .setting-tags-list li {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 3px !important;
+  }
+  /* Clean single-row 5-step escalation progression on phones (no dangling row-2 arrows) */
+  .escalation-strip {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 5px !important;
+  }
+  .escalation-strip .esc-arr {
+    display: none !important;
+  }
+  .escalation-strip .esc-step {
+    padding: 7px 2px !important;
+    min-width: 0;
+  }
+  .escalation-strip .esc-step strong {
+    font-size: 12px !important;
+  }
+  .escalation-strip .esc-step small {
+    font-size: 8.5px !important;
+    letter-spacing: -0.03em;
+  }
+  /* Compact hero bar rows & citation actions on narrow 360px phones */
+  .hf-bar-row {
+    grid-template-columns: 118px minmax(0, 1fr) 42px !important;
+    gap: 5px !important;
+  }
+  .hf-bars-wb.hf-bars-compact .hf-bar-row {
+    grid-template-columns: 118px minmax(0, 1fr) 46px !important;
+  }
+  .results-matrix-scroll {
+    -webkit-overflow-scrolling: touch;
+  }
+  .citation-actions {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cite-btn {
+    min-height: 36px;
+  }
+  /* Traces page mobile study tabs & typography consistency */
+  .traces-study-filter {
+    gap: 12px !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .traces-study-filter::-webkit-scrollbar {
+    display: none;
+  }
+  .traces-study-btn {
+    white-space: nowrap;
+    flex: 0 0 auto;
+    font-size: 13.5px !important;
+  }
+}
+
+/* Harmonize /traces/ heading/body typography with index.html (ET Book headings + Inter body) */
+.traces-page-title {
+  font-family: var(--editorial) !important;
+  font-weight: 700 !important;
+}
+.traces-hero .sub-intro,
+.case-intro,
+.case-intro p,
+.case-intro .case-setup {
+  font-family: var(--font) !important;
 }
 
 .wb-denom,

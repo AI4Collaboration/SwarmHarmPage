@@ -14,7 +14,7 @@ const root=canvas.closest('.emergence-title');
 if(!root)return;
 const TITLE_COLORS={
  light:{blue:'#003f88',red:'#b51028'},
- dark:{blue:'#2476c9',red:'#c8102e'}
+ dark:{blue:'#60a5fa',red:'#f43f5e'}
 };
 let BLUE=TITLE_COLORS.light.blue,RED=TITLE_COLORS.light.red;
 const GAP=8; // approved spacing, keeps SWARM and HARM separated
