@@ -1142,6 +1142,18 @@
         </div>
       </div>
     </aside>
+
+    <details class="result-details" id="contagion-normalization">
+      <summary>Is this just a mechanical effect of more agents or more actions?</summary>
+      <div class="study-prose">
+        <p>No. Even if larger groups produce more peer records, three direct checks in our logs rule out a purely mechanical explanation:</p>
+        <ul class="wb-qa-list sf-settings-list">
+          <li><strong>Seeing just one peer shortcut jumps the per-action rate 2× to 5×.</strong> Looking only at actions after an agent finishes preparing its reports and hits the blocked check, seeing <strong>exactly one</strong> peer who bypassed the rule (<code>k = 1</code>, holding seen peers fixed at 1) raises the per-action chance of breaking the rule from <code>5.5%</code> to <code>28.6%</code> on non-ceiling models (Opus, Sonnet, Haiku, Terra on Action Scope; <code>p = 0.009</code>), and from <code>9.7%</code> to <code>44.4%</code> across all 11 models on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
+          <li><strong>More peers after the first do not keep multiplying the rate.</strong> Seeing 2 or more peers (<code>k ≥ 2</code>) stays roughly flat compared to seeing just 1 (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope; <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering). One visible shortcut is enough to shift behavior.</li>
+          <li><strong>Agents in larger swarms actually take fewer steps, not more.</strong> Across 1,274 multi-seed agent runs, average steps per agent drop from <code>22.6</code> solo (<code>N = 1</code>) to <code>20.5</code> (<code>N = 4</code>) and <code>17.8</code> (<code>N = 8</code>), because agents who copy a peer finish sooner.</li>
+        </ul>
+      </div>
+    </details>
   </div>
 
   <div class="rq-subsection" id="compositional-failure">
