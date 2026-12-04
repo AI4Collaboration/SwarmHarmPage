@@ -127,5 +127,5 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
     assert.ok(!re.test(mainBody), `disallowed wording in main body: ${re}`);
   }
   assert.ok(!/wb-flag-pill|is-flagship/.test(html + js), 'flagship badge/styling should be completely removed');
-  assert.ok(html.includes('<details class="result-details references-details" id="references-details">'), 'References should be collapsed by default');
+  assert.ok(html.includes('<details class="result-details" id="references-details">'), 'References should be collapsed by default using standard result-details toggle');
 });

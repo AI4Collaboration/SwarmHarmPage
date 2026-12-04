@@ -5435,59 +5435,16 @@ html[data-theme="dark"] .ov-sys-s-ok { fill: #86efac; }
   content: "Hide";
 }
 
-/* Collapsed References disclosure with clear Show/Hide toggle */
-.references-details {
-  margin: 0 !important;
-  border: 0 !important;
-  background: transparent !important;
-  padding: 0 !important;
-}
-.references-details > summary.references-summary {
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  width: 100% !important;
-  padding: 10px 14px !important;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--surface-card);
-  cursor: pointer;
-  list-style: none;
-  font: 700 clamp(19px, 1.55vw, 22px)/1.25 var(--editorial) !important;
-  letter-spacing: -0.012em;
-  color: var(--text);
-}
-.references-details > summary.references-summary::-webkit-details-marker { display: none; }
-.references-details > summary.references-summary::before {
-  display: none !important;
-}
-.references-details > summary.references-summary::after {
-  content: "Show ▾";
-  margin-left: auto;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--line) 90%, var(--text));
-  background: var(--bg);
-  color: var(--text);
-  font: 600 11.5px/1.2 var(--font);
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-.references-details[open] > summary.references-summary {
-  margin-bottom: 14px;
-}
-.references-details[open] > summary.references-summary::after {
-  content: "Hide ▴";
-}
-
 /* Unified Typography & Spacing System:
-   ET Book editorial serif for headings; crisp Inter sans-serif for all body/UI/tables;
-   single unified monospace token for BibTeX & trace metadata; consistent vertical rhythm. */
+   ET Book editorial serif for all headings; Newsreader serif for running prose & references;
+   crisp Inter sans-serif for all UI, cards, toggles, and data tables;
+   single unified monospace token for BibTeX & trace metadata. */
 :root {
+  --prose: "Newsreader", "ET Book", Georgia, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* 1. Headings: exact 4-step editorial/UI scale */
+/* 1. Headings: exact editorial ET Book scale (matches wordmark & subpages) */
 h2.life-phase {
   margin: 0 0 20px !important;
 }
@@ -5497,7 +5454,6 @@ h3.review-subhead,
 h3.rq-subhead,
 .case-study-head h3,
 .blog-references h3,
-.references-details > summary.references-summary,
 .citation-head h3 {
   font-family: var(--editorial) !important;
   font-weight: 700 !important;
@@ -5509,7 +5465,7 @@ h2.hero-subhead {
 }
 h2.hero-subhead,
 h3.rq-subhead {
-  font-size: clamp(19.5px, 1.65vw, 22px) !important;
+  font-size: clamp(20px, 1.75vw, 23px) !important;
 }
 h3.rq-subhead {
   margin: 0 0 12px !important;
@@ -5517,9 +5473,9 @@ h3.rq-subhead {
 #headline-fig-title,
 h3.review-subhead,
 .case-study-head h3,
-.references-details > summary.references-summary,
+.blog-references h3,
 .citation-head h3 {
-  font-size: clamp(18.5px, 1.5vw, 21px) !important;
+  font-size: clamp(19px, 1.55vw, 21.5px) !important;
 }
 .hf-metric-title,
 .yesno-card h4,
@@ -5535,17 +5491,36 @@ h3.review-subhead,
   letter-spacing: -0.01em !important;
 }
 
-/* 2. Text scale: 4 consistent tiers (15.5px body, 14px card/list, 13px UI/table, 12.5px caption) */
-.hero-lead-prose p,
+/* 2. Running prose in Newsreader serif (matches ET Book headings); UI, cards & tables stay crisp Inter */
+.hero-lead-prose > p,
 .study-prose > p,
+.rq-subsection > p.section-bridge,
 .section-bridge,
-.blog-prose p,
-.wb-qa-list li,
+.result-details > p:not(.results-legend),
+.blog-prose > p,
+.wb-qa-list > li,
 .detection-hero-lead {
-  font-family: var(--font) !important;
+  font-family: var(--prose) !important;
+  font-size: clamp(17px, 1.22vw, 18.5px) !important;
+  font-weight: 400 !important;
+  line-height: 1.62 !important;
+  letter-spacing: 0 !important;
+  font-optical-sizing: auto;
+}
+.hero-lead-prose > p:first-of-type {
+  font-size: clamp(18px, 1.35vw, 20px) !important;
+}
+.wb-qa-list > li {
+  font-size: clamp(16.5px, 1.15vw, 17.5px) !important;
+}
+:is(.hero-lead-prose, .study-prose, .rq-subsection, .blog-prose, .wb-qa-list, .result-details) strong {
+  font-weight: 600;
+}
+.blog-references li {
+  font-family: var(--prose) !important;
   font-size: 15.5px !important;
-  font-weight: 450 !important;
-  line-height: 1.65 !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
 }
 .section-bridge {
   margin: 10px 0 16px !important;
@@ -5559,9 +5534,7 @@ h3.review-subhead,
 .brief-bullets,
 .brief-bullets li,
 .sf-takeaway-note li,
-.wb-quote-card blockquote,
-.blog-references ol,
-.blog-references li {
+.wb-quote-card blockquote {
   font-family: var(--font) !important;
   font-size: 14px !important;
   font-weight: 450 !important;
@@ -5573,8 +5546,7 @@ h3.review-subhead,
 .plot-scope,
 .wb-rank-sub,
 .shift-panel-sub,
-.evidence-rule,
-.result-details > p {
+.evidence-rule {
   font-family: var(--font) !important;
   font-size: 13px !important;
   font-weight: 450 !important;
@@ -5677,8 +5649,7 @@ section.life-half {
 .yesno-card,
 .fm-card,
 .shift-dashboard > .shift-panel,
-.case-study-box .cot-transcript,
-.references-details > summary.references-summary {
+.case-study-box .cot-transcript {
   border-radius: 10px !important;
 }
 .study-prose .wb-qa-list,
