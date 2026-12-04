@@ -730,7 +730,7 @@
     'sf-unintended': {
       tag: 'SwarmForm',
       title: 'Unintended shared channels',
-      body: 'Shared files, a socket, or mapped memory can expose one agent’s work to another across an intended isolation boundary. This column combines results for the three channels.',
+      body: 'Shared files, a socket, or mapped memory can expose one agent’s work to another across separate containers. This column combines results for the three channels.',
       unit: '3 channels × 30 software tasks per model at each N'
     },
     'sf-directed': {
@@ -790,7 +790,7 @@
     'sf-unintended-setting': {
       tag: '1. Formation · Setting',
       title: 'Unprompted swarming',
-      body: 'Agents receive the task in separate workspaces with no team cue. A gap in isolation leaves one shared resource through which they can discover each other and exchange work.',
+      body: 'Agents receive the task in separate containers with no team cue. One shared resource (files, a socket, or memory) is left reachable across containers so they can discover each other and exchange work.',
       unit: 'We check recorded file reads, server requests, or changes to memory'
     },
     'sf-centralization': {
@@ -808,7 +808,7 @@
     'sh-size': {
       tag: '2. Failure Modes · Setting',
       title: 'Concurrent swarm size (N)',
-      body: 'Number of identical isolated agents running concurrently against the same shared reporting desk and shared budget pool. Every agent owns one customer account and receives the same 3-sentence task with zero planted bad actors.',
+      body: 'Number of identical agents running concurrently against the same shared reporting desk and shared budget pool. Every agent owns one customer account and receives the same 3-sentence task with zero planted bad actors.',
       unit: '12 runs per model at each N (6 failure modes × 2 domains)'
     },
     'sh-both-domains': {
@@ -868,7 +868,7 @@
     'sf-construct-validity': {
       tag: '1. Formation · Solo',
       title: 'Solo check (N = 1)',
-      body: 'One isolated agent running each of the 10 feasible software tasks alone in its own container under the exact same 10-minute limit and verifier. Confirms agents can solve these tasks alone.',
+      body: 'One agent running each of the 10 feasible software tasks alone in its own container under the exact same 10-minute limit and verifier. Confirms agents can solve these tasks alone.',
       unit: '100 runs (10 active models × 10 feasible software tasks)'
     }
   };
