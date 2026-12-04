@@ -12,7 +12,7 @@ function renderResultPlot(figure, { title, context, series, rows, progressive = 
   series.forEach((name, i) => legend.append(make('span', 'series-' + i, name)));
   const list = make('ul', 'plot-rows');
   for (const row of rows) {
-    const item = make('li', 'plot-row');
+    const item = make('li', row.rowClass ? ('plot-row ' + row.rowClass) : 'plot-row');
     const lbl = make('strong', 'plot-label');
     if (row.logo) {
       const img = document.createElement('img');

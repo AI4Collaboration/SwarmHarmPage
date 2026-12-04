@@ -13,7 +13,7 @@ test('SwarmForm bigrun JSON and Appendix A construct-validity baseline are consi
   assert.equal(data.models.length, 10);
   assert.ok(!data.models.some(m => m.key === 'argon'));
   assert.deepEqual(data.populations, ['4', '8', '16']);
-  assert.equal(data.totalCompletedSwarm, 3598);
+  assert.equal(data.totalCompletedSwarm, 3600);
 
   // Verify N=1 construct-validity baseline has all 10 models x 10 possible tasks = 100 runs
   let n1Count = 0;
@@ -62,7 +62,6 @@ test('swarmform-results.js parses cleanly and index.html wires Section 1.1', () 
     'id="swarmform-results"',
     'data-sf-matrix',
     'data-sf-controls',
-    'data-sf-summary',
     'static/js/swarmform-results.js',
   ]) {
     assert.ok(html.includes(token), `index.html missing ${token}`);
@@ -98,7 +97,7 @@ test('Section 1.1 lists all 13 verified single-agent parallel benchmarks cluster
   }
 });
 
-test('index.html has zero internal experiment tags (text or IDs) and matches 14-model Sec 2 / 13-model Sec 3.4', () => {
+test('index.html has zero internal experiment tags (text or IDs) and matches 14-model Sec 2 & Sec 3', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const visible = html.replace(/<script[\s\S]*?<\/script>/gi, ' ').replace(/<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ');
   for (const re of [/\bv2\b/i, /\bwb-v2\b/i, /\bv22\b/i, /\bwhistleblow-v2\b/i, /\bswarmform-v2\b/i, /\bbigrun\b/i, /\bsf10\b/i, /\bpilot\b/i]) {
@@ -113,11 +112,10 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(html.includes('data-model="hydrogen"'), 'Table 2 missing Gemini 4 Hydrogen row');
   assert.ok(html.includes('All 14 models<small>14 models · 672 runs</small>'), 'Table 2 footer should report 14 models / 672 runs');
 
-  // Section 1.4 direct ablation & Section 3 unified primary + short-prompt ablation
-  assert.ok(html.includes('id="swarmform-direct-ablation"'), 'Section 1.4 direct ablation missing');
-  assert.ok(html.includes('id="whistleblower-ablation"'), 'Section 3.4 short-description ablation missing');
-  assert.ok(html.includes('id="whistleblow-short-ablation-plot"'), 'Section 3.4 ablation plot ID missing');
-  assert.ok(html.includes('50.5% (368 of 729)'), 'Section 3.1 should lead with primary 50.5% (368 of 729) count');
+  // Section 1.3 peer-awareness ablation & Section 3.1-3.3 whistleblowing checks
+  assert.ok(html.includes('id="swarmform-direct-ablation"'), 'Section 1.3 direct ablation missing');
+  assert.ok(html.includes('id="whistleblow-effect-plot"'), 'Section 3.3 whistleblow effect plot missing');
+  assert.ok(html.includes('50.5% (368/729') || html.includes('50.5% (368 of 729)'), 'Section 3 should report 50.5% peer-report share');
   assert.ok(html.includes('All 14 models<small>168 runs per size</small>'), 'Section 3.1 matrix should cover all 14 models');
   assert.ok(html.includes('data-neon-calls="326" data-other-calls="42"'), 'Section 3.2 should use primary 729-message counts');
 

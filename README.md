@@ -126,7 +126,7 @@ source-record dialogs, internal navigation and missing assets. Publication shoul
 be followed by verifying GitHub Pages and the live asset versions.
 
 Institutional logo attribution is in `static/images/institutions/SOURCES.md`.
-The footer credits the Academic Project Page Template and AI Safety HOT.
+The footer credits the Academic Project Page Template.
 
 ### Verification for the current content update
 

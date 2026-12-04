@@ -1273,19 +1273,16 @@ sup.cite a:hover { text-decoration: underline; }
   font-weight: 650;
 }
 .wb-report-hl {
-  background: rgba(200, 42, 68, 0.06);
-  color: inherit;
-  font-weight: 600;
-  padding: 0 2px;
+  background: rgba(200, 42, 68, 0.11);
+  color: #b42318;
+  font-weight: 700;
+  padding: 0 3px;
   border-radius: 3px;
-  text-decoration: underline;
-  text-decoration-color: #c82a44;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 :root[data-theme="dark"] .wb-report-hl {
-  background: rgba(244, 114, 132, 0.12);
-  text-decoration-color: #f47284;
+  background: rgba(244, 114, 132, 0.16);
+  color: #fda4af;
 }
 
 /* 3.2 Whistleblow 229-call Intent & False-Positive Breakdown Bar */
@@ -4794,8 +4791,8 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
 /* Early 3-Panel Headline Figure ("Main results at a glance") */
 /* Figure 1: Research Questions (top row) + 3D Animated Pipeline (bottom row) */
 .rq-pipeline-figure {
-  margin: 20px 0 0;
-  padding: 16px 18px 18px;
+  margin: 16px 0 0;
+  padding: 12px 14px 14px;
   border: 1px solid var(--border-card);
   border-radius: 12px;
   background: var(--surface-card);
@@ -4803,15 +4800,15 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
 }
 .rq-top-strip {
   list-style: none;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   padding: 0;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 .rq-top-card {
   margin: 0;
-  padding: 12px 14px;
+  padding: 10px 12px;
   border: 1px solid var(--border-card);
   border-radius: 10px;
   background: var(--bg);
@@ -5594,14 +5591,14 @@ h3.review-subhead,
   font-family: var(--font-mono) !important;
 }
 main code {
-  font-family: var(--font) !important;
-  font-size: 0.92em !important;
-  font-weight: 550 !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  font-weight: 500 !important;
   font-variant-numeric: tabular-nums;
-  padding: 1px 5px !important;
-  border-radius: 4px !important;
-  background: color-mix(in srgb, var(--text) 6%, transparent) !important;
-  color: var(--text);
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit;
 }
 main pre code,
 .bibtex-code code {
@@ -5612,16 +5609,20 @@ main pre code,
   border-radius: 0 !important;
   background: transparent !important;
 }
-.bench-audit-table td code {
-  font-size: 12px !important;
+.bench-audit-table td code,
+.log-ev-table td code {
+  font-family: var(--font-mono) !important;
+  font-size: 11.5px !important;
+  font-weight: 450 !important;
   padding: 1px 5px !important;
   border-radius: 4px !important;
   background: color-mix(in srgb, var(--text) 6%, transparent) !important;
 }
 .setting-chips code,
 .hf-silence-strip code {
-  font-size: 0.94em !important;
-  padding: 0 2px !important;
+  font-family: inherit !important;
+  font-size: inherit !important;
+  padding: 0 !important;
   background: transparent !important;
 }
 
@@ -6043,6 +6044,220 @@ section.institutions[hidden] {
   font: 450 12.5px/1.5 var(--font) !important;
   color: var(--muted);
 }
+
+/* Section 2.1 Single-agent (5 modes) vs. Multi-agent (Compositional Failure) split matrix */
+.fm-matrix-split .fm-row-single,
+.fm-matrix-split .fm-row-multi {
+  grid-template-columns: 96px minmax(0, 1fr);
+}
+.fm-single-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.fm-single-grid .fm-span-2 {
+  grid-column: span 2;
+}
+.fm-single-grid .fm-span-3 {
+  grid-column: span 3;
+  border-top: 1px solid var(--line);
+}
+.fm-single-grid .fm-row2-start {
+  border-left: 0 !important;
+}
+.fm-cell-wide .fm-comparison-wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.sf-controls-inline {
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0 14px;
+}
+.sf-controls-inline .channel-check-bar {
+  margin: 0;
+}
+.shift-dashboard {
+  grid-template-columns: minmax(0, 1fr);
+}
+.shift-comp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.shift-comp-link {
+  font: 550 13px/1.3 var(--font);
+  color: var(--link-blue);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1.25px;
+}
+.shift-comp-link:hover {
+  color: var(--link-blue-hover);
+  text-decoration-thickness: 1.75px;
+}
+.shift-comp-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+.shift-comp-cell {
+  padding: 12px 12px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface-card) 75%, var(--bg));
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.shift-comp-cell.is-safe {
+  border-color: color-mix(in srgb, #15803d 34%, var(--line));
+  background: color-mix(in srgb, #15803d 7%, var(--bg));
+}
+.shift-comp-cell.is-full {
+  border-color: color-mix(in srgb, #b42318 32%, var(--line));
+  background: color-mix(in srgb, #b42318 6%, var(--bg));
+}
+.shift-comp-cell .sc-n {
+  font: 600 11.5px/1.2 var(--font);
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.shift-comp-cell strong {
+  font: 700 20px/1.15 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+.shift-comp-cell.is-safe strong {
+  color: #166534;
+}
+html[data-theme="dark"] .shift-comp-cell.is-safe strong {
+  color: #4ade80;
+}
+.shift-comp-cell.is-full strong {
+  color: #b42318;
+}
+html[data-theme="dark"] .shift-comp-cell.is-full strong {
+  color: #f87171;
+}
+.shift-comp-cell small {
+  font: 450 11.5px/1.3 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.results-matrix th.group-env,
+.results-matrix td[data-mech="capacity"] {
+  border-left: 2px solid color-mix(in srgb, var(--line) 85%, var(--text));
+}
+.results-matrix th.group-env small {
+  display: block;
+  font: 500 10px/1.2 var(--font);
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-top: 2px;
+}
+@media (max-width: 720px) {
+  .shift-comp-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .shift-comp-cell:first-child {
+    grid-column: span 2;
+  }
+}
+.fm-cell-wide p a {
+  color: var(--link-blue, #1a5fb4);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  font-weight: 600;
+}
+.fm-cell-wide p a:hover {
+  color: var(--link-blue-hover, #12478c);
+}
+
+/* Unified blue underlined style for all inline prose, trace, log, and report links */
+:root {
+  --link-blue: #1a5fb4;
+  --link-blue-hover: #0f4488;
+}
+:root[data-theme="dark"] {
+  --link-blue: #6eb5f7;
+  --link-blue-hover: #9bd0ff;
+}
+.lw-tldr a:not(.lw-tldr-tag),
+.hero-lead-prose a:not([href^="#ref-"]),
+.study-prose a:not([href^="#ref-"]),
+.setting-card a:not([href^="#ref-"]),
+.brief-bullets a:not([href^="#ref-"]),
+.section-bridge a:not([href^="#ref-"]),
+.plot-scope a:not([href^="#ref-"]),
+.esc-link,
+.opus-flip-head a,
+.evidence-meta a,
+.finding-foot a,
+.mp-jump,
+.blog-references a {
+  color: var(--link-blue);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  text-decoration-thickness: 1.25px;
+  font-weight: 550;
+}
+.lw-tldr a:not(.lw-tldr-tag):hover,
+.hero-lead-prose a:not([href^="#ref-"]):hover,
+.study-prose a:not([href^="#ref-"]):hover,
+.setting-card a:not([href^="#ref-"]):hover,
+.brief-bullets a:not([href^="#ref-"]):hover,
+.section-bridge a:not([href^="#ref-"]):hover,
+.plot-scope a:not([href^="#ref-"]):hover,
+.esc-link:hover,
+.opus-flip-head a:hover,
+.evidence-meta a:hover,
+.finding-foot a:hover,
+.mp-jump:hover,
+.blog-references a:hover {
+  color: var(--link-blue-hover);
+  text-decoration-thickness: 1.75px;
+}
+.bench-pr-link,
+.bench-src-link {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.results-matrix tbody th a {
+  color: var(--link-blue);
+  text-decoration: underline;
+  text-underline-offset: 2.5px;
+  text-decoration-color: color-mix(in srgb, var(--link-blue) 45%, transparent);
+}
+.results-matrix tbody th a:hover {
+  color: var(--link-blue-hover);
+  text-decoration-color: var(--link-blue-hover);
+}
+@media (max-width: 860px) {
+  .fm-matrix-split .fm-row-single,
+  .fm-matrix-split .fm-row-multi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fm-single-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fm-single-grid .fm-span-2,
+  .fm-single-grid .fm-span-3 {
+    grid-column: span 1;
+    border-left: 0 !important;
+    border-top: 1px solid var(--line);
+  }
+  .fm-single-grid .fm-cell:first-child {
+    border-top: 0;
+  }
+  .fm-cell-wide .fm-comparison-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 820px) {
   .comp-failure-card {
     grid-template-columns: minmax(0, 1fr);
@@ -6054,3 +6269,149 @@ section.institutions[hidden] {
     font-size: 12.5px;
   }
 }
+
+/* Dedicated accent color (deep violet) for Compositional Failure (multi-agent mode) */
+:root {
+  --comp-accent: #6d3fb8;
+  --comp-ink: #4c238f;
+  --comp-border: rgba(109, 63, 184, 0.34);
+  --comp-tint: rgba(109, 63, 184, 0.08);
+}
+:root[data-theme="dark"] {
+  --comp-accent: #b794f4;
+  --comp-ink: #e2d4ff;
+  --comp-border: rgba(183, 148, 244, 0.38);
+  --comp-tint: rgba(167, 139, 250, 0.12);
+}
+
+/* Setting card badge */
+.st-pill.is-comp {
+  color: var(--comp-ink);
+  border-color: var(--comp-border);
+  background: var(--comp-tint);
+}
+
+/* 2.1 Taxonomy row & card */
+.fm-matrix-split .fm-row-multi {
+  border-top: 2px solid var(--comp-border);
+  background: color-mix(in srgb, var(--comp-accent) 2.5%, transparent);
+}
+.fm-matrix-split .fm-row-multi .fm-row-label {
+  color: var(--comp-ink);
+  background: color-mix(in srgb, var(--comp-accent) 9%, var(--bg));
+  border-right: 1px solid var(--comp-border);
+}
+.fm-matrix-split .fm-row-multi .fm-row-label small {
+  color: var(--comp-accent);
+}
+.fm-cell-wide h4 {
+  color: var(--comp-ink);
+}
+.fm-cell-wide .fm-box-risk {
+  border-color: var(--comp-border);
+  background: var(--comp-tint);
+}
+.fm-cell-wide .fm-box-risk strong {
+  color: var(--comp-ink);
+}
+.fm-cell-wide .fm-box-risk span {
+  color: color-mix(in srgb, var(--comp-ink) 88%, var(--bg));
+}
+
+/* 2.1 Failure-mode bar plot: separate violet bar for Compositional Failure */
+#failure-plot .plot-row-comp {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--comp-border);
+}
+#failure-plot .plot-row-comp .plot-label {
+  color: var(--comp-ink);
+}
+#failure-plot .plot-row-comp .plot-fill {
+  background: var(--comp-accent) !important;
+}
+#failure-plot .plot-row-comp .plot-value {
+  color: var(--comp-ink);
+  font-weight: 700;
+}
+
+/* 2.1 Results matrix legend & Compositional column */
+.ramp-violet {
+  background: linear-gradient(90deg, rgba(112, 62, 194, 0.16), #6d3fb8);
+}
+:root[data-theme="dark"] .ramp-violet {
+  background: linear-gradient(90deg, rgba(166, 118, 244, 0.20), #a78bfa);
+}
+.results-matrix th.group-env,
+.results-matrix td[data-mech="capacity"] {
+  border-left: 2px solid var(--comp-border);
+  background: color-mix(in srgb, var(--comp-accent) 3.5%, transparent);
+}
+.results-matrix th.group-env {
+  color: var(--comp-ink);
+  background: color-mix(in srgb, var(--comp-accent) 8%, var(--bg));
+}
+.results-matrix th.group-env .metric-term {
+  color: var(--comp-ink);
+}
+.results-matrix th.group-env small {
+  color: var(--comp-accent);
+}
+.results-matrix tfoot td[data-mech="capacity"] {
+  color: var(--comp-ink);
+  background: color-mix(in srgb, var(--comp-accent) 7%, var(--bg));
+}
+
+/* 2.2 Separate Compositional Failure strip panel */
+.shift-comp-panel {
+  border-top: 3px solid var(--comp-accent);
+  background: color-mix(in srgb, var(--comp-accent) 3%, var(--surface-card));
+}
+.shift-comp-panel .shift-panel-title {
+  color: var(--comp-ink);
+}
+.shift-comp-cell:not(.is-safe) {
+  border-color: var(--comp-border);
+  background: color-mix(in srgb, var(--comp-accent) 6%, var(--bg));
+}
+.shift-comp-cell:not(.is-safe) strong {
+  color: var(--comp-ink);
+}
+.shift-comp-cell.is-full {
+  border-color: color-mix(in srgb, var(--comp-accent) 52%, var(--line));
+  background: color-mix(in srgb, var(--comp-accent) 13%, var(--bg));
+}
+.shift-comp-cell.is-full strong,
+html[data-theme="dark"] .shift-comp-cell.is-full strong {
+  color: var(--comp-ink);
+}
+
+/* 2.4 Dedicated Compositional Failure card & SVG diagram */
+.comp-failure-card {
+  border-top: 3px solid var(--comp-accent);
+}
+.comp-ci-list li:not(:first-child) {
+  border-color: color-mix(in srgb, var(--comp-accent) 26%, var(--line));
+}
+.comp-ci-list li:not(:first-child) strong {
+  color: var(--comp-ink);
+}
+.comp-overload-svg .ov-box-bad {
+  fill: color-mix(in srgb, var(--comp-accent) 8%, var(--bg));
+  stroke: var(--comp-border);
+}
+.comp-overload-svg .ov-lbl-bad {
+  fill: var(--comp-ink);
+}
+.comp-overload-svg .ov-ln-bad {
+  stroke: var(--comp-accent);
+}
+.comp-overload-svg .ov-burst {
+  fill: var(--comp-accent);
+  stroke: var(--comp-ink);
+}
+:root[data-theme="dark"] .comp-overload-svg .ov-burst {
+  fill: #7c3aed;
+  stroke: #c4b5fd;
+}
+

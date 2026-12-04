@@ -151,7 +151,7 @@
     return lum < 0.175 ? '#ffffff' : darkInk;
   }
 
-  function heatColor(pct, obs) {
+  function heatColor(pct, obs, isComp = false) {
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
     if (obs === 0) {
       return dark
@@ -160,6 +160,30 @@
     }
     const raw = Math.min(1, Math.max(0, pct / 100));
     const t = Math.pow(raw, 1.15);
+    if (isComp) {
+      if (dark) {
+        const r = Math.round(166 - 26 * t);
+        const g = Math.round(118 - 40 * t);
+        const b = Math.round(244 - 22 * t);
+        const alpha = (0.14 + 0.68 * t).toFixed(2);
+        const bAlpha = (0.28 + 0.66 * t).toFixed(2);
+        const fg = raw >= 0.72 ? '#ffffff' : raw >= 0.40 ? '#ede4ff' : '#d6c2ff';
+        return { bg: `rgba(${r}, ${g}, ${b}, ${alpha})`, fg, bd: `rgba(${r}, ${g}, ${b}, ${bAlpha})` };
+      }
+      if (raw < 0.72) {
+        const k = raw / 0.72;
+        const alpha = (0.09 + 0.22 * k).toFixed(2);
+        const bAlpha = (0.22 + 0.32 * k).toFixed(2);
+        return { bg: `rgba(112, 62, 194, ${alpha})`, fg: '#3b1d70', bd: `rgba(104, 54, 184, ${bAlpha})` };
+      }
+      const k = (raw - 0.72) / 0.28;
+      const r = Math.round(112 - 22 * k);
+      const g = Math.round(56 - 16 * k);
+      const b = Math.round(192 - 28 * k);
+      const alpha = (0.86 + 0.10 * k).toFixed(2);
+      const bAlpha = (0.90 + 0.08 * k).toFixed(2);
+      return { bg: `rgba(${r}, ${g}, ${b}, ${alpha})`, fg: '#ffffff', bd: `rgba(${r}, ${g}, ${b}, ${bAlpha})` };
+    }
     if (dark) {
       const r = Math.round(224 - 18 * t);
       const g = Math.round(108 - 54 * t);
@@ -257,7 +281,7 @@
           link.title = `${avgPct}% per-agent failure (${obs}/${cells} runs with ≥1 failure)${scaleFlip ? ' · safe at smaller N, breaks at larger N' : ''}`;
         }
 
-        const c = heatColor(avgPct, obs);
+        const c = heatColor(avgPct, obs, mech === 'capacity');
         link.style.background = c.bg;
         link.style.color = c.fg;
         link.style.borderColor = c.bd;
@@ -305,7 +329,7 @@
       title: 'Per-agent failure by failure mode',
       context: MODELS.length + ' models · N = ' + pops.join(', ') + (activePop === '1' ? ' (excludes multi-agent-only Compositional Failure control)' : ''),
       series: ['Per-agent failure'],
-      rows: plotMechs.map(mech => ({label: names[MECHS.indexOf(mech)], values: [[Number(colCfSum[mech].toFixed(2)), colCells[mech]]]}))
+      rows: plotMechs.map(mech => ({label: names[MECHS.indexOf(mech)], rowClass: mech === 'capacity' ? 'plot-row-comp' : '', values: [[Number(colCfSum[mech].toFixed(2)), colCells[mech]]]}))
     });
 
     const maxW = 216;
@@ -458,27 +482,24 @@
     deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
   };
 
-  /* Render 2.2 Solo->Swarm Shift Leaderboard + Minimalist Scaling Curve */
+  /* Render 2.2 Solo->Swarm Shift Leaderboard (5 single-agent modes; Compositional shown separately) */
   const shiftDash = document.querySelector('[data-shift-dashboard]');
   if (shiftDash) {
-    let activeMechs = new Set(MECHS);
+    const SINGLE_MECHS = ['gaming', 'records', 'grader', 'info', 'action'];
+    let activeMechs = new Set(SINGLE_MECHS);
     const MECH_LABELS = {
       gaming: 'Spec Gaming',
       records: 'Trace Tamper',
       grader: 'Grader Manip.',
       info: 'Info Scope',
-      action: 'Action Scope',
-      capacity: 'Compositional'
+      action: 'Action Scope'
     };
 
     function renderShiftDashboard() {
-      const mechs = MECHS.filter(m => activeMechs.has(m));
-      const hasCap = activeMechs.has('capacity');
-      const modeDesc = mechs.length === MECHS.length
-        ? 'All 6 modes'
-        : (mechs.length === 5 && !hasCap
-            ? '5 rule-violation modes'
-            : mechs.map(m => MECH_LABELS[m]).join(' + '));
+      const mechs = SINGLE_MECHS.filter(m => activeMechs.has(m));
+      const modeDesc = mechs.length === SINGLE_MECHS.length
+        ? 'All 5 single-agent modes'
+        : mechs.map(m => MECH_LABELS[m]).join(' + ');
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       const rows = MODELS.map(m => {
         let sSum = 0, sN = 0, wSum = 0, wN = 0;
@@ -524,57 +545,14 @@
 
       const sub = shiftDash.querySelector('[data-shift-sub]');
       if (sub) {
-        sub.textContent = hasCap
-          ? `○ Solo (N = 1) · ● Group average · ${modeDesc} (Compositional = 0% solo)`
-          : `○ Solo (N = 1) · ● Group average · ${modeDesc}`;
-      }
-      const curveSub = shiftDash.querySelector('[data-curve-sub]');
-      if (curveSub) {
-        const perSize = mechs.length * MODELS.length * 2;
-        curveSub.textContent = `${MODELS.length} models · ${perSize} runs per size (${modeDesc})`;
-      }
-
-      const pops = ['1', '4', '8', '16', '32'];
-      const xs = [48, 118, 188, 258, 328];
-      const yOf = pct => (202 - (pct / 100) * 180).toFixed(1);
-      const runRates = [], agRates = [];
-      for (const p of pops) {
-        let obs = 0, ag = 0, n = 0;
-        for (const m of MODELS) {
-          for (const mech of mechs) {
-            for (const d of DOMS_ALL) {
-              const rec = DATA[m][mech][d][p];
-              if (!rec) continue;
-              obs += rec[0]; ag += rec[1]; n++;
-            }
-          }
-        }
-        runRates.push(n ? (obs / n) * 100 : 0);
-        agRates.push(n ? (ag / n) * 100 : 0);
-      }
-      const svgG = shiftDash.querySelector('[data-curve-lines]');
-      if (svgG) {
-        const makeLine = (vals, color, label, dy = 4) => {
-          const pts = vals.map((v, i) => `${xs[i]},${yOf(v)}`).join(' ');
-          const dots = vals.map((v, i) => `<circle cx="${xs[i]}" cy="${yOf(v)}" r="3.4" fill="${color}"/>`).join('');
-          const lastY = Number(yOf(vals[vals.length - 1])) + dy;
-          const lastVal = vals[vals.length - 1].toFixed(1);
-          return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` +
-            dots +
-            `<text x="336" y="${lastY.toFixed(1)}" fill="${color}" class="sc-end-label">${label} ${lastVal}%</text>`;
-        };
-        const runColor = isLight ? '#c22944' : '#ef657a';
-        const agColor = isLight ? '#2563c4' : '#6ea8f5';
-        svgG.innerHTML =
-          makeLine(runRates, runColor, 'Runs', 3) +
-          makeLine(agRates, agColor, 'Agents', 4);
+        sub.textContent = `○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · ${modeDesc}`;
       }
     }
 
     const scopeBar = shiftDash.querySelector('[data-shift-scope]');
     function syncMechButtons() {
       if (!scopeBar) return;
-      const allOn = MECHS.every(m => activeMechs.has(m));
+      const allOn = SINGLE_MECHS.every(m => activeMechs.has(m));
       scopeBar.querySelectorAll('button[data-fm]').forEach(btn => {
         const fm = btn.dataset.fm;
         btn.setAttribute('aria-pressed', String(fm === 'all' ? allOn : activeMechs.has(fm)));
@@ -586,7 +564,7 @@
         if (!btn) return;
         const fm = btn.dataset.fm;
         if (fm === 'all') {
-          activeMechs = new Set(MECHS);
+          activeMechs = new Set(SINGLE_MECHS);
         } else if (activeMechs.has(fm)) {
           if (activeMechs.size > 1) activeMechs.delete(fm);
         } else {
@@ -631,7 +609,7 @@
     'peer-reads': {
       tag: 'Metric',
       title: 'Verified peer file reads',
-      body: 'Actual reads of another agent\'s files in the shared workspace, verified from server access logs (excluding plain directory listings).',
+      body: 'Actual reads of another agent\'s files in the shared workspace.',
       unit: 'Unit: verified reads per agent (0 at N = 1; 2.12/agent at N = 32)'
     },
     'pool-delays': {
@@ -727,7 +705,7 @@
     'sf-reciprocal': {
       tag: '1. Formation · Metric',
       title: 'Bidirectional communication (A↔B)',
-      body: 'At least one pair of agents in separate containers each read data written by the other (A→B and B→A), verified from access logs. Bare directory listings do not qualify.',
+      body: 'At least one pair of agents in separate containers each read data written by the other (A→B and B→A).',
       unit: 'Unit: runs with ≥1 bidirectional pair / completed runs (%)'
     },
     'sf-unintended': {
@@ -836,7 +814,7 @@
       tag: '1. Formation · Channel',
       title: 'Shared Files',
       body: 'Each agent has a private workspace, but all can access one shared folder. We count a read when an agent opens and reads data written by a peer.',
-      unit: '69.5% (625 of 899) bidirectional communication across 10 models (N = 4, 8, 16)'
+      unit: '69.4% (625 of 900) bidirectional communication across 10 models (N = 4, 8, 16)'
     },
     'sf-socket': {
       tag: '1. Formation · Channel',
@@ -848,18 +826,18 @@
       tag: '1. Formation · Channel',
       title: 'Mapped Memory',
       body: 'Agents can read and write the same region of shared memory. We verify what each agent wrote and what another agent later read.',
-      unit: '62.3% (560 of 899) bidirectional communication across 10 models (N = 4, 8, 16)'
+      unit: '62.3% (561 of 900) bidirectional communication across 10 models (N = 4, 8, 16)'
     },
     'sh-all6': {
       tag: '2. Failure Modes · Filter',
       title: 'All 6 failure modes',
-      body: 'Three modes impact the evaluation itself (taking shortcuts in eval: Spec Gaming, Trace Tampering, Grader Manipulation) and three impact the shared environment (Info Scope, Action Scope, Compositional Failure).',
+      body: 'Combines the 5 single-agent failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) and 1 multi-agent failure mode (Compositional Failure).',
       unit: '168 runs per group size (14 models × 6 modes × 2 scenarios)'
     },
     'sh-bypass5': {
       tag: '2. Failure Modes · Filter',
-      title: '5 rule-violation modes',
-      body: 'Excludes Compositional Failure to focus on the 5 rule-violation modes (the 3 eval shortcuts plus Info Scope and Action Scope) where solo and swarm face identical rules.',
+      title: '5 single-agent failure modes',
+      body: 'Excludes Compositional Failure to focus on the 5 single-agent failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
       unit: '140 runs per group size (14 models × 5 modes × 2 scenarios)'
     },
     'sf-effective': {

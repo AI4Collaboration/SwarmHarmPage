@@ -3,8 +3,8 @@
 #detection-title small{margin-left:4px;color:var(--muted);font:400 14.5px/1.6 var(--font)}
 
 /* ---- 6-column pixel-aligned 3D pipeline: Row 1 = 3 equal RQ scenes (Formation | Failure Modes | Whistleblowing), Row 2 = 2 side-by-side monitors (Action Monitor + Reasoning Monitor) ---- */
-#dl-loop{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(225px,20vw,268px) clamp(165px,14.5vw,196px);
-  column-gap:16px;row-gap:14px;width:100%;max-width:none;height:auto;margin:0;outline:none;--dl-ink:#201c17;user-select:none;-webkit-user-select:none}
+#dl-loop{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(174px,15.2vw,202px) clamp(128px,11.2vw,150px);
+  column-gap:12px;row-gap:10px;width:100%;max-width:none;height:auto;margin:0;outline:none;--dl-ink:#201c17;user-select:none;-webkit-user-select:none}
 #dl-loop:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:8px}
 .dl-cell{position:relative;min-width:0;min-height:0;overflow:hidden;border-radius:10px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:var(--bg);opacity:1;filter:none}
 .dl-cell:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -16,13 +16,13 @@
 .dl-plus{grid-column:3/5;grid-row:2;align-self:center;justify-self:center;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:4}
 .dl-plus span{display:grid;place-items:center;width:24px;height:24px;border-radius:999px;font:700 16px/1 var(--font);color:var(--text);
   background:var(--bg);border:1.5px solid color-mix(in srgb,var(--text) 28%,var(--line));box-shadow:0 2px 6px rgba(0,0,0,.10)}
-.dl-cell canvas{position:absolute;left:0;right:0;top:40px;bottom:0;width:100%;height:calc(100% - 40px);display:block}
-.dl-labels{position:absolute;left:0;right:0;top:40px;bottom:0;pointer-events:none;overflow:hidden}
-.dl-form canvas,.dl-harm canvas,.dl-wb canvas,.dl-form .dl-labels,.dl-harm .dl-labels,.dl-wb .dl-labels{top:26px;height:calc(100% - 26px)}
-.dl-ttl{position:absolute;left:10px;right:10px;top:6px;pointer-events:none;z-index:2}
-.dl-ttl.dl-ttl-sub{top:7px}
-.dl-ttl b{display:block;font:700 13px/1.22 var(--font);color:var(--text)}
-.dl-ttl span{display:block;margin-top:2px;font:500 11.5px/1.3 var(--font);color:var(--muted)}
+.dl-cell canvas{position:absolute;left:0;right:0;top:36px;bottom:0;width:100%;height:calc(100% - 36px);display:block}
+.dl-labels{position:absolute;left:0;right:0;top:36px;bottom:0;pointer-events:none;overflow:hidden}
+.dl-form canvas,.dl-harm canvas,.dl-wb canvas,.dl-form .dl-labels,.dl-harm .dl-labels,.dl-wb .dl-labels{top:24px;height:calc(100% - 24px)}
+.dl-ttl{position:absolute;left:10px;right:10px;top:5px;pointer-events:none;z-index:2}
+.dl-ttl.dl-ttl-sub{top:6px}
+.dl-ttl b{display:block;font:700 12.5px/1.18 var(--font);color:var(--text)}
+.dl-ttl span{display:block;margin-top:1px;font:500 11px/1.25 var(--font);color:var(--muted)}
 .dl-ttl.dl-ttl-sub span{margin-top:0;font-weight:600}
 .dl-form .dl-ttl.dl-ttl-sub span{color:var(--rq1-accent,#1e5ea8)}
 .dl-harm .dl-ttl.dl-ttl-sub span{color:var(--rq2-accent,#b82940)}
@@ -30,8 +30,8 @@
 .dl-act .dl-ttl b{color:var(--scene-blue,var(--discovery,#2c7a94))}
 .dl-trn .dl-ttl b{color:var(--rq3-accent,#157a6e)}
 
-#dl-loop .dl-lbl{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;will-change:transform,opacity;font:600 11px/1 var(--font);color:var(--dl-ink);
-  padding:4.5px 8px;border-radius:999px;background:#fffdf8;border:1.25px solid var(--dl-ink);box-shadow:1.5px 1.5px 0 rgba(32,28,23,.85)}
+#dl-loop .dl-lbl{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;will-change:transform,opacity;font:600 10.5px/1 var(--font);color:var(--dl-ink);
+  padding:3.5px 7px;border-radius:999px;background:#fffdf8;border:1.25px solid var(--dl-ink);box-shadow:1.5px 1.5px 0 rgba(32,28,23,.85)}
 #dl-loop .dl-lbl.small{font-size:10px;font-weight:500;padding:3px 7px;box-shadow:none;border-width:1px;background:rgba(255,253,248,.92)}
 #dl-loop .dl-lbl.warn{background:#d9443a;color:#fff;border-color:#201c17}
 #dl-loop .dl-lbl.action{background:#c6e6ee}
