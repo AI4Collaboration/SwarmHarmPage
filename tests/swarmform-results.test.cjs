@@ -70,10 +70,10 @@ test('swarmform-results.js parses cleanly and index.html wires Section 1.1', () 
   assert.ok(!/AI4Collaboration/i.test(html), 'index.html must remain double-blind (no AI4Collaboration links)');
 });
 
-test('Section 1.2 lists all 13 verified single-agent parallel benchmarks clustered by three channels', () => {
+test('Section 1.1 lists all 13 verified single-agent parallel benchmarks clustered by three channels', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const secStart = html.indexOf('id="swarmform-benchmarks"');
-  const secEnd = html.indexOf('id="swarmform-org"');
+  const secEnd = html.indexOf('id="swarmform-results"');
   assert.ok(secStart > 0 && secEnd > secStart);
   const section = html.slice(secStart, secEnd);
 
@@ -117,7 +117,7 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(html.includes('id="swarmform-direct-ablation"'), 'Section 1.4 direct ablation missing');
   assert.ok(html.includes('id="whistleblower-ablation"'), 'Section 3.4 short-description ablation missing');
   assert.ok(html.includes('id="whistleblow-short-ablation-plot"'), 'Section 3.4 ablation plot ID missing');
-  assert.ok(html.includes('367 of 728 messages (50.4%)'), 'Section 3.1 should lead with primary 367/728 count');
+  assert.ok(html.includes('50.4% (367 of 728)'), 'Section 3.1 should lead with primary 50.4% (367 of 728) count');
   assert.ok(html.includes('All 13 models<small>156 runs per size</small>'), 'Section 3.1 matrix should cover all 13 models');
   assert.ok(html.includes('data-neon-calls="326" data-other-calls="41"'), 'Section 3.2 should use primary 728-message counts');
 
