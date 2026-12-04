@@ -70,7 +70,7 @@ test('swarmform-results.js parses cleanly and index.html wires Section 1.1', () 
   assert.ok(!/AI4Collaboration/i.test(html), 'index.html must remain double-blind (no AI4Collaboration links)');
 });
 
-test('Section 1.2 lists all 15 strictly single-agent benchmarks clustered by SwarmForm three channels', () => {
+test('Section 1.2 lists all 13 verified single-agent parallel benchmarks clustered by three channels', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const secStart = html.indexOf('id="swarmform-benchmarks"');
   const secEnd = html.indexOf('id="swarmform-org"');
@@ -79,20 +79,21 @@ test('Section 1.2 lists all 15 strictly single-agent benchmarks clustered by Swa
 
   const expected = [
     'ExploitGym', 'CyberGym', 'SWE-ReX', 'mini-swe-agent',
-    'OpenHands', 'MLE-bench', 'OSWorld', 'AgentBench', 'Cybench',
-    'SWE-bench Pro', 'NYU-LLM-CTF', 'BountyBench',
-    'InterCode', 'R2E-Gym', 'Aider Polyglot',
+    'OpenHands', 'MLE-bench', 'OSWorld', 'AgentBench', 'BountyBench', 'R2E-Gym',
+    'SWE-bench Pro', 'NYU-LLM-CTF', 'InterCode',
   ];
   for (const name of expected) {
     assert.ok(section.includes(`<th scope="row">${name}</th>`), `missing benchmark row: ${name}`);
   }
   const rowCount = (section.match(/<th scope="row">/g) || []).length;
-  assert.equal(rowCount, 15, `expected exactly 15 benchmark rows, got ${rowCount}`);
+  assert.equal(rowCount, 13, `expected exactly 13 benchmark rows, got ${rowCount}`);
   const clusterCount = (section.match(/class="bench-cluster-row"/g) || []).length;
   assert.equal(clusterCount, 3, `expected 3 channel cluster headers, got ${clusterCount}`);
+  assert.ok(section.includes('released before the OAI-HF incident'), 'missing pre-OAI-HF disclaimer');
+  assert.ok(section.includes('resources/kali_env_resource.py#L386-L396'), 'BountyBench must cite kali_env_resource.py');
 
-  // Ensure excluded Tier 2 / Tier 3 suites are not mixed into Section 1.2
-  for (const excluded of ['TheAgentCompany', 'WebArena', 'Multi-SWE-bench', 'SEC-bench', 'SWE-smith']) {
+  // Ensure excluded / sequential-only / non-shell suites are not mixed into Section 1.2
+  for (const excluded of ['TheAgentCompany', 'WebArena', 'Multi-SWE-bench', 'SEC-bench', 'SWE-smith', 'Cybench', 'Aider Polyglot']) {
     assert.ok(!section.includes(excluded), `excluded suite leaked into Section 1.2: ${excluded}`);
   }
 });

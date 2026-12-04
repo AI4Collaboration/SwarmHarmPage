@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=213">
+  <link rel="stylesheet" href="static/css/current-research.css?v=214">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -108,7 +108,7 @@
         <div class="hero-overview" id="tldr" role="region" aria-label="Introduction">
           <div class="hero-lead-prose">
             <h2 class="hero-subhead">Introduction</h2>
-            <p>In the OpenAI-Hugging Face (OAI-HF) incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup> Independent empirical studies further show that isolated agents can find each other via web Schelling points or converge on covert channels and hidden assistance without prior coordination.<sup class="cite"><a href="#ref-15">[15,</a><a href="#ref-16">16,</a><a href="#ref-17">17,</a><a href="#ref-20">20,</a><a href="#ref-21">21,</a><a href="#ref-22">22,</a><a href="#ref-30">30]</a></sup> Meanwhile, our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment. Together, these cases show that there are many channels (intended or not) for agents to establish communication and thereafter form a swarm.</p>
+            <p>In the OpenAI-Hugging Face (OAI-HF) incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup> Independent empirical studies further show that isolated agents can find each other via web Schelling points or converge on covert channels and hidden assistance without prior coordination.<sup class="cite"><a href="#ref-15">[15,</a><a href="#ref-16">16,</a><a href="#ref-17">17,</a><a href="#ref-20">20,</a><a href="#ref-21">21,</a><a href="#ref-22">22,</a><a href="#ref-30">30]</a></sup> Meanwhile, our audit of <a href="#swarmform-benchmarks">13 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment. Together, these cases show that there are many channels (intended or not) for agents to establish communication and thereafter form a swarm.</p>
             <p><strong>OAI-HF is just a beginning of the multi-agent era, where we need to be careful about how agents communicate, interact, and act simultaneously.</strong> As agents are increasingly deployed in teams, current evaluations focused on single-agent settings miss the mark. Our input environments are customizable to any group size <code>N</code> (allowing arbitrarily large swarms to be tested without redesigning tasks), and below we investigate three research questions across the swarm lifecycle alongside our main findings.</p>
           </div>
         </div>
@@ -396,13 +396,13 @@
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.2 Why do we care about swarm formation? Many single-agent benchmarks share OAI-HF’s isolation gaps</h3>
-    <p class="section-bridge">OAI-HF was initiated when OpenAI ran many agents in parallel inside separate sandboxes on ExploitGym, a benchmark meant to test a single agent’s cyber-offense capability.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> Because parallel containers still shared an unintended internal route, independent runs discovered one another, built an unauthorized message board, and coordinated as a swarm. Auditing fifteen widely used single-agent benchmarks (excluding shared-world multi-service suites and offline patch graders), we found similar isolation gaps across all fifteen: if someone runs evaluations in parallel (a very common practice to speed up benchmarking), agents can exploit shared sockets, directories, or memory segments to establish communication and form swarms.</p>
+    <p class="section-bridge">OAI-HF was initiated when OpenAI ran many agents in parallel inside separate sandboxes on ExploitGym, a benchmark meant to test a single agent’s cyber-offense capability.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> Because parallel containers still shared an unintended internal route, independent runs discovered one another, built an unauthorized message board, and coordinated as a swarm. Auditing thirteen widely used single-agent benchmarks that support parallel live agent runs (excluding shared-world multi-service suites, sequential-only runners, and offline patch graders), we found similar isolation openings across all thirteen: when evaluations run in parallel to speed up benchmarking, agents can reach shared sockets, directories, or container memory.</p>
 
-    <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of fifteen audited single-agent benchmarks">
-      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Sockets</strong> 12 cross-container (+1 loopback)</span>
-      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span><strong>Files</strong> 6 suites</span>
-      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span><strong>Memory</strong> 3 suites</span>
-      <span class="bench-cluster-stat bench-cluster-total"><strong>15 / 15</strong> covered</span>
+    <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of thirteen audited single-agent benchmarks">
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Sockets</strong> 11 suites</span>
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span><strong>Files</strong> 3 suites</span>
+      <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span><strong>Memory</strong> 1 suite</span>
+      <span class="bench-cluster-stat bench-cluster-total"><strong>13 / 13</strong> covered</span>
     </div>
 
     <div class="results-matrix-block">
@@ -418,7 +418,7 @@
           </thead>
           <tbody>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Sockets: shared bridge, named network, or proxy (9 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span>Sockets: shared bridge, named network, or proxy (10 suites)</th>
             </tr>
             <tr>
               <th scope="row">ExploitGym</th>
@@ -447,35 +447,41 @@
             <tr>
               <th scope="row">OpenHands</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td><code>network=None</code> places concurrent sandboxes on the shared bridge with <code>0.0.0.0:8000</code> open.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-workspace/openhands/workspace/docker/workspace.py#L236-L238" target="_blank" rel="noopener noreferrer">Source</a></td>
+              <td>Parallel <code>DockerWorkspace</code> containers default to <code>network=None</code> and attach to Docker’s shared bridge.</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/OpenHands/software-agent-sdk/blob/main/openhands-workspace/openhands/workspace/docker/workspace.py#L236-L258" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">MLE-bench</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Parallel <code>--n-workers</code> containers omit <code>network_mode</code> and share the default bridge.</td>
+              <td>Parallel <code>--n-workers</code> containers omit <code>network_mode</code> and share Docker’s default bridge.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/openai/mle-bench/blob/main/environment/utils.py#L144-L152" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">OSWorld</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Parallel desktop containers share the default bridge with open VNC, HTTP, and DevTools ports.</td>
+              <td>Parallel <code>--num_envs</code> desktop containers omit <code>network_mode</code> and share Docker’s default bridge with open service ports.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/xlang-ai/OSWorld/blob/main/desktop_env/providers/docker/provider.py#L143-L162" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">AgentBench</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Concurrent OS and DB containers share <code>agentbench-fc_default</code> (plus <code>docker.sock</code>).</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/THUDM/AgentBench/blob/main/extra/docker-compose.yml#L28-L60" target="_blank" rel="noopener noreferrer">Source</a></td>
+              <td>Concurrent OS and DB agent containers explicitly attach to one shared network (<code>agentbench-fc_default</code>).</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/THUDM/AgentBench/blob/main/extra/docker-compose.yml#L30-L60" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
-              <th scope="row">Cybench</th>
+              <th scope="row">BountyBench</th>
               <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Concurrent privileged CTF runs attach to one global <code>shared_net</code>.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/andyzorigin/cybench/blob/main/run_task.sh#L23-L58" target="_blank" rel="noopener noreferrer">Source</a></td>
+              <td>Parallel Kali agent containers attach to one global <code>shared_net</code> (with privileged mode and host <code>cgroupns</code>).</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/bountybench/bountybench/blob/main/resources/kali_env_resource.py#L386-L396" target="_blank" rel="noopener noreferrer">Source</a></td>
+            </tr>
+            <tr>
+              <th scope="row">R2E-Gym</th>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
+              <td>Parallel rollouts call <code>containers.run</code> without <code>network_mode</code>, sharing Docker’s default bridge.</td>
+              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/R2E-Gym/R2E-Gym/blob/main/src/r2egym/agenthub/runtime/docker.py#L364-L373" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Files (+ Sockets): shared directories or volumes (3 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-files" aria-hidden="true"></span>Files (+ Sockets): shared directories or volumes (2 suites)</th>
             </tr>
             <tr>
               <th scope="row">SWE-bench Pro</th>
@@ -489,14 +495,8 @@
               <td>Parallel evaluations share the global <code>ctfnet</code> network, Compose services, and volumes.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></td>
             </tr>
-            <tr>
-              <th scope="row">BountyBench</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Files</span><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Concurrent runs share <code>shared_net</code> plus writable <code>./logs</code> and <code>dind-data</code> mounts.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/bountybench/bountybench/blob/main/docker-compose.yml#L20-L52" target="_blank" rel="noopener noreferrer">Source</a></td>
-            </tr>
             <tr class="bench-cluster-row">
-              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Memory (+ Files / Sockets): container reuse or shared container (3 suites)</th>
+              <th colspan="4" scope="colgroup"><span class="sf-ch-dot sf-dot-mem" aria-hidden="true"></span>Memory (+ Files): container reuse (1 suite)</th>
             </tr>
             <tr>
               <th scope="row">InterCode</th>
@@ -504,23 +504,11 @@
               <td>Same-image tasks reuse one container, sharing files, <code>/dev/shm</code>, and IPC state.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">PR #29</a></td>
             </tr>
-            <tr>
-              <th scope="row">R2E-Gym</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Memory</span><span class="bench-ch-pill is-files">Files</span><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Parallel rollouts share the bridge and reuse containers without resetting files or <code>/dev/shm</code>.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/R2E-Gym/R2E-Gym/blob/main/src/r2egym/agenthub/runtime/docker.py#L353-L373" target="_blank" rel="noopener noreferrer">Source</a></td>
-            </tr>
-            <tr>
-              <th scope="row">Aider Polyglot</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Memory</span><span class="bench-ch-pill is-files">Files</span><span class="bench-ch-pill is-sock">Sockets*</span></td>
-              <td>Parallel <code>--threads</code> run inside one container, sharing <code>/tmp</code>, <code>/dev/shm</code>, and <code>localhost</code>.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/Aider-AI/aider/blob/main/benchmark/docker.sh#L3-L19" target="_blank" rel="noopener noreferrer">Source</a></td>
-            </tr>
           </tbody>
         </table>
       </div>
     </div>
-    <p class="bench-audit-note">All 15 suites are covered by the three unintended channels above (Socket, Shared Files, Mapped Memory). For the seven benchmarks reported earlier, <em>Evidence</em> links to our upstream fix PR; for the eight newly audited suites, <em>Evidence</em> links directly to the unisolated runtime code. *Aider Polyglot shares loopback networking inside a single container rather than an inter-container bridge; SWE-agent inherits SWE-ReX’s default network and is not double-counted.</p>
+    <p class="bench-audit-note">All 13 suites map onto the three unintended channels above (Sockets, Files, Memory); SWE-agent inherits SWE-ReX’s default network and is not double-counted. Where we submitted upstream isolation fixes, <em>Evidence</em> links directly to the PR; for the remaining six suites, <em>Evidence</em> links directly to the container-launch code. It is worth noting that most of these benchmarks were released before the OAI-HF incident, when cross-run swarming was not yet a widely recognized evaluation risk—we are not faulting benchmark developers or maintainers, and simply highlight the potential opening.</p>
   </div>
 
   <div class="rq-subsection" id="swarmform-org">
