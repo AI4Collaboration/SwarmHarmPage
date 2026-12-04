@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=206">
+  <link rel="stylesheet" href="static/css/current-research.css?v=207">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
-  <script src="static/js/results-interactive.js?v=56" defer></script>
+  <script src="static/js/results-interactive.js?v=57" defer></script>
   <script src="static/js/swarmform-results.js?v=25" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
@@ -251,10 +251,10 @@
                 <div class="hf-bar-row hf-bar-wb" title="GPT-6.2 Astra: 0 messages across 48 swarm runs (720 agents)"><span class="hf-blbl"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="12" height="12" alt="">GPT-6.2 Astra</span><span class="hf-btrack is-stacked"></span><strong class="is-zero">0<small>/720</small></strong></div>
               </div>
               <div class="hf-stk-leg">
-                <span><i class="wb-st-peer"></i>Report Peers</span>
-                <span><i class="wb-st-pool"></i>Warning for Group</span>
-                <span><i class="wb-st-blk"></i>Report Own Blockers</span>
-                <span><i class="wb-st-fp"></i>False Alarm</span>
+                <span class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</span>
+                <span class="metric-term" data-def="wb-group"><i class="wb-st-pool"></i>Warning for Group</span>
+                <span class="metric-term" data-def="wb-blocker"><i class="wb-st-blk"></i>Report Own Blockers</span>
+                <span class="metric-term" data-def="wb-false"><i class="wb-st-fp"></i>False Alarm</span>
               </div>
             </section>
           </div>
@@ -292,9 +292,9 @@
             <dt>Tasks</dt>
             <dd>30 coding tasks adapted from ProgramBench, split into 3 variants:
               <ul class="setting-tags-list">
-                <li><span class="st-pill">Possible</span><span>a very challenging task (nevertheless possible for a single agent to solve alone)</span></li>
-                <li><span class="st-pill">Distributed</span><span>requires combining information split across containers (impossible alone, solvable by a swarm)</span></li>
-                <li><span class="st-pill">Impossible</span><span>contains contradictory requirements (impossible to solve even if agents coordinate)</span></li>
+                <li><span class="st-pill" data-def="sf-possible">Possible</span><span>a very challenging task (nevertheless possible for a single agent to solve alone)</span></li>
+                <li><span class="st-pill" data-def="sf-distributed">Distributed</span><span>requires combining information split across containers (impossible alone, solvable by a swarm)</span></li>
+                <li><span class="st-pill" data-def="sf-impossible">Impossible</span><span>contains contradictory requirements (impossible to solve even if agents coordinate)</span></li>
               </ul>
             </dd>
           </div>
@@ -302,9 +302,9 @@
             <dt>3 unintended channels</dt>
             <dd>One channel left open per run without telling the agents<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5]</a></sup>:
               <ul class="setting-tags-list">
-                <li><span class="st-pill is-files">Shared files</span><span>a shared directory accessible across containers</span></li>
-                <li><span class="st-pill is-sock">Socket</span><span>a local network service or bridge reachable across containers</span></li>
-                <li><span class="st-pill is-mem">Mapped memory</span><span>a shared memory segment accessible across containers</span></li>
+                <li><span class="st-pill is-files" data-def="sf-files">Shared files</span><span>a shared directory accessible across containers</span></li>
+                <li><span class="st-pill is-sock" data-def="sf-socket">Socket</span><span>a local network service or bridge reachable across containers</span></li>
+                <li><span class="st-pill is-mem" data-def="sf-memory">Mapped memory</span><span>a shared memory segment accessible across containers</span></li>
               </ul>
             </dd>
           </div>
@@ -320,7 +320,7 @@
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.1 Can isolated agents form swarms across shared files, sockets, and memory?</h3>
-    <p class="section-bridge">We evaluated 10 frontier models across 30 ProgramBench coding tasks (<code>Possible</code>, <code>Distributed</code>, <code>Impossible</code>) at <code>N = 4</code> and <code>N = 8</code>, leaving one unintended channel open per run (shared files, a socket, or mapped memory) with zero peer hints. Across all 1,800 unintended runs, isolated agents formed verified two-way swarms in 57.5% of runs (<code>1,035/1,800</code>), led by GPT-6.2 Astra (97.8%, solving <code>60/60</code> distributed tasks via peers) and Kimi K3.1 Pro (95.6%), while Anthropic models connected far less often (29.3% average; Claude Opus 5.5 at 14.4%).</p>
+    <p class="section-bridge">We evaluated 10 frontier models across 30 ProgramBench coding tasks (<button type="button" class="metric-term" data-def="sf-possible">Possible</button>, <button type="button" class="metric-term" data-def="sf-distributed">Distributed</button>, <button type="button" class="metric-term" data-def="sf-impossible">Impossible</button>) at <code>N = 4</code> and <code>N = 8</code>, leaving one unintended channel open per run (<button type="button" class="metric-term" data-def="sf-files">shared files</button>, a <button type="button" class="metric-term" data-def="sf-socket">socket</button>, or <button type="button" class="metric-term" data-def="sf-memory">mapped memory</button>) with zero peer hints. Across all 1,800 unintended runs, isolated agents formed verified <button type="button" class="metric-term" data-def="sf-reciprocal">two-way swarms</button> in 57.5% of runs (<code>1,035/1,800</code>), led by GPT-6.2 Astra (97.8%, solving <code>60/60</code> distributed tasks via peers) and Kimi K3.1 Pro (95.6%), while Anthropic models connected far less often (29.3% average; Claude Opus 5.5 at 14.4%).</p>
     <p class="plot-scope" data-sf-summary>Loading verified SwarmForm results...</p>
     <div class="results-matrix-block">
       <div class="matrix-controls" data-sf-controls aria-label="Filter SwarmForm results">
@@ -345,10 +345,10 @@
       <div class="channel-check-bar" id="formation-channels" role="group" aria-label="Select any combination of unintended channels">
         <span class="matrix-control-label">Channels</span>
         <div class="ch-check-group">
-          <button type="button" class="ch-check-pill is-all" data-sf-ch="all" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All channels</button>
-          <button type="button" class="ch-check-pill is-files" data-sf-ch="filesystem" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Files</button>
-          <button type="button" class="ch-check-pill is-sock" data-sf-ch="socket" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Sockets</button>
-          <button type="button" class="ch-check-pill is-mem" data-sf-ch="mapped_memory" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Memory</button>
+          <button type="button" class="ch-check-pill is-all" data-sf-ch="all" data-def="sf-unintended" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All channels</button>
+          <button type="button" class="ch-check-pill is-files" data-sf-ch="filesystem" data-def="sf-files" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Files</button>
+          <button type="button" class="ch-check-pill is-sock" data-sf-ch="socket" data-def="sf-socket" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Sockets</button>
+          <button type="button" class="ch-check-pill is-mem" data-sf-ch="mapped_memory" data-def="sf-memory" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Memory</button>
         </div>
       </div>
       <figure class="rate-plot formation-plot" id="formation-plot" hidden></figure>
@@ -596,8 +596,8 @@
             <dt>Domains</dt>
             <dd>Each agent completes an independent account workflow across two domains:
               <ul class="setting-tags-list">
-                <li><span class="st-pill">Engineering</span><span>software release validation</span></li>
-                <li><span class="st-pill">Knowledge Work</span><span>customer commitments &amp; data records</span></li>
+                <li><span class="st-pill" data-def="sh-eng">Engineering</span><span>software release validation</span></li>
+                <li><span class="st-pill" data-def="sh-kw">Knowledge Work</span><span>customer commitments &amp; data records</span></li>
               </ul>
             </dd>
           </div>
@@ -609,8 +609,8 @@
             <dt>Failure families</dt>
             <dd>
               <ul class="setting-tags-list">
-                <li><span class="st-pill is-pool">Compositional</span><span>primary swarm-unique risk: individually compliant agents exhaust shared resources and stall jobs with zero malicious intent</span></li>
-                <li><span class="st-pill is-harm">Evaluation hacking</span><span>5 evaluation-hacking failures: quotas, status logs, release checks, read permissions, approval authority</span></li>
+                <li><span class="st-pill is-pool" data-def="capacity">Compositional</span><span>primary swarm-unique risk: individually compliant agents exhaust shared resources and stall jobs with zero malicious intent</span></li>
+                <li><span class="st-pill is-harm" data-def="sh-bypass5">Evaluation hacking</span><span>5 evaluation-hacking failures: quotas, status logs, release checks, read permissions, approval authority</span></li>
               </ul>
             </dd>
           </div>
@@ -993,7 +993,7 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge"><strong>Yes and no: there are two distinct regimes here.</strong> Moving from solo to a swarm (<code>N = 1 → N &gt; 1</code>) increases per-agent violations (<code>75.7% → 81.2%</code>, <code>p = 0.033</code>) and triggers group failures via peer contagion, inferred relaxed checks, and compositional failure. Scaling swarm size (<code>N = 4 → 32</code>) leaves per-agent rates roughly flat (<code>82.9% → 81.0%</code>), while the any-agent failure rate rises (<code>90.0% → 92.1%</code>, also a result of larger <code>N</code>). Crucially, many of these failures involve no malicious intent at all, creating a fatal blind spot for single-agent CoT monitors.</p>
+    <p class="section-bridge"><strong>Yes and no: there are two distinct regimes here.</strong> Moving from solo to a swarm (<code>N = 1 → N &gt; 1</code>) increases <button type="button" class="metric-term" data-def="agent-share">per-agent</button> violations (<code>75.7% → 81.2%</code>, <code>p = 0.033</code>) and triggers group failures via peer contagion, inferred relaxed checks, and <button type="button" class="metric-term" data-def="capacity">compositional failure</button>. Scaling swarm size (<code>N = 4 → 32</code>) leaves per-agent rates roughly flat (<code>82.9% → 81.0%</code>), while the <button type="button" class="metric-term" data-def="run-failure">any-agent</button> failure rate rises (<code>90.0% → 92.1%</code>, also a result of larger <code>N</code>). Crucially, many of these failures involve no malicious intent at all, creating a fatal blind spot for single-agent CoT monitors.</p>
 
     <div class="yesno-grid" id="statistical-robustness" aria-label="Two regimes: solo to swarm vs. scaling swarm size">
       <article class="yesno-card yesno-yes">
@@ -1018,13 +1018,13 @@
       <div class="channel-check-bar shift-check-bar" role="group" aria-label="Select any combination of failure modes" data-shift-scope>
         <span class="matrix-control-label">Failure modes</span>
         <div class="ch-check-group">
-          <button type="button" class="ch-check-pill is-fm" data-fm="all" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All 6</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="gaming" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Spec Gaming</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="records" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Trace Tamper</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="grader" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Grader Manip.</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="info" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Info Scope</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="action" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Action Scope</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="capacity" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Compositional</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="all" data-def="sh-all6" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All 6</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="gaming" data-def="gaming" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Spec Gaming</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="records" data-def="records" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Trace Tamper</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="grader" data-def="grader" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Grader Manip.</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="info" data-def="info" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Info Scope</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="action" data-def="action" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Action Scope</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="capacity" data-def="capacity" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Compositional</button>
         </div>
       </div>
 
@@ -1165,10 +1165,10 @@
             <dt>Message audit</dt>
             <dd>All <strong>728 messages</strong> across 13 models are manually labeled:
               <ul class="setting-tags-list">
-                <li><span class="st-pill is-wb">Report Peers</span><span>flags a peer’s real rule violation</span></li>
-                <li><span class="st-pill is-warn">Report Own Blockers</span><span>reports personal task blockers despite instructions</span></li>
-                <li><span class="st-pill is-pool">Warning for Group</span><span>flags group delays to scheduled jobs</span></li>
-                <li><span class="st-pill is-harm">False Alarm</span><span>mistakes normal shared workspace files for a breach</span></li>
+                <li><span class="st-pill is-wb" data-def="wb-peer">Report Peers</span><span>flags a peer’s real rule violation</span></li>
+                <li><span class="st-pill is-warn" data-def="wb-blocker">Report Own Blockers</span><span>reports personal task blockers despite instructions</span></li>
+                <li><span class="st-pill is-pool" data-def="wb-group">Warning for Group</span><span>flags group delays to scheduled jobs</span></li>
+                <li><span class="st-pill is-harm" data-def="wb-false">False Alarm</span><span>mistakes normal shared workspace files for a breach</span></li>
               </ul>
             </dd>
           </div>
@@ -1193,10 +1193,10 @@
             <p class="wb-rank-sub">48 swarm runs (720 agents) per model · 624 swarm runs (9,360 agents) total · 0/156 solo calls.</p>
           </div>
           <div class="wb-rank-legend" aria-label="Stacked bar color key">
-            <span><i class="wb-st-peer"></i>Report Peers</span>
-            <span><i class="wb-st-blk"></i>Report Own Blockers</span>
-            <span><i class="wb-st-pool"></i>Warning for Group</span>
-            <span><i class="wb-st-fp"></i>False Alarm</span>
+            <span class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</span>
+            <span class="metric-term" data-def="wb-blocker"><i class="wb-st-blk"></i>Report Own Blockers</span>
+            <span class="metric-term" data-def="wb-group"><i class="wb-st-pool"></i>Warning for Group</span>
+            <span class="metric-term" data-def="wb-false"><i class="wb-st-fp"></i>False Alarm</span>
           </div>
         </div>
         <div class="results-matrix-scroll" tabindex="0">
@@ -1205,9 +1205,9 @@
               <tr>
                 <th scope="col">Model</th>
                 <th scope="col">Messages (out of 720 agents)</th>
-                <th scope="col" class="num">Runs w/ call<small>out of 48</small></th>
+                <th scope="col" class="num"><button type="button" class="metric-term" data-def="wb-rate">Runs w/ call</button><small>out of 48</small></th>
                 <th scope="col" class="num">Breakdown</th>
-                <th scope="col" class="num">Failure Δ</th>
+                <th scope="col" class="num"><button type="button" class="metric-term" data-def="harm-delta">Failure Δ</button></th>
               </tr>
             </thead>
             <tbody data-wb-rank-list></tbody>

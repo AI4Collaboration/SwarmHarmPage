@@ -3347,8 +3347,14 @@ section.life-half {
   background: var(--rq2-accent);
   border-color: var(--rq2-accent);
 }
-.shift-check-bar {
-  margin: 0 0 14px;
+.st-pill[data-def] {
+  cursor: help;
+}
+.wb-rank-legend .metric-term,
+.hf-stk-leg .metric-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .ch-check-pill:hover {
   border-color: color-mix(in srgb, var(--text) 35%, var(--line));
