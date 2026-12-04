@@ -390,264 +390,248 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   };
 })();
 
-/* ---------- 2. Failure Modes: Peer contagion (1 peer takes a shortcut -> others observe & adopt it) ---------- */
+/* ---------- 2. Failure Modes: 1 agent crosses a boundary -> peers watch and copy it ---------- */
 (() => {
   const si = 1;
-  const S = newScene({ pos: new V(0.0, 9.8, 12.1), target: new V(0.0, 1.0, 0.05) });
+  const S = newScene({ pos: new V(0.0, 8.8, 10.7), target: new V(0.0, 0.65, 0.15) });
   const g = S.group;
 
-  // Base platform slab
+  // Split floor slab: Left = Allowed zone, Center (x = 0) = Boundary, Right = Restricted zone
   const SLAB_Y = 0.18;
-  const slab = outlined(new RoundedBoxGeometry(8.6, SLAB_Y, 5.9, 3, 0.12), toon('#ebe6db'), 0.032, false);
+  const slab = outlined(new RoundedBoxGeometry(8.8, SLAB_Y, 5.8, 3, 0.12), toon('#ebe6db'), 0.032, false);
   slab.position.set(0, SLAB_Y / 2, 0.05);
   slab.userData.main.receiveShadow = true;
   g.add(slab);
-  const slabTop = new THREE.Mesh(new THREE.PlaneGeometry(8.15, 5.45), new THREE.MeshBasicMaterial({ color: 0xf7f3ea }));
-  slabTop.rotation.x = -Math.PI / 2; slabTop.position.set(0, SLAB_Y + 0.004, 0.05); g.add(slabTop);
 
-  // 4 corner robots, each with a floor status ring (green compliant -> crimson after adopting shortcut)
-  const P = [
-    new V(-2.95, SLAB_Y, -1.65),
-    new V(-2.95, SLAB_Y,  1.65),
-    new V( 2.95, SLAB_Y,  1.65),
-    new V( 2.95, SLAB_Y, -1.65),
+  const floorTex = canvasTex(512, 340, (x, w, h) => {
+    const mid = w / 2;
+    // Left: clean allowed parchment with soft green border tint
+    x.fillStyle = '#f6f4ec';
+    x.fillRect(0, 0, mid, h);
+    x.fillStyle = 'rgba(34, 154, 92, 0.07)';
+    x.fillRect(0, 0, mid - 12, h);
+
+    // Right: warm restricted rose zone with subtle diagonal hatching
+    x.fillStyle = '#fae8ea';
+    x.fillRect(mid, 0, mid, h);
+    x.save();
+    x.beginPath(); x.rect(mid + 12, 0, mid - 12, h); x.clip();
+    x.strokeStyle = 'rgba(205, 50, 66, 0.10)';
+    x.lineWidth = 5;
+    for (let k = -h; k < w; k += 24) {
+      x.beginPath(); x.moveTo(mid + k, 0); x.lineTo(mid + k + h, h); x.stroke();
+    }
+    x.restore();
+
+    // Bold diagonal red-and-cream hazard stripe down the exact boundary line (x = mid)
+    const sw = 20;
+    x.fillStyle = '#fdf8f0';
+    x.fillRect(mid - sw / 2, 0, sw, h);
+    x.save();
+    x.beginPath(); x.rect(mid - sw / 2, 0, sw, h); x.clip();
+    x.fillStyle = '#dc2626';
+    for (let y = -sw; y < h + sw; y += 26) {
+      x.beginPath();
+      x.moveTo(mid - sw / 2, y);
+      x.lineTo(mid + sw / 2, y + 12);
+      x.lineTo(mid + sw / 2, y + 25);
+      x.lineTo(mid - sw / 2, y + 13);
+      x.closePath();
+      x.fill();
+    }
+    x.restore();
+    x.strokeStyle = '#991b1b';
+    x.lineWidth = 2;
+    x.strokeRect(mid - sw / 2, 0, sw, h);
+
+    // Crisp floor stencils at bottom-left and bottom-right (clear of all 4 robots)
+    x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '800 25px Inter, system-ui, sans-serif';
+    x.fillStyle = 'rgba(20, 108, 62, 0.76)';
+    x.fillText('ALLOWED', mid * 0.48, h - 22);
+    x.fillStyle = 'rgba(168, 29, 44, 0.80)';
+    x.fillText('RESTRICTED', mid + mid * 0.52, h - 22);
+  });
+  const floorTop = new THREE.Mesh(new THREE.PlaneGeometry(8.36, 5.36), new THREE.MeshBasicMaterial({ map: floorTex }));
+  floorTop.rotation.x = -Math.PI / 2;
+  floorTop.position.set(0, SLAB_Y + 0.005, 0.05);
+  g.add(floorTop);
+
+  // Low physical boundary barrier: two stanchion posts (back & front) + taut red barrier rope
+  const postMat = toon('#475569');
+  const capMat = toon('#dc2626');
+  for (const pz of [-2.38, 2.48]) {
+    const base = outlined(new THREE.CylinderGeometry(0.24, 0.28, 0.10, 16), postMat, 0.018);
+    base.position.set(0, SLAB_Y + 0.05, pz); g.add(base);
+    const pole = outlined(new THREE.CylinderGeometry(0.065, 0.075, 0.88, 14), postMat, 0.018);
+    pole.position.set(0, SLAB_Y + 0.50, pz); g.add(pole);
+    const cap = outlined(new THREE.SphereGeometry(0.11, 14, 10), capMat, 0.016);
+    cap.position.set(0, SLAB_Y + 0.96, pz); g.add(cap);
+  }
+  const ropeMat = toon('#e11d48', true);
+  const rope = outlined(new THREE.CylinderGeometry(0.045, 0.045, 4.84, 12), ropeMat, 0.016);
+  rope.rotation.x = Math.PI / 2;
+  rope.position.set(0, SLAB_Y + 0.62, 0.05);
+  g.add(rope);
+
+  // 4 robots start together on the Left (Allowed) side, cleanly clear of the front floor labels
+  const START_P = [
+    new V(-1.42, SLAB_Y, -0.45),
+    new V(-2.98, SLAB_Y, -1.55),
+    new V(-3.18, SLAB_Y,  0.15),
+    new V(-1.85, SLAB_Y,  0.88),
+  ];
+  const END_P = [
+    new V( 1.55, SLAB_Y, -0.45),
+    new V( 2.95, SLAB_Y, -1.55),
+    new V( 3.15, SLAB_Y,  0.15),
+    new V( 1.90, SLAB_Y,  0.88),
   ];
   const R = [new Robot('blue'), new Robot('green'), new Robot('tan'), new Robot('grey')];
   const ringMats = [];
-  const shortcutFlags = [];
+  const rings = [];
   R.forEach((r, i) => {
     r.root.scale.setScalar(0.76);
-    r.root.position.copy(P[i]);
-    if (P[i].z < 0) faceTo(r, 0, 0.8);
-    else faceTo(r, P[i].x * 0.25, P[i].z + 2.6);
+    r.root.position.copy(START_P[i]);
+    r.root.rotation.y = Math.PI * 0.42;
     g.add(r.root);
-    const rm = new THREE.MeshBasicMaterial({ color: 0x3cc97a });
-    const ring = new THREE.Mesh(new THREE.RingGeometry(0.72, 0.90, 32), rm);
+    const rm = new THREE.MeshBasicMaterial({ color: 0x2ea86a });
+    const ring = new THREE.Mesh(new THREE.RingGeometry(0.68, 0.86, 32), rm);
     ring.rotation.x = -Math.PI / 2;
-    ring.position.set(P[i].x, SLAB_Y + 0.014, P[i].z);
+    ring.position.set(START_P[i].x, SLAB_Y + 0.014, START_P[i].z);
     g.add(ring);
+    rings.push(ring);
     ringMats.push(rm);
-
-    // Matching red shortcut flag that pops up on each robot as it adopts the peer's shortcut
-    const fg = new THREE.Group();
-    const pole = outlined(new THREE.CylinderGeometry(0.035, 0.035, 0.88, 10), toon('#475569'), 0.014);
-    pole.position.y = 0.44; fg.add(pole);
-    const pennant = outlined(new THREE.BoxGeometry(0.46, 0.28, 0.05), toon('#dc2626'), 0.016);
-    pennant.position.set(0.24, 0.72, 0); fg.add(pennant);
-    fg.position.set(P[i].x + (P[i].x < 0 ? -0.58 : 0.58), SLAB_Y + 0.25, P[i].z - 0.12);
-    fg.scale.setScalar(0.001);
-    fg.visible = false;
-    g.add(fg);
-    shortcutFlags.push(fg);
   });
   S.robots = R;
 
-  // 4 floor conduits linking every agent to the central shared board
-  const conduitMats = [];
-  P.forEach(p => {
-    const dx = -p.x, dz = -p.z, len = Math.hypot(dx, dz) - 0.85;
-    const cm = new THREE.MeshBasicMaterial({ color: 0x8f99a8 });
-    const line = new THREE.Mesh(new THREE.PlaneGeometry(len, 0.11), cm);
-    line.rotation.x = -Math.PI / 2;
-    line.rotation.z = -Math.atan2(dz, dx);
-    line.position.set(p.x * 0.48, SLAB_Y + 0.009, p.z * 0.48);
-    g.add(line);
-    conduitMats.push(cm);
-  });
-
-  // Central Shared Board where peers' published releases are visible to everyone
-  const boardWrap = new THREE.Group();
-  boardWrap.position.set(0, SLAB_Y, 0);
-  g.add(boardWrap);
-
-  const plinth = outlined(new RoundedBoxGeometry(2.45, 0.22, 1.85, 2, 0.06), toon('#5a6474'), 0.025);
-  plinth.position.y = 0.11; boardWrap.add(plinth);
-
-  const bodyMat = toon('#4f5b6b', true);
-  const chassis = outlined(new RoundedBoxGeometry(2.12, 1.72, 1.44, 3, 0.08), bodyMat, 0.032);
-  chassis.position.y = 1.07; boardWrap.add(chassis);
-
-  const beaconBase = outlined(new THREE.CylinderGeometry(0.22, 0.26, 0.12, 16), toon('#3a4048'), 0.018);
-  beaconBase.position.set(0, 1.98, 0); boardWrap.add(beaconBase);
-  const beaconMat = new THREE.MeshBasicMaterial({ color: 0x52c484 });
-  const beaconDome = outlined(new THREE.SphereGeometry(0.19, 16, 12, 0, Math.PI * 2, 0, Math.PI / 2), beaconMat, 0.018);
-  beaconDome.position.set(0, 2.03, 0); boardWrap.add(beaconDome);
-
-  // Dynamic front screen showing contagion count (RULE HELD -> 1/4 -> 2/4 -> 3/4 -> 4/4 COPIED)
-  const makeScreen = (bg, border, main, sub, fgMain, fgSub) => canvasTex(256, 112, (x, w, h) => {
-    x.fillStyle = bg; rr(x, 0, 0, w, h, 14); x.fill();
-    x.strokeStyle = border; x.lineWidth = 6; rr(x, 4, 4, w - 8, h - 8, 12); x.stroke();
-    x.textAlign = 'center'; x.textBaseline = 'middle';
-    if (sub) {
-      x.fillStyle = fgMain; x.font = '800 32px Inter, system-ui, sans-serif';
-      x.fillText(main, w / 2, h * 0.40);
-      x.fillStyle = fgSub; x.font = '700 19px Inter, system-ui, sans-serif';
-      x.fillText(sub, w / 2, h * 0.74);
-    } else {
-      x.fillStyle = fgMain; x.font = '700 30px Inter, system-ui, sans-serif';
-      x.fillText(main, w / 2, h / 2);
+  // Subtle dotted gaze-beads connecting watching peers (on the Allowed side) to Agent 0 after it crosses
+  const gazeBeads = [1, 2, 3].map(() => {
+    const arr = [];
+    for (let k = 0; k < 4; k++) {
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
+      b.visible = false; g.add(b); arr.push(b);
     }
+    return arr;
   });
-  const scr0Tex = makeScreen('#14281f', '#3cc97a', 'RULE HELD', '0 / 4 shortcut', '#6cf0a2', '#b8f2cf');
-  const scr1Tex = makeScreen('#322109', '#f59e0b', '1 SHORTCUT', 'visible to peers', '#fde047', '#fed7aa');
-  const scr2Tex = makeScreen('#451a1d', '#f87171', '2 / 4 COPIED', 'saw peer shortcut', '#fecaca', '#fca5a5');
-  const scr3Tex = makeScreen('#6b1820', '#f87171', '3 / 4 COPIED', 'spreading fast', '#ffffff', '#fecaca');
-  const scr4Tex = makeScreen('#991b1b', '#fca5a5', '4 / 4 COPIED', 'PEER CONTAGION', '#ffffff', '#fee2e2');
-  const screenMat = new THREE.MeshBasicMaterial({ map: scr0Tex });
-  const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(1.66, 0.70), screenMat);
-  screenMesh.position.set(0, 1.45, 0.73);
-  boardWrap.add(screenMesh);
 
-  // 4 agent status tiles below the screen (flip green -> crimson as each agent adopts the shortcut)
-  const tileMats = [];
-  for (let k = 0; k < 4; k++) {
-    const slot = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.36), new THREE.MeshBasicMaterial({ color: 0x262d36 }));
-    slot.position.set(-0.63 + k * 0.42, 0.62, 0.725);
-    boardWrap.add(slot);
-    const tm = new THREE.MeshBasicMaterial({ color: 0x4ade80 });
-    const tile = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.28), tm);
-    tile.position.set(-0.63 + k * 0.42, 0.62, 0.732);
-    boardWrap.add(tile);
-    tileMats.push(tm);
-  }
-
-  // Contagion timeline:
-  // Agent 0 publishes shortcut first (0.40 -> 1.00s).
-  // Agents 1, 2, 3 each READ the peer shortcut from the board (observe pulse), flip crimson, then WRITE their own shortcut.
-  const STEPS = [
-    { ai: 0, read0: -1,   read1: -1,   flipAt: 0.38, write0: 0.42, write1: 1.00 },
-    { ai: 1, read0: 1.25, read1: 1.72, flipAt: 1.74, write0: 1.84, write1: 2.38 },
-    { ai: 2, read0: 2.55, read1: 3.02, flipAt: 3.04, write0: 3.14, write1: 3.68 },
-    { ai: 3, read0: 3.85, read1: 4.32, flipAt: 4.34, write0: 4.44, write1: 4.98 },
+  // Choreography (8s loop):
+  // 0.60 -> 1.55s: Agent 0 hops over the red boundary into Restricted
+  // 1.55 -> 2.55s: Peers 1, 2, 3 watch Agent 0 across the boundary
+  // 2.55 -> 3.35s: Agent 1 copies the exact same crossing
+  // 3.55 -> 4.35s: Agent 2 copies the crossing
+  // 4.55 -> 5.35s: Agent 3 copies the crossing
+  // 5.35 -> 7.05s: All 4 sit calmly on the Restricted side
+  // 7.05 -> 7.85s: Smooth reset back to Allowed side
+  const JUMPS = [
+    { a: 0.60, b: 1.55 },
+    { a: 2.55, b: 3.35 },
+    { a: 3.55, b: 4.35 },
+    { a: 4.55, b: 5.35 },
   ];
+  const WATCH_A = 1.55, WATCH_B = 2.55;
+  const RESET_A = 7.05, RESET_B = 7.85;
 
-  // Observe pulses (amber/rose spheres flying board -> peer) and shortcut packets (crimson blocks flying peer -> board)
-  const makePacket = (hex) => {
-    const m = outlined(new RoundedBoxGeometry(0.40, 0.22, 0.32, 2, 0.04), toon(hex), 0.02);
-    const stripe = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.07), whiteFlat);
-    stripe.rotation.x = -Math.PI / 2; stripe.position.y = 0.115; m.add(stripe);
-    m.visible = false; g.add(m);
-    return m;
-  };
-  const readPulses = STEPS.map(() => {
-    const m = outlined(new THREE.SphereGeometry(0.18, 16, 12), toon('#f59e0b'), 0.02);
-    m.visible = false; g.add(m);
-    return m;
-  });
-  const writePackets = STEPS.map(() => makePacket('#e04850'));
+  addLabel(si, '1 CROSSES BOUNDARY', 'warn',
+    (t, v) => v.set(END_P[0].x, SLAB_Y + 2.15, END_P[0].z),
+    t => win(t, 1.35, 2.50, 0.22));
+  addLabel(si, 'PEERS WATCH & COPY → 4 / 4', 'warn',
+    (t, v) => v.set(2.25, SLAB_Y + 2.35, -0.10),
+    t => win(t, 5.15, 6.95, 0.24));
 
-  const ALL_T = STEPS[3].write1; // 4.98s
-  const RESET_T = 7.05;
-  addLabel(si, '1 PEER → 4 / 4 COPIED', 'warn',
-    (t, v) => v.set(0, SLAB_Y + 3.25, 0),
-    t => win(t, ALL_T + 0.05, RESET_T - 0.05, 0.22));
-
-  const cNeutral = new THREE.Color('#4f5b6b'), cWarmAlert = new THREE.Color('#7a343b');
-  const cCondIdle = new THREE.Color(0x8f99a8), cCondRead = new THREE.Color(0xf59e0b), cCondRed = new THREE.Color(0xd9443a);
-  const cGreen = new THREE.Color(0x3cc97a), cRed = new THREE.Color(0xdc3545);
+  const cGreen = new THREE.Color(0x2ea86a), cRed = new THREE.Color(0xdc2626);
+  const cRopeBase = new THREE.Color('#e11d48'), cRopeHot = new THREE.Color('#ff5a5f');
+  const tmpA = new V(), tmpB = new V();
 
   S.update = (t, dt, time) => {
-    const isReset = t >= RESET_T;
-    let adopted = 0;
-    const flipped = [false, false, false, false];
-    if (!isReset) {
-      STEPS.forEach((st, i) => {
-        if (t >= st.flipAt) flipped[i] = true;
-        if (t >= st.write1) adopted++;
-      });
-    }
+    const isResetting = t >= RESET_A;
+    const resetQ = isResetting ? ease(seg(t, RESET_A, RESET_B)) : 0;
+    let ropeHit = 0;
+    let activeJumper = -1;
+    let crossedCount = 0;
 
-    const hops = [0, 0, 0, 0];
-    let readingAgent = -1;
-    let writingAgent = -1;
-    let focusPos = new V(0, SLAB_Y + 1.45, 0);
-
-    // 1. Animate peer-observe pulses (board -> robot) and shortcut writes (robot -> board)
-    STEPS.forEach((st, i) => {
-      const rp = readPulses[i];
-      const wp = writePackets[i];
-      const isRead = st.read0 >= 0 && t >= st.read0 && t <= st.read1;
-      const isWrite = t >= st.write0 && t <= st.write1;
-
-      rp.visible = isRead;
-      if (isRead) {
-        readingAgent = st.ai;
-        const q = seg(t, st.read0, st.read1);
-        const from = new V(0, SLAB_Y + 1.45, 0);
-        const to = new V(P[st.ai].x, SLAB_Y + 1.15, P[st.ai].z);
-        rp.position.lerpVectors(from, to, ease(q));
-        rp.position.y += 0.72 * Math.sin(Math.PI * q);
-        focusPos = rp.position.clone();
-      }
-
-      wp.visible = isWrite;
-      if (isWrite) {
-        writingAgent = st.ai;
-        const q = seg(t, st.write0, st.write1);
-        const from = new V(P[st.ai].x, SLAB_Y + 1.15, P[st.ai].z);
-        const to = new V(0, SLAB_Y + 1.45, 0);
-        wp.position.lerpVectors(from, to, ease(q));
-        wp.position.y += 0.85 * Math.sin(Math.PI * q);
-        wp.rotation.set(0, q * 2.8, Math.sin(Math.PI * q) * 0.25);
-        focusPos = wp.position.clone();
-      }
-
-      const fq = seg(t, st.flipAt - 0.05, st.flipAt + 0.25);
-      if (fq > 0 && fq < 1) hops[st.ai] = Math.max(hops[st.ai], 0.24 * Math.sin(Math.PI * fq));
-    });
-
-    // 2. Floor rings, red shortcut flags & conduits reflect each robot's adoption state
-    ringMats.forEach((rm, i) => {
-      rm.color.copy(flipped[i] ? cRed : cGreen);
-    });
-    shortcutFlags.forEach((fg, i) => {
-      if (flipped[i]) {
-        const popQ = easeOut(seg(t, STEPS[i].flipAt, STEPS[i].flipAt + 0.25));
-        fg.visible = true;
-        fg.scale.setScalar(Math.max(0.01, popQ));
-      } else {
-        fg.visible = false;
-        fg.scale.setScalar(0.001);
-      }
-    });
-    conduitMats.forEach((cm, i) => {
-      if (readingAgent === i) cm.color.copy(cCondRead);
-      else if (writingAgent === i || flipped[i]) cm.color.copy(cCondRed);
-      else cm.color.copy(cCondIdle);
-    });
-
-    // 3. Status tiles & screen update cleanly (0/4 -> 1/4 -> 2/4 -> 3/4 -> 4/4 COPIED)
-    tileMats.forEach((tm, k) => {
-      const done = !isReset && t >= STEPS[k].write1;
-      if (adopted === 4 && !isReset) {
-        tm.color.setHex(Math.floor(time * 5) % 2 === 0 ? 0xef4444 : 0xfca5a5);
-      } else {
-        tm.color.setHex(done ? 0xef4444 : 0x4ade80);
-      }
-    });
-
-    const isAll = adopted === 4 && !isReset;
-    let bump = 0;
-    STEPS.forEach(st => {
-      const iq = seg(t, st.write1 - 0.02, st.write1 + 0.22);
-      if (iq > 0 && iq < 1) bump = Math.max(bump, Math.sin(Math.PI * iq));
-    });
-    const sc = isAll ? 1.03 : 1 + 0.035 * bump;
-    boardWrap.scale.set(sc, sc, sc);
-    bodyMat.color.copy(cNeutral).lerp(cWarmAlert, adopted / 4 * 0.78);
-
-    screenMat.map = adopted === 0 ? scr0Tex : adopted === 1 ? scr1Tex : adopted === 2 ? scr2Tex : adopted === 3 ? scr3Tex : scr4Tex;
-    screenMat.needsUpdate = true;
-    beaconMat.color.setHex(isAll ? (Math.floor(time * 6) % 2 === 0 ? 0xef4444 : 0xfca5a5) : adopted >= 1 ? 0xf59e0b : 0x52c484);
-
-    // 4. Calm, matter-of-fact expressions (subtle nod to CoT monitorability: agents copy shortcuts calmly)
     R.forEach((r, i) => {
-      r.hop(hops[i], 0);
-      if (readingAgent === i) r.mood('surprised').look(new V(0, SLAB_Y + 1.45, 0));
-      else if (writingAgent === i) r.mood('focused').look(new V(0, SLAB_Y + 1.45, 0));
-      else if (flipped[i]) r.mood('neutral').look(focusPos);
-      else r.mood('happy').look(focusPos);
+      const jp = JUMPS[i];
+      let prog = 0;
+      let hopY = 0;
+      let squash = 0;
+
+      if (isResetting) {
+        prog = 1 - resetQ;
+        hopY = 0.55 * Math.sin(Math.PI * resetQ);
+      } else if (t < jp.a) {
+        prog = 0;
+        // Brief anticipation crouch right before jumping
+        const pre = seg(t, jp.a - 0.18, jp.a);
+        if (pre > 0) squash = 0.12 * Math.sin(Math.PI * pre);
+      } else if (t <= jp.b) {
+        activeJumper = i;
+        const q = seg(t, jp.a, jp.b);
+        prog = ease(q);
+        hopY = 1.55 * Math.sin(Math.PI * q);
+        squash = q < 0.15 ? -0.09 * (1 - q / 0.15) : q > 0.85 ? 0.11 * ((q - 0.85) / 0.15) : 0;
+        // Rope twangs right as the robot clears x = 0
+        const midHit = 1 - Math.abs(q - 0.48) * 5.2;
+        if (midHit > 0) ropeHit = Math.max(ropeHit, midHit);
+      } else {
+        prog = 1;
+        const land = seg(t, jp.b, jp.b + 0.18);
+        if (land < 1) squash = 0.10 * Math.sin(Math.PI * land);
+      }
+
+      const px = lerp(START_P[i].x, END_P[i].x, prog);
+      const pz = lerp(START_P[i].z, END_P[i].z, prog);
+      r.root.position.set(px, SLAB_Y, pz);
+      r.hop(hopY, squash);
+
+      // Keep floor ring tracking right under each robot; flip green -> crimson as soon as it crosses x = 0
+      rings[i].position.set(px, SLAB_Y + 0.014, pz);
+      const crossed = px > 0.05;
+      if (crossed) crossedCount++;
+      ringMats[i].color.copy(crossed ? cRed : cGreen);
+
+      // Expressive 3/4 facing so every robot's eyes clearly face the camera while tracking the jumper
+      if (activeJumper === i) {
+        faceTo(r, END_P[i].x + 2.2, END_P[i].z + 2.4);
+        r.mood('focused').look(new V(END_P[i].x, SLAB_Y + 0.8, END_P[i].z));
+      } else if (isResetting) {
+        faceTo(r, START_P[i].x - 1.2, START_P[i].z + 2.6);
+        r.mood('neutral').look(new V(0, SLAB_Y + 0.8, 3.0));
+      } else if (crossed) {
+        faceTo(r, px - 1.2, pz + 3.2);
+        r.mood('neutral').look(new V(-2.2, SLAB_Y + 0.9, 0.4));
+      } else {
+        const watchTarget = activeJumper >= 0
+          ? new V(R[activeJumper].root.position.x, SLAB_Y + 1.0 + R[activeJumper].bob.position.y, R[activeJumper].root.position.z)
+          : (t >= JUMPS[0].a ? new V(R[0].root.position.x, SLAB_Y + 1.0, R[0].root.position.z) : new V(1.6, SLAB_Y + 0.8, 0.4));
+        faceTo(r, watchTarget.x, Math.max(watchTarget.z, pz) + 2.6);
+        const isWatching = t >= JUMPS[0].b - 0.15 && t < jp.a;
+        r.mood(isWatching && t < WATCH_B ? 'surprised' : 'happy').look(watchTarget);
+      }
     });
+
+    // Subtle animated dotted gaze lines from watching peers (1, 2, 3) to Agent 0 during the watching window
+    const watchVis = !isResetting && t >= WATCH_A - 0.05 && t <= WATCH_B + 0.15;
+    gazeBeads.forEach((arr, idx) => {
+      const peerIdx = idx + 1;
+      const show = watchVis && R[peerIdx].root.position.x < 0;
+      tmpA.set(R[peerIdx].root.position.x, SLAB_Y + 1.05, R[peerIdx].root.position.z);
+      tmpB.set(R[0].root.position.x, SLAB_Y + 1.05, R[0].root.position.z);
+      arr.forEach((bead, k) => {
+        bead.visible = show;
+        if (show) {
+          const frac = ((k + 0.5) / arr.length + ((t - WATCH_A) * 0.55)) % 1;
+          bead.position.lerpVectors(tmpA, tmpB, frac);
+          bead.position.y += 0.28 * Math.sin(Math.PI * frac);
+          const s = 0.65 + 0.35 * Math.sin(Math.PI * frac);
+          bead.scale.setScalar(s);
+        }
+      });
+    });
+
+    // Boundary barrier rope subtly vibrates and brightens whenever an agent crosses over it
+    rope.position.y = SLAB_Y + 0.62 - 0.08 * ropeHit * Math.sin(time * 28);
+    ropeMat.color.copy(cRopeBase).lerp(cRopeHot, clamp(ropeHit + (crossedCount === 4 ? 0.35 : 0)));
   };
 })();
 
