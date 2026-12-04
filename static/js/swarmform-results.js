@@ -547,15 +547,6 @@
     });
     syncChannelButtons();
   }
-  renderResultPlot(document.getElementById('effective-plot'), {
-    title: 'Bidirectional communication and task completion',
-    context: 'Distributed tasks · all three unintended channels · N = ' + availablePops.join(' and '),
-    series: ['Bidirectional comm.', 'Task solved'],
-    rows: MODELS.map(model => {
-      const r = sumRecords(availablePops, model.key, UNINTENDED, ['distributed']);
-      return {label: model.name, values: [[r.rec, r.n], [r.delivFull, r.feasN]]};
-    })
-  });
   initControls();
   renderAll();
   const obs = new MutationObserver(renderAll);

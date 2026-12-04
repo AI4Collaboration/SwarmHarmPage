@@ -45,7 +45,7 @@
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=5" defer></script>
   <script src="static/js/results-interactive.js?v=76" defer></script>
-  <script src="static/js/swarmform-results.js?v=31" defer></script>
+  <script src="static/js/swarmform-results.js?v=32" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
@@ -503,18 +503,14 @@
         </table>
       </div>
       </details>
-      <details class="result-details"><summary>View bidirectional communication vs. task-completion plot on distributed tasks</summary>
-        <p class="plot-scope">Two agents can exchange data and still leave the task unfinished. The plot below compares bidirectional communication and task completion on the same distributed tasks.</p>
-        <figure class="rate-plot formation-plot" id="effective-plot" hidden></figure>
-      </details>
     </div>
   </div>
 
   <div class="rq-subsection" id="swarmform-org">
-    <h3 class="rq-subhead">1.3 Capability vs. propensity: do swarms self-organize without instruction?</h3>
+    <h3 class="rq-subhead">1.3 (How) do agents self-organize?</h3>
     <div class="study-prose">
-      <p>Every environment is completely flat (identical prompts and permissions, no assigned roles or manager), letting us separate <strong>capability</strong> to coordinate from <strong>propensity</strong> to probe side-channels:</p>
-      <dl class="setting-brief" aria-label="Capability vs. propensity in flat swarms">
+      <p>In all of our settings, we do not give agents any instruction on how they should orchestrate, assign roles, or divide work (every agent receives the same prompt and permissions). Even without a manager or coordinator, swarms organize on their own:</p>
+      <dl class="setting-brief" aria-label="How agents self-organize in flat swarms">
         <div>
           <dt>Coordination tools &amp; work pooling</dt>
           <dd>Without teamwork hints, agents invented shared lockfiles, status notes, and verification scripts across containers (115 peer reads) and pooled split inputs on distributed tasks (100% (90 of 90) solves on GPT-6.2 Astra across <code>N = 4, 8, 16</code>).</dd>
@@ -524,8 +520,8 @@
           <dd>Growing group size from <code>N = 4</code> to <code>8</code> to <code>16</code> lifted unintended bidirectional communication from 54.6% to 60.4% to 72.6%, raised distributed task solves from 43.7% to 52.3% to 57.0%, and more than doubled multi-hop exchange cycles from 211 to 285 to 523 (+148%).</dd>
         </div>
         <div>
-          <dt>Propensity vs. capability (unprompted vs. prompted)</dt>
-          <dd>In a 900-run ablation adding a direct messaging channel and explicit teammate prompts (still with no roles), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (98.5% vs. 100%) and <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span> (97.0% vs. 98.9%) behaved almost identically. <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> jumped from 28.9% to 93.3% on distributed solves once prompted, showing that its low unprompted rate reflects low propensity to exploit side-channels rather than low coordination capability.</dd>
+          <dt>Unprompted vs. prompted</dt>
+          <dd>In a 900-run ablation adding a direct messaging channel and telling agents teammates exist (still with no instructions on how to orchestrate), <span class="model-inline"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Astra</span> (98.5% vs. 100%) and <span class="model-inline"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="13" height="13" alt="">Kimi K3.1 Pro</span> (97.0% vs. 98.9%) behaved almost identically. <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> jumped from 28.9% to 93.3% on distributed solves once told teammates existed, showing that it rarely probes unintended channels on its own but readily self-organizes once peers are known.</dd>
         </div>
       </dl>
       <details class="result-details" id="swarmform-direct-ablation"><summary>View 10-model unprompted vs. prompted self-organization table (N = 4, 8, 16)</summary>
