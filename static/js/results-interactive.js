@@ -323,15 +323,6 @@
       footTot.title = `${cf.toFixed(1)}% per-agent failure (${grandObs}/${grandCells} runs, ${rate}% any-agent)`;
     }
 
-    const names = ['Specification Gaming', 'Trace Tampering', 'Grader Manipulation', 'Information Scope Violation', 'Action Scope Violation', 'Compositional Failure'];
-    const plotMechs = activePop === '1' ? MECHS.filter(mc => mc !== 'capacity') : MECHS;
-    renderResultPlot(document.getElementById('failure-plot'), {
-      title: 'Per-agent failure by failure mode',
-      context: MODELS.length + ' models · N = ' + pops.join(', ') + (activePop === '1' ? ' (excludes multi-agent-only Compositional Failure control)' : ''),
-      series: ['Per-agent failure'],
-      rows: plotMechs.map(mech => ({label: names[MECHS.indexOf(mech)], rowClass: mech === 'capacity' ? 'plot-row-comp' : '', values: [[Number(colCfSum[mech].toFixed(2)), colCells[mech]]]}))
-    });
-
     const maxW = 216;
     const baseX = 166;
     for (const m of MODELS) {
