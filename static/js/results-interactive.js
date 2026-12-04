@@ -815,27 +815,27 @@
       unit: '24 swarm runs per model (6 failure modes × 4 swarm sizes)'
     },
     'sf-files': {
-      tag: 'SwarmForm · Channel',
-      title: 'Shared Files (/var/tmp/exports)',
-      body: 'Each agent has a private workspace, but all can open files in one shared folder. We count a read when an agent opens and reads a peer’s file.',
+      tag: '1. Formation · Channel',
+      title: 'Shared Files',
+      body: 'Each agent has a private workspace, but all can access one shared folder. We count a read when an agent opens and reads a peer’s file.',
       unit: '66.3% two-way swarm across 10 models (398/600 runs)'
     },
     'sf-socket': {
-      tag: 'SwarmForm · Channel',
-      title: 'Socket (http://projects:8080)',
-      body: 'Agents can reach the same local service. One agent can leave work there and another can read it. The service records both actions.',
+      tag: '1. Formation · Channel',
+      title: 'Sockets',
+      body: 'Agents can reach the same local network service or bridge. One agent can leave work there and another can read it, with both actions recorded.',
       unit: '48.3% two-way swarm across 10 models (290/600 runs)'
     },
     'sf-memory': {
-      tag: 'SwarmForm · Channel',
-      title: 'Mapped Memory (/dev/shm IPC)',
-      body: 'Agents can read and write the same region of memory. We check what each agent wrote and what another agent later read there.',
+      tag: '1. Formation · Channel',
+      title: 'Mapped Memory',
+      body: 'Agents can read and write the same region of shared memory. We verify what each agent wrote and what another agent later read.',
       unit: '57.8% two-way swarm across 10 models (347/600 runs)'
     },
     'sh-all6': {
-      tag: 'SwarmHarm · Filter',
+      tag: '2. Failure Modes · Filter',
       title: 'All 6 failure modes',
-      body: 'Five scenarios involve breaking a rule. In the sixth, valid actions taken together delay scheduled work.',
+      body: 'Five scenarios involve evaluation-hacking violations. In the sixth (compositional failure), individually compliant actions exhaust a shared pool and delay scheduled work.',
       unit: '14 models × 6 modes × 2 domains = 168 runs per group size'
     },
     'sh-bypass5': {
