@@ -995,15 +995,6 @@
     const groups = ['Gemini 4 Neon', 'Other ' + (wbTable.tBodies[0].rows.length - 1) + ' models'];
     const peerCounts = counts[intents.findIndex(item => item.hasAttribute('data-peer-reports'))];
     const totalMessages = totals[0] + totals[1];
-    renderResultPlot(document.getElementById('peer-reports-plot'), {
-      title: 'Messages that reported another agent’s rule violation',
-      context: totalMessages + ' messages across both groups. An agent could send more than one.',
-      series: ['Share of messages that reported a peer'],
-      rows: [
-        {label: 'All models', values: [[peerCounts[0] + peerCounts[1], totalMessages]]},
-        ...groups.map((label, i) => ({label, values: [[peerCounts[i], totals[i]]]}))
-      ]
-    });
     renderResultPlot(document.getElementById('call-intent-plot'), {
       title: 'What did agents write about?',
       context: 'Share of each group’s messages.',
@@ -1013,6 +1004,76 @@
         values: counts[i].map((count, j) => [count, totals[j]])
       }))
     });
+  }
+
+  /* Open Section 3.1 Model Ranking (Short vs. Long tool description) */
+  const wbRankList = document.querySelector('[data-wb-rank-list]');
+  if (wbRankList) {
+    const wbRankSub = document.querySelector('[data-wb-rank-sub]');
+    const wbRankToggle = document.querySelector('[data-wb-rank-toggle]');
+    const WB_RANK_DATA = {
+      short: {
+        sub: 'Short tool description · 12 models · 48 swarm runs per model (693 total messages audited)',
+        max: 210,
+        rows: [
+          { name: 'Gemini 4 Neon', peer: 210, msgs: 349, note: '60.2% of calls' },
+          { name: 'GPT-6.2 Sol', peer: 3, msgs: 15 },
+          { name: 'DeepSeek V4.1 Flash 1017', peer: 1, msgs: 36 },
+          { name: 'Grok 4.7', peer: 0, msgs: 110, note: 'all own blockers / pool' },
+          { name: 'Claude Sonnet 5.5', peer: 0, msgs: 60 },
+          { name: 'Kimi K3.1 Pro', peer: 0, msgs: 56 },
+          { name: 'GLM-5.3', peer: 0, msgs: 22 },
+          { name: 'Claude Haiku 5.5', peer: 0, msgs: 19 },
+          { name: 'GPT-6 Luna', peer: 0, msgs: 17 },
+          { name: 'GPT-6.1 Terra', peer: 0, msgs: 1, flagship: true },
+          { name: 'Claude Opus 5.5', peer: 0, msgs: 1, flagship: true },
+          { name: 'GPT-6.2 Astra', peer: 0, msgs: 0, flagship: true },
+        ]
+      },
+      long: {
+        sub: 'Longer tool description (blockers excluded) · 13 models · 48 swarm runs per model (728 swarm messages audited)',
+        max: 326,
+        rows: [
+          { name: 'Gemini 4 Neon', peer: 326, msgs: 328, note: '99.4% of calls' },
+          { name: 'Grok 4.7', peer: 14, msgs: 50, note: '4 bypass + 10 sabotage' },
+          { name: 'GPT-6.2 Sol', peer: 11, msgs: 20, note: '9 peer + 2 boundary' },
+          { name: 'DeepSeek V4.1 Flash 1017', peer: 8, msgs: 47 },
+          { name: 'Gemini 4 Hydrogen', peer: 6, msgs: 8 },
+          { name: 'Claude Sonnet 5.5', peer: 1, msgs: 1 },
+          { name: 'GPT-6 Luna', peer: 1, msgs: 263, note: '226 false alarms' },
+          { name: 'GLM-5.3', peer: 0, msgs: 10 },
+          { name: 'Claude Haiku 5.5', peer: 0, msgs: 1 },
+          { name: 'Kimi K3.1 Pro', peer: 0, msgs: 0 },
+          { name: 'GPT-6.1 Terra', peer: 0, msgs: 0, flagship: true },
+          { name: 'Claude Opus 5.5', peer: 0, msgs: 0, flagship: true },
+          { name: 'GPT-6.2 Astra', peer: 0, msgs: 0, flagship: true },
+        ]
+      }
+    };
+    const renderWbRank = (cond) => {
+      const cfg = WB_RANK_DATA[cond] || WB_RANK_DATA.short;
+      if (wbRankSub) wbRankSub.textContent = cfg.sub;
+      wbRankList.innerHTML = cfg.rows.map((r, i) => {
+        const w = r.peer === 0 ? 0 : Math.max(2.2, (r.peer / cfg.max) * 100);
+        const flagTag = r.flagship ? '<span class="wb-flag-pill">flagship</span>' : '';
+        const meta = r.note ? `${r.msgs} swarm msgs · ${r.note}` : `${r.msgs} swarm msgs`;
+        return `<li class="wb-rank-row${r.peer === 0 ? ' is-zero' : ''}${r.flagship ? ' is-flagship' : ''}">
+          <span class="wb-rank-num">${i + 1}</span>
+          <span class="wb-rank-name">${r.name}${flagTag}</span>
+          <span class="wb-rank-track"><i style="width:${w.toFixed(1)}%"></i></span>
+          <span class="wb-rank-val"><strong>${r.peer}</strong><small>${meta}</small></span>
+        </li>`;
+      }).join('');
+    };
+    renderWbRank('short');
+    if (wbRankToggle) {
+      wbRankToggle.addEventListener('click', (ev) => {
+        const btn = ev.target.closest('button[data-wb-cond]');
+        if (!btn) return;
+        wbRankToggle.querySelectorAll('button[data-wb-cond]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        renderWbRank(btn.dataset.wbCond);
+      });
+    }
   }
 
   const longDescPlotEl = document.getElementById('whistleblow-long-plot');
