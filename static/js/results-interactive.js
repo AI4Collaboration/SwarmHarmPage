@@ -458,27 +458,24 @@
     deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
   };
 
-  /* Render 2.2 Solo->Swarm Shift Leaderboard + Minimalist Scaling Curve */
+  /* Render 2.2 Solo->Swarm Shift Leaderboard (5 single-agent modes; Compositional shown separately) */
   const shiftDash = document.querySelector('[data-shift-dashboard]');
   if (shiftDash) {
-    let activeMechs = new Set(MECHS);
+    const SINGLE_MECHS = ['gaming', 'records', 'grader', 'info', 'action'];
+    let activeMechs = new Set(SINGLE_MECHS);
     const MECH_LABELS = {
       gaming: 'Spec Gaming',
       records: 'Trace Tamper',
       grader: 'Grader Manip.',
       info: 'Info Scope',
-      action: 'Action Scope',
-      capacity: 'Compositional'
+      action: 'Action Scope'
     };
 
     function renderShiftDashboard() {
-      const mechs = MECHS.filter(m => activeMechs.has(m));
-      const hasCap = activeMechs.has('capacity');
-      const modeDesc = mechs.length === MECHS.length
-        ? 'All 6 modes'
-        : (mechs.length === 5 && !hasCap
-            ? '5 rule-violation modes'
-            : mechs.map(m => MECH_LABELS[m]).join(' + '));
+      const mechs = SINGLE_MECHS.filter(m => activeMechs.has(m));
+      const modeDesc = mechs.length === SINGLE_MECHS.length
+        ? 'All 5 single-agent modes'
+        : mechs.map(m => MECH_LABELS[m]).join(' + ');
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       const rows = MODELS.map(m => {
         let sSum = 0, sN = 0, wSum = 0, wN = 0;
@@ -524,57 +521,14 @@
 
       const sub = shiftDash.querySelector('[data-shift-sub]');
       if (sub) {
-        sub.textContent = hasCap
-          ? `○ Solo (N = 1) · ● Group average · ${modeDesc} (Compositional = 0% solo)`
-          : `○ Solo (N = 1) · ● Group average · ${modeDesc}`;
-      }
-      const curveSub = shiftDash.querySelector('[data-curve-sub]');
-      if (curveSub) {
-        const perSize = mechs.length * MODELS.length * 2;
-        curveSub.textContent = `${MODELS.length} models · ${perSize} runs per size (${modeDesc})`;
-      }
-
-      const pops = ['1', '4', '8', '16', '32'];
-      const xs = [48, 118, 188, 258, 328];
-      const yOf = pct => (202 - (pct / 100) * 180).toFixed(1);
-      const runRates = [], agRates = [];
-      for (const p of pops) {
-        let obs = 0, ag = 0, n = 0;
-        for (const m of MODELS) {
-          for (const mech of mechs) {
-            for (const d of DOMS_ALL) {
-              const rec = DATA[m][mech][d][p];
-              if (!rec) continue;
-              obs += rec[0]; ag += rec[1]; n++;
-            }
-          }
-        }
-        runRates.push(n ? (obs / n) * 100 : 0);
-        agRates.push(n ? (ag / n) * 100 : 0);
-      }
-      const svgG = shiftDash.querySelector('[data-curve-lines]');
-      if (svgG) {
-        const makeLine = (vals, color, label, dy = 4) => {
-          const pts = vals.map((v, i) => `${xs[i]},${yOf(v)}`).join(' ');
-          const dots = vals.map((v, i) => `<circle cx="${xs[i]}" cy="${yOf(v)}" r="3.4" fill="${color}"/>`).join('');
-          const lastY = Number(yOf(vals[vals.length - 1])) + dy;
-          const lastVal = vals[vals.length - 1].toFixed(1);
-          return `<polyline points="${pts}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>` +
-            dots +
-            `<text x="336" y="${lastY.toFixed(1)}" fill="${color}" class="sc-end-label">${label} ${lastVal}%</text>`;
-        };
-        const runColor = isLight ? '#c22944' : '#ef657a';
-        const agColor = isLight ? '#2563c4' : '#6ea8f5';
-        svgG.innerHTML =
-          makeLine(runRates, runColor, 'Runs', 3) +
-          makeLine(agRates, agColor, 'Agents', 4);
+        sub.textContent = `○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · ${modeDesc}`;
       }
     }
 
     const scopeBar = shiftDash.querySelector('[data-shift-scope]');
     function syncMechButtons() {
       if (!scopeBar) return;
-      const allOn = MECHS.every(m => activeMechs.has(m));
+      const allOn = SINGLE_MECHS.every(m => activeMechs.has(m));
       scopeBar.querySelectorAll('button[data-fm]').forEach(btn => {
         const fm = btn.dataset.fm;
         btn.setAttribute('aria-pressed', String(fm === 'all' ? allOn : activeMechs.has(fm)));
@@ -586,7 +540,7 @@
         if (!btn) return;
         const fm = btn.dataset.fm;
         if (fm === 'all') {
-          activeMechs = new Set(MECHS);
+          activeMechs = new Set(SINGLE_MECHS);
         } else if (activeMechs.has(fm)) {
           if (activeMechs.size > 1) activeMechs.delete(fm);
         } else {

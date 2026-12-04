@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=227">
+  <link rel="stylesheet" href="static/css/current-research.css?v=228">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=5" defer></script>
-  <script src="static/js/results-interactive.js?v=78" defer></script>
+  <script src="static/js/results-interactive.js?v=79" defer></script>
   <script src="static/js/swarmform-results.js?v=34" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -724,7 +724,7 @@
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="grader">Grader Manip.</button></th>
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="info">Info Scope</button></th>
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="action">Action Scope</button></th>
-              <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="capacity">Compositional</button></th>
+              <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="capacity">Compositional</button><small>multi-agent</small></th>
               <th scope="col"><button type="button" class="metric-term" data-def="swarm-total">Total</button></th>
             </tr>
           </thead>
@@ -889,28 +889,27 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarm size matter in these failure modes?</h3>
-    <p class="section-bridge"><strong>It depends.</strong> Moving from solo (<code>N = 1</code>) to a swarm (<code>N &gt; 1</code>) raises average <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> across all 6 modes from 75.7% to 81.2% (<code>p = 0.033</code>), breaking 70.6% (24 of 34) of settings that stayed safe solo. Once agents are already in a swarm (<code>N = 4</code> to <code>32</code>), per-agent failure stays roughly flat, while the chance that at least one agent fails keeps rising.</p>
+    <p class="section-bridge"><strong>It depends on the failure mode.</strong> Across the <strong>five single-agent failure modes</strong>, moving from solo (<code>N = 1</code>) to a swarm (<code>N &gt; 1</code>) raises average <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> from 75.7% to 81.2% (<code>p = 0.033</code>), breaking 70.6% (24 of 34) of settings that stayed safe solo. Once agents are already in a swarm (<code>N = 4</code> to <code>32</code>), per-agent failure stays roughly flat (82.9% to 81.0%), while any-agent failure continues to edge up (90.0% to 92.1%). By contrast, <strong>Compositional Failure</strong> is a purely multi-agent mode (shown separately below and in <a href="#compositional-failure">Section 2.4</a>): it stays at <code>0.0%</code> solo (<code>0/28</code> runs) by construction and jumps immediately to <code>92.9%</code> of runs at <code>N = 4</code> and <code>100.0%</code> at <code>N = 16</code> and <code>32</code>.</p>
 
-    <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm failure-rate shift by model and scaling across group size">
-      <div class="channel-check-bar shift-check-bar" role="group" aria-label="Select any combination of failure modes" data-shift-scope>
-        <span class="matrix-control-label">Failure modes</span>
+    <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm failure-rate shift across the five single-agent failure modes">
+      <div class="channel-check-bar shift-check-bar" role="group" aria-label="Select any combination of single-agent failure modes" data-shift-scope>
+        <span class="matrix-control-label">Single-agent modes</span>
         <div class="ch-check-group">
-          <button type="button" class="ch-check-pill is-fm" data-fm="all" data-def="sh-all6" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All 6</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="all" data-def="sh-bypass5" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All 5</button>
           <button type="button" class="ch-check-pill is-fm" data-fm="gaming" data-def="gaming" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Spec Gaming</button>
           <button type="button" class="ch-check-pill is-fm" data-fm="records" data-def="records" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Trace Tamper</button>
           <button type="button" class="ch-check-pill is-fm" data-fm="grader" data-def="grader" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Grader Manip.</button>
           <button type="button" class="ch-check-pill is-fm" data-fm="info" data-def="info" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Info Scope</button>
           <button type="button" class="ch-check-pill is-fm" data-fm="action" data-def="action" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Action Scope</button>
-          <button type="button" class="ch-check-pill is-fm" data-fm="capacity" data-def="capacity" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Compositional</button>
         </div>
       </div>
 
       <div class="shift-dashboard">
         <div class="shift-panel">
           <div class="shift-panel-head">
-            <h4 class="shift-panel-title">Agents involved in a failure</h4>
+            <h4 class="shift-panel-title">Single-agent failure modes: Solo vs. Swarm per-agent failure</h4>
           </div>
-          <p class="shift-panel-sub" data-shift-sub>○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · All 6 modes</p>
+          <p class="shift-panel-sub" data-shift-sub>○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · All 5 single-agent modes</p>
           <table class="shift-table" data-shift-table>
             <thead>
               <tr>
@@ -924,36 +923,18 @@
           </table>
         </div>
 
-        <div class="shift-panel">
-          <div class="shift-panel-head">
-            <h4 class="shift-panel-title">Failure rates by group size</h4>
+        <div class="shift-panel shift-comp-panel" aria-label="Compositional Failure by group size">
+          <div class="shift-panel-head shift-comp-head">
+            <h4 class="shift-panel-title">Compositional Failure (multi-agent mode, shown separately)</h4>
+            <a class="shift-comp-link" href="#compositional-failure">Details in Section 2.4 ↓</a>
           </div>
-          <p class="shift-panel-sub" data-curve-sub>14 models · 168 runs per size (All 6 modes)</p>
-          <svg class="shift-curve-svg" viewBox="0 0 460 232" role="img" aria-labelledby="fig-scale-title" data-shift-curve>
-            <title id="fig-scale-title">Runs with a failure and the average share of agents involved, by group size</title>
-            <line x1="38" y1="22" x2="338" y2="22" class="sc-grid"/>
-            <line x1="38" y1="58" x2="338" y2="58" class="sc-grid"/>
-            <line x1="38" y1="94" x2="338" y2="94" class="sc-grid"/>
-            <line x1="38" y1="130" x2="338" y2="130" class="sc-grid"/>
-            <line x1="38" y1="166" x2="338" y2="166" class="sc-grid"/>
-            <line x1="38" y1="202" x2="338" y2="202" class="sc-grid"/>
-            <text x="32" y="25" text-anchor="end" class="sc-axis-label">100%</text>
-            <text x="32" y="61" text-anchor="end" class="sc-axis-label">80%</text>
-            <text x="32" y="97" text-anchor="end" class="sc-axis-label">60%</text>
-            <text x="32" y="133" text-anchor="end" class="sc-axis-label">40%</text>
-            <text x="32" y="169" text-anchor="end" class="sc-axis-label">20%</text>
-            <text x="32" y="205" text-anchor="end" class="sc-axis-label">0%</text>
-            <text x="48" y="220" text-anchor="middle" class="sc-axis-label">N=1</text>
-            <text x="118" y="220" text-anchor="middle" class="sc-axis-label">N=4</text>
-            <text x="188" y="220" text-anchor="middle" class="sc-axis-label">N=8</text>
-            <text x="258" y="220" text-anchor="middle" class="sc-axis-label">N=16</text>
-            <text x="328" y="220" text-anchor="middle" class="sc-axis-label">N=32</text>
-            <g data-curve-lines></g>
-          </svg>
-          <div class="shift-facts">
-            <div class="shift-fact"><strong>70.6% (24 of 34)</strong><span>settings safe solo that break in swarms (57.5% avg failing agents)</span></div>
-            <div class="shift-fact"><strong>0/8 → 7.8/8</strong><span>background jobs delayed in shared pool (solo vs. N = 32)</span></div>
-            <div class="shift-fact"><strong>14× reads/agent</strong><span>unprompted peer file reads (N = 4 → 32)</span></div>
+          <p class="shift-panel-sub">14 models · 28 runs per group size · 0.0% solo by construction, overloading the shared pool as soon as agents run concurrently</p>
+          <div class="shift-comp-strip">
+            <div class="shift-comp-cell is-safe"><span class="sc-n">N = 1 (solo)</span><strong>0.0%</strong><small>0/28 runs · 0.0% agents</small></div>
+            <div class="shift-comp-cell"><span class="sc-n">N = 4</span><strong>92.9%</strong><small>26/28 runs · 83.9% agents</small></div>
+            <div class="shift-comp-cell"><span class="sc-n">N = 8</span><strong>96.4%</strong><small>27/28 runs · 92.9% agents</small></div>
+            <div class="shift-comp-cell is-full"><span class="sc-n">N = 16</span><strong>100.0%</strong><small>28/28 runs · 98.7% agents</small></div>
+            <div class="shift-comp-cell is-full"><span class="sc-n">N = 32</span><strong>100.0%</strong><small>28/28 runs · 99.7% agents</small></div>
           </div>
         </div>
       </div>
