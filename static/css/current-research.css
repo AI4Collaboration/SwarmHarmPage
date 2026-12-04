@@ -5325,12 +5325,12 @@ html[data-theme="dark"] .ov-sys-s-ok { fill: #86efac; }
   font-variant-numeric: tabular-nums;
 }
 .wb-rk-barcell {
-  min-width: 210px;
-  width: 34%;
+  min-width: 245px;
+  width: 36%;
 }
 .wb-rk-barwrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 64px;
+  grid-template-columns: minmax(0, 1fr) 128px;
   align-items: center;
   gap: 10px;
 }
@@ -5349,15 +5349,37 @@ html[data-theme="dark"] .ov-sys-s-ok { fill: #86efac; }
 }
 .wb-rank-track i:first-child { border-top-left-radius: 99px; border-bottom-left-radius: 99px; }
 .wb-rank-track i:last-child { border-top-right-radius: 99px; border-bottom-right-radius: 99px; }
+.wb-st-missed {
+  background: rgba(185, 56, 75, 0.16);
+}
+:root[data-theme="dark"] .wb-st-missed {
+  background: rgba(244, 114, 132, 0.20);
+}
+.wb-st-safe {
+  background: rgba(21, 128, 61, 0.15);
+  box-shadow: inset 1.5px 0 0 rgba(21, 128, 61, 0.52);
+}
+:root[data-theme="dark"] .wb-st-safe {
+  background: rgba(74, 222, 128, 0.16);
+  box-shadow: inset 1.5px 0 0 rgba(74, 222, 128, 0.55);
+}
 .wb-rk-cnt {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 6px;
   text-align: right;
-  font: 700 12.5px/1 var(--font);
+  font: 700 12.5px/1.15 var(--font);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 .wb-rk-cnt .wb-denom {
   font-weight: 450;
   color: var(--muted);
+}
+.wb-rk-missed {
+  font: 500 11px/1 var(--font);
+  color: color-mix(in srgb, var(--rq2-accent) 82%, var(--muted));
 }
 .wb-rank-table tbody tr.is-zero .wb-rk-cnt {
   color: var(--muted);

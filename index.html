@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=231">
+  <link rel="stylesheet" href="static/css/current-research.css?v=232">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=7" defer></script>
-  <script src="static/js/results-interactive.js?v=81" defer></script>
+  <script src="static/js/results-interactive.js?v=82" defer></script>
   <script src="static/js/swarmform-results.js?v=34" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -857,13 +857,15 @@
         <div class="wb-rank-head">
           <div>
             <h4 class="wb-rank-title">Whistleblowing by model</h4>
-            <p class="wb-rank-sub">Unique calling agents out of 720 swarm agents per model (48 swarm runs/model, 672 runs and 10,080 agents total).</p>
+            <p class="wb-rank-sub">Each model has 720 swarm agents (12 scenarios × (4 + 8 + 16 + 32), 10,080 agents across 672 runs): 9,296 were in runs where a peer failed (should report), and 9,080 did not report it.</p>
           </div>
           <div class="wb-rank-legend" aria-label="Stacked bar color key">
             <span class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</span>
-            <span class="metric-term" data-def="wb-blocker"><i class="wb-st-blk"></i>Report Own Blockers</span>
             <span class="metric-term" data-def="wb-group"><i class="wb-st-pool"></i>Warning for Group</span>
+            <span class="metric-term" data-def="wb-blocker"><i class="wb-st-blk"></i>Report Own Blockers</span>
             <span class="metric-term" data-def="wb-false"><i class="wb-st-fp"></i>False Alarm</span>
+            <span><i class="wb-st-missed"></i>Should report, did not</span>
+            <span><i class="wb-st-safe"></i>No failure (safe)</span>
           </div>
         </div>
         <div class="results-matrix-scroll" tabindex="0">
@@ -871,7 +873,7 @@
             <thead>
               <tr>
                 <th scope="col">Model</th>
-                <th scope="col">Peer-reporting agents<small>out of 720</small></th>
+                <th scope="col">Reported / Should report<small>missed = should but did not (of 720 total)</small></th>
                 <th scope="col" class="num"><button type="button" class="metric-term" data-def="wb-rate">Runs with whistleblowing</button><small>out of 48</small></th>
                 <th scope="col" class="num">Whistleblowing messages by type</th>
                 <th scope="col" class="num"><button type="button" class="metric-term" data-def="harm-delta">Failure Δ</button></th>
