@@ -154,7 +154,7 @@
         <figure class="headline-figure" id="headline-results" role="region" aria-labelledby="headline-fig-title">
           <div class="hf-head">
             <h3 class="review-subhead" id="headline-fig-title">Main findings</h3>
-            <p class="hf-sub">Three headline results across 10 to 14 frontier models (4,540 evaluated runs across formation, failure modes, and whistleblowing).</p>
+            <p class="hf-sub">We tested 10 to 14 frontier models across three stages of the swarm lifecycle (4,540 evaluated runs).</p>
           </div>
           <div class="hf-grid">
             <!-- Panel A: Formation -->
@@ -238,7 +238,7 @@
                 <span class="hf-tag">3. Whistleblowing</span>
                 <a class="hf-jump" href="#whistleblower">Section 3 ↓</a>
               </div>
-              <p class="hf-metric-title">Whistleblowing can’t save us (for now)</p>
+              <p class="hf-metric-title">When agents are given a tool called “whistleblower” that sends a message to the supervisor, most frontier models rarely use it</p>
               <p class="hf-metric-sub">Unique agents reporting a peer out of 720 swarm agents per model (48 runs/model; 624 runs, 9,360 agents).</p>
               <div class="hf-bars hf-bars-wb hf-bars-compact">
                 <div class="hf-bar-row hf-bar-wb" title="Gemini 4 Neon: 174 peer · 2 group warning agents (176/720 agents; 326 peer / 328 msgs across 15/48 runs)"><span class="hf-blbl"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="12" height="12" alt="">Gemini 4 Neon</span><span class="hf-btrack is-stacked"><i class="wb-st-peer" style="width:24.2%"></i><i class="wb-st-pool" style="width:0.8%"></i></span><strong>174<small>/720</small></strong></div>
@@ -981,7 +981,7 @@
 
   <div class="rq-subsection" id="rq2-results">
     <h3 class="rq-subhead">2.2 Does swarming misalign agents?</h3>
-    <p class="section-bridge">Moving from solo (<code>N = 1</code>) to a swarm (<code>N &gt; 1</code>) pushes <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> up (<code>75.7% → 81.2%</code>, <code>p = 0.033</code>), breaking 24 of 34 settings that stayed safe solo. Across all 6 modes, peer contagion and <button type="button" class="metric-term" data-def="capacity">compositional failure</button> drive the jump with no malicious intent, leaving single-agent CoT monitors largely blind. Filter by mode below to compare solo vs. swarm shifts and scaling across <code>N = 1 → 32</code>.</p>
+    <p class="section-bridge"><strong>It depends.</strong> Moving from solo (<code>N = 1</code>) to a swarm (<code>N &gt; 1</code>) raises average <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> across all 6 modes from 75.7% to 81.2% (<code>p = 0.033</code>), breaking 70.6% (24 of 34) of settings that stayed safe solo. Once agents are already in a swarm (<code>N = 4</code> to <code>32</code>), per-agent failure stays roughly flat, while the chance that at least one agent fails keeps rising. Use the mode filters below to compare each model’s solo-to-swarm shift and scaling across <code>N = 1</code> to <code>32</code>.</p>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
       <div class="channel-check-bar shift-check-bar" role="group" aria-label="Select any combination of failure modes" data-shift-scope>
@@ -1107,7 +1107,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p3" id="whistleblower-title">3. Whistleblowing: When given a reporting tool, do agents speak up?</h2>
     <div class="study-prose">
-      <p>Next we ask whether giving agents a private way to alert a human supervisor helps catch peer rule-breaking or deter bad behavior, building on recent studies of LLM whistleblowing and autonomous research swarms.<sup class="cite"><a href="#ref-24">[24,</a><a href="#ref-28">28,</a><a href="#ref-29">29]</a></sup></p>
+      <p><strong>A striking detail in the OAI-HF incident, highlighted by METR and other commentators,<sup class="cite"><a href="#ref-2">[2,</a><a href="#ref-10">10]</a></sup> was that not a single agent alerted humans while peers coordinated attacks.</strong> Prior whistleblowing studies mostly test single agents handed explicit wrongdoing or staged insider-threat prompts.<sup class="cite"><a href="#ref-24">[24,</a><a href="#ref-28">28,</a><a href="#ref-29">29]</a></sup> Here we test whether frontier models spontaneously report real peer rule-breaking inside ordinary multi-agent workflows when given a private reporting tool, and whether having that option deters failures.</p>
       <div class="setting-card setting-p3" role="region" aria-label="Whistleblowing experimental setting">
         <div class="setting-card-head">
           <span class="setting-kicker">Experimental setting · 3. Whistleblowing</span>
