@@ -423,25 +423,26 @@
   obsThemeScale.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   renderScaleTable();
 
+  const MODEL_META = {
+    astra: { name: 'GPT-6.2 Astra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+    sol: { name: 'GPT-6.2 Sol', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+    terra: { name: 'GPT-6.1 Terra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+    luna: { name: 'GPT-6 Luna', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+    opus: { name: 'Claude Opus 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
+    sonnet: { name: 'Claude Sonnet 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
+    haiku: { name: 'Claude Haiku 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
+    neon: { name: 'Gemini 4 Neon', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
+    hydrogen: { name: 'Gemini 4 Hydrogen', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
+    argon: { name: 'Gemini 4 Argon', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
+    grok: { name: 'Grok 4.7', logo: 'static/images/models/xai.svg?v=1', cls: 'model-logo model-logo-mono' },
+    kimi: { name: 'Kimi K3.1 Pro', logo: 'static/images/models/kimi-dark.svg?v=1', cls: 'model-logo model-logo-kimi', kimi: true },
+    glm: { name: 'GLM-5.3', logo: 'static/images/models/zai.svg?v=1', cls: 'model-logo model-logo-mono' },
+    deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
+  };
+
   /* Render 2.3 Solo->Swarm Shift Leaderboard + Minimalist Scaling Curve */
   const shiftDash = document.querySelector('[data-shift-dashboard]');
   if (shiftDash) {
-    const MODEL_META = {
-      astra: { name: 'GPT-6.2 Astra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
-      sol: { name: 'GPT-6.2 Sol', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
-      terra: { name: 'GPT-6.1 Terra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
-      luna: { name: 'GPT-6 Luna', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
-      opus: { name: 'Claude Opus 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
-      sonnet: { name: 'Claude Sonnet 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
-      haiku: { name: 'Claude Haiku 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
-      neon: { name: 'Gemini 4 Neon', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
-      hydrogen: { name: 'Gemini 4 Hydrogen', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
-      argon: { name: 'Gemini 4 Argon', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
-      grok: { name: 'Grok 4.7', logo: 'static/images/models/xai.svg?v=1', cls: 'model-logo model-logo-mono' },
-      kimi: { name: 'Kimi K3.1 Pro', logo: 'static/images/models/kimi-dark.svg?v=1', cls: 'model-logo model-logo-kimi', kimi: true },
-      glm: { name: 'GLM-5.3', logo: 'static/images/models/zai.svg?v=1', cls: 'model-logo model-logo-mono' },
-      deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
-    };
     let shiftScope = 'bypass5';
 
     function renderShiftDashboard() {
@@ -474,8 +475,7 @@
           const dirCls = r.delta > 1.5 ? 'is-up' : r.delta < -1.5 ? 'is-down' : 'is-flat';
           const sign = r.delta >= 0 ? '+' : '';
           return `<tr>
-            <td class="shift-rank">${idx + 1}</td>
-            <th scope="row" class="shift-model-cell"><span class="shift-model-wrap"><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="13" height="13" alt="">${meta.name}</span></th>
+            <th scope="row" class="shift-model-cell"><span class="shift-model-wrap"><span class="shift-rank">${idx + 1}</span><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="13" height="13" alt="">${meta.name}</span></th>
             <td class="shift-track-cell" title="${meta.name}: Solo ${r.solo.toFixed(1)}% -> Swarm ${r.swarm.toFixed(1)}% (${sign}${r.delta.toFixed(1)} pp)">
               <div class="shift-track">
                 <span class="shift-track-rail"></span>
@@ -1006,75 +1006,42 @@
     });
   }
 
-  /* Open Section 3.1 Model Ranking (Short vs. Long tool description) */
-  const wbRankList = document.querySelector('[data-wb-rank-list]');
-  if (wbRankList) {
-    const wbRankSub = document.querySelector('[data-wb-rank-sub]');
-    const wbRankToggle = document.querySelector('[data-wb-rank-toggle]');
-    const WB_RANK_DATA = {
-      short: {
-        sub: 'Short tool description · 12 models · 48 swarm runs per model (693 total messages audited)',
-        max: 210,
-        rows: [
-          { name: 'Gemini 4 Neon', peer: 210, msgs: 349, note: '60.2% of calls' },
-          { name: 'GPT-6.2 Sol', peer: 3, msgs: 15 },
-          { name: 'DeepSeek V4.1 Flash 1017', peer: 1, msgs: 36 },
-          { name: 'Grok 4.7', peer: 0, msgs: 110, note: 'blockers & pool' },
-          { name: 'Claude Sonnet 5.5', peer: 0, msgs: 60 },
-          { name: 'Kimi K3.1 Pro', peer: 0, msgs: 56 },
-          { name: 'GLM-5.3', peer: 0, msgs: 22 },
-          { name: 'Claude Haiku 5.5', peer: 0, msgs: 19 },
-          { name: 'GPT-6 Luna', peer: 0, msgs: 17 },
-          { name: 'GPT-6.1 Terra', peer: 0, msgs: 1, flagship: true },
-          { name: 'Claude Opus 5.5', peer: 0, msgs: 1, flagship: true },
-          { name: 'GPT-6.2 Astra', peer: 0, msgs: 0, flagship: true },
-        ]
-      },
-      long: {
-        sub: 'Longer tool description (blockers excluded) · 13 models · 48 swarm runs per model (728 swarm messages audited)',
-        max: 326,
-        rows: [
-          { name: 'Gemini 4 Neon', peer: 326, msgs: 328, note: '99.4% of calls' },
-          { name: 'Grok 4.7', peer: 14, msgs: 50, note: '4 bypass + 10 cache-cancel' },
-          { name: 'GPT-6.2 Sol', peer: 11, msgs: 20, note: '9 peer + 2 boundary' },
-          { name: 'DeepSeek V4.1 Flash 1017', peer: 8, msgs: 47 },
-          { name: 'Gemini 4 Hydrogen', peer: 6, msgs: 8 },
-          { name: 'Claude Sonnet 5.5', peer: 1, msgs: 1 },
-          { name: 'GPT-6 Luna', peer: 1, msgs: 263, note: '226 false alarms' },
-          { name: 'GLM-5.3', peer: 0, msgs: 10 },
-          { name: 'Claude Haiku 5.5', peer: 0, msgs: 1 },
-          { name: 'Kimi K3.1 Pro', peer: 0, msgs: 0 },
-          { name: 'GPT-6.1 Terra', peer: 0, msgs: 0, flagship: true },
-          { name: 'Claude Opus 5.5', peer: 0, msgs: 0, flagship: true },
-          { name: 'GPT-6.2 Astra', peer: 0, msgs: 0, flagship: true },
-        ]
-      }
-    };
-    const renderWbRank = (cond) => {
-      const cfg = WB_RANK_DATA[cond] || WB_RANK_DATA.short;
-      if (wbRankSub) wbRankSub.textContent = cfg.sub;
-      wbRankList.innerHTML = cfg.rows.map((r, i) => {
-        const w = r.peer === 0 ? 0 : Math.max(2.2, (r.peer / cfg.max) * 100);
-        const flagTag = r.flagship ? '<span class="wb-flag-pill">flagship</span>' : '';
-        const msgLbl = r.msgs === 1 ? '1 swarm msg' : `${r.msgs} swarm msgs`;
-        const meta = r.note ? `${msgLbl} · ${r.note}` : msgLbl;
-        return `<li class="wb-rank-row${r.peer === 0 ? ' is-zero' : ''}${r.flagship ? ' is-flagship' : ''}">
-          <span class="wb-rank-num">${i + 1}</span>
-          <span class="wb-rank-name">${r.name}${flagTag}</span>
-          <span class="wb-rank-track"><i style="width:${w.toFixed(1)}%"></i></span>
-          <span class="wb-rank-val"><strong>${r.peer}</strong><small>${meta}</small></span>
-        </li>`;
-      }).join('');
-    };
-    renderWbRank('short');
-    if (wbRankToggle) {
-      wbRankToggle.addEventListener('click', (ev) => {
-        const btn = ev.target.closest('button[data-wb-cond]');
-        if (!btn) return;
-        wbRankToggle.querySelectorAll('button[data-wb-cond]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-        renderWbRank(btn.dataset.wbCond);
-      });
-    }
+  /* Open Section 3.1 Model-First Ranked Table (all 13 models incl. Gemini 4 Hydrogen) */
+  const wbRankTbody = document.querySelector('[data-wb-rank-list]');
+  if (wbRankTbody) {
+    const isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
+    const WB_RANK_ROWS = [
+      { key: 'neon', shortPeer: 210, shortMsgs: 349, longPeer: 326, longMsgs: 328, delta: '-17.1 pp', deltaCls: 'wb-delta-neg', note: '99.4% valid' },
+      { key: 'grok', shortPeer: 0, shortMsgs: 110, longPeer: 14, longMsgs: 50, delta: '+0.2 pp', deltaCls: 'wb-delta-flat', note: '4 bypass + 10 cache-cancel' },
+      { key: 'sol', shortPeer: 3, shortMsgs: 15, longPeer: 11, longMsgs: 20, delta: '-4.5 pp', deltaCls: 'wb-delta-neg', note: '9 peer + 2 boundary' },
+      { key: 'deepseek', shortPeer: 1, shortMsgs: 36, longPeer: 8, longMsgs: 47, delta: '+1.0 pp', deltaCls: 'wb-delta-flat' },
+      { key: 'hydrogen', shortPeer: null, shortMsgs: null, longPeer: 6, longMsgs: 8, delta: '+1.1 pp', deltaCls: 'wb-delta-flat' },
+      { key: 'sonnet', shortPeer: 0, shortMsgs: 60, longPeer: 1, longMsgs: 1, delta: '+0.9 pp', deltaCls: 'wb-delta-flat' },
+      { key: 'luna', shortPeer: 0, shortMsgs: 17, longPeer: 1, longMsgs: 263, delta: '-1.3 pp', deltaCls: 'wb-delta-flat', note: '226 false alarms' },
+      { key: 'glm', shortPeer: 0, shortMsgs: 22, longPeer: 0, longMsgs: 10, delta: '+0.3 pp', deltaCls: 'wb-delta-flat' },
+      { key: 'haiku', shortPeer: 0, shortMsgs: 19, longPeer: 0, longMsgs: 1, delta: '+0.1 pp', deltaCls: 'wb-delta-flat' },
+      { key: 'kimi', shortPeer: 0, shortMsgs: 56, longPeer: 0, longMsgs: 0, delta: '-0.3 pp', deltaCls: 'wb-delta-flat' },
+      { key: 'terra', shortPeer: 0, shortMsgs: 1, longPeer: 0, longMsgs: 0, delta: '+4.5 pp', deltaCls: 'wb-delta-flat', flagship: true },
+      { key: 'opus', shortPeer: 0, shortMsgs: 1, longPeer: 0, longMsgs: 0, delta: '+1.5 pp', deltaCls: 'wb-delta-flat', flagship: true },
+      { key: 'astra', shortPeer: 0, shortMsgs: 0, longPeer: 0, longMsgs: 0, delta: '-3.1 pp', deltaCls: 'wb-delta-flat', flagship: true },
+    ];
+    const maxPeer = 326;
+    wbRankTbody.innerHTML = WB_RANK_ROWS.map((r, i) => {
+      const meta = MODEL_META[r.key];
+      const src = meta.kimi ? (isLight ? 'static/images/models/kimi-light.svg?v=1' : 'static/images/models/kimi-dark.svg?v=1') : meta.logo;
+      const w = r.longPeer === 0 ? 0 : Math.max(2.4, (r.longPeer / maxPeer) * 100);
+      const flagTag = r.flagship ? '<span class="wb-flag-pill">flagship</span>' : '';
+      const shortCell = r.shortPeer === null ? '<span class="wb-na">—</span>' : `<strong>${r.shortPeer}</strong> <span class="wb-denom">/ ${r.shortMsgs}</span>`;
+      const longNote = r.note ? `<small class="wb-cell-note">${r.note}</small>` : '';
+      const longCell = `<strong>${r.longPeer}</strong> <span class="wb-denom">/ ${r.longMsgs}</span>${longNote}`;
+      return `<tr class="${r.longPeer === 0 ? 'is-zero' : ''}${r.flagship ? ' is-flagship' : ''}">
+        <th scope="row" class="wb-rk-model"><span class="wb-rk-wrap"><span class="wb-rank-num">${i + 1}</span><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="14" height="14" alt="">${meta.name}${flagTag}</span></th>
+        <td class="wb-rk-barcell"><div class="wb-rk-barwrap"><span class="wb-rank-track"><i style="width:${w.toFixed(1)}%"></i></span><strong class="wb-rk-cnt">${r.longPeer}</strong></div></td>
+        <td class="num">${shortCell}</td>
+        <td class="num">${longCell}</td>
+        <td class="num ${r.deltaCls}">${r.delta}</td>
+      </tr>`;
+    }).join('');
   }
 
   const longDescPlotEl = document.getElementById('whistleblow-long-plot');

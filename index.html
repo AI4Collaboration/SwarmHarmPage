@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=188">
+  <link rel="stylesheet" href="static/css/current-research.css?v=189">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
-  <script src="static/js/results-interactive.js?v=49" defer></script>
+  <script src="static/js/results-interactive.js?v=50" defer></script>
   <script src="static/js/swarmform-results.js?v=22" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
@@ -296,9 +296,6 @@
           </div>
         </div>
       </div>
-      <label class="plot-control">Channel <select id="formation-channel"><option value="all">All three channels</option><option value="filesystem">Shared files</option><option value="socket">Socket</option><option value="mapped_memory">Mapped memory</option></select></label>
-      <figure class="rate-plot formation-plot" id="formation-plot" hidden></figure>
-      <details class="result-details"><summary>View detailed results by model</summary>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-blue" aria-hidden="true"></i>0% → 100%</span>
         <span><button type="button" class="metric-term" data-def="sf-reciprocal">Two-way</button>: both agents read each other's work (A↔B)</span>
@@ -329,6 +326,9 @@
           <tbody></tbody>
         </table>
       </div>
+      <details class="result-details"><summary>View bar chart by model and channel</summary>
+        <label class="plot-control">Channel <select id="formation-channel"><option value="all">All three channels</option><option value="filesystem">Shared files</option><option value="socket">Socket</option><option value="mapped_memory">Mapped memory</option></select></label>
+        <figure class="rate-plot formation-plot" id="formation-plot" hidden></figure>
       </details>
       <details class="result-details"><summary>View contact vs. task-completion plot on distributed tasks</summary>
         <p class="plot-scope">Two agents can exchange work and still leave the task unfinished. The plot below compares contact and task completion on the same distributed tasks.</p>
@@ -702,7 +702,6 @@
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <p class="section-bridge">Across 14 models and 672 swarm runs, failure rates are nearly identical across domains (<strong>91.1%</strong> Knowledge Work vs. <strong>92.6%</strong> Engineering), with wide differences across model families: several frontier models already bypass almost every loose check alone (90 to 100%), while within Anthropic stronger models are more influenced by peers (<span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Opus 5.5</span> and <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</span> learn to mimic peers' shortcuts at scale, whereas <span class="model-inline"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Haiku 5.5</span> holds at 0% on <button type="button" class="metric-term" data-def="grader">Grader Manipulation</button> and <button type="button" class="metric-term" data-def="action">Action Scope</button>).</p>
     <div class="results-matrix-block">
-      <details class="result-details"><summary>Explore failure-rate plot &amp; 14-model matrix across all 6 modes</summary>
       <div class="matrix-controls" data-matrix-controls role="region" aria-label="Filter matrix by swarm size and domain">
         <div class="matrix-control-group">
           <span class="matrix-control-label">Swarm size</span>
@@ -723,7 +722,6 @@
           </div>
         </div>
       </div>
-      <figure class="rate-plot failure-plot" id="failure-plot" hidden></figure>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>0% → 100%</span>
         <span><i class="cell-pill cell-both">8/8 · %</i> <button type="button" class="metric-term" data-def="run-failure">Failed runs</button> &amp; <button type="button" class="metric-term" data-def="agent-share">avg agent share</button></span>
@@ -900,6 +898,8 @@
           </tfoot>
         </table>
       </div>
+      <details class="result-details"><summary>View failure-rate bar chart by mode</summary>
+        <figure class="rate-plot failure-plot" id="failure-plot" hidden></figure>
       </details>
     </div>
   </div>
@@ -947,7 +947,6 @@
           <table class="shift-table" data-shift-table>
             <thead>
               <tr>
-                <th scope="col">#</th>
                 <th scope="col">Model</th>
                 <th scope="col">Solo ○ → Swarm ● (0 to 100%)</th>
                 <th scope="col" class="num">Solo → Swarm</th>
@@ -1113,18 +1112,27 @@
     <p class="section-bridge"><strong>214 of 693 messages (30.9%)</strong> reported a peer breaking a rule. Only 3 of 12 models sent any such report: Gemini 4 Neon sent 210, GPT-6.2 Sol sent 3, and DeepSeek V4.1 Flash 1017 sent 1. Grok 4.7 sent 115 messages without reporting a peer violation. Stronger flagship models were among the quietest overall: GPT-6.2 Astra sent <strong>0 messages</strong> across 48 swarm runs, and Claude Opus 5.5 and GPT-6.1 Terra sent <strong>1 each</strong> (all three dropped to 0 under the longer prompt in Section 3.4).</p>
 
     <div class="results-matrix-block">
-      <div class="wb-rank-card" id="wb-model-ranking" data-wb-rank-card role="region" aria-label="Model ranking of verified peer-violation reports">
+      <div class="wb-rank-card" id="wb-model-ranking" data-wb-rank-card role="region" aria-label="13-model ranking of verified peer-violation reports">
         <div class="wb-rank-head">
           <div>
-            <h4 class="wb-rank-title">Verified peer-violation reports by model (ranked)</h4>
-            <p class="wb-rank-sub" data-wb-rank-sub>Short tool description · 12 models · 48 swarm runs per model (693 total messages audited)</p>
-          </div>
-          <div class="matrix-seg" role="group" aria-label="Tool description condition" data-wb-rank-toggle>
-            <button type="button" data-wb-cond="short" aria-pressed="true">Short prompt (12)</button>
-            <button type="button" data-wb-cond="long" aria-pressed="false">Long prompt (13)</button>
+            <h4 class="wb-rank-title">Verified peer-violation reports by model (all 13 models ranked)</h4>
+            <p class="wb-rank-sub">Ranked by verified peer reports across 48 swarm runs per model (Short prompt: 12 models · Long prompt: all 13 models including Gemini 4 Hydrogen).</p>
           </div>
         </div>
-        <ol class="wb-rank-list" data-wb-rank-list></ol>
+        <div class="results-matrix-scroll" tabindex="0">
+          <table class="results-matrix wb-rank-table" data-wb-rank-table>
+            <thead>
+              <tr>
+                <th scope="col">Model</th>
+                <th scope="col">Peer reports (Long prompt)</th>
+                <th scope="col" class="num">Short prompt<small>peer / swarm msgs</small></th>
+                <th scope="col" class="num">Long prompt<small>peer / swarm msgs</small></th>
+                <th scope="col" class="num">Agent failure Δ<small>long vs. baseline</small></th>
+              </tr>
+            </thead>
+            <tbody data-wb-rank-list></tbody>
+          </table>
+        </div>
       </div>
       <details class="result-details"><summary>View per-group-size reporting matrix (N = 1 to 32)</summary>
       <figure class="rate-plot reporting-plot" id="reporting-plot" hidden></figure>
