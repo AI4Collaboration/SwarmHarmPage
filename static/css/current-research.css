@@ -2031,7 +2031,7 @@ html[data-theme="light"] .shift-delta.is-down { color: #167a6b; }
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
   }
-  .shift-table thead th:nth-child(3),
+  .shift-table thead th:nth-child(2),
   .shift-table tbody td.shift-track-cell {
     display: none;
   }
@@ -5450,7 +5450,8 @@ html[data-theme="dark"] .ov-sys-s-ok { fill: #86efac; }
 
 /* 1. Headings: exact editorial ET Book scale (matches wordmark & subpages) */
 h2.life-phase {
-  margin: 0 0 20px !important;
+  margin: 0 0 12px !important;
+  text-wrap: pretty;
 }
 h2.hero-subhead,
 #headline-fig-title,
@@ -5463,16 +5464,17 @@ h3.rq-subhead,
   font-weight: 700 !important;
   letter-spacing: -0.012em !important;
   line-height: 1.25 !important;
+  text-wrap: pretty;
 }
 h2.hero-subhead {
-  margin: 28px 0 12px !important;
+  margin: 18px 0 8px !important;
 }
 h2.hero-subhead,
 h3.rq-subhead {
   font-size: clamp(20px, 1.75vw, 23px) !important;
 }
 h3.rq-subhead {
-  margin: 0 0 12px !important;
+  margin: 0 0 8px !important;
 }
 #headline-fig-title,
 h3.review-subhead,
@@ -5626,31 +5628,64 @@ main pre code,
   background: transparent !important;
 }
 
-/* 4. Consistent vertical rhythm, lists, and card geometry */
+/* 4. Consistent vertical rhythm, lists, and card geometry (zero section horizontal dividers) */
+.hero .hero-layout {
+  padding-block: 8px 4px !important;
+}
+.hero-overview {
+  margin-top: 0 !important;
+}
+.lw-tldr {
+  margin: 8px 0 18px !important;
+}
+:is(.section-bridge, .hero-lead-prose, .lw-tldr, .study-prose > p, .comp-ci-list, .setting-card .setting-brief dd) code {
+  white-space: nowrap;
+}
+.hero-lead-prose {
+  margin-bottom: 18px !important;
+}
+#motivation.overview {
+  padding-top: 4px !important;
+}
+#findings.findings-primary {
+  padding-bottom: 8px !important;
+}
 section.life-half {
-  margin-top: 44px !important;
-  padding-top: 40px !important;
-  padding-bottom: 24px !important;
+  margin-top: 36px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-top: 0 !important;
 }
 #panel-swarmform.life-half {
-  margin-top: 44px !important;
-  padding-top: 4px !important;
-  padding-bottom: 24px !important;
+  margin-top: 26px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
   border-top: 0 !important;
 }
 .rq-subsection {
-  margin-top: 36px !important;
+  margin-top: 26px !important;
   padding-top: 0 !important;
   border-top: 0 !important;
 }
+.section-bridge {
+  margin: 0 0 14px !important;
+}
 .rq-pipeline-figure,
 .headline-figure {
-  margin: 22px 0 0 !important;
+  margin: 18px 0 0 !important;
   padding: 16px 18px 18px !important;
   border-radius: 12px !important;
 }
+.fm-matrix {
+  margin: 14px 0 22px !important;
+}
+.shift-dashboard-wrap,
+.case-study-box,
+.results-matrix-block {
+  margin: 14px 0 20px !important;
+}
 .setting-card {
-  margin: 16px 0 18px !important;
+  margin: 14px 0 16px !important;
   border-radius: 10px !important;
 }
 .wb-rank-card,
@@ -5663,7 +5698,7 @@ section.life-half {
 .study-prose .wb-qa-list,
 .wb-qa-list,
 .wb-qa-list.sf-settings-list {
-  margin: 12px 0 18px !important;
+  margin: 12px 0 16px !important;
   padding-left: 1.25em !important;
   display: grid;
   gap: 10px !important;
@@ -5673,8 +5708,9 @@ section.life-half {
   margin-top: 0 !important;
 }
 .blog-references {
-  margin: 36px 0 24px !important;
-  padding-top: 24px !important;
+  margin: 30px 0 16px !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
 }
 .blog-references ol {
   margin: 0 0 12px !important;
@@ -5685,7 +5721,30 @@ section.life-half {
 }
 .citation-block {
   margin: 24px 0 8px !important;
-  padding-top: 24px !important;
+  padding-top: 0 !important;
+  border-top: 0 !important;
+}
+.implications-block,
+.rq-block,
+.failure-modes-index,
+footer,
+.site-footer,
+.footer-bottom {
+  border-top: 0 !important;
+}
+footer,
+.site-footer {
+  margin-top: 18px !important;
+  padding-top: 12px !important;
+}
+.footer-bottom {
+  margin-top: 10px !important;
+  padding-top: 4px !important;
+}
+@media (max-width: 720px) {
+  .dt-break {
+    display: none;
+  }
 }
 @media (max-width: 680px) {
   html {
@@ -5728,15 +5787,14 @@ section.life-half {
   /* Compact mobile figures, setting cards, escalation strip, and charts */
   section.life-half,
   #panel-swarmform.life-half {
-    margin-top: 32px !important;
-    padding-top: 28px !important;
-  }
-  #panel-swarmform.life-half {
-    padding-top: 4px !important;
+    margin-top: 24px !important;
+    padding-top: 0 !important;
+    border-top: 0 !important;
   }
   .rq-subsection {
-    margin-top: 28px !important;
+    margin-top: 20px !important;
     padding-top: 0 !important;
+    border-top: 0 !important;
     scroll-margin-top: 66px !important;
   }
   .rq-pipeline-figure,
