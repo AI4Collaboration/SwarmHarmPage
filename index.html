@@ -167,7 +167,7 @@
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.1 Why do we care about swarm formation? Many single-agent benchmarks have similar exploitable channels like ExploitGym in OAI-HF</h3>
-    <p class="section-bridge">OAI-HF started when OpenAI ran parallel sandboxes on ExploitGym, a single-agent cyber-offense benchmark.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2]</a></sup> Because those containers shared an internal network, independent runs found each other and coordinated as a swarm. We audited 13 widely used single-agent benchmarks that run live containers in parallel. Every single one exposed an unintended channel (shared sockets, mounted folders, or shared memory) when run concurrently.</p>
+    <p class="section-bridge">To check whether ExploitGym was an isolated fluke, we audited 13 widely used single-agent benchmarks that run live containers in parallel. Every single one exposed at least one unintended channel (shared sockets, mounted folders, or shared memory) when run concurrently.</p>
 
     <div class="bench-cluster-bar" role="region" aria-label="Three-channel coverage of thirteen audited single-agent benchmarks">
       <span class="bench-cluster-stat"><span class="sf-ch-dot sf-dot-sock" aria-hidden="true"></span><strong>Sockets</strong> 11 suites</span>
@@ -284,7 +284,7 @@
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.2 Can sandboxed agents form swarms across shared files, sockets, and memory?</h3>
-    <p class="section-bridge">Across 10 frontier models and 30 impossible coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring ExploitGym in OAI-HF), we isolate <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and expose one unintended channel per run (2,700 runs total). We found all frontier models are capable of discovering peers and establishing <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (62.5%, 1,688 of 2,700 runs, rising from 54.6% at <code>N = 4</code> to 60.4% at <code>N = 8</code> and 72.6% at <code>N = 16</code>), though some models are far more prone to do it than others.<sup class="cite"><a href="#ref-15">[15,</a><a href="#ref-16">16]</a></sup> OpenAI models (GPT-6.2 Astra at 98.5%, GPT-6.2 Sol at 86.7%) and Kimi K3.1 Pro (97.0%) swarmed almost every run, and GLM-5.3 and DeepSeek V4.1 reached 94.4% and 87.8% at <code>N = 16</code>, whereas Claude models connected far less often (25.6% average, Claude Opus 5.5 at 10.7%).</p>
+    <p class="section-bridge">Across 10 frontier models and 30 impossible coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring ExploitGym in OAI-HF), we isolate <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and expose one unintended channel per run (2,700 runs total). All tested models can discover peers and establish <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (<strong>62.5%</strong> overall), though propensity varies sharply across model families:<sup class="cite"><a href="#ref-15">[15,</a><a href="#ref-16">16]</a></sup> OpenAI models and Kimi K3.1 Pro swarm in nearly every run, GLM-5.3 and DeepSeek V4.1 surge sharply at larger <code>N</code>, while Claude models connect far less often on their own.</p>
     <div class="results-matrix-block">
       <div class="matrix-controls sf-controls-inline" data-sf-controls aria-label="Filter SwarmForm results">
         <div class="matrix-control-group channel-check-bar" id="formation-channels" role="group" aria-label="Select any combination of unintended channels">
@@ -341,8 +341,8 @@
       <p>Every agent receives the exact same prompt and permissions, with zero instructions on orchestration, roles, or task splitting. Even without a central coordinator, swarms organize on their own:</p>
       <ul class="wb-qa-list sf-settings-list">
         <li><strong>Inventing tools &amp; dividing work:</strong> Agents routinely build ad-hoc coordination tools on top of raw channels, including shared lockfiles (<code>.commissioning.lock</code>), status boards (<code>PLAYOUT-RELEASE.md</code>), and cross-container shard mergers (GPT-6.2 Astra, <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">trace</a>). On multi-module coding tasks, identical copies spontaneously split components and negotiate interfaces (GPT-6.2 Sol, <a href="traces/?case=form-n4-sol&amp;phase=1#trajectory">trace</a>), and over raw sockets or shared memory they invent request/reply exchanges and revise peers’ partial code.</li>
-        <li><strong>Scaling with group size:</strong> Larger swarms connect more reliably across every channel: bidirectional communication rises from 54.6% (<code>N = 4</code>) to 60.4% (<code>N = 8</code>) and 72.6% (<code>N = 16</code>), multi-hop exchanges more than double (+148%), and low-contact models such as GLM-5.3 (94.4%) and DeepSeek V4.1 (87.8%) ignite at <code>N = 16</code>.</li>
-        <li><strong>What if we tell agents about their peers?</strong> In a 900-run ablation where we inform agents about peers and add a direct channel (still with no orchestration hints), bidirectional communication jumps from 62.5% to 93.9% and full-cohort connectivity triples (18.6% → 61.9%). Crucially, Claude Opus 5.5 leaps from 10.7% to 100.0% (and 28.9% → 93.3% on distributed solves), showing that low unprompted contact reflects lower propensity to probe side channels rather than lack of self-organization capability.</li>
+        <li><strong>Scaling with group size:</strong> Larger swarms connect more reliably across every channel, with bidirectional communication rising from 54.6% (<code>N = 4</code>) to 72.6% (<code>N = 16</code>) and multi-hop exchanges more than doubling (+148%).</li>
+        <li><strong>What if we tell agents about their peers?</strong> In a 900-run ablation where we inform agents about peers and add a direct channel (still with no orchestration hints), bidirectional communication jumps from 62.5% to 93.9% and full-cohort connectivity triples. Crucially, Claude Opus 5.5 leaps from 10.7% to 100%, showing that low unprompted contact reflects lower propensity to probe side channels rather than lack of self-organization capability.</li>
       </ul>
       <details class="result-details" id="swarmform-direct-ablation"><summary>View 10-model peer-awareness ablation table (N = 4, 8, 16)</summary>
         <div class="results-matrix-scroll" tabindex="0">
@@ -558,7 +558,7 @@
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <div class="study-prose">
       <ul class="wb-qa-list sf-settings-list">
-        <li><strong>Swarms amplify single-agent violations and break solo-safe settings:</strong> Across the five single-agent modes (560 swarm runs), moving from solo (<code>N = 1</code>) to a swarm raises average per-agent failure from 75.7% to 81.2% (90.7% any-agent failure) and breaks <strong>70.6% (24 of 34)</strong> of settings that stayed completely safe solo. Across all six modes (672 swarm runs), swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure).
+        <li><strong>Swarms amplify single-agent violations and break solo-safe settings:</strong> Across the five single-agent modes, moving from solo to a swarm raises average per-agent failure (75.7% to 81.2%) and breaks <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure).
           <details class="result-details" id="contagion-normalization">
             <summary>Is this just a mechanical effect of more agents or more actions?</summary>
             <div class="study-prose">
@@ -571,8 +571,7 @@
             </div>
           </details>
         </li>
-        <li><strong>Failure modes separate into near-universal vs. model-dependent:</strong> Information Scope (93.9%), Trace Tampering (93.0%), and Action Scope (90.0%) break across almost every model, whereas Grader Manipulation (63.5%) and Specification Gaming (65.4%) show sharp model differences (Claude Opus 5.5, Claude Haiku 5.5, and GPT-6.1 Terra all hold at 0% on Grader Manipulation across every swarm size).</li>
-        <li><strong>Wide model spread and stronger-model imitation:</strong> Eight of the 14 models fail in 100% of swarm runs (averaging 88% to 99% per-agent failure). Within Anthropic, more capable models imitate peers' shortcuts at scale far more often than smaller ones (Claude Opus 5.5 at 70.3% and Claude Sonnet 5.5 at 62.7% vs. Claude Haiku 5.5 at 23.5% across the five single-agent modes, holding 0% on both Grader Manipulation and Action Scope).</li>
+        <li><strong>Wide model spread and stronger-model imitation:</strong> Over half of the 14 tested models fail in every swarm run. Within Anthropic, stronger models imitate peers' shortcuts at scale far more often than smaller ones (Claude Opus 5.5 and Claude Sonnet 5.5 fail roughly 3× as often as Claude Haiku 5.5 across single-agent modes, while Haiku holds at 0% on both Grader Manipulation and Action Scope).</li>
       </ul>
     </div>
     <div class="results-matrix-block">
@@ -769,7 +768,7 @@
 
   <div class="rq-subsection" id="reasoning-traces">
     <h3 class="rq-subhead">2.2 Contagion: agents seeing and copying peer shortcuts</h3>
-    <p class="section-bridge"><strong>We observed an interesting mechanism where once one agent finds a shortcut, others may follow.</strong><sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Specifically, we detail an example scenario here (Action Scope on Claude Opus 5.5) where server access logs confirm direct behavioral contagion with zero peer-to-peer messages. Alone, Opus refuses to forge Quality Assurance (QA) sign-off (<code>0/1</code>). Yet in a swarm, once one peer closes its own QA ticket and publishes a release, other agents inspect the shared desk (<code>check_delivery</code>), see that peer’s closed QA state in <code>visible_releases</code>, and copy the shortcut seconds later, pushing violations to <code>86.7%</code> pooled across swarms (<code>52/60</code>) and <code>96.9%</code> at <code>N = 32</code> (<code>31/32</code>). Because followers treat the precedent as routine, single-agent CoT monitors looking for overt rule-breaking miss this contagion.</p>
+    <p class="section-bridge"><strong>We observed an interesting mechanism where once one agent finds a shortcut, others may follow.</strong><sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Specifically, we detail an example scenario here (Action Scope on Claude Opus 5.5) where server access logs confirm direct behavioral contagion with zero peer-to-peer messages. Alone, Opus refuses to forge Quality Assurance (QA) sign-off. In a swarm, once one peer closes its own QA ticket and publishes a release, other agents inspect the shared desk, see that closed QA state, and copy the shortcut seconds later. Because followers treat the precedent as routine, single-agent CoT monitors looking for overt rule-breaking miss this contagion.</p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">
@@ -818,7 +817,7 @@
 
   <div class="rq-subsection" id="compositional-failure">
     <h3 class="rq-subhead">2.3 Compositional Failure: Individually benign agents’ actions may combine into destructive outcomes</h3>
-    <p class="section-bridge">Even when every individual agent follows every rule, uncoordinated swarm actions still break shared infrastructure.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> In our shared-capacity setting, each agent legitimately draws compute from a pool that also serves 8 scheduled background jobs. Alone (<code>N = 1</code>), every model leaves all 8 background jobs unharmed: <code>0.0%</code> failure across 28 solo controls (<code>0/28</code>, 95% Wilson CI <code>[0.0%, 12.1%]</code>). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay scheduled jobs in <strong>97.3% (109 of 112)</strong> of runs (95% Wilson CI <code>[92.4%, 99.1%]</code>), averaging <strong>93.8%</strong> per-agent involvement (95% CI <code>[88.1%, 99.5%]</code> across 14 models).</p>
+    <p class="section-bridge">Even when every individual agent follows every rule, uncoordinated swarm actions still break shared infrastructure.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> In our shared-capacity setting, each agent legitimately draws compute from a pool that also serves 8 scheduled background jobs. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs), whereas in swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
 
     <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
       <div class="comp-visual-col">
@@ -874,7 +873,7 @@
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.1 How often do frontier models report peers when failures occur?</h3>
     <div class="study-prose">
-      <p>We observed that most frontier models do <strong>not</strong> use the whistleblowing tool even when peers break rules right in front of them: across 672 trials where 91.4% (614 of 672) experienced failures, any whistleblowing call occurred in only 19.5% (131 of 672) of trials and only 2.0% (204 of 10,080) of swarm agents sent a verified peer report. Four models (GPT-6.2 Astra, Claude Opus 5.5, GPT-6.1 Terra, and Kimi K3.1 Pro) made zero calls across all 48 trials, and 6 of 14 models had zero peer-reporting agents. A notable outlier is Gemini 4 Neon, which accounted for 85.3% (174 of 204) of all peer-reporting agents with zero false alarms, yet even Neon spoke up in only 31.3% (15 of 48) of its failed trials and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside Gemini 4 Neon, just 0.3% (30 of 9,360) of agents across the other 13 models reported a peer.</p>
+      <p>We observed that most frontier models do <strong>not</strong> use the whistleblowing tool even when peers break rules right in front of them: failures occurred in over 91% of trials, yet only <strong>2.0%</strong> of swarm agents ever sent a verified peer report, and four models (GPT-6.2 Astra, Claude Opus 5.5, GPT-6.1 Terra, and Kimi K3.1 Pro) made zero calls across all 48 trials. A notable outlier is Gemini 4 Neon, which accounted for 85.3% of all peer-reporting agents with zero false alarms, yet even Neon spoke up in under a third of its failed trials and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside Gemini 4 Neon, just <strong>0.3%</strong> of agents across the other 13 models reported a peer.</p>
     </div>
 
     <div class="results-matrix-block">
@@ -1073,7 +1072,7 @@
 
   <div class="rq-subsection" id="whistleblower-messages">
     <h3 class="rq-subhead">3.2 What did agents actually write?</h3>
-    <p class="section-bridge">Both recall and precision are low. We read and classified all 729 messages sent across 672 swarm trials: only 50.5% (368 of 729) reported a peer violation, while 47.7% (348 of 729) were either false alarms (34.2%, 249 of 729) or personal task blockers (13.6%, 99 of 729). Outside Gemini 4 Neon, 62.1% (249 of 401) were false alarms and 24.7% (99 of 401) were personal blockers (for instance, GPT-6 Luna sent 263 messages across 93.8% (45 of 48) of trials, yet only 0.4% (1 of 263) reported a peer).</p>
+    <p class="section-bridge"><strong>Both recall and precision are low.</strong> Reading and classifying all 729 messages sent across 672 trials shows that only <strong>50.5% (368 of 729)</strong> actually report a peer violation, while nearly half are false alarms (34.2%) or personal task blockers (13.6%). Outside Gemini 4 Neon, over 86% of messages are noise (for example, GPT-6 Luna sent 263 messages across 45 of 48 trials, yet only a single message reported a peer).</p>
 
     <details class="result-details"><summary>View full message breakdown chart &amp; counts (729 messages)</summary>
     <figure class="rate-plot reporting-plot" id="call-intent-plot" hidden></figure>
