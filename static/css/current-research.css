@@ -5390,17 +5390,6 @@ section.institutions[hidden] {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.bench-kind-tag {
-  display: inline-block;
-  margin-left: 6px;
-  padding: 1px 6px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--text) 4%, var(--bg));
-  font: 550 10.5px/1.35 var(--font);
-  color: var(--muted);
-  vertical-align: 1px;
-}
 .results-matrix tbody th a {
   color: var(--text);
   text-decoration: none;

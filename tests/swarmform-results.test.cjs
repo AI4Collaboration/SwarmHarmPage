@@ -69,7 +69,7 @@ test('swarmform-results.js parses cleanly and index.html wires Section 1.1', () 
   assert.ok(!/AI4Collaboration/i.test(html), 'index.html must remain double-blind (no AI4Collaboration links)');
 });
 
-test('Section 1.1 lists all 13 verified single-agent parallel benchmarks clustered by three channels', () => {
+test('Section 1.1 lists strictly verified parallel benchmarks clustered by three channels (no frameworks/gyms)', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const secStart = html.indexOf('id="swarmform-benchmarks"');
   const secEnd = html.indexOf('id="swarmform-results"');
@@ -77,26 +77,22 @@ test('Section 1.1 lists all 13 verified single-agent parallel benchmarks cluster
   const section = html.slice(secStart, secEnd);
 
   const expected = [
-    'ExploitGym', 'CyberGym', 'SWE-ReX', 'mini-swe-agent',
-    'OpenHands', 'MLE-bench', 'OSWorld', 'AgentBench', 'BountyBench', 'R2E-Gym',
-    'SWE-bench Pro', 'NYU-LLM-CTF', 'InterCode',
+    'ExploitGym', 'CyberGym', 'MLE-bench', 'OSWorld', 'AgentBench', 'BountyBench',
+    'SWE-bench Pro', 'NYU CTF Bench', 'InterCode',
   ];
   for (const name of expected) {
-    assert.ok(
-      section.includes(`<th scope="row">${name}</th>`) || section.includes(`<th scope="row">${name}<span class="bench-kind-tag">framework</span></th>`),
-      `missing benchmark/framework row: ${name}`
-    );
+    assert.ok(section.includes(`<th scope="row">${name}</th>`), `missing benchmark row: ${name}`);
   }
   const rowCount = (section.match(/<th scope="row">/g) || []).length;
-  assert.equal(rowCount, 13, `expected exactly 13 benchmark rows, got ${rowCount}`);
+  assert.equal(rowCount, 9, `expected exactly 9 benchmark rows, got ${rowCount}`);
   const clusterCount = (section.match(/class="bench-cluster-row"/g) || []).length;
   assert.equal(clusterCount, 3, `expected 3 channel cluster headers, got ${clusterCount}`);
   assert.ok(/predate OAI-HF|released before the OAI-HF/i.test(section), 'missing pre-OAI-HF disclaimer');
   assert.ok(section.includes('resources/kali_env_resource.py#L386-L396'), 'BountyBench must cite kali_env_resource.py');
 
-  // Ensure excluded / sequential-only / non-shell suites are not mixed into Section 1.2
-  for (const excluded of ['TheAgentCompany', 'WebArena', 'Multi-SWE-bench', 'SEC-bench', 'SWE-smith', 'Cybench', 'Aider Polyglot']) {
-    assert.ok(!section.includes(excluded), `excluded suite leaked into Section 1.2: ${excluded}`);
+  // Ensure non-benchmark agent frameworks / procedural gyms and sequential-only suites are excluded
+  for (const excluded of ['SWE-ReX', 'mini-swe-agent', 'OpenHands', 'R2E-Gym', 'TheAgentCompany', 'WebArena', 'Multi-SWE-bench', 'SEC-bench', 'SWE-smith', 'Cybench', 'Aider Polyglot']) {
+    assert.ok(!section.includes(excluded), `non-benchmark or excluded suite leaked into Section 1.1: ${excluded}`);
   }
 });
 
