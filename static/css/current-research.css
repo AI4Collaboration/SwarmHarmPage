@@ -5301,10 +5301,12 @@ section.institutions[hidden] {
   color: var(--muted);
 }
 
-/* Section 2.1 Single-agent (5 modes) vs. Multi-agent (Compositional Failure) split matrix */
-.fm-matrix-split .fm-row-single,
-.fm-matrix-split .fm-row-multi {
-  grid-template-columns: 96px minmax(0, 1fr);
+/* Section 2.1 Universal failure modes 5-card grid (full width, no left sidebar) */
+.fm-matrix-split .fm-row-single {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+.fm-single-grid .fm-cell:first-child {
+  border-left: 0 !important;
 }
 .fm-single-grid {
   display: grid;

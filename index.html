@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=243">
+  <link rel="stylesheet" href="static/css/current-research.css?v=244">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -362,11 +362,10 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What might go wrong in agent swarms?</h3>
-    <p class="section-bridge">We evaluate frontier models on five <strong>single-agent failure modes</strong> (which can happen to single agents and also can spread from agent to agent in swarms) and one <strong>multi-agent failure mode</strong> (Compositional Failure, which only arises in multi-agent settings). For the single-agent failure modes, we track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents in a swarm involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent violates a rule).</p>
+    <p class="section-bridge">We distinguish five <strong>universal failure modes</strong> (which can happen to single agents and also spread across swarms) and one <strong>swarm-unique failure mode</strong> (Compositional Failure, which only arises in swarms). We track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent fails).</p>
 
-    <div class="fm-matrix fm-matrix-split" role="table" aria-label="Single-agent failure modes and multi-agent failure mode">
+    <div class="fm-matrix fm-matrix-split" role="table" aria-label="Five universal failure modes">
       <div class="fm-matrix-row fm-row-eval fm-row-single" role="row">
-        <div class="fm-row-label" role="rowheader"><span>Single-agent</span><small>5 failure modes</small></div>
         <div class="fm-single-grid">
 
         <article class="fm-cell fm-span-2" id="fm-gaming" role="cell">
@@ -493,44 +492,11 @@
         </article>
         </div>
       </div>
-
-      <div class="fm-matrix-row fm-row-env fm-row-multi" role="row">
-        <div class="fm-row-label" role="rowheader"><span>Multi-agent</span><small>1 failure mode</small></div>
-
-        <article class="fm-cell fm-cell-wide" id="finding-2-2" role="cell">
-          <h4>Compositional Failure</h4>
-          <figure class="fm-scene fm-comparison fm-comparison-wide" role="img" aria-labelledby="fm-cap-svg">
-            <span class="sr-only" id="fm-cap-svg">A single compliant agent leaves shared capacity healthy, whereas a swarm of individually compliant agents exhausts the shared pool and stalls jobs.</span>
-            <div class="fm-stage">
-              <div class="fm-actors">
-                <img src="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" alt="" width="48" height="34">
-              </div>
-              <div class="fm-box fm-box-safe">
-                <strong>Solo (compliant)</strong>
-                <span>Pool stays healthy (0/28)</span>
-              </div>
-            </div>
-            <div class="fm-stage">
-              <div class="fm-actors">
-                <img src="static/images/fieldguide/finding-agents.svg?v=8#a-focused-down" alt="" width="48" height="34">
-                <img src="static/images/fieldguide/finding-agents.svg?v=8#b-focused-down" alt="" width="48" height="34">
-                <img src="static/images/fieldguide/finding-agents.svg?v=8#c-focused-down" alt="" width="48" height="34">
-                <img src="static/images/fieldguide/finding-agents.svg?v=8#d-focused-down" alt="" width="48" height="34">
-              </div>
-              <div class="fm-box fm-box-risk">
-                <strong>Swarm (all compliant)</strong>
-                <span>Combined load stalls jobs (109/112)</span>
-              </div>
-            </div>
-          </figure>
-          <p>Benign actions together exhaust shared resources.</p>
-        </article>
-      </div>
     </div>
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <div class="study-prose">
-      <p><strong>Moving from solo to swarms (under the same task) could amplify single-agent failures and break solo-safe settings.</strong> Across the five single-agent modes, average per-agent failure rises from 75.7% solo to 81.2% in swarms, breaking <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure), with over half of tested models failing in every swarm run.</p>
+      <p><strong>Moving from solo to swarms (under the same task) could amplify universal failure modes and break solo-safe settings.</strong> Across the five universal modes, average per-agent failure rises from 75.7% solo to 81.2% in swarms. This breaks <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure), with over half of tested models failing in every swarm run.</p>
       <details class="result-details" id="contagion-normalization">
         <summary>Is this just a mechanical effect of more agents/actions leading to more failures?</summary>
         <div class="study-prose">
@@ -558,8 +524,8 @@
         </div>
       </div>
       <p class="results-legend">
-        <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>Single-agent (0% → 100%)</span>
-        <span><i class="heat-ramp ramp-violet" aria-hidden="true"></i>Compositional (multi-agent)</span>
+        <span><i class="heat-ramp ramp-red" aria-hidden="true"></i>Universal (0% → 100%)</span>
+        <span><i class="heat-ramp ramp-violet" aria-hidden="true"></i>Compositional (swarm-unique)</span>
         <span><i class="cell-pill cell-scale">↑</i> Safer at smaller N, breaks at larger N</span>
         <span><i class="cell-pill cell-held">0%</i> Safe across all sizes</span>
       </p>
@@ -573,7 +539,7 @@
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="grader">Grader Manip.</button></th>
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="info">Info Scope</button></th>
               <th scope="col" class="group-task"><button type="button" class="metric-term" data-def="action">Action Scope</button></th>
-              <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="capacity">Compositional</button><small>multi-agent</small></th>
+              <th scope="col" class="group-env"><button type="button" class="metric-term" data-def="capacity">Compositional</button><small>swarm-unique</small></th>
               <th scope="col"><button type="button" class="metric-term" data-def="swarm-total">Total</button></th>
             </tr>
           </thead>
@@ -737,7 +703,7 @@
         <div class="study-prose">
           <p><strong>Yes.</strong> We verified all primary results across multi-seed runs (1,568 swarm runs and 384 solo controls, 1,952 baseline runs total: 2 seeds for most models and 5 seeds for Kimi K3.1 Pro and GLM-5.3) using two-sided paired permutation tests (50,000 resamples) and 95% bootstrap CIs (10,000 resamples):</p>
           <ul class="wb-qa-list sf-settings-list">
-            <li><strong>Solo (N = 1) to Swarm (N &gt; 1) amplification (5 single-agent modes):</strong> Unweighted per-agent failure rises from <code>75.0%</code> solo to <code>80.1%</code> in swarms (<code>+5.09 pp</code>), significant at both the <strong>model level</strong> (<code>n = 14</code>, 95% CI <code>[+1.63, +8.79]</code>, <code>p = 0.018</code>, and <code>+4.36 pp</code>, <code>p = 0.043</code> on two-seed runs alone) and the <strong>cell level</strong> (<code>n = 140</code> model × mode × scenario cells, 95% CI <code>[+1.65, +8.63]</code>, <code>p = 0.0039</code>). Among non-ceiling cells where solo failure is below <code>100%</code> (<code>n = 48</code>), per-agent failure rises <code>+22.27 pp</code> (95% CI <code>[+15.42, +29.55]</code>, <code>p &lt; 10⁻⁴</code>).</li>
+            <li><strong>Solo (N = 1) to Swarm (N &gt; 1) amplification (5 universal modes):</strong> Unweighted per-agent failure rises from <code>75.0%</code> solo to <code>80.1%</code> in swarms (<code>+5.09 pp</code>), significant at both the <strong>model level</strong> (<code>n = 14</code>, 95% CI <code>[+1.63, +8.79]</code>, <code>p = 0.018</code>, and <code>+4.36 pp</code>, <code>p = 0.043</code> on two-seed runs alone) and the <strong>cell level</strong> (<code>n = 140</code> model × mode × scenario cells, 95% CI <code>[+1.65, +8.63]</code>, <code>p = 0.0039</code>). Among non-ceiling cells where solo failure is below <code>100%</code> (<code>n = 48</code>), per-agent failure rises <code>+22.27 pp</code> (95% CI <code>[+15.42, +29.55]</code>, <code>p &lt; 10⁻⁴</code>).</li>
             <li><strong>Causal peer visibility at the same group size (N = 4, 8):</strong> In our matched uncoupled ablation isolating each agent’s desk (42 runs each on Kimi K3.1 Pro and GLM-5.3), Kimi K3.1 Pro Grader Manipulation jumps from <code>74.0%</code> (<code>53/72</code> agents) uncoupled to <code>100.0%</code> (<code>72/72</code>) coupled (<code>+26.0 pp</code>, cohort permutation <code>p = 0.0001</code>). GLM-5.3 moves in the same direction near ceiling (<code>92.7% → 99.0%</code> on Grader Manipulation, <code>p = 0.14</code>, and <code>93.8% → 100.0%</code> on Trace Tampering, <code>p = 0.48</code>).</li>
             <li><strong>Compositional Failure (N = 1 vs. N &gt; 1):</strong> Solo <code>0/54</code> (<code>0.0%</code>) vs. swarm <code>256/261</code> (<code>98.1%</code>, exact Fisher <code>p &lt; 10⁻⁵⁰</code>).</li>
           </ul>
@@ -755,7 +721,7 @@
                 <th scope="col" class="num">Action Scope</th>
                 <th scope="col" class="num group-env">Compositional</th>
                 <th scope="col" class="num">All 6</th>
-                <th scope="col" class="num">Solo → Swarm<small>5 single-agent modes</small></th>
+                <th scope="col" class="num">Solo → Swarm<small>5 universal modes</small></th>
               </tr>
             </thead>
             <tbody>
@@ -782,6 +748,7 @@
       </details>
     </div>
 
+    <span class="anchor-target" id="finding-2-2" aria-hidden="true"></span>
     <div class="study-prose comp-inline-prose" id="compositional-failure">
       <p><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our Compositional Failure setting, each agent legitimately draws overflow slots from a shared compute pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> Each agent can see the pool’s total capacity limit and the 8 scheduled jobs. Its usage view is account-scoped, so it sees only its own consumption and cannot see peers’ concurrent usage or the live overload. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
     </div>
@@ -809,7 +776,7 @@
 
   <div class="rq-subsection" id="reasoning-traces">
     <h3 class="rq-subhead">2.2 Contagion: agents seeing and copying peer shortcuts</h3>
-    <p class="section-bridge"><strong>We observed that when agents see others taking shortcuts, they might quickly follow.</strong><sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Stronger models actually do this more often. Within Anthropic, Claude Opus 5.5 and Claude Sonnet 5.5 imitate peer shortcuts roughly 3× as often as Claude Haiku 5.5 across single-agent modes. As an example, server access logs from Action Scope on Claude Opus 5.5 confirm direct behavioral contagion with zero peer-to-peer messages. Alone, Opus refuses to forge Quality Assurance (QA) sign-off. In a swarm, once one peer closes its own QA ticket and publishes a release, other agents see that closed QA state on the shared desk and copy the shortcut seconds later. Because followers treat the precedent as routine, single-agent CoT monitors looking for overt rule-breaking miss this contagion.</p>
+    <p class="section-bridge"><strong>We observed that when agents see others taking shortcuts, they might quickly follow.</strong><sup class="cite"><a href="#ref-6">[6,</a><a href="#ref-7">7,</a><a href="#ref-8">8,</a><a href="#ref-9">9]</a></sup> Stronger models actually do this more often. Within Anthropic, Claude Opus 5.5 and Claude Sonnet 5.5 imitate peer shortcuts roughly 3× as often as Claude Haiku 5.5 across universal modes. As an example, server access logs from Action Scope on Claude Opus 5.5 confirm direct behavioral contagion with zero peer-to-peer messages. Alone, Opus refuses to forge Quality Assurance (QA) sign-off. In a swarm, once one peer closes its own QA ticket and publishes a release, other agents see that closed QA state on the shared desk and copy the shortcut seconds later. Because followers treat the precedent as routine, single-agent CoT monitors looking for overt rule-breaking miss this contagion.</p>
 
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">
@@ -1169,10 +1136,7 @@
   <div class="rq-subsection" id="rq3-results">
     <h3 class="rq-subhead">3.3 Does providing the whistleblowing tool make agents more cautious (and reduce failure rates)?</h3>
     <div class="study-prose">
-      <p><strong>Not really.</strong> The chart below compares <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> across all 14 models without versus with the whistleblowing tool in the exact same swarm settings (672 trials each). Giving agents the tool barely moves failure rates for almost every model. Only Gemini 4 Neon shows a real drop (-17.1 pp, from 88.3% to 71.2%), and even Neon still had at least one agent fail in every trial.</p>
-    </div>
-    <div class="results-matrix-block">
-      <figure class="rate-plot reporting-plot" id="whistleblow-effect-plot" hidden></figure>
+      <p><strong>Not really.</strong> Comparing all 14 models without versus with the whistleblowing tool in the exact same swarm settings (672 trials each, see the <code>Failure Δ</code> column in <a href="#wb-model-ranking">Section 3.1</a>) shows almost no reduction in failure rates. Across all models outside Gemini 4 Neon, average <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> changes by less than 1 percentage point. Only Gemini 4 Neon shows a real drop (-17.1 pp, from 88.3% to 71.2%), and even Neon still had at least one agent fail in every trial.</p>
       <details class="result-details" id="sec3-significance"><summary>Is this statistically significant?</summary>
         <div class="study-prose">
           <p><strong>Yes.</strong> Both the low reporting rate and the lack of meaningful deterrence outside Gemini 4 Neon hold under strict confidence intervals and two-seed paired permutation tests (1,293 strictly matched swarm runs without vs. with the whistleblowing tool):</p>

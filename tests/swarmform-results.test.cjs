@@ -112,7 +112,7 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
 
   // Section 1.3 peer-awareness ablation & Section 3.1-3.3 whistleblowing checks
   assert.ok(html.includes('id="swarmform-direct-ablation"'), 'Section 1.3 direct ablation missing');
-  assert.ok(html.includes('id="whistleblow-effect-plot"'), 'Section 3.3 whistleblow effect plot missing');
+  assert.ok(html.includes('id="sec3-significance"'), 'Section 3.3 statistical significance disclosure missing');
   assert.ok(html.includes('50.5% (368/729') || html.includes('50.5% (368 of 729)'), 'Section 3 should report 50.5% peer-report share');
   assert.ok(html.includes('All 14 models<small>168 runs per size</small>'), 'Section 3.1 matrix should cover all 14 models');
   assert.ok(html.includes('data-neon-calls="326" data-other-calls="42"'), 'Section 3.2 should use primary 729-message counts');
