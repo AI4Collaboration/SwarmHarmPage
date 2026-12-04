@@ -440,13 +440,27 @@
     deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
   };
 
-  /* Render 2.3 Solo->Swarm Shift Leaderboard + Minimalist Scaling Curve */
+  /* Render 2.2 Solo->Swarm Shift Leaderboard + Minimalist Scaling Curve */
   const shiftDash = document.querySelector('[data-shift-dashboard]');
   if (shiftDash) {
-    let shiftScope = 'bypass5';
+    let activeMechs = new Set(MECHS);
+    const MECH_LABELS = {
+      gaming: 'Spec Gaming',
+      records: 'Trace Tamper',
+      grader: 'Grader Manip.',
+      info: 'Info Scope',
+      action: 'Action Scope',
+      capacity: 'Compositional'
+    };
 
     function renderShiftDashboard() {
-      const mechs = shiftScope === 'bypass5' ? ['gaming', 'records', 'grader', 'info', 'action'] : MECHS;
+      const mechs = MECHS.filter(m => activeMechs.has(m));
+      const hasCap = activeMechs.has('capacity');
+      const modeDesc = mechs.length === MECHS.length
+        ? 'All 6 modes'
+        : (mechs.length === 5 && !hasCap
+            ? '5 evaluation-hacking failures'
+            : mechs.map(m => MECH_LABELS[m]).join(' + '));
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
       const rows = MODELS.map(m => {
         let sSum = 0, sN = 0, wSum = 0, wN = 0;
@@ -492,16 +506,14 @@
 
       const sub = shiftDash.querySelector('[data-shift-sub]');
       if (sub) {
-        sub.textContent = shiftScope === 'bypass5'
-          ? '○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · 5 evaluation-hacking failures'
-          : '○ Solo · ● Group average · All 6 modes (note: Compositional Failure is 0% solo-safe at N = 1)';
+        sub.textContent = hasCap
+          ? `○ Solo (N = 1) · ● Group average · ${modeDesc} (Compositional = 0% solo)`
+          : `○ Solo (N = 1) · ● Group average · ${modeDesc}`;
       }
       const curveSub = shiftDash.querySelector('[data-curve-sub]');
       if (curveSub) {
         const perSize = mechs.length * MODELS.length * 2;
-        curveSub.textContent = shiftScope === 'bypass5'
-          ? `${MODELS.length} models · ${perSize} runs per size (5 evaluation-hacking failures)`
-          : `${MODELS.length} models · ${perSize} runs per size (N = 1 includes solo-safe compositional control)`;
+        curveSub.textContent = `${MODELS.length} models · ${perSize} runs per size (${modeDesc})`;
       }
 
       const pops = ['1', '4', '8', '16', '32'];
@@ -542,14 +554,30 @@
     }
 
     const scopeBar = shiftDash.querySelector('[data-shift-scope]');
+    function syncMechButtons() {
+      if (!scopeBar) return;
+      const allOn = MECHS.every(m => activeMechs.has(m));
+      scopeBar.querySelectorAll('button[data-fm]').forEach(btn => {
+        const fm = btn.dataset.fm;
+        btn.setAttribute('aria-pressed', String(fm === 'all' ? allOn : activeMechs.has(fm)));
+      });
+    }
     if (scopeBar) {
       scopeBar.addEventListener('click', ev => {
-        const btn = ev.target.closest('button[data-scope]');
+        const btn = ev.target.closest('button[data-fm]');
         if (!btn) return;
-        shiftScope = btn.dataset.scope;
-        scopeBar.querySelectorAll('button[data-scope]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+        const fm = btn.dataset.fm;
+        if (fm === 'all') {
+          activeMechs = new Set(MECHS);
+        } else if (activeMechs.has(fm)) {
+          if (activeMechs.size > 1) activeMechs.delete(fm);
+        } else {
+          activeMechs.add(fm);
+        }
+        syncMechButtons();
         renderShiftDashboard();
       });
+      syncMechButtons();
     }
     const obsShiftTheme = new MutationObserver(renderShiftDashboard);
     obsShiftTheme.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

@@ -39,12 +39,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=204">
+  <link rel="stylesheet" href="static/css/current-research.css?v=205">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
   <script src="static/js/result-plots.js?v=1" defer></script>
-  <script src="static/js/results-interactive.js?v=54" defer></script>
+  <script src="static/js/results-interactive.js?v=55" defer></script>
   <script src="static/js/swarmform-results.js?v=25" defer></script>
   <link rel="preload" href="static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="static/css/typography.css?v=89">
@@ -1015,13 +1015,16 @@
     </div>
 
     <div class="shift-dashboard-wrap" data-shift-dashboard aria-label="Solo to swarm misalignment shift by model and scaling across group size">
-      <div class="matrix-controls shift-controls">
-        <div class="matrix-control-group">
-          <span class="matrix-control-label">Failure modes</span>
-          <div class="matrix-seg" role="group" aria-label="Modes included in shift charts" data-shift-scope>
-            <button type="button" data-scope="bypass5" data-def="sh-bypass5" aria-pressed="true">5 evaluation-hacking failures (apples-to-apples N = 1 vs. swarm)</button>
-            <button type="button" data-scope="all6" data-def="sh-all6" aria-pressed="false">All 6 modes (incl. multi-agent compositional failure)</button>
-          </div>
+      <div class="channel-check-bar shift-check-bar" role="group" aria-label="Select any combination of failure modes" data-shift-scope>
+        <span class="matrix-control-label">Failure modes</span>
+        <div class="ch-check-group">
+          <button type="button" class="ch-check-pill is-fm" data-fm="all" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All 6</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="gaming" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Spec Gaming</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="records" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Trace Tamper</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="grader" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Grader Manip.</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="info" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Info Scope</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="action" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Action Scope</button>
+          <button type="button" class="ch-check-pill is-fm" data-fm="capacity" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Compositional</button>
         </div>
       </div>
 
@@ -1030,7 +1033,7 @@
           <div class="shift-panel-head">
             <h4 class="shift-panel-title">Agents involved in a failure</h4>
           </div>
-          <p class="shift-panel-sub" data-shift-sub>○ Solo · ● Group average · 5 evaluation-hacking failures</p>
+          <p class="shift-panel-sub" data-shift-sub>○ Solo (N = 1) · ● Group average (N = 4, 8, 16, 32) · All 6 modes</p>
           <table class="shift-table" data-shift-table>
             <thead>
               <tr>

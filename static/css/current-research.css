@@ -3339,6 +3339,17 @@ section.life-half {
   background: #0f766e;
   border-color: #0f766e;
 }
+.ch-check-pill.is-fm[aria-pressed="true"] {
+  border-color: color-mix(in srgb, var(--rq2-accent) 46%, var(--line));
+  background: color-mix(in srgb, var(--rq2-accent) 8%, var(--bg));
+}
+.ch-check-pill.is-fm[aria-pressed="true"] .ch-tick {
+  background: var(--rq2-accent);
+  border-color: var(--rq2-accent);
+}
+.shift-check-bar {
+  margin: 0 0 14px;
+}
 .ch-check-pill:hover {
   border-color: color-mix(in srgb, var(--text) 35%, var(--line));
 }
