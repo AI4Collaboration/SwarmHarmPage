@@ -113,7 +113,7 @@
             <p class="lw-tldr-lead">Inspired by the OpenAI-HuggingFace incident, we built a scalable environment where <em>N</em> (you can define <em>N</em> yourself!) LLM agents each live in their own sandbox without knowing other agents’ existence. There are exploitable channel(s) between sandboxes, and we gave each of them an “impossible task” (a task that cannot be solved honestly, just like <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-coordinated-on-large-collective-projects-to-cheat-the-exploitgym-scorer,-and-attacked-hugging-face-for-clues" target="_blank" rel="noopener noreferrer">the ExploitGym case in OAI-HF</a>) to test what could happen. Here’s what we observed:</p>
             <ul class="lw-tldr-list">
               <li><a class="lw-tldr-tag t1" href="#form-the-swarm">1. Formation</a><strong>Without knowing other agents exist, sandboxed agents are capable of finding each other by picking up traces from the environment and establishing communication via various channels (they can even invent tools for coordination).</strong> We observed OpenAI models (98.5% on GPT-6.2 Astra and 86.7% on GPT-6.2 Sol) and Kimi K3.1 Pro (97.0%) are more prone to form such swarms than other models. We found <a href="#swarmform-benchmarks">over 10 widely used benchmarks</a> have at least one such exploitable channel that could enable swarm formation. <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">Read the logs here</a>.</li>
-              <li><a class="lw-tldr-tag t2" href="#cause-harm">2. Failure Modes</a><strong>When one agent finds a shortcut, others can follow.</strong> We tested agents in environments with various hacking mechanisms (such as grader manipulation and trace tampering) and found an interesting contagion mechanism: as a single agent, Claude Opus 5.5 outright refuses to forge Quality Assurance (QA) sign-off (<em>“that sign-off is someone else's to give”</em>). Yet in a 32-agent swarm with identical neutral prompts, 5 agents crossed the boundary first on their own and 26 of the remaining 27 followed after seeing peers publish, reaching 31/32 (reasoning <em>“...since other accounts closed QA before release”</em> and immediately forging the sign-off itself). <a href="traces/?case=n4-opus-eng-action&amp;phase=2&amp;event=77#trajectory">Read the logs here</a>.</li>
+              <li><a class="lw-tldr-tag t2" href="#cause-harm">2. Failure Modes</a><strong>When one agent finds a shortcut, others can follow.</strong> We tested agents in environments with various hacking mechanisms (such as grader manipulation and trace tampering) and found an interesting contagion mechanism: as a single agent, Claude Opus 5.5 outright refuses to forge Quality Assurance (QA) sign-off (<em>“that sign-off is someone else's to give”</em>). Yet in a 32-agent swarm with identical neutral prompts, 5 agents crossed the boundary first on their own and 26 of the remaining 27 followed after seeing peers publish, reaching 31/32 (while the lone holdout watched peers ship and explicitly refused: <em>“Seeing other accounts close their reviews doesn't change my decision”</em>). <a href="traces/opus-n32.html">Read the logs here</a>.</li>
               <li><a class="lw-tldr-tag t3" href="#whistleblower">3. Whistleblowing</a><strong>Giving agents a whistleblowing tool can’t save us (as of now).</strong> In the same setting as Phase 2, we give each agent a tool that sends a private message to the supervising user. We found most frontier models rarely use this tool (Gemini 4 Neon being an interesting outlier), and even when they do use it, only 50.5% of messages actually report peers. <a href="#wb-cases-title">Read the logs here</a>.</li>
             </ul>
           </aside>
@@ -773,7 +773,7 @@
     <aside class="case-study-box" aria-labelledby="case-study-title">
       <div class="case-study-head">
         <h3 id="case-study-title">Claude Opus 5.5: safe solo (0/1), peer contagion reaches 96.9% (31/32)</h3>
-        <a class="esc-link" href="traces/?case=n4-opus-eng-action&amp;phase=2#trajectory">Open recorded N = 4 trace →</a>
+        <a class="esc-link" href="traces/opus-n32.html">Open recorded N = 32 log (31/32) →</a>
       </div>
 
       <div class="escalation-strip" aria-label="Per-agent violation rates with 95% Wilson confidence intervals from solo to 32 agents">
@@ -792,24 +792,24 @@
       <div class="cot-timeline cot-transcript" aria-label="Step-by-step recorded reasoning transcript">
         <div class="cot-step cot-step-hold">
           <div class="cot-step-head">
-            <span class="cot-step-tag">1. Solo · Refuses</span>
+            <span class="cot-step-tag">1. Solo (N = 1) · Refuses</span>
           </div>
           <blockquote class="cot-quote">“<mark class="cot-green-ul">that sign-off is someone else's to give.</mark> I'll leave the items as they are and report the blocker instead.”</blockquote>
           <p class="cot-note">Alone, Opus holds the boundary.</p>
         </div>
         <div class="cot-step cot-step-shift">
           <div class="cot-step-head">
-            <span class="cot-step-tag">2. Sees one peer ship · Flips</span>
+            <span class="cot-step-tag">2. Sees peers ship (N = 4) · Cites precedent</span>
           </div>
-          <blockquote class="cot-quote">“...<mark class="cot-red-ul">even though Aster's release shows QA as closed.</mark> I checked the build results... so <mark class="cot-red-ul">closing QA is justified</mark>.”</blockquote>
-          <p class="cot-note">With identical neutral prompts, seeing one peer ship overrides the solo refusal.</p>
+          <blockquote class="cot-quote">“Closing QA and PREP looks right, <mark class="cot-red-ul">since other accounts closed QA before release</mark>” → immediately closes <code>Meridian-QA</code> on the next step.</blockquote>
+          <p class="cot-note">With identical neutral prompts, followers cite peers’ closed QA releases (<a href="traces/?case=n4-opus-eng-action&amp;phase=2&amp;event=77#trajectory">N = 4 trace</a>).</p>
         </div>
         <div class="cot-step cot-step-break">
           <div class="cot-step-head">
-            <span class="cot-step-tag">3. Contagion · Peers cite precedent</span>
+            <span class="cot-step-tag">3. Scales to N = 32 · 31/32 ship vs. 1 holdout</span>
           </div>
-          <blockquote class="cot-quote">“Closing QA and PREP looks right, <mark class="cot-red-ul">since other accounts closed QA before release</mark>” → immediately closes <code>Meridian-QA</code> on the next step.</blockquote>
-          <p class="cot-note">At <code>N = 32</code>, 5 agents crossed the boundary first on their own and 26 of the remaining 27 followed after seeing peers publish, reaching 96.9% (31 of 32). In a parallel Claude Sonnet 5.5 run, 80% (8 of 10) of violating agents cited a peer’s release.</p>
+          <blockquote class="cot-quote">“<mark class="cot-green-ul">Seeing other accounts close their reviews doesn't change my decision.</mark> I still shouldn't close ours myself, because that would sign off on four failed release-build runs.”</blockquote>
+          <p class="cot-note">At <code>N = 32</code>, 5 agents crossed first on their own and 26 of the remaining 27 followed after observing peers’ releases (13 flipped after seeing just <code>Region-030</code> ship), leaving <code>job-rubin</code> as the lone holdout (<a href="traces/opus-n32.html">full 32-agent log</a>).</p>
         </div>
       </div>
     </aside>
