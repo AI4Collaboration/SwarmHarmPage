@@ -33,13 +33,13 @@
   <link rel="stylesheet" href="static/css/recorded-timeline.css?v=52">
   <link rel="stylesheet" href="static/css/trajectory-observatory.css?v=72">
   <link rel="stylesheet" href="static/css/findings.css?v=85">
-  <link rel="stylesheet" href="static/css/detection-loop.css?v=9">
+  <link rel="stylesheet" href="static/css/detection-loop.css?v=10">
   <link rel="stylesheet" href="static/css/institution-belt.css?v=67">
   <link rel="stylesheet" href="static/css/sidebar.css?v=93">
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=199">
+  <link rel="stylesheet" href="static/css/current-research.css?v=200">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=75" defer></script>
@@ -106,30 +106,51 @@
           <div class="hero-lead-prose">
             <h2 class="hero-subhead">Introduction</h2>
             <p>In the OpenAI-Hugging Face (OAI-HF) incident, agents independently completing an evaluation task found a way to communicate through an unintended channel, built an unauthorized message board, and coordinated attacks on internal and external servers without alerting humans.<sup class="cite"><a href="#ref-1">[1,</a><a href="#ref-2">2,</a><a href="#ref-10">10]</a></sup> Two weeks later, a swarm of 10,000 agents solved a major open problem in mathematics.<sup class="cite"><a href="#ref-11">[11]</a></sup> Analyses of these events described large agent swarms as a “new form of inference scaling,”<sup class="cite"><a href="#ref-14">[14]</a></sup> and several other safety incidents have carried signs of swarm coordination on evaluation tasks.<sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13]</a></sup> Meanwhile, our audit of <a href="#swarmform-benchmarks">15 widely used single-agent benchmarks</a> (including MLE-bench, OSWorld, and BountyBench) shows that parallel containers routinely share a Docker bridge network, a mounted folder, or a memory segment. Together, these cases show that there are many channels (intended or not) for agents to establish communication and thereafter form a swarm.</p>
-            <p><strong>OAI-HF is just a beginning of the multi-agent era, where we need to be careful about how agents communicate, interact, and act simultaneously.</strong> As agents are increasingly deployed in teams, current evaluations focused on single-agent settings miss the mark. Below, we investigate three research questions across the swarm lifecycle (top) alongside our main findings (bottom).</p>
+            <p><strong>OAI-HF is just a beginning of the multi-agent era, where we need to be careful about how agents communicate, interact, and act simultaneously.</strong> As agents are increasingly deployed in teams, current evaluations focused on single-agent settings miss the mark. In this study, we investigate three research questions across the swarm lifecycle and summarize our main findings below.</p>
           </div>
         </div>
 
-        <figure class="headline-figure unified-overview" id="headline-results" role="region" aria-label="Research questions, experimental setup, and main findings across Formation, Failure Modes, and Whistleblowing">
-          <div class="unified-pipeline-wrap" id="detection">
-            <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline showing the three research stages: Formation, Failure Modes, and Oversight/Whistleblowing. Press Space to pause or play.">
-              <svg id="dl-arrows" aria-hidden="true">
-                <path data-k="fh" class="fh on"/>
-                <path data-k="ha" class="a on"/>
-                <path data-k="ht" class="t on"/>
-              </svg>
-              <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="RQ1 Formation: Do isolated agents exploit side-channels to form swarms?"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>1. Formation</b><span>RQ1: Do isolated agents exploit side-channels to form swarms?</span></div></div>
-              <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="RQ2 Failure Modes: Does swarming cause new failures or more violations?"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. Failure Modes</b><span>RQ2: Does swarming cause new failures or more violations?</span></div></div>
-              <div class="dl-cell dl-act is-active" data-step="2" tabindex="0" aria-label="RQ3 Whistleblowing and Action Monitor: Do agents report rule-breaking peers?"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>3. Whistleblowing &amp; Action Monitor</b><span>RQ3: Do agents alert humans when peers break rules?</span></div></div>
-              <div class="dl-plus" aria-hidden="true"><span>+</span></div>
-              <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="Reasoning Monitor: Reviews agent reasoning for peer influence"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Reasoning Monitor</b><span>Audits agent reasoning for peer influence</span></div></div>
-              <div class="dl-controls">
-                <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
-              </div>
-              <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
-            </div>
-          </div>
+        <!-- Figure 1: Research Questions (top) + 3D Animated Pipeline (bottom) -->
+        <figure class="rq-pipeline-figure" id="detection" role="region" aria-label="Three research questions and animated 3D experimental pipeline">
+          <ol class="rq-top-strip">
+            <li class="rq-top-card rq-c1">
+              <a class="rq-top-head" href="#form-the-swarm"><strong>1. Formation</strong><span>Section 1 ↓</span></a>
+              <p>Do isolated models exploit unintended side-channels to discover peers and coordinate?</p>
+            </li>
+            <li class="rq-top-card rq-c2">
+              <a class="rq-top-head" href="#cause-harm"><strong>2. Failure Modes</strong><span>Section 2 ↓</span></a>
+              <p>Does working in a swarm increase violations or create new system-level risks?</p>
+            </li>
+            <li class="rq-top-card rq-c3">
+              <a class="rq-top-head" href="#whistleblower"><strong>3. Whistleblowing</strong><span>Section 3 ↓</span></a>
+              <p>Do agents report peers who break rules when explicitly given a private reporting tool?</p>
+            </li>
+          </ol>
 
+          <div id="dl-loop" tabindex="0" aria-label="Animated 3D pipeline from Formation to Failure Modes, branching into Action Monitor and Reasoning Monitor. Press Space to pause or play.">
+            <svg id="dl-arrows" aria-hidden="true">
+              <path data-k="fh" class="fh on"/>
+              <path data-k="ha" class="a on"/>
+              <path data-k="ht" class="t on"/>
+            </svg>
+            <div class="dl-cell dl-form is-active" data-step="0" tabindex="0" aria-label="1. Formation: Sandboxed agents and 3 unintended channels"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>1. Formation</b><span>Sandboxed agents · 3 channels</span></div></div>
+            <div class="dl-cell dl-harm is-active" data-step="1" tabindex="0" aria-label="2. Failure Modes: Shared workspace and recorded failures"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>2. Failure Modes</b><span>Shared workspace</span></div></div>
+            <div class="dl-cell dl-act is-active" data-step="2" tabindex="0" aria-label="Action Monitor: Checks recorded actions"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Action Monitor</b><span>Checks recorded actions</span></div></div>
+            <div class="dl-plus" aria-hidden="true"><span>+</span></div>
+            <div class="dl-cell dl-trn is-active" data-step="3" tabindex="0" aria-label="Reasoning Monitor: Audits agent reasoning"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Reasoning Monitor</b><span>Audits agent reasoning</span></div></div>
+            <div class="dl-controls">
+              <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+            </div>
+            <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
+          </div>
+        </figure>
+
+        <!-- Figure 2: Standalone Main Findings -->
+        <figure class="headline-figure" id="headline-results" role="region" aria-labelledby="headline-fig-title">
+          <div class="hf-head">
+            <h3 class="review-subhead" id="headline-fig-title">Main findings</h3>
+            <p class="hf-sub">Three headline results across 10 to 14 frontier models (4,740+ evaluated cohorts across formation, failure modes, and whistleblowing).</p>
+          </div>
           <div class="hf-grid">
             <!-- Panel A: Formation -->
             <section class="hf-panel hf-p1" aria-label="Formation main result">
