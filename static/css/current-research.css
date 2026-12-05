@@ -6118,5 +6118,65 @@ section.institutions[hidden] {
   box-shadow: 0 0 0 1.5px var(--surface-card, var(--bg)), 0 0 0 3.5px #fbbf24 !important;
 }
 
+/* Unified high-contrast active state for Section 1.2 Channel segmented control + Table 2.1 clickable cell hover + Sec 3.1 legend buttons */
+#formation-channels .ch-check-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface-card);
+}
+#formation-channels .ch-check-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: var(--muted) !important;
+  font: 550 12.5px/1.2 var(--font);
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+#formation-channels .ch-check-pill:hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent) !important;
+  color: var(--text) !important;
+}
+#formation-channels .ch-check-pill[aria-pressed="true"] {
+  background: var(--text) !important;
+  color: var(--bg) !important;
+  font-weight: 650;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
+}
+#formation-channels .ch-check-pill[aria-pressed="true"] .sf-ch-dot {
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--bg) 75%, transparent);
+}
+#six-failure-modes tbody td a.cell-pill {
+  transition: transform 120ms ease, filter 120ms ease;
+}
+#six-failure-modes tbody td a.cell-pill:hover {
+  transform: translateY(-1px) scale(1.05);
+  filter: brightness(0.95);
+}
+.results-legend .legend-hint {
+  margin-left: auto;
+  color: var(--muted);
+  font-style: italic;
+}
+.wb-rank-legend button.metric-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  cursor: help;
+}
+
 
 

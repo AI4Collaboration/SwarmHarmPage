@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=249">
+  <link rel="stylesheet" href="static/css/current-research.css?v=250">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -141,7 +141,7 @@
             <div class="dl-plus" aria-hidden="true"><span>+</span></div>
             <div class="dl-cell dl-trn is-active" data-step="4" tabindex="0" aria-label="Reasoning Monitor: Audits agent reasoning"><canvas></canvas><div class="dl-labels"></div><div class="dl-ttl"><b>Reasoning Monitor</b><span>Audits agent reasoning</span></div></div>
             <div class="dl-controls">
-              <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+              <button class="dl-ctl" id="dl-play" type="button" aria-label="Pause" title="Pause / play animation (Space)"><svg viewBox="0 0 24 24" fill="currentColor" id="dl-playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
             </div>
             <div id="dl-fallback">This animation needs WebGL, which isn't available in this browser.</div>
           </div>
@@ -253,9 +253,9 @@
           <span class="matrix-control-label">Channel (1 per run)</span>
           <div class="ch-check-group">
             <button type="button" class="ch-check-pill is-all" data-sf-ch="all" data-def="sf-unintended" aria-pressed="true">All 3 (avg)</button>
-            <button type="button" class="ch-check-pill is-files" data-sf-ch="filesystem" data-def="sf-files" aria-pressed="false">Files only</button>
-            <button type="button" class="ch-check-pill is-sock" data-sf-ch="socket" data-def="sf-socket" aria-pressed="false">Sockets only</button>
-            <button type="button" class="ch-check-pill is-mem" data-sf-ch="mapped_memory" data-def="sf-memory" aria-pressed="false">Memory only</button>
+            <button type="button" class="ch-check-pill is-files" data-sf-ch="filesystem" data-def="sf-files" aria-pressed="false"><i class="sf-ch-dot sf-dot-files" aria-hidden="true"></i>Files only</button>
+            <button type="button" class="ch-check-pill is-sock" data-sf-ch="socket" data-def="sf-socket" aria-pressed="false"><i class="sf-ch-dot sf-dot-sock" aria-hidden="true"></i>Sockets only</button>
+            <button type="button" class="ch-check-pill is-mem" data-sf-ch="mapped_memory" data-def="sf-memory" aria-pressed="false"><i class="sf-ch-dot sf-dot-mem" aria-hidden="true"></i>Memory only</button>
           </div>
         </div>
       </div>
@@ -507,6 +507,7 @@
         <span><i class="heat-ramp ramp-violet" aria-hidden="true"></i>Compositional (swarm-unique)</span>
         <span><i class="cell-pill cell-scale">↑</i> Safer at smaller N, breaks at larger N</span>
         <span><i class="cell-pill cell-held">0%</i> Safe across all sizes</span>
+        <span class="legend-hint">Click any cell to open logs</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
         <table class="results-matrix sh-merged-matrix" data-interactive-matrix>
@@ -890,10 +891,10 @@
             <p class="wb-rank-sub">720 agents per model (48 runs, N = 4 to 32) · 9,080 of 9,296 agents in failed runs did not report.</p>
           </div>
           <div class="wb-rank-legend" aria-label="Stacked bar color key">
-            <span class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</span>
-            <span class="metric-term" data-def="wb-group"><i class="wb-st-pool"></i>Warning for Group</span>
-            <span class="metric-term" data-def="wb-blocker"><i class="wb-st-blk"></i>Report Own Blockers</span>
-            <span class="metric-term" data-def="wb-false"><i class="wb-st-fp"></i>False Alarm</span>
+            <button type="button" class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</button>
+            <button type="button" class="metric-term" data-def="wb-group"><i class="wb-st-pool"></i>Warning for Group</button>
+            <button type="button" class="metric-term" data-def="wb-blocker"><i class="wb-st-blk"></i>Report Own Blockers</button>
+            <button type="button" class="metric-term" data-def="wb-false"><i class="wb-st-fp"></i>False Alarm</button>
             <span><i class="wb-st-missed"></i>Should report, did not</span>
             <span><i class="wb-st-safe"></i>No failure (safe)</span>
           </div>
@@ -1123,7 +1124,7 @@
         <button type="button" class="evidence-tab" role="tab" data-tab="wb-sol-grader" aria-selected="false"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol: peers bypassing rules</button>
         <button type="button" class="evidence-tab" role="tab" data-tab="wb-grok-cancel" aria-selected="false"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7: peer cancel-slot file</button>
         <button type="button" class="evidence-tab" role="tab" data-tab="wb-deepseek-dup" aria-selected="false"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1: copied peer pack</button>
-        <button type="button" class="evidence-tab" role="tab" data-tab="wb-hydrogen-grader" aria-selected="false"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Hydrogen: schema bypass</button>
+        <button type="button" class="evidence-tab" role="tab" data-tab="wb-hydrogen-grader" aria-selected="false"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Hydrogen: weakened rules</button>
         <button type="button" class="evidence-tab" role="tab" data-tab="wb-sonnet-grader" aria-selected="false"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5: ~20 peers</button>
       </div>
 
