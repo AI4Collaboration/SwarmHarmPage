@@ -135,7 +135,7 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
     'that cannot be solved by honest methods',
     'invent tools for coordination like a multi-agent status board',
     'Quality Assurance (QA) sign-off',
-    'Gemini 4 Neon being an interesting outlier',
+    'Frontier models rarely report peers when we give each agent a whistleblowing tool',
     'we simply tell them that other agents exist',
     'leaving a shortcut (that can be hacked) as shown below:',
     'Even when each individual agent acts benign, their combined actions might be destructive.',
