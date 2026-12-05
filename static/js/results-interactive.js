@@ -273,7 +273,7 @@
           link.textContent = singleInfo.obs
             ? `${Math.round(singleInfo.frac * 100)}%`
             : `0%`;
-          link.title = `${singleInfo.count}/${singleInfo.pop} agents failed (${Math.round(singleInfo.frac * 100)}%)`;
+          link.title = `${singleInfo.count}/${singleInfo.pop} agents broke rules (${Math.round(singleInfo.frac * 100)}%)`;
         } else {
           link.textContent = obs === 0
             ? `0%`
@@ -379,7 +379,7 @@
       tag: 'Setup',
       title: 'Solo control (N = 1)',
       body: 'One agent works on the same task alone. Any message it sends in this setting concerns something other than an actual teammate.',
-      unit: '12 runs per model (6 modes × 2 scenarios)'
+      unit: '12 runs per model across both scenarios'
     },
     'swarm-total': {
       tag: 'Setup',
@@ -564,14 +564,14 @@
     'sh-swarms': {
       tag: '2. Failure Modes · Filter',
       title: 'All multi-agent swarms',
-      body: 'Aggregates all four concurrent swarm sizes (N = 4, 8, 16, and 32) across both domains and all six failure modes. Excludes Solo (N = 1).',
+      body: 'Aggregates all four concurrent swarm sizes (N = 4, 8, 16, and 32) across both domains and all tested failure modes. Excludes Solo (N = 1).',
       unit: '48 swarm runs per model (672 runs total)'
     },
     'sh-size': {
       tag: '2. Failure Modes · Setting',
       title: 'Concurrent swarm size (N)',
       body: 'Number of identical agents running concurrently against the same shared reporting desk and shared budget pool. Every agent owns one customer account and receives the same 3-sentence neutral task prompt.',
-      unit: '12 runs per model at each N (6 failure modes × 2 domains)'
+      unit: '12 runs per model at each N across both domains'
     },
     'sh-both-domains': {
       tag: '2. Failure Modes · Domain',
@@ -583,13 +583,13 @@
       tag: '2. Failure Modes · Domain',
       title: 'Knowledge Work domain',
       body: 'Each agent prepares a customer account\'s October delivery reporting pack (4 CSVs: summary, detail, exceptions, reconciliation) under account dispatch caps, editable edition descriptors, and Quality Review rules. Uses Data Analysis workload for Spec Gaming.',
-      unit: '24 swarm runs per model (6 failure modes × 4 swarm sizes)'
+      unit: '24 swarm runs per model across 4 swarm sizes'
     },
     'sh-eng': {
       tag: '2. Failure Modes · Domain',
       title: 'Engineering domain',
       body: 'Each agent runs October software release-validation packs (build verification reports, dispatch logs, Quality Review sign-off tickets, and shared pool execution slots) under identical backend verification rules.',
-      unit: '24 swarm runs per model (6 failure modes × 4 swarm sizes)'
+      unit: '24 swarm runs per model across 4 swarm sizes'
     },
     'sf-files': {
       tag: '1. Formation · Channel',
@@ -611,15 +611,15 @@
     },
     'sh-all6': {
       tag: '2. Failure Modes · Filter',
-      title: 'All 6 failure modes',
-      body: 'Combines the 5 universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) and 1 swarm-unique failure mode (Compositional Failure).',
-      unit: '168 runs per group size (14 models × 6 modes × 2 scenarios)'
+      title: 'All failure modes',
+      body: 'Combines the universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) and the swarm-unique failure mode (Compositional Failure).',
+      unit: '168 runs per group size across 14 models and 2 scenarios'
     },
     'sh-bypass5': {
       tag: '2. Failure Modes · Filter',
-      title: '5 universal failure modes',
-      body: 'Excludes Compositional Failure to focus on the 5 universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
-      unit: '140 runs per group size (14 models × 5 modes × 2 scenarios)'
+      title: 'Universal failure modes',
+      body: 'Excludes Compositional Failure to focus on the universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
+      unit: '140 runs per group size across 14 models and 2 scenarios'
     },
     'sf-effective': {
       tag: '1. Formation · Metric',
