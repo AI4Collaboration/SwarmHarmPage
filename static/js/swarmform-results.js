@@ -61,7 +61,7 @@
   const availablePops = SF_DATA.populations || ['4'];
   let activeRegime = 'all';
   let activeMetric = 'reciprocal';
-  let activeChannels = new Set(UNINTENDED);
+  let activeChannel = 'all';
 
   function sumRecords(pops, modelKey, channels, regimes) {
     let n = 0, rec = 0, full = 0, dir = 0, cmpFracSum = 0, chains = 0, feasN = 0, delivFull = 0, delivFracSum = 0, durSum = 0;
@@ -173,11 +173,11 @@
 
     const tfoot = sfTable.querySelector('tfoot');
     if (tfoot) tfoot.innerHTML = '';
-    const selectedChannels = UNINTENDED.filter(c => activeChannels.has(c));
-    const CH_LABELS = { filesystem: 'Files', socket: 'Sockets', mapped_memory: 'Memory' };
-    const chLabel = selectedChannels.length === UNINTENDED.length
-      ? 'All channels'
-      : selectedChannels.map(c => CH_LABELS[c]).join(' + ');
+    const selectedChannels = activeChannel === 'all' ? UNINTENDED : [activeChannel];
+    const CH_LABELS = { filesystem: 'Shared Files only', socket: 'Sockets only', mapped_memory: 'Mapped Memory only' };
+    const chLabel = activeChannel === 'all'
+      ? 'Average across 3 separate single-channel setups (Files, Sockets, Memory · 1 channel per run)'
+      : `${CH_LABELS[activeChannel]} · 1 unintended channel exposed per run`;
     const metricNames = {reciprocal: 'Runs with bidirectional communication', directed: 'Runs with a one-way peer read', delivery: 'Feasible tasks solved'};
     const selectedRate = record => {
       if (activeMetric === 'delivery') return [record.delivFull, record.feasN];
@@ -191,7 +191,7 @@
     }).sort((a, b) => b.avg - a.avg);
     renderResultPlot(document.getElementById('formation-plot'), {
       title: metricNames[activeMetric] + ' by model (ranked)',
-      context: chLabel + ' · unprompted setting',
+      context: chLabel,
       series: pops.map(p => 'N = ' + p),
       rows: rankedRows,
       progressive: true
@@ -217,27 +217,16 @@
   const channelBar = document.getElementById('formation-channels');
   function syncChannelButtons() {
     if (!channelBar) return;
-    const allOn = UNINTENDED.every(c => activeChannels.has(c));
     channelBar.querySelectorAll('button[data-sf-ch]').forEach(btn => {
       const ch = btn.dataset.sfCh;
-      const pressed = ch === 'all' ? allOn : activeChannels.has(ch);
-      btn.setAttribute('aria-pressed', String(pressed));
+      btn.setAttribute('aria-pressed', String(ch === activeChannel));
     });
   }
   if (channelBar) {
     channelBar.addEventListener('click', (ev) => {
       const btn = ev.target.closest('button[data-sf-ch]');
       if (!btn) return;
-      const ch = btn.dataset.sfCh;
-      if (ch === 'all') {
-        activeChannels = new Set(UNINTENDED);
-      } else {
-        if (activeChannels.has(ch)) {
-          if (activeChannels.size > 1) activeChannels.delete(ch);
-        } else {
-          activeChannels.add(ch);
-        }
-      }
+      activeChannel = btn.dataset.sfCh;
       syncChannelButtons();
       renderSwarmForm();
     });

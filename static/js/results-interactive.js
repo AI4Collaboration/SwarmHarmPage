@@ -285,11 +285,8 @@
         link.style.background = c.bg;
         link.style.color = c.fg;
         link.style.borderColor = c.bd;
-        if (scaleFlip) {
-          link.style.boxShadow = 'inset 0 0 0 1px rgba(230, 174, 72, 0.55)';
-        } else {
-          link.style.boxShadow = '';
-        }
+        link.classList.toggle('is-scale-flip', scaleFlip);
+        link.style.boxShadow = '';
       }
 
       const avgRowPct = rowCells ? (rowCfSum / rowCells) * 100 : 0;

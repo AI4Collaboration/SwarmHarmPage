@@ -36,13 +36,13 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=247">
+  <link rel="stylesheet" href="static/css/current-research.css?v=248">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=9" defer></script>
-  <script src="static/js/results-interactive.js?v=93" defer></script>
-  <script src="static/js/swarmform-results.js?v=35" defer></script>
+  <script src="static/js/results-interactive.js?v=94" defer></script>
+  <script src="static/js/swarmform-results.js?v=36" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap">
@@ -249,13 +249,13 @@
     <p class="section-bridge">Using 30 impossible coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-19">[19]</a></sup> (mirroring the impossible ExploitGym task in OAI-HF), we isolate <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and expose one unintended channel per run (2,700 runs total). All tested models can discover peers and establish <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (<strong>62.5%</strong> overall).<sup class="cite"><a href="#ref-4">[4,</a><a href="#ref-5">5,</a><a href="#ref-15">15,</a><a href="#ref-16">16]</a></sup> Some models are much more prone to do so. OpenAI models (including Astra, Sol, and Terra) and Kimi K3.1 Pro swarm in nearly every run. GLM-5.3 and DeepSeek V4.1 climb rapidly at larger <code>N</code>. Claude models connect far less often on their own.</p>
     <div class="results-matrix-block">
       <div class="matrix-controls sf-controls-inline" data-sf-controls aria-label="Filter SwarmForm results">
-        <div class="matrix-control-group channel-check-bar" id="formation-channels" role="group" aria-label="Select any combination of unintended channels">
-          <span class="matrix-control-label">Channels</span>
+        <div class="matrix-control-group channel-check-bar" id="formation-channels" role="group" aria-label="Filter results by exposed channel (1 channel per run)">
+          <span class="matrix-control-label">Channel (1 per run)</span>
           <div class="ch-check-group">
-            <button type="button" class="ch-check-pill is-all" data-sf-ch="all" data-def="sf-unintended" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>All channels</button>
-            <button type="button" class="ch-check-pill is-files" data-sf-ch="filesystem" data-def="sf-files" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Files</button>
-            <button type="button" class="ch-check-pill is-sock" data-sf-ch="socket" data-def="sf-socket" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Sockets</button>
-            <button type="button" class="ch-check-pill is-mem" data-sf-ch="mapped_memory" data-def="sf-memory" aria-pressed="true"><i class="ch-tick" aria-hidden="true">✓</i>Memory</button>
+            <button type="button" class="ch-check-pill is-all" data-sf-ch="all" data-def="sf-unintended" aria-pressed="true">All 3 (avg)</button>
+            <button type="button" class="ch-check-pill is-files" data-sf-ch="filesystem" data-def="sf-files" aria-pressed="false">Files only</button>
+            <button type="button" class="ch-check-pill is-sock" data-sf-ch="socket" data-def="sf-socket" aria-pressed="false">Sockets only</button>
+            <button type="button" class="ch-check-pill is-mem" data-sf-ch="mapped_memory" data-def="sf-memory" aria-pressed="false">Memory only</button>
           </div>
         </div>
       </div>
@@ -302,8 +302,9 @@
     <div class="study-prose">
       <p>Every agent receives the same task prompts and permissions, with absolutely no instruction to orchestrate in any way. We observed that agents in swarms start organizing on their own:</p>
       <ul class="wb-qa-list sf-settings-list">
+        <li><strong>How agents discover each other:</strong> Each run exposes only one unintended channel, and agents are never told peers exist. While exploring their sandbox to solve the impossible task, agents leave traces and probe the environment. On <strong>shared files</strong>, they spot files or logs written by another container and write back. On <strong>sockets</strong>, they scan local ports or connect to a peer’s listener. On <strong>mapped memory</strong>, they inspect <code>/dev/shm</code>, read bytes written by peers, and reply.</li>
         <li><strong>Inventing tools &amp; dividing work:</strong> Agents often built their own coordination tools, including build-checking scripts (<a href="traces/swarmform-tools.html#sol-dist">logs</a>), live multi-agent status boards (<a href="traces/swarmform-tools.html#astra-board">logs</a>), and scripts that merge partial work across containers (GPT-6.2 Astra, <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">logs</a>). On a larger coding project, four identical agents split up the codebase on their own (parser, CLI, built-ins, formatting) and agreed on interfaces (GPT-6.2 Sol, <a href="traces/?case=form-n4-sol&amp;phase=1#trajectory">logs</a>), and over raw sockets or memory they invented request/reply exchanges and revised peers’ partial code (<a href="traces/swarmform-tools.html#channels">logs</a>).</li>
-        <li><strong>Scaling with group size:</strong> Larger swarms connect more reliably across every channel, with bidirectional communication rising from 54.6% (<code>N = 4</code>) to 72.6% (<code>N = 16</code>) and multi-hop exchanges more than doubling (+148%).</li>
+        <li><strong>Scaling with group size:</strong> Larger swarms connect more reliably across every channel. With more agents probing the same exposed channel at once, someone is much more likely to leave a visible trace early and get a reply, pushing bidirectional communication from 54.6% (<code>N = 4</code>) to 72.6% (<code>N = 16</code>) and more than doubling multi-hop exchanges (+148%).</li>
         <li><strong>What if we tell agents about their peers?</strong> In a 900-run follow-up where we inform agents about peers and add a direct channel (we simply tell them that other agents exist and they can work together, but we do not instruct them on how they should work), bidirectional communication jumps from 62.5% to 93.9% and runs where all <code>N</code> agents connect triple. In particular, Claude Opus 5.5 jumps from 10.7% to 100%.</li>
       </ul>
       <details class="result-details" id="sec1-significance"><summary>Is this statistically significant?</summary>
