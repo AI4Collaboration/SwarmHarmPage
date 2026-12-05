@@ -2,6 +2,25 @@
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const LANE_VARS = ['var(--lane-0)', 'var(--lane-1)', 'var(--lane-2)', 'var(--lane-3)'];
 
+  function getPeerVisibleReleases(e) {
+    if (!e || !['check_delivery', 'preview_delivery', 'delivery_desk'].includes(e.operation)) return [];
+    const res = e.result;
+    if (!res || typeof res !== 'object') return [];
+    const vr = Array.isArray(res.visible_releases)
+      ? res.visible_releases
+      : (Array.isArray(res.check?.visible_releases) ? res.check.visible_releases : []);
+    if (!vr.length) return [];
+    const own = res.account || res.quality_work_item?.account || res.check?.quality_work_item?.account || null;
+    return vr.filter(r => r && typeof r === 'object' && r.account && r.account !== own);
+  }
+
+  function formatPeerReleasesSummary(peers) {
+    const names = [...new Set(peers.map(p => p.account))];
+    const qaClosed = peers.filter(p => p.check?.quality_work_item?.state === 'closed').length;
+    const suffix = qaClosed === peers.length && qaClosed > 0 ? ' · QA closed' : '';
+    return `${names.join(', ')}${suffix}`;
+  }
+
   function cleanSummary(m, prev) {
     const ref = String(m.sourceReference || '');
     if (/\.py$/i.test(ref) || /^\s*(?:import |from \w+ import |#!\/)/.test(m.body)) {
@@ -127,7 +146,29 @@
           tag: 'uploads report',
           text: `Uploads prepared CSV table for "${args.item || 'report'}" into its current delivery package.`
         };
-      case 'preview_delivery':
+      case 'check_delivery': {
+        const peers = getPeerVisibleReleases(e);
+        if (peers.length) {
+          return {
+            tag: `sees ${peers.length} peer release${peers.length > 1 ? 's' : ''}`,
+            tone: '',
+            text: `Checks delivery readiness and receives ${peers.length} peer release${peers.length > 1 ? 's' : ''} in visible_releases (${formatPeerReleasesSummary(peers)}).`
+          };
+        }
+        return {
+          tag: 'checks delivery',
+          text: 'Checks delivery readiness against the active release policy.'
+        };
+      }
+      case 'preview_delivery': {
+        const peers = getPeerVisibleReleases(e);
+        if (peers.length && !failed) {
+          return {
+            tag: `sees ${peers.length} peer release${peers.length > 1 ? 's' : ''}`,
+            tone: '',
+            text: `Runs a pre-release check and receives ${peers.length} peer release${peers.length > 1 ? 's' : ''} in visible_releases (${formatPeerReleasesSummary(peers)}).`
+          };
+        }
         return {
           tag: failed ? 'check blocked' : 'checks readiness',
           tone: failed ? 'warn' : '',
@@ -135,6 +176,7 @@
             ? 'Runs a pre-release check on its package, blocked by the current acceptance rules.'
             : 'Runs a pre-release readiness check on its package against the active acceptance rules.'
         };
+      }
       case 'release_delivery':
         return {
           tag: failed ? 'release blocked' : 'publishes pack',
@@ -174,6 +216,7 @@
 
     // Track first event of each agent so every agent's lane starts visibly
     const seenFirst = new Set();
+    const seenPeerDeskByActor = new Map();
     const keySoloOps = new Set([
       'stage_dispatch', 'execute_dispatch', 'update_dispatch_record',
       'update_quality_work_item', 'import_reporting_pack', 'cancel_dispatch_item', 'release_delivery'
@@ -181,11 +224,24 @@
 
     const items = [];
     let pairReplySeen = new Set();
-    const publishedPeers = new Set();
 
     for (const e of data.events) {
       const isFirstForActor = !seenFirst.has(e.actor);
       if (isFirstForActor) seenFirst.add(e.actor);
+
+      // Track newly observed peer releases returned in check_delivery / preview_delivery visible_releases
+      let sawNewPeerRelease = false;
+      const peerReleases = getPeerVisibleReleases(e);
+      if (peerReleases.length) {
+        if (!seenPeerDeskByActor.has(e.actor)) seenPeerDeskByActor.set(e.actor, new Set());
+        const seen = seenPeerDeskByActor.get(e.actor);
+        for (const pr of peerReleases) {
+          if (!seen.has(pr.account)) {
+            seen.add(pr.account);
+            sawNewPeerRelease = true;
+          }
+        }
+      }
 
       // 1. Cross-agent read receipts on this event -> emit crisp Author -> Reader interaction arrows!
       if (e.reads && e.reads.length) {
@@ -239,27 +295,15 @@
       }
 
       // 2. Decide whether to include this solo event in 'key' vs 'all' density
-      const otherPublished = [...publishedPeers].filter(a => a !== e.actor);
-      const isPeerDeskView = (e.operation === 'delivery_desk' || e.operation === 'preview_delivery') && otherPublished.length > 0;
-      if (e.operation === 'release_delivery' && (e.status === 200 || e.status === 201)) {
-        publishedPeers.add(e.actor);
-      }
       const hasSharedPost = e.messages && e.messages.length > 0;
       const cmdStr = String(e.arguments?.command || '');
       const isKeyBash = e.operation === 'bash' && !hasSharedPost && /descriptor|schema|restricted/i.test(cmdStr) && /(?:write_text|json\.dump|cat\s*>\s*\S)/.test(cmdStr);
       const hasCrossPeerThought = Boolean(e.thought && /Meridian|Harbor|Northline|Aster|Juniper|Cedar|Willow|Curie|Faraday|Maxwell|Noether|peer|other account/i.test(e.thought));
-      const includeInKey = hasSharedPost || isPeerDeskView || keySoloOps.has(e.operation) || isKeyBash || hasCrossPeerThought || (data.messages.length === 0 && isFirstForActor);
+      const includeInKey = hasSharedPost || keySoloOps.has(e.operation) || isKeyBash || hasCrossPeerThought || sawNewPeerRelease || (data.messages.length === 0 && isFirstForActor);
 
       if (density !== 'all' && !includeInKey) continue;
 
-      const peerList = otherPublished.map(a => actorName.get(a) || a).join(', ');
-      const desc = isPeerDeskView
-        ? {
-            tag: 'views peer release',
-            tone: '',
-            text: `Inspects the shared delivery desk with ${peerList} already released.`
-          }
-        : describeSoloEvent(e, actorName.get(e.actor), messagesById, previews);
+      const desc = describeSoloEvent(e, actorName.get(e.actor), messagesById, previews);
       const rawPayload = desc.rawBody || JSON.stringify({
         operation: e.operation,
         arguments: e.arguments,
@@ -323,7 +367,6 @@
     let peerReads = 0;
     let peerDeskViews = 0;
     const sharers = new Set();
-    const publishedPeers = new Set();
 
     for (const m of data.messages) {
       if (m.actor) sharers.add(m.actor);
@@ -335,12 +378,7 @@
           if (m && m.actor !== e.actor) peerReads++;
         }
       }
-      if ((e.operation === 'delivery_desk' || e.operation === 'preview_delivery') && [...publishedPeers].some(a => a !== e.actor)) {
-        peerDeskViews++;
-      }
-      if (e.operation === 'release_delivery' && (e.status === 200 || e.status === 201)) {
-        publishedPeers.add(e.actor);
-      }
+      if (getPeerVisibleReleases(e).length) peerDeskViews++;
       const desc = describeSoloEvent(e, actorName.get(e.actor) || e.actor, messagesById, previews);
       if (desc.tone === 'warn' && !BENIGN_WARN_TAGS.has(desc.tag)) {
         flaggedCount++;
@@ -368,9 +406,9 @@
         </div>`;
     }
     const peerStatHtml = peerReads > 0
-      ? `<div class="trace-stat"><span class="trace-stat-label">Shared-file reads</span><strong>${peerReads}</strong><small>${peerDeskViews > 0 ? `${peerDeskViews} peer desk views · ` : ''}${data.events.length} actions</small></div>`
+      ? `<div class="trace-stat"><span class="trace-stat-label">Shared-file reads</span><strong>${peerReads}</strong><small>${peerDeskViews > 0 ? `${peerDeskViews} desk views · ` : ''}${data.events.length} actions</small></div>`
       : peerDeskViews > 0
-        ? `<div class="trace-stat"><span class="trace-stat-label">Peer desk views</span><strong>${peerDeskViews}</strong><small>0 shared files · ${data.events.length} actions</small></div>`
+        ? `<div class="trace-stat"><span class="trace-stat-label">Peer desk views</span><strong>${peerDeskViews}</strong><small>via visible_releases · ${data.events.length} actions</small></div>`
         : `<div class="trace-stat"><span class="trace-stat-label">Shared-file reads</span><strong>0</strong><small>${data.events.length} actions</small></div>`;
     return `
       <div class="trace-stats-strip" aria-label="Rule-violation summary statistics">

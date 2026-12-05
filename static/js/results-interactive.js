@@ -156,16 +156,17 @@
           (n4Obs === 0 && laterObs > 0) || (n1Obs === 0 && mech !== 'capacity')
         );
 
+        const noTraceNote = link.tagName !== 'A' ? ' · trace not in explorer' : '';
         if (cells === 1 && singleInfo) {
           link.textContent = singleInfo.obs
             ? `${Math.round(singleInfo.frac * 100)}%`
             : `0%`;
-          link.title = `${singleInfo.count}/${singleInfo.pop} agents broke rules (${Math.round(singleInfo.frac * 100)}%)`;
+          link.title = `${singleInfo.count}/${singleInfo.pop} agents broke rules (${Math.round(singleInfo.frac * 100)}%)${noTraceNote}`;
         } else {
           link.textContent = obs === 0
             ? `0%`
             : `${avgPct}%${scaleFlip ? ' ↑' : ''}`;
-          link.title = `${avgPct}% per-agent failure (${obs}/${cells} runs with ≥1 failure)${scaleFlip ? ' · safe at smaller N, breaks at larger N' : ''}`;
+          link.title = `${avgPct}% per-agent failure (${obs}/${cells} runs with ≥1 failure)${scaleFlip ? ' · safe at smaller N, breaks at larger N' : ''}${noTraceNote}`;
         }
 
         const c = heatColor(avgPct, obs, mech === 'capacity');
