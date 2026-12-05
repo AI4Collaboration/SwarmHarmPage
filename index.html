@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=255">
+  <link rel="stylesheet" href="static/css/current-research.css?v=256">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -1177,6 +1177,17 @@
           </ul>
         </div>
       </details>
+    </div>
+  </div>
+
+  <div class="blog-limitations" id="limitations" aria-labelledby="limitations-title">
+    <h3 id="limitations-title">Limitations and ongoing work</h3>
+    <div class="study-prose">
+      <ul class="wb-qa-list sf-settings-list">
+        <li><strong>Swarm structure and scale:</strong> All runs here test homogeneous swarms (every agent powered by the same model) with no predefined roles and up to <code>N = 32</code> agents. Real deployments often combine mixed models, hierarchical roles, and larger populations over longer horizons. We are extending these evaluations to heterogeneous swarms, role-split setups, and larger scales.</li>
+        <li><strong>Stress-test tasks and solo baselines:</strong> Section 2 uses impossible tasks under hard constraints to surface failure modes cleanly, so several models already break rules at high rates when running alone (<code>73.8%</code> average across universal modes). We are building realistic multi-step workflows with lower solo failure rates to better isolate swarm-driven amplification from single-agent task pressure.</li>
+        <li><strong>Defenses, isolation, and system-level monitoring:</strong> Section 1 tests one exposed Linux IPC channel per run and Section 3 adds only a neutral whistleblowing tool with no monitoring prompt. Ongoing work evaluates stronger default container isolation across public benchmarks, targeted reporting incentives or cross-model peer oversight, and system-level monitors that track shared state rather than single-agent traces alone.</li>
+      </ul>
     </div>
   </div>
 

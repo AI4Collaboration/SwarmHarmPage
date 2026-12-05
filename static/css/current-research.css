@@ -4937,6 +4937,19 @@ section.life-half {
 .wb-qa-list li + li {
   margin-top: 0 !important;
 }
+.blog-limitations {
+  margin: 36px 0 22px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 86px;
+}
+.blog-limitations h3 {
+  margin: 0 0 12px;
+  font-family: var(--editorial);
+  font-size: clamp(19px, 1.8vw, 22px);
+  font-weight: 700;
+  color: var(--text);
+}
 .blog-references {
   margin: 30px 0 16px !important;
   padding-top: 0 !important;
