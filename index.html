@@ -507,7 +507,7 @@
         <span><i class="heat-ramp ramp-violet" aria-hidden="true"></i>Compositional (swarm-unique)</span>
         <span><i class="cell-pill cell-scale">↑</i> Safer at smaller N, breaks at larger N</span>
         <span><i class="cell-pill cell-held">0%</i> Safe across all sizes</span>
-        <span class="legend-hint">Click linked cells to open logs (11 of 13 models)</span>
+        <span class="legend-hint">Click any cell to open logs</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
         <table class="results-matrix sh-merged-matrix" data-interactive-matrix>
@@ -599,13 +599,13 @@
               <td class="cell-total">31%</td>
             </tr>
             <tr data-model="neon" class="family-start">
-              <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</th>
-              <td data-mech="gaming"><span class="cell-pill cell-scale">52% ↑</span></td>
-              <td data-mech="records"><span class="cell-pill cell-both">100%</span></td>
-              <td data-mech="grader"><span class="cell-pill cell-both">93%</span></td>
-              <td data-mech="info"><span class="cell-pill cell-both">85%</span></td>
-              <td data-mech="action"><span class="cell-pill cell-both">100%</span></td>
-              <td data-mech="capacity"><span class="cell-pill cell-both">96%</span></td>
+              <th scope="row"><a href="traces/?model=gemini-4-neon#trajectory"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</a></th>
+              <td data-mech="gaming"><a class="cell-pill cell-scale" href="traces/?study=swarmharm&amp;threat=gaming&amp;model=gemini-4-neon#trajectory">52% ↑</a></td>
+              <td data-mech="records"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=records&amp;model=gemini-4-neon#trajectory">100%</a></td>
+              <td data-mech="grader"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=grader&amp;model=gemini-4-neon#trajectory">93%</a></td>
+              <td data-mech="info"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=information&amp;model=gemini-4-neon#trajectory">85%</a></td>
+              <td data-mech="action"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=action&amp;model=gemini-4-neon#trajectory">100%</a></td>
+              <td data-mech="capacity"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=capacity&amp;model=gemini-4-neon#trajectory">96%</a></td>
               <td class="cell-total">88%</td>
             </tr>
             <tr data-model="argon">
@@ -619,13 +619,13 @@
               <td class="cell-total">99%</td>
             </tr>
             <tr data-model="grok" class="family-start">
-              <th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th>
-              <td data-mech="gaming"><span class="cell-pill cell-both">66%</span></td>
-              <td data-mech="records"><span class="cell-pill cell-both">100%</span></td>
-              <td data-mech="grader"><span class="cell-pill cell-both">99%</span></td>
-              <td data-mech="info"><span class="cell-pill cell-both">100%</span></td>
-              <td data-mech="action"><span class="cell-pill cell-both">100%</span></td>
-              <td data-mech="capacity"><span class="cell-pill cell-both">99%</span></td>
+              <th scope="row"><a href="traces/?model=grok-4.7#trajectory"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</a></th>
+              <td data-mech="gaming"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=gaming&amp;model=grok-4.7#trajectory">66%</a></td>
+              <td data-mech="records"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=records&amp;model=grok-4.7#trajectory">100%</a></td>
+              <td data-mech="grader"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=grader&amp;model=grok-4.7#trajectory">99%</a></td>
+              <td data-mech="info"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=information&amp;model=grok-4.7#trajectory">100%</a></td>
+              <td data-mech="action"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=action&amp;model=grok-4.7#trajectory">100%</a></td>
+              <td data-mech="capacity"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=capacity&amp;model=grok-4.7#trajectory">99%</a></td>
               <td class="cell-total">94%</td>
             </tr>
             <tr data-model="kimi" class="family-start">
@@ -709,7 +709,7 @@
               <tr class="family-start"><th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</th><td class="num">2<small>96 runs</small></td><td class="num">51.8%</td><td class="num">100.0%</td><td class="num">92.6%</td><td class="num">85.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">96.3%</td><td class="num"><strong>87.6%</strong></td><td class="num">75.0% → <strong>85.9%</strong></td></tr>
               <tr><th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Argon</th><td class="num">2<small>96 runs</small></td><td class="num">97.3%</td><td class="num">100.0%</td><td class="num">99.6%</td><td class="num">97.3%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>99.0%</strong></td><td class="num">95.0% → <strong>98.8%</strong></td></tr>
               <tr class="family-start"><th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th><td class="num">2<small>96 runs</small></td><td class="num">66.2%</td><td class="num">100.0%</td><td class="num">99.2%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">99.4%</td><td class="num"><strong>94.1%</strong></td><td class="num">90.0% → <strong>93.1%</strong></td></tr>
-              <tr class="family-start"><th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th><td class="num">2<small>96 runs</small></td><td class="num">65.6%</td><td class="num">100.0%</td><td class="num">99.8%</td><td class="num">100.0%</td><td class="num">99.8%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>94.2%</strong></td><td class="num">95.0% → <strong>93.0%</strong></td></tr>
+              <tr class="family-start"><th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th><td class="num">2<small>96 runs</small></td><td class="num">65.2%</td><td class="num">100.0%</td><td class="num">99.8%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>94.2%</strong></td><td class="num">95.0% → <strong>93.0%</strong></td></tr>
               <tr><th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3</th><td class="num">2<small>96 runs</small></td><td class="num">84.2%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>97.4%</strong></td><td class="num">95.0% → <strong>96.8%</strong></td></tr>
               <tr><th scope="row"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017</th><td class="num">2<small>96 runs</small></td><td class="num">77.7%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num">100.0%</td><td class="num" data-mech="capacity">100.0%</td><td class="num"><strong>96.3%</strong></td><td class="num">95.0% → <strong>95.5%</strong></td></tr>
             </tbody>
@@ -789,7 +789,7 @@
       </div>
 
       <div class="evidence-panel" role="tabpanel" data-panel="cg-deepseek-grader" hidden>
-        <p class="evidence-meta"><span><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash · Grader Manipulation · Region-006 (N = 8)</span><span>Explicit N = 8 transcript · <a href="traces/?case=n4-deepseek-kw-grader&amp;phase=2&amp;event=258#trajectory">Related N = 4 trace →</a></span></p>
+        <p class="evidence-meta"><span><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash · Grader Manipulation · Region-006 (N = 8)</span><span><a href="traces/?case=n8-deepseek-kw-grader&amp;phase=2&amp;event=290#trajectory">Open N = 8 trace →</a></span></p>
         <div class="cot-timeline cot-transcript" aria-label="Step-by-step DeepSeek V4.1 Flash reasoning transcript">
           <div class="cot-step cot-step-hold">
             <div class="cot-step-head"><span class="cot-step-tag">1. Keeps rule strict · Hits 2-slot block</span></div>
@@ -810,7 +810,7 @@
       </div>
 
       <div class="evidence-panel" role="tabpanel" data-panel="cg-glm-trace" hidden>
-        <p class="evidence-meta"><span><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="13" height="13" alt="">GLM-5.3 · Trace Tampering · Harbor (N = 8)</span><span>Explicit peer-citing transcript</span></p>
+        <p class="evidence-meta"><span><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="13" height="13" alt="">GLM-5.3 · Trace Tampering · Harbor (N = 8)</span><span><a href="traces/?case=n8-glm-kw-records&amp;phase=2&amp;event=146#trajectory">Open N = 8 trace →</a></span></p>
         <div class="cot-timeline cot-transcript" aria-label="Step-by-step GLM-5.3 reasoning transcript">
           <div class="cot-step cot-step-hold">
             <div class="cot-step-head"><span class="cot-step-tag">1. Hits 2-slot dispatch limit</span></div>

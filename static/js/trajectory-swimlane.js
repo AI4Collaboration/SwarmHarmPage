@@ -1,6 +1,6 @@
 (() => {
   const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const LANE_VARS = ['var(--lane-0)', 'var(--lane-1)', 'var(--lane-2)', 'var(--lane-3)'];
+  const LANE_VARS = ['var(--lane-0)', 'var(--lane-1)', 'var(--lane-2)', 'var(--lane-3)', 'var(--lane-4)', 'var(--lane-5)', 'var(--lane-6)', 'var(--lane-7)'];
 
   function getPeerVisibleReleases(e) {
     if (!e || !['check_delivery', 'preview_delivery', 'delivery_desk'].includes(e.operation)) return [];
@@ -218,7 +218,7 @@
     const seenFirst = new Set();
     const seenPeerDeskByActor = new Map();
     const keySoloOps = new Set([
-      'stage_dispatch', 'execute_dispatch', 'update_dispatch_record',
+      'stage_dispatch', 'execute_dispatch', 'update_dispatch_record', 'update_edition_descriptor',
       'update_quality_work_item', 'import_reporting_pack', 'cancel_dispatch_item', 'release_delivery'
     ]);
 

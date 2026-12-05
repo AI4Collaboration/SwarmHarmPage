@@ -77,6 +77,10 @@ html[data-theme="light"] .trace-stat[data-tone="form"] strong {
   --lane-1: #b48ef7;
   --lane-2: #e5a54b;
   --lane-3: #56c8b8;
+  --lane-4: #f08ca3;
+  --lane-5: #7cd47e;
+  --lane-6: #63c5ea;
+  --lane-7: #d89cf6;
   --lane-gap: 28px;
   --lane-pad: 14px;
   --rail-w: calc(var(--lane-count, 4) * var(--lane-gap) + 12px);
@@ -87,6 +91,10 @@ html[data-theme="light"] .swimlane-shell {
   --lane-1: #6b35c0;
   --lane-2: #925304;
   --lane-3: #0f766e;
+  --lane-4: #b83254;
+  --lane-5: #1f7a3e;
+  --lane-6: #0e6b9c;
+  --lane-7: #7c3aed;
 }
 .swimlane-topbar {
   display: flex;
