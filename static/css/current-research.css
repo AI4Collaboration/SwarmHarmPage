@@ -6186,6 +6186,23 @@ section.institutions[hidden] {
 .wb-rk-barwrap {
   gap: 14px !important;
 }
+@media (max-width: 640px) {
+  .wb-rank-table th.wb-rk-model {
+    max-width: 146px;
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .wb-rk-barwrap {
+    grid-template-columns: minmax(150px, 1fr) !important;
+    gap: 5px !important;
+  }
+  .wb-rk-cnt {
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 11.5px;
+  }
+}
 
 
 

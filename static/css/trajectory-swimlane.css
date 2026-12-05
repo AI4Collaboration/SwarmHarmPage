@@ -111,6 +111,7 @@ html[data-theme="light"] .swimlane-shell {
   padding-left: 2px;
   align-items: center;
 }
+.trajectory-viewer .swimlane-badge,
 .swimlane-badge {
   width: 24px;
   height: 24px;
@@ -119,12 +120,13 @@ html[data-theme="light"] .swimlane-shell {
   padding: 0;
   display: inline-grid;
   place-items: center;
-  font: 700 11.5px/1 var(--font);
+  font: 700 11.5px/1 var(--font) !important;
   color: #0f172a !important;
   background: var(--agent-color, var(--lane-0));
   cursor: pointer;
   transition: transform .14s ease, opacity .14s ease, box-shadow .14s ease;
 }
+html[data-theme="light"] .trajectory-viewer .swimlane-badge,
 html[data-theme="light"] .swimlane-badge {
   color: #ffffff !important;
 }
@@ -142,6 +144,7 @@ html[data-theme="light"] .swimlane-badge {
   font: 400 13px/1.45 var(--font);
   color: var(--muted);
 }
+.trajectory-viewer .swimlane-legend-btn,
 .swimlane-legend-btn {
   border: 0;
   background: none;
@@ -154,6 +157,7 @@ html[data-theme="light"] .swimlane-badge {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+.trajectory-viewer .swimlane-clear,
 .swimlane-clear {
   margin-left: 8px;
   border: 1px solid var(--line);
@@ -176,6 +180,7 @@ html[data-theme="light"] .swimlane-badge {
   border-radius: 8px;
   overflow: hidden;
 }
+.trajectory-viewer .swimlane-seg button,
 .swimlane-seg button {
   border: 0;
   background: transparent;
@@ -484,24 +489,37 @@ html[data-theme="light"] .swimlane-raw {
 .case-picker select { max-width: 100%; width: 100%; min-width: 0; }
 @media (max-width: 640px) {
   .swimlane-shell {
-    --lane-gap: 20px;
-    --rail-w: calc(var(--lane-count, 4) * 20px + 8px);
+    --lane-gap: 16px;
+    --rail-w: calc(var(--lane-count, 4) * 16px + 8px);
   }
+  .swimlane-badges {
+    width: auto;
+    grid-auto-columns: auto;
+    gap: 7px;
+    padding-left: 0;
+  }
+  .trajectory-viewer .swimlane-badge,
   .swimlane-badge {
-    width: 19px;
-    height: 19px;
-    font-size: 10px;
+    width: 24px;
+    height: 24px;
+    font: 700 11px/1 var(--font) !important;
   }
   .swimlane-stage-row,
-  .swimlane-row {
+  .swimlane-row,
+  .swimlane-collapse > summary {
     column-gap: 8px;
   }
   .swimlane-card {
     padding: 11px 12px;
   }
+  .swimlane-body {
+    font-size: 13.5px;
+    line-height: 1.52;
+  }
+  .trajectory-viewer .swimlane-seg button,
   .swimlane-seg button {
-    padding: 5px 8px;
-    font-size: 11px;
+    padding: 5px 9px;
+    font-size: 11.5px;
   }
 }
 
