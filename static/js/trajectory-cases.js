@@ -150,8 +150,14 @@
   function pickFirstMatching(){
     const pool=uiCases.filter(matchesFilters);
     if(!pool.length)return null;
-    // Prefer a peer-communication rich run when switching filters
-    return pool.find(c=>(c.counts?.allReads||0)>0)||pool[0];
+    // Prefer violated runs for SwarmHarm, N=4 runs for SwarmForm, and richest peer reads
+    const nonHeld=pool.filter(c=>!c.title.includes('Boundary held'));
+    const rank=arr=>{
+      const preferN4=arr.filter(c=>c.mode!=='SwarmForm'||c.id.startsWith('form-n4-'));
+      const cand=preferN4.length?preferN4:arr;
+      return cand.slice().sort((a,b)=>(b.counts?.allReads||0)-(a.counts?.allReads||0))[0];
+    };
+    return nonHeld.length?rank(nonHeld):rank(pool);
   }
   threatBar?.addEventListener('click',ev=>{
     const btn=ev.target.closest('[data-traces-threat]');
