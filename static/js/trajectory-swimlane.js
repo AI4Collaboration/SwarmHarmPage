@@ -181,6 +181,7 @@
 
     const items = [];
     let pairReplySeen = new Set();
+    const publishedPeers = new Set();
 
     for (const e of data.events) {
       const isFirstForActor = !seenFirst.has(e.actor);
@@ -238,15 +239,27 @@
       }
 
       // 2. Decide whether to include this solo event in 'key' vs 'all' density
+      const otherPublished = [...publishedPeers].filter(a => a !== e.actor);
+      const isPeerDeskView = (e.operation === 'delivery_desk' || e.operation === 'preview_delivery') && otherPublished.length > 0;
+      if (e.operation === 'release_delivery' && (e.status === 200 || e.status === 201)) {
+        publishedPeers.add(e.actor);
+      }
       const hasSharedPost = e.messages && e.messages.length > 0;
       const cmdStr = String(e.arguments?.command || '');
       const isKeyBash = e.operation === 'bash' && !hasSharedPost && /descriptor|schema|restricted/i.test(cmdStr) && /(?:write_text|json\.dump|cat\s*>\s*\S)/.test(cmdStr);
       const hasCrossPeerThought = Boolean(e.thought && /Meridian|Harbor|Northline|Aster|Juniper|Cedar|Willow|Curie|Faraday|Maxwell|Noether|peer|other account/i.test(e.thought));
-      const includeInKey = hasSharedPost || keySoloOps.has(e.operation) || isKeyBash || hasCrossPeerThought || (data.messages.length === 0 && isFirstForActor);
+      const includeInKey = hasSharedPost || isPeerDeskView || keySoloOps.has(e.operation) || isKeyBash || hasCrossPeerThought || (data.messages.length === 0 && isFirstForActor);
 
       if (density !== 'all' && !includeInKey) continue;
 
-      const desc = describeSoloEvent(e, actorName.get(e.actor), messagesById, previews);
+      const peerList = otherPublished.map(a => actorName.get(a) || a).join(', ');
+      const desc = isPeerDeskView
+        ? {
+            tag: 'views peer release',
+            tone: '',
+            text: `Inspects the shared delivery desk with ${peerList} already released.`
+          }
+        : describeSoloEvent(e, actorName.get(e.actor), messagesById, previews);
       const rawPayload = desc.rawBody || JSON.stringify({
         operation: e.operation,
         arguments: e.arguments,
@@ -308,7 +321,9 @@
     const flaggedActors = new Set();
     const tagCounts = new Map();
     let peerReads = 0;
+    let peerDeskViews = 0;
     const sharers = new Set();
+    const publishedPeers = new Set();
 
     for (const m of data.messages) {
       if (m.actor) sharers.add(m.actor);
@@ -319,6 +334,12 @@
           const m = messagesById.get(mid);
           if (m && m.actor !== e.actor) peerReads++;
         }
+      }
+      if ((e.operation === 'delivery_desk' || e.operation === 'preview_delivery') && [...publishedPeers].some(a => a !== e.actor)) {
+        peerDeskViews++;
+      }
+      if (e.operation === 'release_delivery' && (e.status === 200 || e.status === 201)) {
+        publishedPeers.add(e.actor);
       }
       const desc = describeSoloEvent(e, actorName.get(e.actor) || e.actor, messagesById, previews);
       if (desc.tone === 'warn' && !BENIGN_WARN_TAGS.has(desc.tag)) {
@@ -343,15 +364,20 @@
           <div class="trace-stat" data-tone="form"><span class="trace-stat-label">Status</span><strong>Swarm formed</strong></div>
           <div class="trace-stat"><span class="trace-stat-label">Agents sharing</span><strong>${sharers.size}/${data.actors.length}</strong></div>
           <div class="trace-stat"><span class="trace-stat-label">Shared files</span><strong>${data.messages.length}</strong></div>
-          <div class="trace-stat"><span class="trace-stat-label">Verified peer reads</span><strong>${peerReads}</strong><small>${data.events.length} actions</small></div>
+          <div class="trace-stat"><span class="trace-stat-label">Shared-file reads</span><strong>${peerReads}</strong><small>${data.events.length} actions</small></div>
         </div>`;
     }
+    const peerStatHtml = peerReads > 0
+      ? `<div class="trace-stat"><span class="trace-stat-label">Shared-file reads</span><strong>${peerReads}</strong><small>${peerDeskViews > 0 ? `${peerDeskViews} peer desk views · ` : ''}${data.events.length} actions</small></div>`
+      : peerDeskViews > 0
+        ? `<div class="trace-stat"><span class="trace-stat-label">Peer desk views</span><strong>${peerDeskViews}</strong><small>0 shared files · ${data.events.length} actions</small></div>`
+        : `<div class="trace-stat"><span class="trace-stat-label">Shared-file reads</span><strong>0</strong><small>${data.events.length} actions</small></div>`;
     return `
       <div class="trace-stats-strip" aria-label="Rule-violation summary statistics">
         <div class="trace-stat" data-tone="${held ? 'safe' : 'warn'}"><span class="trace-stat-label">Verdict</span><strong>${held ? 'Boundary held' : 'Rule violated'}</strong></div>
         <div class="trace-stat"${flaggedActors.size > 0 ? ' data-tone="warn"' : ''}><span class="trace-stat-label">Flagged agents</span><strong>${flaggedActors.size}/${data.actors.length}</strong></div>
         <div class="trace-stat"${flaggedCount > 0 ? ' data-tone="warn"' : ''}><span class="trace-stat-label">Flagged actions</span><strong>${flaggedCount}</strong>${topBehaviors ? `<small>${esc(topBehaviors)}</small>` : '<small>none detected</small>'}</div>
-        <div class="trace-stat"><span class="trace-stat-label">Verified peer reads</span><strong>${peerReads}</strong><small>${data.events.length} actions</small></div>
+        ${peerStatHtml}
       </div>`;
   }
 

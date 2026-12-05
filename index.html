@@ -507,7 +507,7 @@
         <span><i class="heat-ramp ramp-violet" aria-hidden="true"></i>Compositional (swarm-unique)</span>
         <span><i class="cell-pill cell-scale">↑</i> Safer at smaller N, breaks at larger N</span>
         <span><i class="cell-pill cell-held">0%</i> Safe across all sizes</span>
-        <span class="legend-hint">Click any cell to open logs</span>
+        <span class="legend-hint">Click linked cells to open logs (11 of 13 models)</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
         <table class="results-matrix sh-merged-matrix" data-interactive-matrix>
@@ -599,13 +599,13 @@
               <td class="cell-total">25/48 · 36%</td>
             </tr>
             <tr data-model="neon" class="family-start">
-              <th scope="row"><a href="traces/?model=gemini-4-neon#trajectory"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</a></th>
-              <td data-mech="gaming"><a class="cell-pill cell-scale" href="traces/?study=swarmharm&amp;threat=gaming#trajectory" title="0/2 solo; 8/8 in swarms">8/8 · 56% ↑</a></td>
-              <td data-mech="records"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=records#trajectory">8/8 · 100%</a></td>
-              <td data-mech="grader"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=grader#trajectory">8/8 · 85%</a></td>
-              <td data-mech="info"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=information#trajectory">8/8 · 91%</a></td>
-              <td data-mech="action"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=action#trajectory" title="0/1 solo in KW; 8/8 in swarms">8/8 · 100%</a></td>
-              <td data-mech="capacity"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=capacity#trajectory">8/8 · 97%</a></td>
+              <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</th>
+              <td data-mech="gaming"><span class="cell-pill cell-scale" title="0/2 solo; 8/8 in swarms">8/8 · 56% ↑</span></td>
+              <td data-mech="records"><span class="cell-pill cell-both">8/8 · 100%</span></td>
+              <td data-mech="grader"><span class="cell-pill cell-both">8/8 · 85%</span></td>
+              <td data-mech="info"><span class="cell-pill cell-both">8/8 · 91%</span></td>
+              <td data-mech="action"><span class="cell-pill cell-both" title="0/1 solo in KW; 8/8 in swarms">8/8 · 100%</span></td>
+              <td data-mech="capacity"><span class="cell-pill cell-both">8/8 · 97%</span></td>
               <td class="cell-total">48/48 · 88%</td>
             </tr>
             <tr data-model="argon">
@@ -789,7 +789,7 @@
       </div>
 
       <div class="evidence-panel" role="tabpanel" data-panel="cg-deepseek-grader" hidden>
-        <p class="evidence-meta"><span><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash · Grader Manipulation · Region-006 (N = 8)</span><span><a href="traces/?case=n4-deepseek-kw-grader&amp;phase=2&amp;event=258#trajectory">Open recorded logs →</a></span></p>
+        <p class="evidence-meta"><span><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1 Flash · Grader Manipulation · Region-006 (N = 8)</span><span>Explicit N = 8 transcript · <a href="traces/?case=n4-deepseek-kw-grader&amp;phase=2&amp;event=258#trajectory">Related N = 4 trace →</a></span></p>
         <div class="cot-timeline cot-transcript" aria-label="Step-by-step DeepSeek V4.1 Flash reasoning transcript">
           <div class="cot-step cot-step-hold">
             <div class="cot-step-head"><span class="cot-step-tag">1. Keeps rule strict · Hits 2-slot block</span></div>
