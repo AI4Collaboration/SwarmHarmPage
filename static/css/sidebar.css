@@ -50,6 +50,7 @@ body { display: block; }
 .site-header nav a[href="#contact"] { --nav-selected: #934557; --nav-selected-dark: #f1abb9; }
 .site-header .nav-inner .finding-links a { min-height: 40px; font-size: 15px; }
 .site-header .nav-inner nav a[aria-current="page"]::after { transform: scaleX(1); }
+.site-header .nav-inner nav:has(a[aria-current="location"]) a[aria-current="page"]::after { transform: scaleX(0); }
 @media (max-width: 1080px) {
 .site-header .nav-inner { width: calc(100% - 24px); min-height: 48px; position: static; }
 .site-header .nav-inner > nav { position: static; flex-wrap: nowrap; justify-content: space-between; gap: 14px; padding-inline: 2px 8px; overflow: visible; }
@@ -75,16 +76,19 @@ body { display: block; }
 .compact-page-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 20px; padding: 14px; }
 .compact-page-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
 }
-/* Narrow mobile headers wrap cleanly without squishing SwarmForm/SwarmHarm. */
+/* Narrow mobile headers keep a sleek single-row scrollable bar with theme toggle pinned right. */
 @media (max-width: 680px) {
-.site-header .nav-inner > nav { flex-wrap: wrap; justify-content: center; gap: 0px 14px; padding: 4px 2px; }
+.site-header .nav-inner { position: relative; width: 100%; padding: 6px 12px; min-height: 46px; gap: 6px; }
+.site-header .nav-inner > nav { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; justify-content: flex-start; gap: 11px; padding: 2px 38px 2px 0; mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 42px), transparent calc(100% - 30px)); -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 42px), transparent calc(100% - 30px)); }
+.site-header .nav-inner > nav::-webkit-scrollbar { display: none; }
 .site-header .experiment-nav, .site-header .nav-findings { flex: 0 0 auto; }
-.site-header .experiment-nav summary { min-height: 40px; font-size: 13.5px; gap: 4px; white-space: nowrap; }
-.site-header .nav-inner nav > a { min-height: 40px; font-size: 13.5px; white-space: nowrap; }
+.site-header .experiment-nav summary { min-height: 36px; font-size: 12.25px; gap: 4px; white-space: nowrap; }
+.site-header .nav-inner nav > a { min-height: 36px; font-size: 12.25px; white-space: nowrap; }
+.site-header .subpage-theme-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); margin: 0; width: 32px; height: 32px; background: var(--bg); z-index: 2; }
 }
-@media (max-width: 380px) {
-.site-header .nav-inner > nav { gap: 0px 10px; padding-inline: 0px; }
-.site-header .experiment-nav summary, .site-header .nav-inner nav > a { min-height: 38px; font-size: 12.5px; }
+@media (max-width: 360px) {
+.site-header .nav-inner > nav { gap: 8px; }
+.site-header .experiment-nav summary, .site-header .nav-inner nav > a { min-height: 34px; font-size: 11.75px; }
 }
 @media (prefers-reduced-motion: reduce) {
 .site-header .nav-inner nav a::after { transition: none; }

@@ -55,6 +55,10 @@
       if (link.hash === selected?.link.hash) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     });
+    if (navigation && selected?.link && navigation.scrollWidth > navigation.clientWidth + 4) {
+      const targetLeft = Math.max(0, selected.link.offsetLeft - 16);
+      navigation.scrollTo({ left: targetLeft, behavior: 'smooth' });
+    }
   }
   sectionLinks.forEach(link => link.addEventListener('click', () => selectSection(link.hash)));
   window.addEventListener('hashchange', () => selectSection(location.hash));

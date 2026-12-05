@@ -11,11 +11,12 @@
   <link rel="stylesheet" href="../static/css/brand.css?v=52">
   <link rel="stylesheet" href="../static/css/surfaces.css?v=52">
   <link rel="stylesheet" href="../static/css/research-layout.css?v=52">
+  <link rel="stylesheet" href="../static/css/sidebar.css?v=94">
   <link rel="stylesheet" href="../static/css/project-page.css?v=78">
   <link rel="stylesheet" href="../static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="../static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="../static/css/current-research.css?v=213">
-  <script src="../static/js/site.js?v=87" defer></script>
+  <link rel="stylesheet" href="../static/css/current-research.css?v=255">
+  <script src="../static/js/site.js?v=88" defer></script>
   <link rel="preload" href="../static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../static/css/typography.css?v=90">
   <style>
@@ -86,10 +87,20 @@
     .n32-calls { margin: 4px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 5px; }
     .n32-calls li { padding: 2px 7px; border-radius: 5px; background: color-mix(in srgb, var(--text) 6%, var(--bg)); font: 500 11.5px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text); word-break: break-all; }
     .n32-msg { margin: 6px 0 0; font: 450 13.5px/1.55 var(--font); color: var(--text); white-space: pre-wrap; }
+    @media (max-width: 960px) {
+      .n32-wave { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
     @media (max-width: 820px) {
       .n32-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .n32-wave { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .n32-meta { margin-left: 0; width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .n32-wrap { padding: 18px 14px 48px; }
+      .n32-wave-card { padding: 12px; }
+      .n32-wave { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 440px) {
+      .n32-wave { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   </style>
 </head>
