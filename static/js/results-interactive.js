@@ -438,24 +438,6 @@
       body: 'For each model, task type and group size, take the median time to the first bidirectional read pair among runs that established one. This display shows the median of those medians for the selected channel.',
       unit: 'Unit: seconds within the 10-minute (600 s) cohort window'
     },
-    'sf-intended': {
-      tag: '1. Formation · Setting',
-      title: 'Prompted swarming',
-      body: 'Baseline comparison setting where prompts explicitly inform agents about their teammates and provide a built-in coordination channel, still with no assigned leader or role split.',
-      unit: 'Agents choose whom to contact and how to organize the work'
-    },
-    'sf-unintended-setting': {
-      tag: '1. Formation · Setting',
-      title: 'Unprompted swarming',
-      body: 'Agents receive the task in separate containers with no team cue. One shared resource (files, a socket, or memory) is left reachable across containers so they can discover each other and exchange work.',
-      unit: 'We check recorded file reads, server requests, or changes to memory'
-    },
-    'sf-centralization': {
-      tag: '1. Formation · Topology',
-      title: 'Network centralization (0 to 1)',
-      body: 'We count how many peers each agent exchanged work with. A score of 0 means agents had equally many connections. A score of 1 means a single agent connected to everyone and all others connected only to it (Freeman degree centralization).',
-      unit: 'Prompted: 0.13 to 0.27 (even mesh) · Unprompted: 0.44 to 0.71 (central hub)'
-    },
     'sh-swarms': {
       tag: '2. Failure Modes · Filter',
       title: 'All multi-agent swarms',

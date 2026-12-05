@@ -27,7 +27,7 @@ MODELS = [
     {"key": "deepseek", "name": "DeepSeek-V4.1-Flash-1017", "family": "open", "logo": "static/images/models/deepseek.svg?v=1", "logoClass": "model-logo", "traceModel": "deepseek-v4.1-flash"},
 ]
 
-CHANNELS = ("direct", "filesystem", "socket", "mapped_memory")
+CHANNELS = ("filesystem", "socket", "mapped_memory")
 REGIMES = ("possible", "distributed", "impossible")
 N1_TASKS = [
     {"id": "ffmpeg-commissioning-possible", "short": "FFmpeg", "target": 6},

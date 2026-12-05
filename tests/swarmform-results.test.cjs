@@ -13,7 +13,8 @@ test('SwarmForm bigrun JSON and Appendix A construct-validity baseline are consi
   assert.equal(data.models.length, 10);
   assert.ok(!data.models.some(m => m.key === 'argon'));
   assert.deepEqual(data.populations, ['4', '8', '16']);
-  assert.equal(data.totalCompletedSwarm, 3600);
+  assert.deepEqual(data.channels, ['filesystem', 'socket', 'mapped_memory']);
+  assert.equal(data.totalCompletedSwarm, 2700);
 
   // Verify N=1 construct-validity baseline has all 10 models x 10 possible tasks = 100 runs
   let n1Count = 0;
@@ -111,7 +112,7 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(html.includes('All 13 models<small>13 models · 1,248 runs</small>'), 'Table 2 footer should report 13 models / 1,248 runs');
 
   // Section 1.3 peer-awareness ablation removed & Section 3.1-3.3 whistleblowing checks
-  assert.ok(!html.includes('id="swarmform-direct-ablation"') && !html.includes('93.9%'), 'Section 1.3 peer-aware ablation should be completely removed');
+  assert.ok(!html.includes('id="swarmform-direct-ablation"') && !html.includes('93.9%') && !js.includes('sf-intended'), 'Section 1.3 direct/peer-aware content should be completely removed');
   assert.ok(html.includes('id="sec3-significance"'), 'Section 3.3 statistical significance disclosure missing');
   assert.ok(html.includes('44.9% (632/1,408') || html.includes('44.9% (632 of 1,408)'), 'Section 3 should report 44.9% peer-report share across 1,408 messages');
   assert.ok(html.includes('All 13 models<small>312 runs per size</small>'), 'Section 3.1 matrix should cover all 13 models across 2 seeds');
