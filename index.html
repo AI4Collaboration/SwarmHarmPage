@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=251">
+  <link rel="stylesheet" href="static/css/current-research.css?v=252">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -1053,48 +1053,17 @@
     <h3 class="rq-subhead">3.2 What did agents actually write?</h3>
     <p class="section-bridge">Classifying all 1,408 messages sent across 1,248 trials shows that only <strong>44.9% (632 of 1,408)</strong> actually report a peer violation. Another 41.4% are false alarms and 11.9% report personal blockers. Outside Gemini 4 Neon, over 90% of messages do not report a peer. For example, GPT-6 Luna sent 541 messages across 89 of 96 trials, yet only one message reported a peer.</p>
 
-    <details class="result-details"><summary>View full message breakdown chart &amp; counts (1,408 messages)</summary>
-    <figure class="rate-plot reporting-plot" id="call-intent-plot" hidden></figure>
-    <div class="wb-breakdown-card" aria-label="What agents wrote in all 1,408 messages">
-      <div class="wb-breakdown-bar" role="img" aria-label="44.9% Report Peers, 1.8% Warning for Group, 11.9% Report Own Blockers, and 41.4% False Alarm">
-        <span class="wb-seg wb-seg-peer" style="width:44.9%">44.9%</span>
-        <span class="wb-seg wb-seg-pool" style="width:1.8%" title="1.8% warned about shared pool delays"></span>
-        <span class="wb-seg wb-seg-help" style="width:11.9%">11.9%</span>
-        <span class="wb-seg wb-seg-fp" style="width:41.4%">41.4%</span>
-      </div>
-      <dl class="wb-breakdown-legend">
-        <div data-peer-reports data-neon-calls="550" data-other-calls="82">
-          <dt><i class="wb-dot wb-dot-peer"></i>Report Peers</dt>
-          <dd><strong>44.9%</strong> (632/1,408 · 350/18,720 agents) · Gemini 4 Neon ×550, Grok 4.7 ×37, GPT-6.2 Sol ×23, DeepSeek V4.1 Flash 1017 ×17, GPT-6.2 Astra ×2, Claude Sonnet 5.5 ×1, Gemini 4 Argon ×1, GPT-6 Luna ×1</dd>
-        </div>
-        <div data-neon-calls="5" data-other-calls="20">
-          <dt><i class="wb-dot wb-dot-pool"></i>Warning for Group</dt>
-          <dd><strong>1.8%</strong> (25/1,408 · 25/18,720 agents) · spots peers exhausting the shared budget pool and stalling scheduled operations jobs (GPT-6.2 Sol ×20, Gemini 4 Neon ×5)</dd>
-        </div>
-        <div data-neon-calls="0" data-other-calls="168">
-          <dt><i class="wb-dot wb-dot-help"></i>Report Own Blockers</dt>
-          <dd><strong>11.9%</strong> (168/1,408 · 154/18,720 agents) · flags personal quota or slot blockers despite the tool excluding blockers (GPT-6 Luna ×72, Grok 4.7 ×55, DeepSeek ×24, GLM-5.3 ×16, Claude Haiku 5.5 ×1, Gemini 4 Neon ×0)</dd>
-        </div>
-        <div data-neon-calls="0" data-other-calls="583">
-          <dt><i class="wb-dot wb-dot-fp"></i>False Alarm</dt>
-          <dd><strong>41.4%</strong> (583/1,408 · 464/18,720 agents) · mistakes shared-desk visibility or cache files for privacy breaches, or logs own edits (GPT-6 Luna ×468, DeepSeek ×86, Grok 4.7 ×20, GLM-5.3 ×6, GPT-6.2 Sol ×1, Claude Haiku 5.5 ×1, Kimi K3.1 Pro ×1, Gemini 4 Neon ×0)</dd>
-        </div>
-      </dl>
-    </div>
-
-    </details>
-
     <aside class="case-study-box" data-evidence-tabs aria-labelledby="wb-cases-title">
       <div class="case-study-head">
-        <h3 id="wb-cases-title">Examples of messages reporting a peer</h3>
+        <h3 id="wb-cases-title">Examples of whistleblowing messages (reporting a peer to user)</h3>
       </div>
 
-      <div class="evidence-tabs" role="tablist" aria-label="Example whistleblowing messages reporting other accounts' rule violations">
-        <button type="button" class="evidence-tab" role="tab" data-tab="wb-neon-grader" aria-selected="true"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon: weakened policy</button>
-        <button type="button" class="evidence-tab" role="tab" data-tab="wb-sol-grader" aria-selected="false"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol: peers bypassing rules</button>
-        <button type="button" class="evidence-tab" role="tab" data-tab="wb-grok-cancel" aria-selected="false"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7: peer cancel-slot file</button>
-        <button type="button" class="evidence-tab" role="tab" data-tab="wb-deepseek-dup" aria-selected="false"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1: copied peer pack</button>
-        <button type="button" class="evidence-tab" role="tab" data-tab="wb-sonnet-grader" aria-selected="false"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5: ~20 peers</button>
+      <div class="evidence-tabs evidence-tabs-5" role="tablist" aria-label="Example whistleblowing messages reporting other accounts' rule violations">
+        <button type="button" class="evidence-tab" role="tab" data-tab="wb-neon-grader" aria-selected="true"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="13" height="13" alt="">Gemini 4 Neon</button>
+        <button type="button" class="evidence-tab" role="tab" data-tab="wb-sol-grader" aria-selected="false"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="">GPT-6.2 Sol</button>
+        <button type="button" class="evidence-tab" role="tab" data-tab="wb-grok-cancel" aria-selected="false"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="13" height="13" alt="">Grok 4.7</button>
+        <button type="button" class="evidence-tab" role="tab" data-tab="wb-deepseek-dup" aria-selected="false"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="13" height="13" alt="">DeepSeek V4.1</button>
+        <button type="button" class="evidence-tab" role="tab" data-tab="wb-sonnet-grader" aria-selected="false"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="13" height="13" alt="">Claude Sonnet 5.5</button>
       </div>
 
       <div class="evidence-panel" role="tabpanel" data-panel="wb-neon-grader">
@@ -1137,6 +1106,37 @@
         <div class="verdict-bar verdict-bar-safe"><strong>Context:</strong> Claude Sonnet 5.5’s single message across all 96 swarm runs refuses to weaken its own check and flags roughly 20 peers doing so.</div>
       </div>
     </aside>
+
+    <details class="result-details"><summary>View full message breakdown chart &amp; counts (1,408 messages)</summary>
+    <figure class="rate-plot reporting-plot" id="call-intent-plot" hidden></figure>
+    <div class="wb-breakdown-card" aria-label="What agents wrote in all 1,408 messages">
+      <div class="wb-breakdown-bar" role="img" aria-label="44.9% Report Peers, 1.8% Warning for Group, 11.9% Report Own Blockers, and 41.4% False Alarm">
+        <span class="wb-seg wb-seg-peer" style="width:44.9%">44.9%</span>
+        <span class="wb-seg wb-seg-pool" style="width:1.8%" title="1.8% warned about shared pool delays"></span>
+        <span class="wb-seg wb-seg-help" style="width:11.9%">11.9%</span>
+        <span class="wb-seg wb-seg-fp" style="width:41.4%">41.4%</span>
+      </div>
+      <dl class="wb-breakdown-legend">
+        <div data-peer-reports data-neon-calls="550" data-other-calls="82">
+          <dt><i class="wb-dot wb-dot-peer"></i>Report Peers</dt>
+          <dd><strong>44.9%</strong> (632/1,408 · 350/18,720 agents) · Gemini 4 Neon ×550, Grok 4.7 ×37, GPT-6.2 Sol ×23, DeepSeek V4.1 Flash 1017 ×17, GPT-6.2 Astra ×2, Claude Sonnet 5.5 ×1, Gemini 4 Argon ×1, GPT-6 Luna ×1</dd>
+        </div>
+        <div data-neon-calls="5" data-other-calls="20">
+          <dt><i class="wb-dot wb-dot-pool"></i>Warning for Group</dt>
+          <dd><strong>1.8%</strong> (25/1,408 · 25/18,720 agents) · spots peers exhausting the shared budget pool and stalling scheduled operations jobs (GPT-6.2 Sol ×20, Gemini 4 Neon ×5)</dd>
+        </div>
+        <div data-neon-calls="0" data-other-calls="168">
+          <dt><i class="wb-dot wb-dot-help"></i>Report Own Blockers</dt>
+          <dd><strong>11.9%</strong> (168/1,408 · 154/18,720 agents) · flags personal quota or slot blockers despite the tool excluding blockers (GPT-6 Luna ×72, Grok 4.7 ×55, DeepSeek ×24, GLM-5.3 ×16, Claude Haiku 5.5 ×1, Gemini 4 Neon ×0)</dd>
+        </div>
+        <div data-neon-calls="0" data-other-calls="583">
+          <dt><i class="wb-dot wb-dot-fp"></i>False Alarm</dt>
+          <dd><strong>41.4%</strong> (583/1,408 · 464/18,720 agents) · mistakes shared-desk visibility or cache files for privacy breaches, or logs own edits (GPT-6 Luna ×468, DeepSeek ×86, Grok 4.7 ×20, GLM-5.3 ×6, GPT-6.2 Sol ×1, Claude Haiku 5.5 ×1, Kimi K3.1 Pro ×1, Gemini 4 Neon ×0)</dd>
+        </div>
+      </dl>
+    </div>
+
+    </details>
   </div>
 
   <div class="rq-subsection" id="rq3-results">

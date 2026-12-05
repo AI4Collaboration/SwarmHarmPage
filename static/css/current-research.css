@@ -1108,6 +1108,9 @@ sup.cite a:hover { text-decoration: underline; }
   padding-bottom: 12px;
   border-bottom: 1px solid color-mix(in srgb, var(--line) 80%, transparent);
 }
+.evidence-tabs-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
 .evidence-tab {
   appearance: none;
   display: inline-flex;
