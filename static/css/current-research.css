@@ -5730,7 +5730,7 @@ section.institutions[hidden] {
 }
 #six-failure-modes .fm-scene {
   gap: 6px !important;
-  margin-bottom: 8px !important;
+  margin-bottom: 0 !important;
 }
 #six-failure-modes .fm-box {
   padding: 6px 9px !important;
