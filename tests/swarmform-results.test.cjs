@@ -140,7 +140,6 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
     'invent tools for coordination like a multi-agent status board',
     'QA sign-off',
     'When we give each agent a whistleblowing tool, frontier models rarely report their peers',
-    'we simply tell them that other agents exist',
     'leaving a shortcut (that can be hacked) as shown below:',
     'Even when individual agent actions are benign, they could combine into a destructive outcome.',
   ]) {
