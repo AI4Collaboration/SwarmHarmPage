@@ -128,7 +128,11 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(!/wb-flag-pill|is-flagship/.test(html + js), 'flagship badge/styling should be completely removed');
   assert.ok(!/[—–]|&[mn]dash;/i.test(visible), 'em-dash/en-dash characters are disallowed in visible text');
   assert.ok(!html.includes('id="references-details"'), 'References should render expanded directly without details collapse');
-  assert.ok(html.includes('id="ref-31"'), 'All 31 references should be present');
+  const definedRefs = [...html.matchAll(/id="ref-(\d+)"/g)].map(m => Number(m[1]));
+  const citedRefs = [...html.matchAll(/href="#ref-(\d+)"/g)].map(m => Number(m[1]));
+  const firstOrder = [...new Set(citedRefs)];
+  assert.deepEqual(definedRefs, Array.from({ length: 24 }, (_, i) => i + 1), 'References should be numbered 1..24 consecutively');
+  assert.deepEqual(firstOrder, definedRefs, 'Every reference must be cited in strict order of first appearance with zero uncited entries');
 
   // Guard author hand-written prose invariants against accidental overwrites
   for (const phrase of [
