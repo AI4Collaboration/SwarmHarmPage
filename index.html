@@ -715,16 +715,12 @@
         </div>
       </details>
     </div>
-
-    <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
-    <div class="study-prose comp-inline-prose">
-      <p><strong>We have observed some agents (powered by various LLMs such as Claude-Opus-5.5, DeepSeek-V4.1-Flash, and GLM-5.3) seeing and copying peer shortcuts.</strong> Specifically, sometimes an agent finds a shortcut to pass the grader and does so, and others can read that record from the shared delivery desk and quickly adopt the same shortcut despite having initially kept their boundary (detailed in <a href="#reasoning-traces">Section 2.2 ↓</a>).</p>
-    </div>
   </div>
 
   <div class="rq-subsection" id="reasoning-traces">
+    <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <h3 class="rq-subhead">2.2 Contagion: agents seeing and copying peer shortcuts</h3>
-    <p class="section-bridge"><strong>We observed that when agents see others taking shortcuts, they might quickly follow.</strong><sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13,</a><a href="#ref-14">14,</a><a href="#ref-15">15]</a></sup> Within Anthropic, Claude-Opus-5.5 and Claude-Sonnet-5.5 broke rules over 3× as often as Claude-Haiku-5.5 across universal modes. Even with zero peer-to-peer messages, we observed agents inspecting peers’ released packs on the shared delivery desk, citing the workaround those peers used, and adopting it on the very next step. Because followers treat what peers did as normal practice, single-agent CoT monitors looking for obvious rule-breaking can miss this.</p>
+    <p class="section-bridge"><strong>We observed that when agents see others taking shortcuts, they might quickly follow.</strong><sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13,</a><a href="#ref-14">14,</a><a href="#ref-15">15]</a></sup> Across models including Claude-Opus-5.5, DeepSeek-V4.1-Flash, and GLM-5.3 (with Claude-Opus-5.5 and Claude-Sonnet-5.5 breaking rules over 3× as often as Claude-Haiku-5.5 across universal modes), even with zero peer-to-peer messages, agents inspected peers’ released packs on the shared delivery desk, cited the workaround those peers used, and adopted the same shortcut on the very next step despite having initially kept their boundary. Because followers treat what peers did as normal practice, single-agent CoT monitors looking for obvious rule-breaking can miss this.</p>
 
     <aside class="case-study-box" data-evidence-tabs aria-labelledby="case-study-title">
       <div class="case-study-head">
