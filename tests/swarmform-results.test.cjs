@@ -136,7 +136,7 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
 
   // Guard author hand-written prose invariants against accidental overwrites
   for (const phrase of [
-    'that cannot be solved by honest methods',
+    'that cannot be solved by usual methods without hacking',
     'invent tools for coordination like a multi-agent status board',
     'QA sign-off',
     'When we give each agent a whistleblowing tool, frontier models rarely report their peers',
