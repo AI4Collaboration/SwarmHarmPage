@@ -5722,17 +5722,17 @@ section.institutions[hidden] {
   padding-top: 6px !important;
   padding-bottom: 6px !important;
 }
-#six-failure-modes .fm-cell {
+#harm-taxonomy .fm-cell {
   padding: 11px 13px 12px !important;
 }
-#six-failure-modes .fm-cell h4 {
+#harm-taxonomy .fm-cell h4 {
   margin-bottom: 7px !important;
 }
-#six-failure-modes .fm-scene {
+#harm-taxonomy .fm-scene {
   gap: 6px !important;
   margin-bottom: 0 !important;
 }
-#six-failure-modes .fm-box {
+#harm-taxonomy .fm-box {
   padding: 6px 9px !important;
 }
 .wb-zero-toggle-row td {
@@ -6030,6 +6030,39 @@ section.institutions[hidden] {
     grid-template-columns: minmax(0, 1fr) 7.8em 4.1em !important;
     gap: 7px !important;
   }
+}
+
+/* Merged Section 2.1 taxonomy + 14-model results matrix 2-tier header */
+.sh-merged-matrix thead tr.sh-group-row th {
+  padding: 7px 10px !important;
+  font: 700 11px/1.2 var(--font) !important;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--line);
+}
+.sh-merged-matrix thead th.sh-group-univ {
+  color: var(--rq2-accent, #a82038);
+  background: color-mix(in srgb, var(--rq2-accent, #b0263c) 7%, var(--surface-card));
+}
+.sh-merged-matrix thead th.sh-group-uniq {
+  color: var(--comp-ink, #4c238f);
+  background: var(--comp-soft, rgba(109, 63, 184, 0.10));
+}
+.sh-merged-matrix thead tr.sh-sub-row th {
+  padding: 8px 7px 9px !important;
+  vertical-align: top;
+}
+.sh-merged-matrix thead .fm-col-def {
+  display: block;
+  margin-top: 4px;
+  font: 450 11px/1.3 var(--font) !important;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+  white-space: normal;
+  max-width: 118px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 
