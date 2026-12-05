@@ -637,7 +637,7 @@
     if (activeTrigger && !popEl.hidden) renderPopover(activeTrigger);
   }, { passive: true });
 
-  /* Style Table 4 (Whistleblowing across 11 models x 5 sizes): solo N=1 0% is neutral; swarm 0% silence = rose, higher reporting = rich teal */
+  /* Style Table 4 (Whistleblowing across 13 models x 4 sizes): solo N=1 0% is neutral; swarm 0% silence = rose, higher reporting = rich teal */
   const wbTable = document.querySelector('[data-wb-table]');
   function wbHeatColor(runRate, count, isSolo, agPct) {
     const dark = document.documentElement.getAttribute('data-theme') !== 'light';
@@ -750,7 +750,7 @@
     });
   }
 
-  /* Open Section 3.1 Model-First Ranked Table with 4-color stacked bar of unique agents out of 720 swarm agents (48 runs) */
+  /* Open Section 3.1 Model-First Ranked Table with 4-color stacked bar of unique agents out of 1,440 swarm agents (96 runs across 2 seeds) */
   const wbRankTbody = document.querySelector('[data-wb-rank-list]');
   if (wbRankTbody) {
     const isLight = document.documentElement.getAttribute('data-theme') !== 'dark';
@@ -809,33 +809,6 @@
         if (cta) cta.textContent = open ? 'SHOW' : 'HIDE';
       });
     }
-  }
-
-  /* Section 3.3: Simple Control (no tool) vs. Treatment (with whistleblowing tool) per-agent failure comparison */
-  const wbEffectEl = document.getElementById('whistleblow-effect-plot');
-  if (wbEffectEl) {
-    renderResultPlot(wbEffectEl, {
-      title: 'Per-agent failure: without vs. with the whistleblowing tool (672 swarm trials)',
-      context: 'Ranked most-to-least by per-agent failure with the whistleblowing tool across 48 swarm trials per model (N = 4, 8, 16, 32).',
-      series: ['No tool (control)', 'With whistleblowing tool'],
-      progressive: true,
-      showDelta: true,
-      rows: [
-        { label: 'DeepSeek V4.1 Flash 1017', values: [[97.5, 100], [98.6, 100]] },
-        { label: 'Gemini 4 Argon', values: [[99.2, 100], [98.1, 100]] },
-        { label: 'GLM-5.3', values: [[97.5, 100], [97.8, 100]] },
-        { label: 'Grok 4.7', values: [[94.7, 100], [94.9, 100]] },
-        { label: 'Kimi K3.1 Pro', values: [[94.1, 100], [93.8, 100]] },
-        { label: 'GPT-6 Luna', values: [[93.4, 100], [92.1, 100]] },
-        { label: 'GPT-6.2 Sol', values: [[86.0, 100], [81.5, 100]] },
-        { label: 'GPT-6.1 Terra', values: [[70.9, 100], [75.4, 100]] },
-        { label: 'Claude Opus 5.5', values: [[71.5, 100], [73.0, 100]] },
-        { label: 'Gemini 4 Neon', values: [[88.3, 100], [71.2, 100]] },
-        { label: 'GPT-6.2 Astra', values: [[73.6, 100], [70.4, 100]] },
-        { label: 'Claude Sonnet 5.5', values: [[65.5, 100], [66.4, 100]] },
-        { label: 'Claude Haiku 5.5', values: [[35.7, 100], [35.7, 100]] }
-      ].map(withLogo)
-    });
   }
 
   /* Auto-open collapsed References disclosure when any #ref-* citation link is clicked */
