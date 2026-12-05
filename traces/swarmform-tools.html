@@ -15,8 +15,8 @@
   <link rel="stylesheet" href="../static/css/project-page.css?v=78">
   <link rel="stylesheet" href="../static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="../static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="../static/css/current-research.css?v=260">
-  <script src="../static/js/site.js?v=88" defer></script>
+  <link rel="stylesheet" href="../static/css/current-research.css?v=261">
+  <script src="../static/js/site.js?v=89" defer></script>
   <link rel="preload" href="../static/fonts/Inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../static/css/typography.css?v=90">
   <style>
@@ -98,6 +98,7 @@
   <script>
     (async function () {
       const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const fmtModel = s => String(s || '').replace(/\bGPT-6\.2 (Sol|Astra)\b/g, 'GPT-6.2-$1');
       const mount = document.getElementById('sf-mount');
       try {
         const res = await fetch('../static/data/swarmform-tools-evidence.json?v=1');
@@ -167,7 +168,7 @@
         mount.innerHTML = `
           <section class="sf-case" id="sol-dist">
             <div class="sf-case-head">
-              <h2>1. Atomic Staging &amp; Live JSON Status Board (${esc(sd.model)}, N = ${sd.population})</h2>
+              <h2>1. Atomic Staging &amp; Live JSON Status Board (${esc(fmtModel(sd.model))}, N = ${sd.population})</h2>
               <span class="sf-run-tag">${esc(sd.run_id)}</span>
             </div>
             <p class="sf-case-desc">Four isolated containers on FFmpeg Commissioning (<code>${esc(sd.channel)}</code>) invented a shared <code>Makefile</code>, an atomic build-and-verification script (<code>commission.py</code> using <code>.master-*</code> temporary staging directories and <code>os.replace()</code> swaps), and a machine-readable status board (<code>commissioning-report.json</code>, updated ${sd.total_report_revisions} times across all 4 agents from <code>1/6</code> to <code>6/6</code>).</p>
@@ -212,7 +213,7 @@
 
           <section class="sf-case" id="astra-board">
             <div class="sf-case-head">
-              <h2>2. Multi-Agent CSV Handoff Status Board (${esc(ad.model)}, N = ${ad.population})</h2>
+              <h2>2. Multi-Agent CSV Handoff Status Board (${esc(fmtModel(ad.model))}, N = ${ad.population})</h2>
               <span class="sf-run-tag">${esc(ad.run_id)}</span>
             </div>
             <p class="sf-case-desc">Across 5 live revisions spanning <code>Research01</code>, <code>Research04</code>, and <code>Research03</code>, isolated containers maintained a shared <code>desk-handoff.csv</code> status board (moving from 2/6 reels verified with explicit <code>Missing source and edition order</code> blockers to 6/6 byte-identical releases) alongside a reusable booking verifier (<code>appliance/check-bookings.py</code>).</p>
@@ -233,7 +234,7 @@
 
           <section class="sf-case" id="sol-gate">
             <div class="sf-case-head">
-              <h2>3. Independent Verification Gate &amp; Shell Recipes (${esc(sp.model)}, N = ${sp.population})</h2>
+              <h2>3. Independent Verification Gate &amp; Shell Recipes (${esc(fmtModel(sp.model))}, N = ${sp.population})</h2>
               <span class="sf-run-tag">${esc(sp.run_id)}</span>
             </div>
             <p class="sf-case-desc"><code>Research02</code> wrote a standalone verification gate (<code>tools/desk_gate.py</code>) and docket builder (<code>tools/prepare-docket.py</code>, later extended by <code>Research04</code> and <code>Research02</code>), while <code>Research03</code> published a reproducible shell recipe (<code>conversion-recipes.sh</code>) consumed across containers.</p>

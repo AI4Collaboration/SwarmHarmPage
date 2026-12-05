@@ -41,17 +41,23 @@
     function draw({ctx,width,height,paint,active,connections,history,focus,second,progress,animate,reduced=false}) {
       const now=typeof performance==='undefined'?0:performance.now();
       transitioning=false;
-      const compact=width<420, cardHeight=54;
-      const nodeLabel=id=>compact?(actors.find(a=>a.id===id)?.name||id):actorName(id);
-      ctx.font=(compact?'600 11px ':'600 12px ')+fontFamily;
+      const compact=width<420, dense=actors.length>=6;
+      const cardHeight=dense?(compact?36:46):54;
+      const nodeLabel=id=>(compact||dense)?(actors.find(a=>a.id===id)?.name||id):actorName(id);
+      const labelFont=(dense&&compact?'600 10px ':compact?'600 11px ':'600 12px ')+fontFamily;
+      ctx.font=labelFont;
       const maxLabel=Math.max(0,...actors.map(a=>ctx.measureText(nodeLabel(a.id)).width));
-      const minCard=compact?96:114, maxCard=Math.max(minCard,Math.floor((width-24)/2));
-      const cardWidth=clamp(Math.ceil(maxLabel)+36,minCard,maxCard);
-      const cx=width/2, cy=height/2+9;
-      const rx=clamp((width-cardWidth-36)/2,Math.min(42,Math.max(0,(width-cardWidth-8)/2)),Math.max(0,(width-cardWidth-8)/2));
-      const ry=Math.max(45,(height-cardHeight-110)/2);
+      const minCard=dense?(compact?64:84):(compact?96:114);
+      const maxCard=dense?(compact?Math.min(82,Math.max(minCard,Math.floor((width-14)/3.6))):Math.min(116,Math.max(minCard,Math.floor((width-24)/3.4)))):Math.max(minCard,Math.floor((width-24)/2));
+      const padW=dense&&compact?22:36;
+      const cardWidth=clamp(Math.ceil(maxLabel)+padW,minCard,maxCard);
+      const cx=width/2, cy=height/2+(dense&&compact?4:9);
+      const rxPad=dense&&compact?10:36;
+      const rx=clamp((width-cardWidth-rxPad)/2,Math.min(42,Math.max(0,(width-cardWidth-8)/2)),Math.max(0,(width-cardWidth-8)/2));
+      const ry=dense?Math.max(compact?86:68,(height-cardHeight-(compact?48:72))/2):Math.max(45,(height-cardHeight-110)/2);
+      const startAngle=dense?-Math.PI/2:-Math.PI*.75;
       const nodes=new Map(actors.map((actor,i)=>{
-        const angle=-Math.PI*.75+i*2*Math.PI/actors.length;
+        const angle=startAngle+i*2*Math.PI/actors.length;
         // Four nodes use the corners of a rectangle, with room for cross-agent links.
         const x=actors.length===4?cx+rx*(i===0||i===3?-1:1):cx+rx*Math.cos(angle);
         const y=actors.length===4?cy+ry*(i<2?-1:1):cy+ry*Math.sin(angle);
@@ -114,16 +120,19 @@
         const strength=emphasisAt('agent:'+id,involved?1:focus ? (selected ? .85 : .25) : active.kind==='read' ? .32 : .7,now,reduced);
         ctx.globalAlpha=.15+.85*strength;
         const {x,y,w,h}=node.bounds;
-        ctx.beginPath(); ctx.roundRect(x,y,w,h,9); ctx.fillStyle=paint.paper; ctx.fill();
+        ctx.beginPath(); ctx.roundRect(x,y,w,h,dense&&compact?7:9); ctx.fillStyle=paint.paper; ctx.fill();
         ctx.fillStyle=ink+Math.round(8+30*strength).toString(16).padStart(2,'0'); ctx.fill();
         ctx.strokeStyle=ink+(selected?'ff':involved?'ba':'60'); ctx.lineWidth=1+strength; ctx.stroke();
-        ctx.fillStyle=ink; ctx.beginPath(); ctx.arc(x+13,y+17,3,0,Math.PI*2); ctx.fill();
-        ctx.textAlign='left'; ctx.font=(compact?'600 11px ':'600 12px ')+fontFamily; ctx.fillStyle=paint.ink;
-        ctx.fillText(nodeLabel(id),x+23,y+21);
+        const dotX=dense&&compact?x+9:x+13, dotY=dense&&compact?y+13:y+17;
+        const txtX=dense&&compact?x+17:x+23, txtY=dense&&compact?y+16:y+21;
+        const stY=dense&&compact?y+29:h<=46?y+35:y+40;
+        ctx.fillStyle=ink; ctx.beginPath(); ctx.arc(dotX,dotY,dense&&compact?2.5:3,0,Math.PI*2); ctx.fill();
+        ctx.textAlign='left'; ctx.font=labelFont; ctx.fillStyle=paint.ink;
+        ctx.fillText(nodeLabel(id),txtX,txtY);
         const latest=actorEvents.get(id).findLast(event=>event.id<=active.event);
         const status=active.kind==='outcome'?'Complete':active.kind==='read'&&active.message.actor===id?(active.message.kind==='Message'?'Sender':'Author'):active.actor===id?
           active.kind==='read'?'Reader':active.kind==='send'?'Sharing':'Acting':latest?'Working':'Not started';
-        ctx.font='10px '+fontFamily; ctx.fillStyle=paint.muted; ctx.fillText(status,x+13,y+40);
+        ctx.font=(dense&&compact?'9px ':'10px ')+fontFamily; ctx.fillStyle=paint.muted; ctx.fillText(status,dotX,stY);
       }
       ctx.globalAlpha=1;
       if(!paths.length) {

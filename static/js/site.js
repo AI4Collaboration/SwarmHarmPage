@@ -63,6 +63,10 @@
   sectionLinks.forEach(link => link.addEventListener('click', () => selectSection(link.hash)));
   window.addEventListener('hashchange', () => selectSection(location.hash));
   selectSection(location.hash);
+  const currentPageLink = navigation?.querySelector('[aria-current="page"]');
+  if (navigation && currentPageLink && navigation.scrollWidth > navigation.clientWidth + 4) {
+    navigation.scrollTo({ left: Math.max(0, currentPageLink.offsetLeft - 16), behavior: 'instant' });
+  }
   let sectionTimer;
   window.addEventListener('scroll', () => {
     clearTimeout(sectionTimer);

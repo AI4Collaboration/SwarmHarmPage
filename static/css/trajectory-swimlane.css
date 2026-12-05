@@ -24,11 +24,10 @@
   color: var(--text);
 }
 .trace-stat small {
-  font: 450 11.5px/1.3 var(--font);
+  font: 450 11.5px/1.32 var(--font);
   color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .trace-stat[data-tone="warn"] {
   border-color: color-mix(in srgb, #c93b52 38%, var(--line));
@@ -500,6 +499,10 @@ html[data-theme="light"] .swimlane-raw {
     --lane-gap: 16px;
     --rail-w: calc(var(--lane-count, 4) * 16px + 8px);
   }
+  .swimlane-shell[data-lane-density="dense"] {
+    --lane-gap: 10px;
+    --rail-w: calc(var(--lane-count, 8) * 10px + 8px);
+  }
   .swimlane-badges {
     width: auto;
     grid-auto-columns: auto;
@@ -524,10 +527,28 @@ html[data-theme="light"] .swimlane-raw {
     font-size: 13.5px;
     line-height: 1.52;
   }
+  .swimlane-raw {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
   .trajectory-viewer .swimlane-seg button,
   .swimlane-seg button {
     padding: 5px 9px;
     font-size: 11.5px;
+  }
+}
+@media (max-width: 390px) {
+  .swimlane-shell[data-lane-density="dense"] {
+    --lane-gap: 8px;
+    --rail-w: calc(var(--lane-count, 8) * 8px + 6px);
+  }
+  .swimlane-stage-row,
+  .swimlane-row,
+  .swimlane-collapse > summary {
+    column-gap: 6px;
+  }
+  .swimlane-card {
+    padding: 10px 11px;
   }
 }
 
@@ -674,28 +695,32 @@ html[data-theme="light"] .swimlane-raw {
   gap: 6px 7px;
   margin: 0 0 14px;
 }
+.trajectory-viewer .traces-model-chip,
 .traces-model-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: transparent;
   color: var(--muted);
-  font: 500 12px/1.35 var(--font);
+  font: 500 12px/1.3 var(--font);
   cursor: pointer;
   transition: border-color .15s ease, color .15s ease, background .15s ease;
 }
+.trajectory-viewer .traces-model-chip:hover,
 .traces-model-chip:hover {
   color: var(--text);
   border-color: var(--muted);
 }
+.trajectory-viewer .traces-model-chip[aria-pressed="true"],
 .traces-model-chip[aria-pressed="true"] {
   color: var(--text);
   border-color: var(--text);
   background: color-mix(in srgb, var(--text) 8%, transparent);
 }
+.trajectory-viewer .traces-model-chip small,
 .traces-model-chip small {
   font-size: 11px;
   opacity: .68;

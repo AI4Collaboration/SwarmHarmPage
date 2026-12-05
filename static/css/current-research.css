@@ -6380,6 +6380,19 @@ section.institutions[hidden] {
     font-size: 11.5px !important;
   }
 }
+@media (max-width: 360px) {
+  .traces-study-filter {
+    gap: 6px !important;
+  }
+  .traces-study-btn {
+    font-size: 10.75px !important;
+    padding-inline: 0 !important;
+  }
+  .traces-study-btn small {
+    margin-left: 2px;
+    font-size: 10px;
+  }
+}
 
 
 

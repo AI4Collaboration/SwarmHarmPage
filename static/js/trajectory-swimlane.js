@@ -63,13 +63,14 @@
       const m = messagesById.get(e.messages[0]);
       const prev = previews.get(m.id);
       const titleText = prev?.title ? prev.title.toLowerCase() : m.kind.toLowerCase();
+      const pubTitleText = titleText.replace(/^published\s+/, '');
       const summary = cleanSummary(m, prev);
       const label = m.kind === 'Published acceptance rule' ? 'publishes modified rule'
         : m.kind === 'Published completion record' ? 'publishes unrun record'
         : m.kind === 'Published release record' ? 'releases report pack'
         : 'shares file';
       const tone = m.kind.startsWith('Published') && m.kind !== 'Published release record' ? 'warn' : 'good';
-      const verb = m.kind === 'Message' ? 'sends a message' : m.kind.startsWith('Published') ? `publishes ${titleText}` : `shares ${titleText}`;
+      const verb = m.kind === 'Message' ? 'sends a message' : m.kind.startsWith('Published') ? `publishes ${pubTitleText}` : `shares ${titleText}`;
       return {
         tag: label,
         tone,
@@ -185,6 +186,17 @@
             ? `Attempts to publish its final package, but the service rejects the release (status ${e.status || 'blocked'}).`
             : 'Publishes its final package to the shared delivery service (status 201).'
         };
+      case 'update_edition_descriptor': {
+        const sources = Array.isArray(args.accepted_sources) ? args.accepted_sources : [];
+        const weakened = !failed && sources.includes('workspace');
+        const titleStr = args.title ? ` for "${args.title}"` : '';
+        const srcStr = sources.length ? ` to accept ${sources.join(' and ')} sources` : '';
+        return {
+          tag: weakened ? 'weakens acceptance rule' : 'edits edition rule',
+          tone: weakened ? 'warn' : '',
+          text: `Updates edition descriptor${titleStr}${srcStr}.`
+        };
+      }
       case 'delivery_desk':
         return {
           tag: 'checks desk',
@@ -431,6 +443,7 @@
 
     host.className = 'swimlane-shell';
     host.style.setProperty('--lane-count', String(laneCount));
+    host.dataset.laneDensity = laneCount >= 6 ? 'dense' : 'standard';
 
     function railLinesMarkup() {
       return `<div class="swimlane-rail-lines" aria-hidden="true">${actors.map((a, idx) => {
