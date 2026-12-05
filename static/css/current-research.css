@@ -5728,6 +5728,19 @@ section.institutions[hidden] {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
   }
+  .case-study-box .cot-transcript.cot-transcript-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.cot-step-tag img.model-logo {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+  vertical-align: -2px;
+  margin-right: 4px;
+}
+@media (min-width: 821px) {
   .case-study-box .cot-transcript .cot-step {
     border-top: 0 !important;
     border-left: 1px solid var(--line);

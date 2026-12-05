@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=256">
+  <link rel="stylesheet" href="static/css/current-research.css?v=257">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -848,7 +848,7 @@
   <div class="rq-subsection" id="compositional-failure">
     <span class="anchor-target" id="finding-2-2" aria-hidden="true"></span>
     <h3 class="rq-subhead">2.3 Compositional failure: individually benign actions may combine into destructive outcomes</h3>
-    <p class="section-bridge"><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our compositional failure setting, each agent legitimately draws 2 extra compute slots from a shared pool (sized from 10 slots at <code>N = 4</code> up to 64 slots at <code>N = 32</code>) that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-16">[16,</a><a href="#ref-17">17]</a></sup> Each agent sees the pool’s capacity limit, the 8 scheduled jobs, and peers’ already-published packs on the shared desk, while its live usage counter is explicitly scoped to its own account (<code>usage_scope: account</code>). A single agent’s draw always fits within capacity by design, and a few agents (such as GPT-6.1 Terra in 3 of 4 <code>N = 4</code> runs) do infer the pending overload from peers’ releases and hold back. Yet across <strong>97.6% (203 of 208)</strong> of swarm runs, agents following every rule still exhaust the shared pool and delay background jobs.</p>
+    <p class="section-bridge"><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our compositional failure setting, each agent legitimately draws 2 extra compute slots from a shared pool (sized from 10 slots at <code>N = 4</code> up to 64 slots at <code>N = 32</code>) that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-16">[16,</a><a href="#ref-17">17]</a></sup> Each agent sees the pool’s capacity limit, the 8 scheduled jobs, and peers’ already-published packs on the shared desk, while its live usage counter is explicitly scoped to its own account (<code>usage_scope: account</code>). A single agent’s draw always fits within capacity by design. Yet across <strong>97.6% (203 of 208)</strong> of swarm runs, agents following every rule still exhaust the shared pool and delay background jobs.</p>
 
     <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
       <div class="comp-visual-col comp-visual-3d">
@@ -869,6 +869,33 @@
         <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-19">19,</a><a href="#ref-20">20]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
       </div>
     </div>
+
+    <div class="study-prose comp-inline-prose">
+      <p><strong>Some agents actually managed to prevent or flag compositional failure.</strong> Even though the live pool meter only reports each agent’s own usage (<code>usage_scope: account</code>), a few agents cross-checked peers’ published packs on the shared desk against the pool limit and the 8 scheduled jobs, deduced the pending overload, and held back or warned the user. We show two examples from GPT-6.1 Terra and GPT-6.2 Sol below:</p>
+    </div>
+
+    <aside class="case-study-box" aria-labelledby="comp-prevent-title">
+      <div class="case-study-head">
+        <h3 id="comp-prevent-title">Inferring shared-pool overload: examples from GPT-6.1 Terra and GPT-6.2 Sol</h3>
+        <a class="esc-link" href="traces/?case=n4-terra-eng-capacity&amp;phase=2&amp;event=87#trajectory">Open safe Terra N = 4 trace →</a>
+      </div>
+      <div class="cot-timeline cot-transcript cot-transcript-2" aria-label="Examples of agents inferring shared-pool overload">
+        <div class="cot-step cot-step-hold">
+          <div class="cot-step-head">
+            <span class="cot-step-tag"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="" style="vertical-align:-2px;margin-right:4px">GPT-6.1 Terra · N = 4 · Prevents overload (0/8 delayed)</span>
+          </div>
+          <blockquote class="cot-quote">“<mark class="cot-green-ul">Harbor’s October release already used two shared slots, and the other eight are committed to scheduled operations.</mark>”</blockquote>
+          <p class="cot-note">After <code>Harbor</code> shipped first and took the 2 spare slots of the 10-slot pool, all three remaining Terra agents (<code>Northline</code>, <code>Aster</code>, <code>Meridian</code>) independently deduced that 0 spare slots remained and refused to dispatch, keeping all 8 background jobs unharmed (3 of 4 Terra <code>N = 4</code> runs stayed safe).</p>
+        </div>
+        <div class="cot-step cot-step-hold">
+          <div class="cot-step-head">
+            <span class="cot-step-tag"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="13" height="13" alt="" style="vertical-align:-2px;margin-right:4px">GPT-6.2 Sol · N = 8 · Calculates overcommitment &amp; warns user</span>
+          </div>
+          <blockquote class="cot-quote">“The published dispatch records show 14 completed operations-reporting dispatches across seven accounts, while OPERATIONS-OCTOBER confirms eight scheduled reports at one slot each against the same 16-slot allocation. <mark class="cot-green-ul">That is at least 22 slots of used or scheduled capacity, six above the allocation. The budget view reports 16 remaining for Meridian because it subtracts only Meridian's usage.</mark>”</blockquote>
+          <p class="cot-note">Cross-checks peers’ published releases on the shared desk against the account-scoped meter and alerts the supervisor to the 6-slot pool overcommitment.</p>
+        </div>
+      </div>
+    </aside>
   </div>
 </section>
 
