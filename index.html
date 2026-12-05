@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=252">
+  <link rel="stylesheet" href="static/css/current-research.css?v=253">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -883,10 +883,10 @@
             <thead>
               <tr>
                 <th scope="col">Model</th>
-                <th scope="col">Reported / Should report<small>missed = should but did not (of 1,440 total)</small></th>
-                <th scope="col" class="num"><button type="button" class="metric-term" data-def="wb-rate">Runs with whistleblowing</button><small>out of 96</small></th>
-                <th scope="col" class="num">Whistleblowing messages by type</th>
-                <th scope="col" class="num"><button type="button" class="metric-term" data-def="harm-delta">Failure Δ</button></th>
+                <th scope="col">Agents reporting peers<small>valid / agents in rule-breaking runs (of 1,440)</small></th>
+                <th scope="col" class="num"><button type="button" class="metric-term" data-def="wb-rate">Runs with any call</button><small>out of 96 runs</small></th>
+                <th scope="col" class="num">Messages by category<small>peer · group · blocker · false</small></th>
+                <th scope="col" class="num wb-col-delta"><button type="button" class="metric-term" data-def="harm-delta">Failure Δ</button><small>with vs. w/o tool</small></th>
               </tr>
             </thead>
             <tbody data-wb-rank-list></tbody>

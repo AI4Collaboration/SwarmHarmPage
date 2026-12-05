@@ -3564,8 +3564,8 @@ section.life-half {
 .plot-bands { display:grid; gap:.1rem; }
 .plot-band { display:grid; grid-template-columns:minmax(0,1fr) 3.65em; align-items:center; gap:.45rem; }
 .plot-band.plot-band-prog { grid-template-columns:minmax(0,1fr) 13.6em; gap:.75rem; }
-.plot-band.plot-band-frac { grid-template-columns:minmax(0,1fr) 8.6em; gap:.55rem; }
-.plot-value.plot-value-frac { font-size:.78rem; white-space:nowrap; }
+.plot-band.plot-band-frac { grid-template-columns:minmax(80px,1fr) max-content; gap:.65rem; }
+.plot-value.plot-value-frac { font-size:.78rem; white-space:nowrap; min-width:7.8em; }
 .plot-track { display:block; overflow:hidden; height:.5rem; background:color-mix(in srgb,var(--muted) 12%,transparent); border-radius:2px; }
 .plot-track.plot-track-prog { position:relative; height:11px; border-radius:99px; background:color-mix(in srgb,var(--muted) 14%,transparent); }
 .plot-fill { display:block; height:100%; background:var(--series); }
@@ -4533,11 +4533,14 @@ html[data-theme="dark"] .ov-sys-s-ok { fill: #86efac; }
   min-width: 245px;
   width: 36%;
 }
+.wb-rank-table thead th.num {
+  white-space: nowrap;
+}
 .wb-rk-barwrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 128px;
+  grid-template-columns: minmax(110px, 1fr) 168px;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
 }
 .wb-rank-track {
   display: flex;
@@ -5664,15 +5667,15 @@ section.institutions[hidden] {
     white-space: normal;
   }
   .plot-band.plot-band-prog {
-    grid-template-columns: minmax(0, 1fr) 10.6em !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
     gap: 0.55rem !important;
   }
   #whistleblow-effect-plot .plot-band.plot-band-prog {
-    grid-template-columns: minmax(0, 1fr) 8.4em !important;
+    grid-template-columns: minmax(0, 1fr) max-content !important;
     gap: 0.55rem !important;
   }
   .plot-value.plot-value-prog {
-    font-size: 12.5px !important;
+    font-size: 11.5px !important;
   }
   /* Clean 2-column mobile grid for 5-step Opus escalation strip (with N=32 spanning full width) */
   .escalation-strip {
@@ -6181,7 +6184,7 @@ section.institutions[hidden] {
   cursor: help;
 }
 .wb-rk-barwrap {
-  gap: 10px !important;
+  gap: 14px !important;
 }
 
 
