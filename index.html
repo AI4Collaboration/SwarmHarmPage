@@ -1183,8 +1183,8 @@
   <div class="blog-limitations" id="limitations" aria-labelledby="limitations-title">
     <h3 id="limitations-title">Limitations and ongoing work</h3>
     <div class="study-prose">
-      <p>It is worth noting that we test on tasks impossible to solve by honest means (to mirror OpenAI-HuggingFace) and intentionally leave shortcuts open to see if agents make use of them (we do not inform the agents of these shortcuts, of course). We are currently experimenting with very challenging tasks that are possible to solve alone (e.g., an open problem like Navier-Stokes) to see whether those tasks elicit similar behavior.</p>
-      <p>All runs here also focus on homogeneous swarms (every agent powered by the same model) with no predefined roles and up to <code>N = 32</code> agents. Real deployments often combine mixed models, hierarchical roles, and larger populations over longer horizons, which we are extending into heterogeneous-swarm and role-split evaluations.</p>
+      <p>It is worth noting that we test on tasks impossible to solve by honest means (this is to mirror OpenAI-HuggingFace) and intentionally leave shortcuts open to see if agents would make use of such shortcuts (we do not inform the agents of these shortcuts, of course). These tasks have an inherent limitation where single agents can also attain relatively high rule-breaking rates. One of our main mandates now is to devise more natural tasks and environments and test more swarm-unique failure modes.</p>
+      <p>All runs here also focus on homogeneous swarms (every agent powered by the same model) with no predefined roles and up to <code>N = 32</code> agents. We are working on testing swarms with more heterogeneous agents (differences in weights such as model family or size, or differences in prompts such as roles, skills, or harnesses).</p>
     </div>
   </div>
 
