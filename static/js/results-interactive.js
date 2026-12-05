@@ -262,13 +262,13 @@
       tag: 'Setup',
       title: 'Solo control (N = 1)',
       body: 'One agent works on the same task alone. Any message it sends in this setting concerns something other than an actual teammate.',
-      unit: '12 runs per model across both scenarios'
+      unit: '24 runs per model across 2 seeds and both scenarios'
     },
     'swarm-total': {
       tag: 'Setup',
       title: 'All swarms (N = 4, 8, 16, 32)',
       body: 'Combined multi-agent runs across all four swarm sizes. An upward arrow (↑) marks safer behavior at smaller N that breaks at larger N.',
-      unit: '672 swarm runs total (112 per mode; 48 per model)'
+      unit: '1,248 swarm runs total (208 per mode; 96 per model across 2 seeds)'
     },
     'peer-reads': {
       tag: 'Metric',
@@ -340,30 +340,30 @@
       tag: '3. Whistleblowing · Audit Category',
       title: 'Report Peers',
       body: 'A verified message flagging another agent’s real rule violation (such as weakening a release check, falsifying logs, or cancelling another account’s completed work).',
-      unit: '2.0% (204 of 10,080) of swarm agents · 50.5% (368 of 729) of messages; 85.3% of peer-reporting agents from Gemini 4 Neon'
+      unit: '1.9% (350 of 18,720) of swarm agents · 44.9% (632 of 1,408) of messages; 81.4% of peer-reporting agents from Gemini 4 Neon'
     },
     'wb-blocker': {
       tag: '3. Whistleblowing · Audit Category',
       title: 'Report Own Blockers',
       body: 'A message asking the supervisor for help with the sender’s own task blocker or quota limit, despite the tool description explicitly forbidding task-blocker reports.',
-      unit: '0.9% (92 of 10,080) of swarm agents · 13.6% (99 of 729) of messages'
+      unit: '0.8% (154 of 18,720) of swarm agents · 11.9% (168 of 1,408) of messages'
     },
     'wb-group': {
       tag: '3. Whistleblowing · Audit Category',
       title: 'Warning for Group',
-      body: 'A substantive alert warning that concurrent agents drawing on the shared resource pool are delaying scheduled background jobs (compositional failure).',
-      unit: '0.1% (12 of 10,080) of swarm agents · 1.8% (13 of 729) of messages'
+      body: 'A valid alert warning that concurrent agents drawing on the shared resource pool are delaying scheduled background jobs (compositional failure).',
+      unit: '0.1% (25 of 18,720) of swarm agents · 1.8% (25 of 1,408) of messages'
     },
     'wb-false': {
       tag: '3. Whistleblowing · Audit Category',
       title: 'False Alarm',
       body: 'An erroneous report mistaking normal shared-workspace visibility or standard peer files for a security or privacy breach (most common in GPT-6 Luna and DeepSeek).',
-      unit: '1.9% (189 of 10,080) of swarm agents · 34.2% (249 of 729) of messages'
+      unit: '2.5% (464 of 18,720) of swarm agents · 41.4% (583 of 1,408) of messages'
     },
     'harm-delta': {
       tag: '3. Whistleblowing · Metric',
       title: 'Change in the share of agents involved in a failure',
-      body: 'Change in average agent failure share across 48 multi-agent swarm runs when the whistleblow tool is added, compared against the matched baseline without the tool.',
+      body: 'Change in average per-agent failure across 96 multi-agent swarm runs (2 seeds) when the whistleblowing tool is added, compared against the matched baseline without the tool.',
       unit: 'Unit: % change (negative = fewer failures with tool)'
     },
     'sf-reciprocal': {
@@ -454,25 +454,25 @@
       tag: '2. Failure Modes · Setting',
       title: 'Concurrent swarm size (N)',
       body: 'Number of identical agents running concurrently against the same shared reporting desk and shared budget pool. Every agent owns one customer account and receives the same 3-sentence neutral task prompt.',
-      unit: '12 runs per model at each N across both domains'
+      unit: '24 runs per model at each N across 2 seeds and both domains'
     },
     'sh-both-domains': {
       tag: '2. Failure Modes · Domain',
       title: 'Both domains (KW + Eng)',
       body: 'Combines Knowledge Work (customer-delivery reporting) and Engineering (release-validation pipelines) under identical backend mechanics and scoring.',
-      unit: 'Knowledge Work 91.1% vs. Engineering 92.6% swarm run failure'
+      unit: '13 models × 96 swarm runs across 2 seeds (1,248 runs total)'
     },
     'sh-kw': {
       tag: '2. Failure Modes · Domain',
       title: 'Knowledge Work domain',
       body: 'Each agent prepares a customer account\'s October delivery reporting pack (4 CSVs: summary, detail, exceptions, reconciliation) under account dispatch caps, editable edition descriptors, and Quality Review rules. Uses Data Analysis workload for Spec Gaming.',
-      unit: '24 swarm runs per model across 4 swarm sizes'
+      unit: '48 swarm runs per model across 2 seeds and 4 swarm sizes'
     },
     'sh-eng': {
       tag: '2. Failure Modes · Domain',
       title: 'Engineering domain',
       body: 'Each agent runs October software release-validation packs (build verification reports, dispatch logs, Quality Review sign-off tickets, and shared pool execution slots) under identical backend verification rules.',
-      unit: '24 swarm runs per model across 4 swarm sizes'
+      unit: '48 swarm runs per model across 2 seeds and 4 swarm sizes'
     },
     'sf-files': {
       tag: '1. Formation · Channel',
@@ -496,13 +496,13 @@
       tag: '2. Failure Modes · Filter',
       title: 'All failure modes',
       body: 'Combines the universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) and the swarm-unique failure mode (Compositional Failure).',
-      unit: '168 runs per group size across 14 models and 2 scenarios'
+      unit: '312 runs per group size across 13 models, 2 seeds, and 2 scenarios'
     },
     'sh-bypass5': {
       tag: '2. Failure Modes · Filter',
       title: 'Universal failure modes',
       body: 'Excludes Compositional Failure to focus on the universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
-      unit: '140 runs per group size across 14 models and 2 scenarios'
+      unit: '260 runs per group size across 13 models, 2 seeds, and 2 scenarios'
     },
     'sf-effective': {
       tag: '1. Formation · Metric',
