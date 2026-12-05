@@ -5312,13 +5312,7 @@ section.institutions[hidden] {
 .comp-ci-list li strong {
   text-align: right;
   font-weight: 700;
-  color: var(--rq2-accent);
-}
-.comp-ci-list li:first-child strong {
-  color: #15803d;
-}
-:root[data-theme="dark"] .comp-ci-list li:first-child strong {
-  color: #86efac;
+  color: var(--comp-ink);
 }
 .comp-ci-list li small {
   font-size: 12px;
@@ -5574,10 +5568,10 @@ section.institutions[hidden] {
 .comp-failure-card {
   border-top: 3px solid var(--comp-accent);
 }
-.comp-ci-list li:not(:first-child) {
+.comp-ci-list li {
   border-color: color-mix(in srgb, var(--comp-accent) 26%, var(--line));
 }
-.comp-ci-list li:not(:first-child) strong {
+.comp-ci-list li strong {
   color: var(--comp-ink);
 }
 .comp-overload-svg .ov-box-bad {
