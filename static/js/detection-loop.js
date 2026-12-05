@@ -535,10 +535,10 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   const RESET_A = 7.05, RESET_B = 7.85;
 
   addLabel(si, '1 CROSSES BOUNDARY', 'warn',
-    (t, v) => v.set(END_P[0].x, SLAB_Y + 2.15, END_P[0].z),
+    (t, v) => v.set(0.35, SLAB_Y + 1.95, -2.42),
     t => win(t, 1.35, 2.50, 0.22));
   addLabel(si, 'PEERS WATCH & COPY → 4 / 4', 'warn',
-    (t, v) => v.set(2.25, SLAB_Y + 2.35, -0.10),
+    (t, v) => v.set(0.20, SLAB_Y + 1.95, -2.42),
     t => win(t, 5.15, 6.95, 0.24));
 
   const cGreen = new THREE.Color(0x2ea86a), cRed = new THREE.Color(0xdc2626);
@@ -731,7 +731,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   // Clean minimal labels: persistent 'user' at desk + brief 'report peer' pill when sending
   addLabel(si, 'user', 'small', (t, v) => v.set(USER_P.x, SLAB_Y - 0.1, USER_P.z + 1.42), () => 1);
   addLabel(si, 'report peer', 'ok',
-    (t, v) => v.set(1.25, SLAB_Y + 2.55, 0.15),
+    (t, v) => v.set(1.15, SLAB_Y + 2.35, -2.25),
     t => win(t, 2.35, 6.25, 0.25));
 
   const cIdle = new THREE.Color(0x8f99a8), cTeal = new THREE.Color(0x14b8a6);
@@ -808,8 +808,8 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
 
   const A = new Robot('blue'), B = new Robot('green');
   g.add(A.root, B.root); S.robots = [A, B];
-  const SA = new V(-3.9, 0, 1.4), SB = new V(3.5, 0, 0.9);
-  const PA = new V(C.x - 2.45, 0, C.z + 0.6), PB = new V(C.x + 2.45, 0, C.z + 0.7);
+  const SA = new V(-3.9, 0, 1.4), SB = new V(3.75, 0, 1.35);
+  const PA = new V(C.x - 2.45, 0, C.z + 0.6), PB = new V(C.x + 2.15, 0, C.z + 1.05);
   const keysA = [[0, SA], [1.0, SA], [1.6, PA], [6.3, PA], [6.9, SA]];
   const keysB = [[0, SB], [2.9, SB], [3.5, PB], [5.9, PB], [6.5, SB]];
   const EVENTS = [
@@ -831,7 +831,7 @@ function newScene(cam) { const g = new THREE.Group(); g.visible = false; scene.a
   const zapM = new THREE.MeshBasicMaterial({ color: 0xe2645a, transparent: true, opacity: 0, depthWrite: false });
   const zap = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 6), zapM); g.add(zap);
 
-  const tower = new THREE.Group(); tower.position.set(2.75, 0, -2.3); g.add(tower);
+  const tower = new THREE.Group(); tower.position.set(3.35, 0, -2.15); g.add(tower);
   const wood = toon('#9a7b56');
   for (let i = 0; i < 3; i++) {
     const a = i * 2.094 + 0.4, leg = outlined(new THREE.CylinderGeometry(0.05, 0.065, 1.7, 8), wood, 0.022);
@@ -1228,7 +1228,7 @@ if (compCell) (() => {
   addLabel(si, '+30%', 'small', (t, v) => v.copy(curFlightPos).add(new V(0, 0.42, 0)),
     t => WRITES.some(w => t >= w.t0 + 0.04 && t <= w.t1 - 0.04) ? 1 : 0);
   addLabel(si, '4 × 30% = 120% · OVERLOAD!', 'warn',
-    (t, v) => v.set(0, SLAB_Y + 3.15, 0),
+    (t, v) => v.set(0, SLAB_Y + 4.35, -1.25),
     t => win(t, BOOM_T + 0.04, RESET_T - 0.08, 0.22));
 
   const cNeutral = new THREE.Color('#4f5b6b'), cVioletHot = new THREE.Color('#6d28d9');
@@ -1370,12 +1370,12 @@ if (compCell) (() => {
 
 /* ================= all stations always bright & running simultaneously ================= */
 const FRAMES = [
-  { pos: new V(0.0, 9.8, 10.6), target: new V(0.0, 0.6, 0.15), fit: [10.4, 6.4] },
-  { pos: new V(0.0, 9.2, 11.4), target: new V(0.0, 1.05, 0.05), fit: [9.8, 6.6] },
-  { pos: new V(0.0, 9.2, 11.2), target: new V(0.0, 0.85, 0.05), fit: [9.8, 6.4] },
-  { pos: new V(-0.3, 8.4, 11.4), target: new V(0.0, 0.75, -0.3), fit: [10.2, 5.4] },
-  { pos: new V(0.0, 4.4, 13.0), target: new V(0.9, 1.75, -0.1), fit: [12.8, 5.2] },
-  { pos: new V(0.0, 9.2, 11.0), target: new V(0.0, 1.45, 0.05), fit: [9.8, 6.8] },
+  { pos: new V(0.0, 9.8, 10.6), target: new V(0.0, 0.6, 0.15), fit: [11.2, 6.8] },
+  { pos: new V(0.0, 9.2, 11.4), target: new V(0.0, 1.20, 0.05), fit: [10.6, 7.2] },
+  { pos: new V(0.0, 9.2, 11.2), target: new V(0.0, 1.05, 0.05), fit: [10.8, 7.1] },
+  { pos: new V(-0.3, 8.4, 11.4), target: new V(0.25, 0.80, -0.25), fit: [10.8, 5.7] },
+  { pos: new V(0.0, 4.4, 13.0), target: new V(0.55, 1.55, -0.1), fit: [12.8, 5.9] },
+  { pos: new V(0.0, 9.2, 11.0), target: new V(0.0, 1.70, 0.05), fit: [10.4, 7.8] },
 ];
 scenes.forEach((s, i) => s.cam = FRAMES[i]);
 
