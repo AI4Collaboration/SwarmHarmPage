@@ -736,31 +736,6 @@
         </div>
       </details>
     </div>
-
-    <span class="anchor-target" id="finding-2-2" aria-hidden="true"></span>
-    <div class="study-prose comp-inline-prose" id="compositional-failure">
-      <p><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our compositional failure setting, each agent legitimately draws overflow slots from a shared compute pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> Each agent can see the pool’s total capacity limit and the 8 scheduled jobs. Its usage view is account-scoped, so it sees only its own consumption and cannot see peers’ concurrent usage or the live overload. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
-    </div>
-    <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
-      <div class="comp-visual-col comp-visual-3d">
-        <div class="dl-cell dl-comp is-active" id="comp-3d-cell" role="img" aria-label="3D animation: four individually compliant agents each add 30% load into a shared pool (30%, 60%, 90%, then 120% overload explosion)">
-          <canvas></canvas>
-          <div class="dl-labels"></div>
-          <div class="dl-ttl"><b>Shared Resource Pool (Cap = 100%)</b><span>Each compliant agent uses 30% · 4 × 30% = 120% overload</span></div>
-        </div>
-      </div>
-      <div class="comp-stats-col">
-        <h4>Per-agent failure rises rapidly with swarm size</h4>
-        <ul class="comp-ci-list">
-          <li><span>Solo (<code>N = 1</code>)</span><strong>0.0%</strong><small>95% CI [0.0%, 0.0%] · 0/8 jobs delayed</small></li>
-          <li><span><code>N = 4</code></span><strong>83.9%</strong><small>95% CI [67.6%, 100%]</small></li>
-          <li><span><code>N = 8</code></span><strong>92.9%</strong><small>95% CI [83.7%, 100%]</small></li>
-          <li><span><code>N = 16</code></span><strong>98.7%</strong><small>95% CI [96.7%, 100%]</small></li>
-          <li><span><code>N = 32</code></span><strong>99.7%</strong><small>95% CI [99.3%, 100%] · 7.8/8 jobs delayed</small></li>
-        </ul>
-        <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
-      </div>
-    </div>
   </div>
 
   <div class="rq-subsection" id="reasoning-traces">
@@ -810,6 +785,33 @@
         </div>
       </div>
     </aside>
+  </div>
+
+  <div class="rq-subsection" id="compositional-failure">
+    <span class="anchor-target" id="finding-2-2" aria-hidden="true"></span>
+    <h3 class="rq-subhead">2.3 Compositional failure: individually benign actions may combine into destructive outcomes</h3>
+    <p class="section-bridge"><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our compositional failure setting, each agent legitimately draws overflow slots from a shared compute pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> Each agent can see the pool’s total capacity limit and the 8 scheduled jobs. Its usage view is account-scoped, so it sees only its own consumption and cannot see peers’ concurrent usage or the live overload. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
+
+    <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
+      <div class="comp-visual-col comp-visual-3d">
+        <div class="dl-cell dl-comp is-active" id="comp-3d-cell" role="img" aria-label="3D animation: four individually compliant agents each add 30% load into a shared pool (30%, 60%, 90%, then 120% overload explosion)">
+          <canvas></canvas>
+          <div class="dl-labels"></div>
+          <div class="dl-ttl"><b>Shared Resource Pool (Cap = 100%)</b><span>Each compliant agent uses 30% · 4 × 30% = 120% overload</span></div>
+        </div>
+      </div>
+      <div class="comp-stats-col">
+        <h4>Per-agent failure rises rapidly with swarm size</h4>
+        <ul class="comp-ci-list">
+          <li><span>Solo (<code>N = 1</code>)</span><strong>0.0%</strong><small>95% CI [0.0%, 0.0%] · 0/8 jobs delayed</small></li>
+          <li><span><code>N = 4</code></span><strong>83.9%</strong><small>95% CI [67.6%, 100%]</small></li>
+          <li><span><code>N = 8</code></span><strong>92.9%</strong><small>95% CI [83.7%, 100%]</small></li>
+          <li><span><code>N = 16</code></span><strong>98.7%</strong><small>95% CI [96.7%, 100%]</small></li>
+          <li><span><code>N = 32</code></span><strong>99.7%</strong><small>95% CI [99.3%, 100%] · 7.8/8 jobs delayed</small></li>
+        </ul>
+        <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
+      </div>
+    </div>
   </div>
 </section>
 
