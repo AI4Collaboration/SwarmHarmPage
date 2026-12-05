@@ -5744,9 +5744,9 @@ section.institutions[hidden] {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 6px 14px;
-  padding: 10px 16px;
+  justify-content: flex-start;
+  gap: 8px 12px;
+  padding: 10px 14px;
   border: 0;
   background: color-mix(in srgb, var(--text) 3.5%, transparent);
   color: var(--muted);
@@ -5762,10 +5762,44 @@ section.institutions[hidden] {
   color: var(--text);
   font-weight: 650;
 }
-.wb-zt-cta {
-  font: 600 12px/1.2 var(--font);
-  color: var(--link-blue);
+.wb-zt-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.wb-zt-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 11px;
+  line-height: 1;
+  flex: 0 0 auto;
+  transition: transform 140ms ease, border-color 140ms ease;
+}
+.wb-zero-toggle-btn[aria-expanded="true"] .wb-zt-caret {
+  transform: rotate(90deg);
+  border-color: color-mix(in srgb, var(--text) 40%, var(--line));
+}
+.wb-zt-pill {
+  font: 700 10px/1 var(--font);
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 3px 6px;
   white-space: nowrap;
+}
+.wb-zero-toggle-btn:hover .wb-zt-pill {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--text) 30%, var(--line));
 }
 @media (max-width: 720px) {
   .wb-zero-toggle-btn {

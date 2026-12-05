@@ -910,7 +910,7 @@
     const zeroRows = WB_RANK_ROWS.filter(r => r.agPeer === 0);
     const zeroShould = zeroRows.reduce((s, r) => s + r.should, 0);
     const zeroNames = zeroRows.map(r => MODEL_META[r.key].name.replace('Claude ', '').replace('GPT-6.1 ', '').replace('GPT-6.2 ', '').replace('Kimi ', '')).join(', ');
-    const toggleRow = `<tr class="wb-zero-toggle-row"><td colspan="5"><button type="button" class="wb-zero-toggle-btn" data-wb-zero-toggle aria-expanded="false"><span><strong>${zeroRows.length} models with 0 peer reports</strong> (${zeroNames}) · 0 / ${zeroShould.toLocaleString()} reported</span><span class="wb-zt-cta" data-wb-zero-cta>Show ${zeroRows.length} rows ▾</span></button></td></tr>`;
+    const toggleRow = `<tr class="wb-zero-toggle-row"><td colspan="5"><button type="button" class="wb-zero-toggle-btn" data-wb-zero-toggle aria-expanded="false"><span class="wb-zt-left"><span class="wb-zt-caret" aria-hidden="true">▸</span><span class="wb-zt-label"><strong>${zeroRows.length} models with 0 peer reports</strong> (${zeroNames}) · 0 / ${zeroShould.toLocaleString()} reported</span></span><span class="wb-zt-pill" data-wb-zero-cta>SHOW</span></button></td></tr>`;
     wbRankTbody.innerHTML = posRows.map((r, i) => renderRow(r, i, false)).join('')
       + toggleRow
       + zeroRows.map((r, i) => renderRow(r, posRows.length + i, true)).join('');
@@ -921,7 +921,7 @@
         zBtn.setAttribute('aria-expanded', String(!open));
         wbRankTbody.querySelectorAll('[data-wb-zero-row]').forEach(tr => { tr.hidden = open; });
         const cta = zBtn.querySelector('[data-wb-zero-cta]');
-        if (cta) cta.textContent = open ? `Show ${zeroRows.length} rows ▾` : `Hide ${zeroRows.length} rows ▴`;
+        if (cta) cta.textContent = open ? 'SHOW' : 'HIDE';
       });
     }
   }
