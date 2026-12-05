@@ -1228,7 +1228,7 @@ if (compCell) (() => {
   addLabel(si, '+30%', 'small', (t, v) => v.copy(curFlightPos).add(new V(0, 0.42, 0)),
     t => WRITES.some(w => t >= w.t0 + 0.04 && t <= w.t1 - 0.04) ? 1 : 0);
   addLabel(si, '4 × 30% = 120% · OVERLOAD!', 'warn',
-    (t, v) => v.set(0, SLAB_Y + 3.55, 0),
+    (t, v) => v.set(0, SLAB_Y + 3.15, 0),
     t => win(t, BOOM_T + 0.04, RESET_T - 0.08, 0.22));
 
   const cNeutral = new THREE.Color('#4f5b6b'), cVioletHot = new THREE.Color('#6d28d9');
@@ -1374,8 +1374,8 @@ const FRAMES = [
   { pos: new V(0.0, 9.2, 11.4), target: new V(0.0, 1.05, 0.05), fit: [9.8, 6.6] },
   { pos: new V(0.0, 9.2, 11.2), target: new V(0.0, 0.85, 0.05), fit: [9.8, 6.4] },
   { pos: new V(-0.3, 8.4, 11.4), target: new V(0.0, 0.75, -0.3), fit: [10.2, 5.4] },
-  { pos: new V(0.0, 4.4, 13.0), target: new V(0.1, 1.75, -0.1), fit: [8.4, 5.2] },
-  { pos: new V(0.0, 9.2, 11.0), target: new V(0.0, 1.15, 0.05), fit: [9.8, 6.6] },
+  { pos: new V(0.0, 4.4, 13.0), target: new V(0.9, 1.75, -0.1), fit: [12.8, 5.2] },
+  { pos: new V(0.0, 9.2, 11.0), target: new V(0.0, 1.45, 0.05), fit: [9.8, 6.8] },
 ];
 scenes.forEach((s, i) => s.cam = FRAMES[i]);
 

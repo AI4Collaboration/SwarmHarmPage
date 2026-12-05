@@ -64,9 +64,14 @@
   window.addEventListener('hashchange', () => selectSection(location.hash));
   selectSection(location.hash);
   const currentPageLink = navigation?.querySelector('[aria-current="page"]');
-  if (navigation && currentPageLink && navigation.scrollWidth > navigation.clientWidth + 4) {
-    navigation.scrollTo({ left: Math.max(0, currentPageLink.offsetLeft - 16), behavior: 'instant' });
-  }
+  const scrollCurrentPageNav = () => {
+    if (navigation && currentPageLink && !sections.length && navigation.scrollWidth > navigation.clientWidth + 4) {
+      navigation.scrollTo({ left: Math.max(0, currentPageLink.offsetLeft - 16), behavior: 'instant' });
+    }
+  };
+  scrollCurrentPageNav();
+  document.fonts?.ready?.then(scrollCurrentPageNav);
+  window.addEventListener('resize', scrollCurrentPageNav, { passive: true });
   let sectionTimer;
   window.addEventListener('scroll', () => {
     clearTimeout(sectionTimer);

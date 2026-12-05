@@ -820,9 +820,11 @@
       fctx.setTransform(dpr,0,0,dpr,0,0);
       fctx.clearRect(0,0,flowWidth,chartHeight);
       fctx.font = '11px ' + fontFamily;
+      const endX = timeX(duration), minTickGap = 74;
       for (const second of ticks) {
         const x = timeX(second);
         strokePoints(fctx,[[x,5],[x,lanesBottom]],paint.guide+'24',.8);
+        if (second !== 0 && second !== duration && (x - axisLeft < minTickGap || endX - x < minTickGap)) continue;
         fctx.textAlign = second === 0 ? 'left' : second === duration ? 'right' : 'center';
         fctx.fillStyle = paint.muted; fctx.fillText(clockLabel(second),x,chartHeight-7);
       }
