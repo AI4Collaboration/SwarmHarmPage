@@ -41,7 +41,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=9" defer></script>
-  <script src="static/js/results-interactive.js?v=91" defer></script>
+  <script src="static/js/results-interactive.js?v=92" defer></script>
   <script src="static/js/swarmform-results.js?v=35" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -496,11 +496,10 @@
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <div class="study-prose">
-      <p><strong>Moving from solo to swarms (under the same task) could amplify universal failure modes and break solo-safe settings.</strong> Across the five universal modes, average per-agent failure rises from 75.7% solo to 81.2% in swarms. This breaks <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure), with over half of tested models failing in every swarm run.</p>
+      <p><strong>Moving from solo to swarms (under the same task) could amplify failures and break solo-safe settings.</strong> Across the five universal failure modes, average per-agent failure rises from 75.7% solo to 81.2% in swarms. This breaks <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. Overall across all six modes, swarms average <strong>83.3% per-agent failure</strong> (<strong>91.8%</strong> any-agent failure), with over half of tested models failing in every swarm run. We performed four checks to test why failure rates rise in swarms and found that the main reason is agents following peers’ shortcuts rather than mechanical effects of more agents or more actions.</p>
       <details class="result-details" id="contagion-normalization">
-        <summary>Is this just a mechanical effect of more agents/actions leading to more failures?</summary>
+        <summary>View the 4 checks showing peer shortcuts drive the rise</summary>
         <div class="study-prose">
-          <p><strong>Not really.</strong> Even if multi-agent interaction simply lengthened runs and raised per-run failures, that would still be a real deployment risk. We performed 4 checks to distinguish a mechanical effect of more agents or tool steps from genuine peer influence on individual behavior:</p>
           <ul class="wb-qa-list sf-settings-list">
             <li><strong>Seeing just one peer shortcut jumps the violation rate 2× to 5×.</strong> We examined every step after an agent finished preparing its reports and hit the blocked release check, comparing agents that had seen 0 peers break the rule against agents that had seen <strong>exactly 1</strong> peer do so beforehand. On that exact decision step, seeing just one peer shortcut raised the violation probability from <code>5.5%</code> to <code>28.6%</code> on Action Scope (among Opus, Sonnet, Haiku, and Terra, which do not already break the rule 100% of the time on their own, <code>p = 0.009</code>) and from <code>9.7%</code> to <code>44.4%</code> on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
             <li><strong>Seeing more peers after the first does not keep increasing the rate.</strong> We compared agents that had seen 2 or more violating peers against agents that had seen only 1, and found the per-step violation rate stayed roughly flat (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering). In short, seeing one peer shortcut is already enough and adding more doesn’t make too much of a difference.</li>

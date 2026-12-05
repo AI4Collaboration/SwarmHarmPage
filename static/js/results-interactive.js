@@ -612,13 +612,13 @@
     'sh-all6': {
       tag: '2. Failure Modes · Filter',
       title: 'All 6 failure modes',
-      body: 'Combines the 5 single-agent failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) and 1 multi-agent failure mode (Compositional Failure).',
+      body: 'Combines the 5 universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) and 1 swarm-unique failure mode (Compositional Failure).',
       unit: '168 runs per group size (14 models × 6 modes × 2 scenarios)'
     },
     'sh-bypass5': {
       tag: '2. Failure Modes · Filter',
-      title: '5 single-agent failure modes',
-      body: 'Excludes Compositional Failure to focus on the 5 single-agent failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
+      title: '5 universal failure modes',
+      body: 'Excludes Compositional Failure to focus on the 5 universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
       unit: '140 runs per group size (14 models × 5 modes × 2 scenarios)'
     },
     'sf-effective': {
