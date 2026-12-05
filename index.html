@@ -358,7 +358,7 @@
     </div>
   </header>
 
-  <div class="fm-matrix fm-matrix-split" role="table" aria-label="Universal failure modes">
+  <div class="fm-matrix fm-matrix-split" id="failure-modes-figure" role="table" aria-label="Universal failure modes">
     <div class="fm-matrix-row fm-row-eval fm-row-single" role="row">
       <div class="fm-single-grid">
 
@@ -486,7 +486,7 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What might go wrong in agent swarms?</h3>
-    <p class="section-bridge">We distinguish <strong>universal failure modes</strong> (which can happen to single agents and also spread across swarms, such as grader manipulation and trace tampering) and <strong>swarm-unique failure modes</strong> (such as compositional failure, where each agent’s action is benign individually but could combine into a destructive outcome). We track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent breaks rules).</p>
+    <p class="section-bridge">We distinguish the five <strong>universal failure modes</strong> illustrated in the <a href="#failure-modes-figure">diagram above</a> (which can happen to single agents and also spread across swarms, such as grader manipulation and trace tampering) from <strong>swarm-unique failure modes</strong> (such as compositional failure in <a href="#compositional-failure">Section 2.3 ↓</a>, where each agent’s action is benign individually but could combine into a destructive outcome). We track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent breaks rules).</p>
     <p class="section-bridge"><strong>Most failure modes appear across almost every frontier model.</strong> Across all 1,248 swarm runs, average per-agent failure reaches <strong>81.2%</strong>, with at least one agent breaking rules in <strong>90.9%</strong> of runs. Trace Tampering, Information Scope, Action Scope, and Compositional Failure occur at 88% to 94% on average across models, while only a handful of model-mode pairs (such as Claude Opus 5.5 and Claude Haiku 5.5 on Grader Manipulation) stay safe consistently.</p>
 
     <div class="results-matrix-block">
