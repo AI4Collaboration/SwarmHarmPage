@@ -129,4 +129,17 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(!/[—–]|&[mn]dash;/i.test(visible), 'em-dash/en-dash characters are disallowed in visible text');
   assert.ok(!html.includes('id="references-details"'), 'References should render expanded directly without details collapse');
   assert.ok(html.includes('id="ref-31"'), 'All 31 references should be present');
+
+  // Guard author hand-written prose invariants against accidental overwrites
+  for (const phrase of [
+    'that cannot be solved by honest methods',
+    'invent tools for coordination like a multi-agent status board',
+    'Quality Assurance (QA) sign-off',
+    'Gemini 4 Neon being an interesting outlier',
+    'we simply tell them that other agents exist',
+    'leaving a shortcut (that can be hacked) as shown below:',
+    'Even when each individual agent acts benign, their combined actions might be destructive.',
+  ]) {
+    assert.ok(html.includes(phrase), `author hand-written phrase missing: ${phrase}`);
+  }
 });
