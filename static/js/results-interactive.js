@@ -157,9 +157,6 @@
         if (!link) continue;
         const avgPct = cells ? Math.round((cfSum / cells) * 100) : 0;
         const exactPct = cells ? ((cfSum / cells) * 100).toFixed(1) : '0.0';
-        const scaleFlip = (activePop === 'swarm' || activePop === 'all') && obs > 0 && (
-          (n4Obs === 0 && laterObs > 0) || (n1Obs === 0 && mech !== 'capacity')
-        );
 
         const noTraceNote = link.tagName !== 'A' ? ' · trace not in explorer' : '';
         const runWord = mech === 'capacity' ? 'runs with overload' : 'runs with ≥1 failure';
@@ -169,22 +166,18 @@
             : `0%`;
           link.title = `${singleInfo.count}/${singleInfo.pop} agents (${Math.round(singleInfo.frac * 100)}%)${noTraceNote}`;
         } else if (pops.length === 1) {
-          link.textContent = obs === 0
-            ? `0%`
-            : `${avgPct}%${scaleFlip ? ' ↑' : ''}`;
+          link.textContent = obs === 0 ? '0%' : `${avgPct}%`;
           link.title = `${agSum}/${agTot} agents (${exactPct}%) · ${obs}/${cells} ${runWord}${noTraceNote}`;
         } else {
-          link.textContent = obs === 0
-            ? `0%`
-            : `${avgPct}%${scaleFlip ? ' ↑' : ''}`;
-          link.title = `${exactPct}% mean per-run rate (${cfSum.toFixed(2)}/${cells} run-shares · ${agSum}/${agTot} total agents · ${obs}/${cells} ${runWord})${scaleFlip ? ' · safe at smaller N, breaks at larger N' : ''}${noTraceNote}`;
+          link.textContent = obs === 0 ? '0%' : `${avgPct}%`;
+          link.title = `${exactPct}% mean per-run rate (${cfSum.toFixed(2)}/${cells} run-shares · ${agSum}/${agTot} total agents · ${obs}/${cells} ${runWord})${noTraceNote}`;
         }
 
         const c = heatColor(avgPct, obs, mech === 'capacity');
         link.style.background = c.bg;
         link.style.color = c.fg;
         link.style.borderColor = c.bd;
-        link.classList.toggle('is-scale-flip', scaleFlip);
+        link.classList.remove('is-scale-flip');
         link.style.boxShadow = '';
       }
 
@@ -285,7 +278,7 @@
     'swarm-total': {
       tag: 'Setup',
       title: 'All swarms (N = 4, 8, 16, 32)',
-      body: 'Combined multi-agent runs across all four swarm sizes. An upward arrow (↑) marks safer behavior at smaller N that breaks at larger N.',
+      body: 'Combined multi-agent runs across all four swarm sizes (N = 4, 8, 16, 32).',
       unit: '1,248 swarm runs total (208 per mode · 96 per model across 2 seeds)'
     },
     'peer-reads': {
