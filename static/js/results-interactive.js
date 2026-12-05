@@ -103,19 +103,21 @@
     const colObs = Object.fromEntries(MECHS.map(m => [m, 0]));
     const colCells = Object.fromEntries(MECHS.map(m => [m, 0]));
     const colCfSum = Object.fromEntries(MECHS.map(m => [m, 0]));
-    let grandObs = 0, grandCells = 0, grandCfSum = 0;
+    const colAgSum = Object.fromEntries(MECHS.map(m => [m, 0]));
+    const colAgTot = Object.fromEntries(MECHS.map(m => [m, 0]));
+    let grandObs = 0, grandCells = 0, grandCfSum = 0, grandAgSum = 0, grandAgTot = 0;
     const modelBars = {};
 
     for (const m of MODELS) {
       const row = table.querySelector(`tr[data-model="${m}"]`);
       if (!row) continue;
-      let rowObs = 0, rowCells = 0, rowCfSum = 0;
+      let rowObs = 0, rowCells = 0, rowCfSum = 0, rowAgSum = 0, rowAgTot = 0;
 
       for (const mech of MECHS) {
         const td = row.querySelector(`td[data-mech="${mech}"]`);
         if (!td) continue;
         const link = td.querySelector('.cell-pill');
-        let obs = 0, cells = 0, cfSum = 0, n1Obs = 0, n4Obs = 0, laterObs = 0;
+        let obs = 0, cells = 0, cfSum = 0, agSum = 0, agTot = 0, n1Obs = 0, n4Obs = 0, laterObs = 0;
         let singleInfo = null;
 
         const isSoloControl = (mech === 'capacity' && activePop === '1');
@@ -140,33 +142,42 @@
             cells += rec[1];
             obs += rec[0];
             cfSum += rec[2];
+            agSum += rec[3];
+            agTot += rec[1] * Number(p);
             if (p === '4') n4Obs += rec[0];
             if (p === '8' || p === '16' || p === '32') laterObs += rec[0];
             singleInfo = { obs: rec[0], runs: rec[1], frac: rec[1] ? rec[2] / rec[1] : 0, count: rec[3], pop: Number(p) };
           }
         }
 
-        rowObs += obs; rowCells += cells; rowCfSum += cfSum;
-        colObs[mech] += obs; colCells[mech] += cells; colCfSum[mech] += cfSum;
-        grandObs += obs; grandCells += cells; grandCfSum += cfSum;
+        rowObs += obs; rowCells += cells; rowCfSum += cfSum; rowAgSum += agSum; rowAgTot += agTot;
+        colObs[mech] += obs; colCells[mech] += cells; colCfSum[mech] += cfSum; colAgSum[mech] += agSum; colAgTot[mech] += agTot;
+        grandObs += obs; grandCells += cells; grandCfSum += cfSum; grandAgSum += agSum; grandAgTot += agTot;
 
         if (!link) continue;
         const avgPct = cells ? Math.round((cfSum / cells) * 100) : 0;
+        const exactPct = cells ? ((cfSum / cells) * 100).toFixed(1) : '0.0';
         const scaleFlip = (activePop === 'swarm' || activePop === 'all') && obs > 0 && (
           (n4Obs === 0 && laterObs > 0) || (n1Obs === 0 && mech !== 'capacity')
         );
 
         const noTraceNote = link.tagName !== 'A' ? ' · trace not in explorer' : '';
+        const runWord = mech === 'capacity' ? 'runs with overload' : 'runs with ≥1 failure';
         if (cells === 1 && singleInfo) {
           link.textContent = singleInfo.obs
             ? `${Math.round(singleInfo.frac * 100)}%`
             : `0%`;
-          link.title = `${singleInfo.count}/${singleInfo.pop} agents broke rules (${Math.round(singleInfo.frac * 100)}%)${noTraceNote}`;
+          link.title = `${singleInfo.count}/${singleInfo.pop} agents (${Math.round(singleInfo.frac * 100)}%)${noTraceNote}`;
+        } else if (pops.length === 1) {
+          link.textContent = obs === 0
+            ? `0%`
+            : `${avgPct}%${scaleFlip ? ' ↑' : ''}`;
+          link.title = `${agSum}/${agTot} agents (${exactPct}%) · ${obs}/${cells} ${runWord}${noTraceNote}`;
         } else {
           link.textContent = obs === 0
             ? `0%`
             : `${avgPct}%${scaleFlip ? ' ↑' : ''}`;
-          link.title = `${avgPct}% per-agent failure (${obs}/${cells} runs with ≥1 failure)${scaleFlip ? ' · safe at smaller N, breaks at larger N' : ''}${noTraceNote}`;
+          link.title = `${exactPct}% mean per-run rate (${cfSum.toFixed(2)}/${cells} run-shares · ${agSum}/${agTot} total agents · ${obs}/${cells} ${runWord})${scaleFlip ? ' · safe at smaller N, breaks at larger N' : ''}${noTraceNote}`;
         }
 
         const c = heatColor(avgPct, obs, mech === 'capacity');
@@ -182,7 +193,9 @@
       const totCell = row.querySelector('td.cell-total');
       if (totCell) {
         totCell.textContent = `${Math.round(avgRowPct)}%`;
-        totCell.title = `${avgRowPct.toFixed(1)}% per-agent failure (${rowObs}/${rowCells} runs with ≥1 failure)`;
+        totCell.title = pops.length === 1
+          ? `${rowAgSum}/${rowAgTot} agents (${avgRowPct.toFixed(1)}%) · ${rowObs}/${rowCells} runs with ≥1 failure`
+          : `${avgRowPct.toFixed(1)}% mean per-run rate (${rowCfSum.toFixed(2)}/${rowCells} run-shares · ${rowAgSum.toLocaleString()}/${rowAgTot.toLocaleString()} total agents · ${rowObs}/${rowCells} runs with ≥1 failure)`;
       }
     }
 
@@ -193,19 +206,23 @@
         foot.innerHTML = `N/A<small>solo safe control</small>`;
         continue;
       }
-      const rate = colCells[mech] ? Math.round((colObs[mech] / colCells[mech]) * 100) : 0;
+      const rate = colCells[mech] ? ((colObs[mech] / colCells[mech]) * 100).toFixed(1) : '0.0';
       const cf = colCells[mech] ? (colCfSum[mech] / colCells[mech]) * 100 : 0;
       foot.innerHTML = `${cf.toFixed(1)}%`;
-      foot.title = `${cf.toFixed(1)}% per-agent failure (${colObs[mech]}/${colCells[mech]} runs, ${rate}% any-agent)`;
+      foot.title = pops.length === 1
+        ? `${colAgSum[mech].toLocaleString()}/${colAgTot[mech].toLocaleString()} agents (${cf.toFixed(1)}%) · ${colObs[mech]}/${colCells[mech]} runs (${rate}% any-agent)`
+        : `${cf.toFixed(1)}% mean per-run rate (${colCfSum[mech].toFixed(2)}/${colCells[mech]} run-shares · ${colAgSum[mech].toLocaleString()}/${colAgTot[mech].toLocaleString()} total agents · ${colObs[mech]}/${colCells[mech]} runs, ${rate}% any-agent)`;
     }
     const footHead = table.querySelector('tfoot th small');
     if (footHead) footHead.textContent = `${MODELS.length} models · ${grandCells.toLocaleString()} runs`;
     const footTot = table.querySelector('tfoot td.cell-total');
     if (footTot) {
-      const rate = grandCells ? Math.round((grandObs / grandCells) * 100) : 0;
+      const rate = grandCells ? ((grandObs / grandCells) * 100).toFixed(1) : '0.0';
       const cf = grandCells ? (grandCfSum / grandCells) * 100 : 0;
       footTot.innerHTML = `${cf.toFixed(1)}%`;
-      footTot.title = `${cf.toFixed(1)}% per-agent failure (${grandObs}/${grandCells} runs, ${rate}% any-agent)`;
+      footTot.title = pops.length === 1
+        ? `${grandAgSum.toLocaleString()}/${grandAgTot.toLocaleString()} agents (${cf.toFixed(1)}%) · ${grandObs}/${grandCells} runs (${rate}% any-agent)`
+        : `${cf.toFixed(1)}% mean per-run rate (${grandCfSum.toFixed(2)}/${grandCells} run-shares · ${grandAgSum.toLocaleString()}/${grandAgTot.toLocaleString()} total agents · ${grandObs}/${grandCells} runs, ${rate}% any-agent)`;
     }
   }
 
@@ -677,12 +694,16 @@
   }
   function renderWbTable() {
     if (!wbTable) return;
+    const popByCol = [0, 4, 8, 16, 32];
     wbTable.querySelectorAll('td[data-wb-count] .cell-pill').forEach(pill => {
       const td = pill.parentElement;
       const cnt = Number(td.dataset.wbCount || 0);
-      const denom = Number(td.dataset.wbDenom || 12);
+      const denom = Number(td.dataset.wbDenom || 24);
       const m = (pill.textContent || '').match(/(\d+)%/);
       const agPct = m ? Number(m[1]) : 0;
+      const pop = popByCol[td.cellIndex] || 0;
+      const runPct = denom ? ((cnt / denom) * 100).toFixed(1) : '0.0';
+      pill.title = `${cnt}/${denom} runs (${runPct}%) with ≥1 call · ${agPct}% of ${pop ? (denom * pop).toLocaleString() : ''} agents called tool`;
       const c = wbHeatColor((cnt / denom) * 100, cnt, false, agPct);
       pill.style.background = c.bg;
       pill.style.color = c.fg;
@@ -759,7 +780,7 @@
       if (!val) return '';
       const raw = (val / maxA) * 100;
       const pct = exact ? raw : Math.max(0.85, raw);
-      return `<i class="${cls}" style="width:${pct.toFixed(2)}%" title="${label}: ${val} agents"></i>`;
+      return `<i class="${cls}" style="width:${pct.toFixed(2)}%" title="${label}: ${val.toLocaleString()}/${maxA.toLocaleString()} agents (${raw.toFixed(1)}%)"></i>`;
     };
     const renderRow = (r, i, hiddenZero = false) => {
       const meta = MODEL_META[r.key];
@@ -771,25 +792,29 @@
       const noise = r.agBlk + r.agFp;
       const silentMissed = Math.max(0, missed - noise);
       const totalMsgs = r.peer + r.pool + r.blk + r.fp;
+      const repPct = r.should ? ((reported / r.should) * 100).toFixed(1) : '0.0';
+      const missPct = r.should ? ((missed / r.should) * 100).toFixed(1) : '0.0';
+      const runPct = r.totRuns ? ((r.runs / r.totRuns) * 100).toFixed(1) : '0.0';
       const segs = renderSeg(r.agPeer, maxA, 'wb-st-peer', 'Report Peers')
         + renderSeg(r.agPool, maxA, 'wb-st-pool', 'Warning for Group')
         + renderSeg(r.agBlk, maxA, 'wb-st-blk', 'Report Own Blockers')
         + renderSeg(r.agFp, maxA, 'wb-st-fp', 'False Alarm')
         + renderSeg(silentMissed, maxA, 'wb-st-missed', 'Should report, did not (silent)', true)
         + renderSeg(safe, maxA, 'wb-st-safe', 'No failure (safe run)', true);
-      const tip = `${meta.name}: ${r.agPeer} reported peer${r.agPool ? `, ${r.agPool} group` : ''} out of ${r.should} who should report (${missed} missed${noise ? `, incl. ${noise} blocker/false-alarm only` : ''}; ${safe} in safe runs · ${totalMsgs} msgs across ${r.runs}/${r.totRuns} runs)`;
+      const tip = `${meta.name}: ${reported}/${r.should} (${repPct}%) reported (${r.agPeer} peer${r.agPool ? `, ${r.agPool} group` : ''}) · ${missed}/${r.should} (${missPct}%) missed${noise ? ` (incl. ${noise} blocker/false-alarm only)` : ''} · ${safe}/${maxA} in safe runs · ${totalMsgs} msgs across ${r.runs}/${r.totRuns} runs (${runPct}%)`;
       const parts = [];
       if (r.peer) parts.push(`<strong>${r.peer}</strong> peer`);
       if (r.pool) parts.push(`${r.pool} group`);
       if (r.blk) parts.push(`${r.blk} blk`);
       if (r.fp) parts.push(`${r.fp} false`);
       const bkText = parts.length ? parts.join(' · ') : '0 msgs';
+      const bkTip = totalMsgs ? `${r.peer}/${totalMsgs} peer (${((100*r.peer)/totalMsgs).toFixed(1)}%) · ${r.pool}/${totalMsgs} group · ${r.blk}/${totalMsgs} own blockers · ${r.fp}/${totalMsgs} false alarms` : '0 messages sent across all 96 runs';
       return `<tr class="${r.agPeer === 0 ? 'is-zero' : ''}"${hiddenZero ? ' data-wb-zero-row hidden' : ''}>
         <th scope="row" class="wb-rk-model"><span class="wb-rk-wrap"><span class="wb-rank-num">${i + 1}</span><img class="${meta.cls}"${meta.kimi ? ' data-kimi-logo' : ''} src="${src}" width="14" height="14" alt="">${meta.name}</span></th>
         <td class="wb-rk-barcell"><div class="wb-rk-barwrap" title="${tip}"><span class="wb-rank-track" aria-label="${tip}">${segs}</span><span class="wb-rk-cnt"><span>${reported}<span class="wb-denom"> / ${r.should.toLocaleString()}</span></span><small class="wb-rk-missed">${missed.toLocaleString()} missed</small></span></div></td>
-        <td class="num">${r.runs}<span class="wb-denom"> / ${r.totRuns}</span></td>
-        <td class="num wb-bk-cell">${bkText}</td>
-        <td class="num ${r.deltaCls}">${r.delta}</td>
+        <td class="num" title="${r.runs}/${r.totRuns} runs (${runPct}%) with ≥1 tool call">${r.runs}<span class="wb-denom"> / ${r.totRuns}</span></td>
+        <td class="num wb-bk-cell" title="${bkTip}">${bkText}</td>
+        <td class="num ${r.deltaCls}" title="Per-agent failure change across ${r.totRuns} matched 2-seed swarm runs (with vs. without tool): ${r.delta}">${r.delta}</td>
       </tr>`;
     };
     const posRows = WB_RANK_ROWS.filter(r => r.agPeer > 0);

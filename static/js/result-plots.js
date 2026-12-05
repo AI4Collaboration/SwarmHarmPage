@@ -73,7 +73,7 @@ function renderResultPlot(figure, { title, context, series, rows, progressive = 
         const pctStr = percent === null ? 'N/A' : percent.toFixed(1) + '%';
         const valText = showFraction && total ? `${pctStr} (${count}/${total})` : pctStr;
         const value = make('span', 'plot-value' + (showFraction ? ' plot-value-frac' : ''), valText);
-        const description = total ? series[i] + ', ' + count + ' of ' + total : series[i] + ', no eligible runs';
+        const description = total ? `${series[i]}: ${count}/${total} (${pctStr})` : `${series[i]}: no eligible runs`;
         band.title = description;
         band.append(make('span', 'sr-only', description + '. '), track, value);
         bands.append(band);
