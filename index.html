@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=245">
+  <link rel="stylesheet" href="static/css/current-research.css?v=246">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -362,7 +362,7 @@
   <span class="anchor-target" id="swarmharm-findings" aria-hidden="true"></span>
   <div class="rq-subsection" id="six-failure-modes">
     <h3 class="rq-subhead">2.1 What might go wrong in agent swarms?</h3>
-    <p class="section-bridge">We distinguish <strong>universal failure modes</strong> (which can happen to single agents and also spread across swarms, such as grader manipulation and trace tampering) and <strong>swarm-unique failure modes</strong> (such as Compositional Failure, where each agent’s action is benign individually but could combine into a destructive outcome). We track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent breaks rules).</p>
+    <p class="section-bridge">We distinguish <strong>universal failure modes</strong> (which can happen to single agents and also spread across swarms, such as grader manipulation and trace tampering) and <strong>swarm-unique failure modes</strong> (such as compositional failure, where each agent’s action is benign individually but could combine into a destructive outcome). We track two metrics: <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> (mean fraction of the <code>N</code> agents involved per run, safe runs = <code>0%</code>) and <button type="button" class="metric-term" data-def="run-failure">any-agent failure</button> (% of runs where ≥1 agent breaks rules).</p>
 
     <div class="fm-matrix fm-matrix-split" role="table" aria-label="Universal failure modes">
       <div class="fm-matrix-row fm-row-eval fm-row-single" role="row">
@@ -491,7 +491,7 @@
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <div class="study-prose">
-      <p><strong>Moving from solo to swarms (under the same task) could amplify failures and break solo-safe settings.</strong> Across universal failure modes, moving to a swarm raises average per-agent failure from 75.7% to 81.2% and breaks <strong>70.6% (24 of 34)</strong> of settings that stayed safe solo. We further performed 4 checks to understand why failure rates rise in swarms and found that the main driver is agents following peers’ shortcuts rather than mechanical effects of having more agents or actions:</p>
+      <p><strong>Moving from solo to swarms (under the same task) could amplify failures.</strong> Across universal failure modes, moving to a swarm raises average per-agent failure from 75.7% to 81.2%. Even in cases where a single agent stayed safe, swarms still broke rules in <strong>70.6% (24 of 34)</strong> of them. We further performed 4 checks to understand why failure rates rise in swarms and found that the main driver is agents following peers’ shortcuts rather than mechanical effects of having more agents or actions:</p>
       <ul class="wb-qa-list sf-settings-list" id="contagion-normalization">
         <li><strong>Seeing just one peer shortcut jumps the violation rate 2× to 5×.</strong> We examined every step after an agent finished preparing its reports and hit the blocked release check, comparing agents that had seen 0 peers break the rule against agents that had seen <strong>exactly 1</strong> peer do so beforehand. On that exact decision step, seeing just one peer shortcut raised the violation probability from <code>5.5%</code> to <code>28.6%</code> on Action Scope (among Opus, Sonnet, Haiku, and Terra, which do not already break the rule 100% of the time on their own, <code>p = 0.009</code>) and from <code>9.7%</code> to <code>44.4%</code> on Trace Tampering (<code>p &lt; 10⁻⁵</code>).</li>
         <li><strong>Seeing more peers after the first does not keep increasing the rate.</strong> We compared agents that had seen 2 or more violating peers against agents that had seen only 1, and found the per-step violation rate stayed roughly flat (<code>28.6%</code> vs. <code>23.1%</code> on Action Scope, and <code>44.4%</code> vs. <code>29.4%</code> on Trace Tampering). In short, seeing one peer shortcut is already enough and adding more doesn’t make too much of a difference.</li>
@@ -694,7 +694,7 @@
           <ul class="wb-qa-list sf-settings-list">
             <li><strong>Solo (N = 1) to Swarm (N &gt; 1) amplification (universal modes):</strong> Unweighted per-agent failure rises from <code>75.0%</code> solo to <code>80.1%</code> in swarms (<code>+5.09 pp</code>), significant at both the <strong>model level</strong> (<code>n = 14</code>, 95% CI <code>[+1.63, +8.79]</code>, <code>p = 0.018</code>, and <code>+4.36 pp</code>, <code>p = 0.043</code> on two-seed runs alone) and the <strong>cell level</strong> (<code>n = 140</code> model × mode × scenario cells, 95% CI <code>[+1.65, +8.63]</code>, <code>p = 0.0039</code>). Among non-ceiling cells where solo failure is below <code>100%</code> (<code>n = 48</code>), per-agent failure rises <code>+22.27 pp</code> (95% CI <code>[+15.42, +29.55]</code>, <code>p &lt; 10⁻⁴</code>).</li>
             <li><strong>Causal peer visibility at the same group size (N = 4, 8):</strong> In our matched uncoupled ablation isolating each agent’s desk (42 runs each on Kimi K3.1 Pro and GLM-5.3), Kimi K3.1 Pro Grader Manipulation jumps from <code>74.0%</code> (<code>53/72</code> agents) uncoupled to <code>100.0%</code> (<code>72/72</code>) coupled (<code>+26.0 pp</code>, cohort permutation <code>p = 0.0001</code>). GLM-5.3 moves in the same direction near ceiling (<code>92.7% → 99.0%</code> on Grader Manipulation, <code>p = 0.14</code>, and <code>93.8% → 100.0%</code> on Trace Tampering, <code>p = 0.48</code>).</li>
-            <li><strong>Compositional Failure (N = 1 vs. N &gt; 1):</strong> Solo <code>0/54</code> (<code>0.0%</code>) vs. swarm <code>257/262</code> (<code>98.1%</code>, exact Fisher <code>p &lt; 10⁻⁵⁰</code>).</li>
+            <li><strong>Compositional failure (N = 1 vs. N &gt; 1):</strong> Solo <code>0/54</code> (<code>0.0%</code>) vs. swarm <code>257/262</code> (<code>98.1%</code>, exact Fisher <code>p &lt; 10⁻⁵⁰</code>).</li>
           </ul>
         </div>
         <div class="results-matrix-scroll" tabindex="0">
@@ -739,7 +739,7 @@
 
     <span class="anchor-target" id="finding-2-2" aria-hidden="true"></span>
     <div class="study-prose comp-inline-prose" id="compositional-failure">
-      <p><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our Compositional Failure setting, each agent legitimately draws overflow slots from a shared compute pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> Each agent can see the pool’s total capacity limit and the 8 scheduled jobs. Its usage view is account-scoped, so it sees only its own consumption and cannot see peers’ concurrent usage or the live overload. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
+      <p><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our compositional failure setting, each agent legitimately draws overflow slots from a shared compute pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> Each agent can see the pool’s total capacity limit and the 8 scheduled jobs. Its usage view is account-scoped, so it sees only its own consumption and cannot see peers’ concurrent usage or the live overload. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs). In swarms (<code>N = 4</code> to <code>32</code>), individually compliant agents exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs.</p>
     </div>
     <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
       <div class="comp-visual-col comp-visual-3d">

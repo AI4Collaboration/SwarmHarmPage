@@ -5821,10 +5821,10 @@ section.institutions[hidden] {
 }
 .intro-rq-list {
   list-style: none !important;
-  margin: 18px 0 8px !important;
+  margin: 14px 0 6px !important;
   padding: 0 !important;
   display: grid;
-  gap: 11px !important;
+  gap: 7px !important;
 }
 .intro-rq-list li {
   margin: 0;
@@ -5832,14 +5832,15 @@ section.institutions[hidden] {
 }
 .hero-lead-prose a.intro-rq-item {
   --rq-c: var(--rq1-accent);
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 13px 18px 14px;
-  border-radius: 10px;
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0 14px;
+  padding: 9px 15px;
+  border-radius: 8px;
   border: 1px solid color-mix(in srgb, var(--rq-c) 22%, var(--line));
-  border-left: 4px solid var(--rq-c);
-  background: color-mix(in srgb, var(--rq-c) 5%, var(--surface-card));
+  border-left: 3.5px solid var(--rq-c);
+  background: color-mix(in srgb, var(--rq-c) 4.5%, var(--surface-card));
   color: var(--text) !important;
   text-decoration: none !important;
   transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
@@ -5848,32 +5849,32 @@ section.institutions[hidden] {
 .hero-lead-prose a.intro-rq-item.rq2 { --rq-c: var(--rq2-accent); }
 .hero-lead-prose a.intro-rq-item.rq3 { --rq-c: var(--rq3-accent); }
 .hero-lead-prose a.intro-rq-item:hover {
-  background: color-mix(in srgb, var(--rq-c) 9.5%, var(--surface-card));
+  background: color-mix(in srgb, var(--rq-c) 9%, var(--surface-card));
   border-color: color-mix(in srgb, var(--rq-c) 45%, var(--line));
   transform: translateY(-1px);
   color: var(--text) !important;
   text-decoration: none !important;
 }
 .intro-rq-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  display: contents;
 }
 .hero-lead-prose a.intro-rq-item .intro-rq-head strong {
+  order: 1;
   font-family: var(--editorial) !important;
-  font-size: 19px !important;
+  font-size: 17px !important;
   font-weight: 700 !important;
   letter-spacing: -0.012em;
   line-height: 1.3;
   color: var(--rq-c) !important;
+  white-space: nowrap;
 }
 .hero-lead-prose a.intro-rq-item:hover .intro-rq-head strong {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .intro-rq-arrow {
-  font: 600 15px/1 var(--font);
+  order: 3;
+  font: 600 14px/1 var(--font);
   color: var(--rq-c);
   opacity: 0.72;
   transition: transform 140ms ease, opacity 140ms ease;
@@ -5883,10 +5884,30 @@ section.institutions[hidden] {
   opacity: 1;
 }
 .intro-rq-desc {
+  order: 2;
   font-family: var(--editorial);
-  font-size: 17px;
-  line-height: 1.55;
+  font-size: 16px;
+  line-height: 1.48;
   color: color-mix(in srgb, var(--text) 92%, var(--bg));
+}
+@media (max-width: 760px) {
+  .hero-lead-prose a.intro-rq-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 13px 10px;
+  }
+  .intro-rq-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .hero-lead-prose a.intro-rq-item .intro-rq-head strong,
+  .intro-rq-desc,
+  .intro-rq-arrow {
+    order: initial;
+  }
 }
 #panel-swarmform.life-half {
   margin-top: 64px !important;
