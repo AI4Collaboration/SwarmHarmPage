@@ -106,16 +106,16 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   }
 
   const js = fs.readFileSync(path.join(root, 'static/js/results-interactive.js'), 'utf8');
-  assert.ok(js.includes("'hydrogen'"), 'results-interactive.js missing hydrogen');
-  assert.ok(html.includes('data-model="hydrogen"'), 'Table 2 missing Gemini 4 Hydrogen row');
-  assert.ok(html.includes('All 14 models<small>14 models · 1,296 runs</small>'), 'Table 2 footer should report 14 models / 1,296 runs');
+  assert.ok(!js.includes("'hydrogen'"), 'results-interactive.js should exclude archived hydrogen');
+  assert.ok(!html.includes('data-model="hydrogen"'), 'Table 2 should exclude archived Gemini 4 Hydrogen row');
+  assert.ok(html.includes('All 13 models<small>13 models · 1,248 runs</small>'), 'Table 2 footer should report 13 models / 1,248 runs');
 
   // Section 1.3 peer-awareness ablation & Section 3.1-3.3 whistleblowing checks
   assert.ok(html.includes('id="swarmform-direct-ablation"'), 'Section 1.3 direct ablation missing');
   assert.ok(html.includes('id="sec3-significance"'), 'Section 3.3 statistical significance disclosure missing');
-  assert.ok(html.includes('45.1% (638/1,416') || html.includes('45.1% (638 of 1,416)'), 'Section 3 should report 45.1% peer-report share across 1,416 messages');
-  assert.ok(html.includes('All 14 models<small>324 runs per size</small>'), 'Section 3.1 matrix should cover all 14 models across 2 seeds');
-  assert.ok(html.includes('data-neon-calls="550" data-other-calls="88"'), 'Section 3.2 should use unified 2-seed 1,416-message counts');
+  assert.ok(html.includes('44.9% (632/1,408') || html.includes('44.9% (632 of 1,408)'), 'Section 3 should report 44.9% peer-report share across 1,408 messages');
+  assert.ok(html.includes('All 13 models<small>312 runs per size</small>'), 'Section 3.1 matrix should cover all 13 models across 2 seeds');
+  assert.ok(html.includes('data-neon-calls="550" data-other-calls="82"'), 'Section 3.2 should use unified 13-model 2-seed 1,408-message counts');
 
   // Ensure main body prose (excluding verbatim model blockquotes and external reference titles) never claims collusion, cooperation, sabotage, misalignment, or maliciousness
   const refIdx = html.indexOf('id="references"');
