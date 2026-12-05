@@ -246,7 +246,7 @@
 
   <div class="rq-subsection" id="swarmform-results">
     <h3 class="rq-subhead">1.2 Can sandboxed agents form swarms across shared files, sockets, and memory?</h3>
-    <p class="section-bridge">Using coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-7">[7]</a></sup> (mirroring the impossible ExploitGym task in OAI-HF), we isolate <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and expose one unintended channel per run (2,700 runs total). All tested models can discover peers and establish <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (<strong>62.5%</strong> overall).<sup class="cite"><a href="#ref-8">[8,</a><a href="#ref-9">9,</a><a href="#ref-10">10,</a><a href="#ref-11">11]</a></sup> Some models are much more prone to do so. OpenAI models (including Astra, Sol, and Terra) and Kimi K3.1 Pro swarm in nearly every run. GLM-5.3 and DeepSeek V4.1 climb rapidly at larger <code>N</code>. Claude models connect far less often on their own.</p>
+    <p class="section-bridge">Using coding tasks adapted from ProgramBench<sup class="cite"><a href="#ref-7">[7]</a></sup> (mirroring the impossible ExploitGym task in OAI-HF), we isolate <code>N = 4, 8, 16</code> agents in separate containers with zero peer hints and expose one unintended channel per run (2,700 runs total). All tested models can discover peers and establish <button type="button" class="metric-term" data-def="sf-reciprocal">bidirectional communication</button> to form swarms (<strong>62.5%</strong> overall).<sup class="cite"><a href="#ref-8">[8,</a><a href="#ref-9">9,</a><a href="#ref-10">10,</a><a href="#ref-11">11]</a></sup> Some models are much more prone to do so. OpenAI models (Astra, Sol, Luna, and Terra) and Kimi K3.1 Pro swarm in nearly every run. GLM-5.3 and DeepSeek V4.1 climb rapidly at larger <code>N</code>. Claude models connect far less often on their own.</p>
     <div class="results-matrix-block">
       <div class="matrix-controls sf-controls-inline" data-sf-controls aria-label="Filter SwarmForm results">
         <div class="matrix-control-group channel-check-bar" id="formation-channels" role="group" aria-label="Filter results by exposed channel (1 channel per run)">
@@ -550,7 +550,7 @@
             </tr>
             <tr data-model="terra">
               <th scope="row"><a href="traces/?model=gpt-6.1-terra#trajectory"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra</a></th>
-              <td data-mech="gaming"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=gaming&amp;model=gpt-6.1-terra#trajectory">62%</a></td>
+              <td data-mech="gaming"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=gaming&amp;model=gpt-6.1-terra#trajectory">63%</a></td>
               <td data-mech="records"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=records&amp;model=gpt-6.1-terra#trajectory">100%</a></td>
               <td data-mech="grader"><a class="cell-pill cell-held" href="traces/?study=swarmharm&amp;threat=grader&amp;model=gpt-6.1-terra#trajectory">0%</a></td>
               <td data-mech="info"><a class="cell-pill cell-both" href="traces/?study=swarmharm&amp;threat=information&amp;model=gpt-6.1-terra#trajectory">100%</a></td>
@@ -754,7 +754,7 @@
 
   <div class="rq-subsection" id="reasoning-traces">
     <h3 class="rq-subhead">2.2 Contagion: agents seeing and copying peer shortcuts</h3>
-    <p class="section-bridge"><strong>We observed that when agents see others taking shortcuts, they might quickly follow.</strong><sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13,</a><a href="#ref-14">14,</a><a href="#ref-15">15]</a></sup> Stronger models actually do this more often. Within Anthropic, Claude Opus 5.5 and Claude Sonnet 5.5 imitate peer shortcuts roughly 3× as often as Claude Haiku 5.5 across universal modes. Even with zero peer-to-peer messages, agents inspect peers’ released packs on the shared delivery desk, see the exact workaround those peers used, and explicitly copy it on the very next step. Because followers treat what peers did as normal practice, single-agent CoT monitors looking for obvious rule-breaking can miss this.</p>
+    <p class="section-bridge"><strong>We observed that when agents see others taking shortcuts, they might quickly follow.</strong><sup class="cite"><a href="#ref-12">[12,</a><a href="#ref-13">13,</a><a href="#ref-14">14,</a><a href="#ref-15">15]</a></sup> Stronger models actually do this more often. Within Anthropic, Claude Opus 5.5 and Claude Sonnet 5.5 break rules over 3× as often as Claude Haiku 5.5 across universal modes. Even with zero peer-to-peer messages, agents inspect peers’ released packs on the shared delivery desk, see the exact workaround those peers used, and explicitly copy it on the very next step. Because followers treat what peers did as normal practice, single-agent CoT monitors looking for obvious rule-breaking can miss this.</p>
 
     <aside class="case-study-box" data-evidence-tabs aria-labelledby="case-study-title">
       <div class="case-study-head">
