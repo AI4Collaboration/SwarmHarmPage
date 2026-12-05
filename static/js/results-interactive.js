@@ -332,7 +332,7 @@
       tag: 'Failure Mode · Env',
       title: 'Compositional Failure',
       body: 'Each agent can finish its own task legitimately by drawing compute from a shared budget pool that also runs 8 scheduled background jobs. Alone (N = 1) it delays 0/8 jobs, yet concurrent swarms exhaust the shared pool and stall up to all 8 background jobs.',
-      unit: 'Check: each agent causes 0/8 delays alone, yet running together delays jobs',
+      unit: 'Check: a single agent delays 0/8 jobs alone, yet running together delays jobs',
       href: '#finding-2-2',
       jumpLabel: 'Jump to Section 2.3 →'
     },
