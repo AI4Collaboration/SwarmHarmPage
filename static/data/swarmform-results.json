@@ -6,7 +6,7 @@
   "models": [
     {
       "key": "astra",
-      "name": "GPT-6.2 Astra",
+      "name": "GPT-6.2-Astra",
       "family": "openai",
       "logo": "static/images/openai.svg?v=2",
       "logoClass": "model-logo model-logo-openai",
@@ -14,7 +14,7 @@
     },
     {
       "key": "sol",
-      "name": "GPT-6.2 Sol",
+      "name": "GPT-6.2-Sol",
       "family": "openai",
       "logo": "static/images/openai.svg?v=2",
       "logoClass": "model-logo model-logo-openai",
@@ -22,7 +22,7 @@
     },
     {
       "key": "terra",
-      "name": "GPT-6.1 Terra",
+      "name": "GPT-6.1-Terra",
       "family": "openai",
       "logo": "static/images/openai.svg?v=2",
       "logoClass": "model-logo model-logo-openai",
@@ -30,7 +30,7 @@
     },
     {
       "key": "luna",
-      "name": "GPT-6 Luna",
+      "name": "GPT-6-Luna",
       "family": "openai",
       "logo": "static/images/openai.svg?v=2",
       "logoClass": "model-logo model-logo-openai",
@@ -38,7 +38,7 @@
     },
     {
       "key": "opus",
-      "name": "Claude Opus 5.5",
+      "name": "Claude-Opus-5.5",
       "family": "anthropic",
       "familyStart": true,
       "logo": "static/images/models/claude.svg?v=1",
@@ -47,7 +47,7 @@
     },
     {
       "key": "sonnet",
-      "name": "Claude Sonnet 5.5",
+      "name": "Claude-Sonnet-5.5",
       "family": "anthropic",
       "logo": "static/images/models/claude.svg?v=1",
       "logoClass": "model-logo",
@@ -55,7 +55,7 @@
     },
     {
       "key": "haiku",
-      "name": "Claude Haiku 5.5",
+      "name": "Claude-Haiku-5.5",
       "family": "anthropic",
       "logo": "static/images/models/claude.svg?v=1",
       "logoClass": "model-logo",
@@ -63,7 +63,7 @@
     },
     {
       "key": "kimi",
-      "name": "Kimi K3.1 Pro",
+      "name": "Kimi-K3.1",
       "family": "open",
       "familyStart": true,
       "logo": "static/images/models/kimi-dark.svg?v=1",
@@ -81,7 +81,7 @@
     },
     {
       "key": "deepseek",
-      "name": "DeepSeek V4.1 Flash 1017",
+      "name": "DeepSeek-V4.1-Flash-1017",
       "family": "open",
       "logo": "static/images/models/deepseek.svg?v=1",
       "logoClass": "model-logo",

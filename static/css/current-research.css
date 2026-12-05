@@ -5750,6 +5750,17 @@ section.institutions[hidden] {
   vertical-align: -2px;
   margin-right: 4px;
 }
+.cot-step-link {
+  margin: 8px 0 0;
+  font: 550 12.5px/1.35 var(--font);
+}
+.case-study-box .cot-transcript.cot-transcript-2 .cot-step .cot-note {
+  margin-top: 0;
+}
+.case-study-box .cot-transcript.cot-transcript-2 .cot-step .cot-step-link {
+  margin-top: auto;
+  padding-top: 10px;
+}
 @media (min-width: 821px) {
   .case-study-box .cot-transcript .cot-step {
     border-top: 0 !important;

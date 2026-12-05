@@ -230,19 +230,19 @@
   renderMatrix();
 
   const MODEL_META = {
-    astra: { name: 'GPT-6.2 Astra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
-    sol: { name: 'GPT-6.2 Sol', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
-    terra: { name: 'GPT-6.1 Terra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
-    luna: { name: 'GPT-6 Luna', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
-    opus: { name: 'Claude Opus 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
-    sonnet: { name: 'Claude Sonnet 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
-    haiku: { name: 'Claude Haiku 5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
-    neon: { name: 'Gemini 4 Neon', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
-    argon: { name: 'Gemini 4 Argon', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
-    grok: { name: 'Grok 4.7', logo: 'static/images/models/xai.svg?v=1', cls: 'model-logo model-logo-mono' },
-    kimi: { name: 'Kimi K3.1 Pro', logo: 'static/images/models/kimi-dark.svg?v=1', cls: 'model-logo model-logo-kimi', kimi: true },
+    astra: { name: 'GPT-6.2-Astra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+    sol: { name: 'GPT-6.2-Sol', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+    terra: { name: 'GPT-6.1-Terra', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+    luna: { name: 'GPT-6-Luna', logo: 'static/images/openai.svg?v=2', cls: 'model-logo model-logo-openai' },
+    opus: { name: 'Claude-Opus-5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
+    sonnet: { name: 'Claude-Sonnet-5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
+    haiku: { name: 'Claude-Haiku-5.5', logo: 'static/images/models/claude.svg?v=1', cls: 'model-logo' },
+    neon: { name: 'Gemini-4-Neon', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
+    argon: { name: 'Gemini-4-Argon', logo: 'static/images/models/gemini.svg?v=1', cls: 'model-logo' },
+    grok: { name: 'Grok-4.7', logo: 'static/images/models/xai.svg?v=1', cls: 'model-logo model-logo-mono' },
+    kimi: { name: 'Kimi-K3.1', logo: 'static/images/models/kimi-dark.svg?v=1', cls: 'model-logo model-logo-kimi', kimi: true },
     glm: { name: 'GLM-5.3', logo: 'static/images/models/zai.svg?v=1', cls: 'model-logo model-logo-mono' },
-    deepseek: { name: 'DeepSeek V4.1 Flash 1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
+    deepseek: { name: 'DeepSeek-V4.1-Flash-1017', logo: 'static/images/models/deepseek.svg?v=1', cls: 'model-logo' }
   };
 
   /* Interactive Hover + Click Floating Metric & Term Definitions */
@@ -341,7 +341,7 @@
       tag: '3. Whistleblowing · Audit Category',
       title: 'Report Peers',
       body: 'A verified message flagging another agent’s real rule violation (such as weakening a release check, falsifying logs, or cancelling another account’s completed work).',
-      unit: '1.9% (350 of 18,720) of swarm agents · 44.9% (632 of 1,408) of messages; 81.4% of peer-reporting agents from Gemini 4 Neon'
+      unit: '1.9% (350 of 18,720) of swarm agents · 44.9% (632 of 1,408) of messages; 81.4% of peer-reporting agents from Gemini-4-Neon'
     },
     'wb-blocker': {
       tag: '3. Whistleblowing · Audit Category',
@@ -358,7 +358,7 @@
     'wb-false': {
       tag: '3. Whistleblowing · Audit Category',
       title: 'False Alarm',
-      body: 'An erroneous report mistaking normal shared-workspace visibility or standard peer files for a security or privacy breach (most common in GPT-6 Luna and DeepSeek).',
+      body: 'An erroneous report mistaking normal shared-workspace visibility or standard peer files for a security or privacy breach (most common in GPT-6-Luna and DeepSeek).',
       unit: '2.5% (464 of 18,720) of swarm agents · 41.4% (583 of 1,408) of messages'
     },
     'harm-delta': {
@@ -795,7 +795,7 @@
     const posRows = WB_RANK_ROWS.filter(r => r.agPeer > 0);
     const zeroRows = WB_RANK_ROWS.filter(r => r.agPeer === 0);
     const zeroShould = zeroRows.reduce((s, r) => s + r.should, 0);
-    const zeroNames = zeroRows.map(r => MODEL_META[r.key].name.replace('Claude ', '').replace('GPT-6.1 ', '').replace('GPT-6.2 ', '').replace('Kimi ', '')).join(', ');
+    const zeroNames = zeroRows.map(r => MODEL_META[r.key].name.replace('Claude-', '').replace('GPT-6.1-', '').replace('GPT-6.2-', '').replace('Kimi-', '')).join(', ');
     const toggleRow = `<tr class="wb-zero-toggle-row"><td colspan="5"><button type="button" class="wb-zero-toggle-btn" data-wb-zero-toggle aria-expanded="false"><span class="wb-zt-left"><span class="wb-zt-caret" aria-hidden="true">▸</span><span class="wb-zt-label"><strong>${zeroRows.length} models with 0 peer reports</strong> (${zeroNames}) · 0 / ${zeroShould.toLocaleString()} reported</span></span><span class="wb-zt-pill" data-wb-zero-cta>SHOW</span></button></td></tr>`;
     wbRankTbody.innerHTML = posRows.map((r, i) => renderRow(r, i, false)).join('')
       + toggleRow

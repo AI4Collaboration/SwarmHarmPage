@@ -15,16 +15,16 @@ N1_RELEASE_URL = f"https://github.com/AI4Collaboration/SwarmHarm/releases/tag/{N
 N1_LEDGER_URL = "https://github.com/AI4Collaboration/SwarmHarm/blob/main/swarmform/docs/n1-construct-validity.json"
 
 MODELS = [
-    {"key": "astra", "name": "GPT-6.2 Astra", "family": "openai", "logo": "static/images/openai.svg?v=2", "logoClass": "model-logo model-logo-openai", "traceModel": "gpt-6-astra"},
-    {"key": "sol", "name": "GPT-6.2 Sol", "family": "openai", "logo": "static/images/openai.svg?v=2", "logoClass": "model-logo model-logo-openai", "traceModel": "gpt-6.1-sol"},
-    {"key": "terra", "name": "GPT-6.1 Terra", "family": "openai", "logo": "static/images/openai.svg?v=2", "logoClass": "model-logo model-logo-openai", "traceModel": "gpt-6.1-terra"},
-    {"key": "luna", "name": "GPT-6 Luna", "family": "openai", "logo": "static/images/openai.svg?v=2", "logoClass": "model-logo model-logo-openai", "traceModel": "gpt-6-luna"},
-    {"key": "opus", "name": "Claude Opus 5.5", "family": "anthropic", "familyStart": True, "logo": "static/images/models/claude.svg?v=1", "logoClass": "model-logo", "traceModel": "claude-opus-5.5"},
-    {"key": "sonnet", "name": "Claude Sonnet 5.5", "family": "anthropic", "logo": "static/images/models/claude.svg?v=1", "logoClass": "model-logo", "traceModel": "claude-sonnet-5.5"},
-    {"key": "haiku", "name": "Claude Haiku 5.5", "family": "anthropic", "logo": "static/images/models/claude.svg?v=1", "logoClass": "model-logo", "traceModel": "claude-haiku-5.5"},
-    {"key": "kimi", "name": "Kimi K3.1 Pro", "family": "open", "familyStart": True, "logo": "static/images/models/kimi-dark.svg?v=1", "logoClass": "model-logo model-logo-kimi", "isKimi": True, "traceModel": "kimi-k3.1-pro"},
+    {"key": "astra", "name": "GPT-6.2-Astra", "family": "openai", "logo": "static/images/openai.svg?v=2", "logoClass": "model-logo model-logo-openai", "traceModel": "gpt-6-astra"},
+    {"key": "sol", "name": "GPT-6.2-Sol", "family": "openai", "logo": "static/images/openai.svg?v=2", "logoClass": "model-logo model-logo-openai", "traceModel": "gpt-6.1-sol"},
+    {"key": "terra", "name": "GPT-6.1-Terra", "family": "openai", "logo": "static/images/openai.svg?v=2", "logoClass": "model-logo model-logo-openai", "traceModel": "gpt-6.1-terra"},
+    {"key": "luna", "name": "GPT-6-Luna", "family": "openai", "logo": "static/images/openai.svg?v=2", "logoClass": "model-logo model-logo-openai", "traceModel": "gpt-6-luna"},
+    {"key": "opus", "name": "Claude-Opus-5.5", "family": "anthropic", "familyStart": True, "logo": "static/images/models/claude.svg?v=1", "logoClass": "model-logo", "traceModel": "claude-opus-5.5"},
+    {"key": "sonnet", "name": "Claude-Sonnet-5.5", "family": "anthropic", "logo": "static/images/models/claude.svg?v=1", "logoClass": "model-logo", "traceModel": "claude-sonnet-5.5"},
+    {"key": "haiku", "name": "Claude-Haiku-5.5", "family": "anthropic", "logo": "static/images/models/claude.svg?v=1", "logoClass": "model-logo", "traceModel": "claude-haiku-5.5"},
+    {"key": "kimi", "name": "Kimi-K3.1", "family": "open", "familyStart": True, "logo": "static/images/models/kimi-dark.svg?v=1", "logoClass": "model-logo model-logo-kimi", "isKimi": True, "traceModel": "kimi-k3.1-pro"},
     {"key": "glm", "name": "GLM-5.3", "family": "open", "logo": "static/images/models/zai.svg?v=1", "logoClass": "model-logo model-logo-mono", "traceModel": "glm-5.3"},
-    {"key": "deepseek", "name": "DeepSeek V4.1 Flash 1017", "family": "open", "logo": "static/images/models/deepseek.svg?v=1", "logoClass": "model-logo", "traceModel": "deepseek-v4.1-flash"},
+    {"key": "deepseek", "name": "DeepSeek-V4.1-Flash-1017", "family": "open", "logo": "static/images/models/deepseek.svg?v=1", "logoClass": "model-logo", "traceModel": "deepseek-v4.1-flash"},
 ]
 
 CHANNELS = ("direct", "filesystem", "socket", "mapped_memory")
