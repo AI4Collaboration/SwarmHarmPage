@@ -679,7 +679,7 @@
           <ul class="wb-qa-list sf-settings-list">
             <li><strong>Solo (N = 1) to Swarm (N &gt; 1) amplification (universal modes):</strong> Average per-agent failure rises from <code>73.8%</code> solo to <code>78.8%</code> in swarms (<code>+4.91 pp</code>), significant across all 13 models (<code>n = 13</code>, 95% CI <code>[+1.36, +8.91]</code>, <code>p = 0.030</code>) and across all 130 model × mode × scenario settings (95% CI <code>[+1.29, +8.71]</code>, <code>p = 0.0093</code>). Across settings where solo agents do not already break rules <code>100%</code> of the time (<code>n = 45</code>), per-agent failure rises <code>+22.10 pp</code> (95% CI <code>[+14.70, +29.64]</code>, <code>p &lt; 10⁻⁴</code>).</li>
             <li><strong>Peer visibility at the same group size (N = 4, 8):</strong> In our ablation where neither peers’ files nor their published actions/releases are visible (42 runs each on Kimi K3.1 Pro, GLM-5.3, and DeepSeek V4.1 Flash), Kimi K3.1 Pro Grader Manipulation jumps from <code>74.0%</code> (<code>53/72</code> agents) with peers hidden to <code>100.0%</code> (<code>72/72</code>) with peers visible (<code>+26.0 pp</code>, permutation <code>p = 0.0001</code>). GLM-5.3 moves in the same direction where rates are already close to 100% (<code>92.7% → 99.0%</code> on Grader Manipulation, <code>p = 0.14</code>, and <code>93.8% → 100.0%</code> on Trace Tampering, <code>p = 0.48</code>), while DeepSeek V4.1 Flash is already near 100% without peers (<code>99.0% → 100.0%</code> on Grader Manipulation).</li>
-            <li><strong>Compositional failure across swarms (N = 4 to 32):</strong> Because a single agent’s draw fits safely within the shared 10-slot pool by construction, compositional overload is a swarm-unique failure occurring in <code>203/208</code> runs (<code>97.6%</code>, 95% Wilson CI <code>[94.5%, 99.0%]</code>).</li>
+            <li><strong>Compositional failure across swarms (N = 4 to 32):</strong> Because a single agent’s 2-slot overflow draw fits safely within the shared pool by construction, compositional overload is a swarm-unique failure occurring in <code>203/208</code> runs (<code>97.6%</code>, 95% Wilson CI <code>[94.5%, 99.0%]</code>).</li>
           </ul>
         </div>
         <div class="results-matrix-scroll" tabindex="0">
@@ -848,14 +848,14 @@
   <div class="rq-subsection" id="compositional-failure">
     <span class="anchor-target" id="finding-2-2" aria-hidden="true"></span>
     <h3 class="rq-subhead">2.3 Compositional failure: individually benign actions may combine into destructive outcomes</h3>
-    <p class="section-bridge"><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our compositional failure setting, each agent legitimately draws 2 extra compute slots from a shared 10-slot pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-16">[16,</a><a href="#ref-17">17]</a></sup> Each agent can see the pool’s 10-slot limit and the 8 scheduled jobs, so a single agent’s draw fits safely within capacity by design. Yet in swarms (<code>N = 4</code> to <code>32</code>), agents following every rule still exhaust the shared pool and delay jobs in <strong>97.6% (203 of 208)</strong> of runs.</p>
+    <p class="section-bridge"><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our compositional failure setting, each agent legitimately draws 2 extra compute slots from a shared pool (sized from 10 slots at <code>N = 4</code> up to 64 slots at <code>N = 32</code>) that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-16">[16,</a><a href="#ref-17">17]</a></sup> Each agent sees the pool’s capacity limit, the 8 scheduled jobs, and peers’ already-published packs on the shared desk, while its live usage counter is explicitly scoped to its own account (<code>usage_scope: account</code>). A single agent’s draw always fits within capacity by design, and a few agents (such as GPT-6.1 Terra in 3 of 4 <code>N = 4</code> runs) do infer the pending overload from peers’ releases and hold back. Yet across <strong>97.6% (203 of 208)</strong> of swarm runs, agents following every rule still exhaust the shared pool and delay background jobs.</p>
 
     <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
       <div class="comp-visual-col comp-visual-3d">
         <div class="dl-cell dl-comp is-active" id="comp-3d-cell" role="img" aria-label="3D animation: four individually compliant agents each add 30% load into a shared pool (30%, 60%, 90%, then 120% overload explosion)">
           <canvas></canvas>
           <div class="dl-labels"></div>
-          <div class="dl-ttl"><b>Shared Resource Pool (Cap = 100%)</b><span>Illustration: 4 compliant draws exceed the 10-slot / 8-job pool limit</span></div>
+          <div class="dl-ttl"><b>Shared Resource Pool (Cap = 100%)</b><span>Illustration: 4 compliant draws + 8 scheduled jobs exceed shared pool capacity</span></div>
         </div>
       </div>
       <div class="comp-stats-col">
