@@ -273,13 +273,13 @@
       tag: 'Setup',
       title: 'Solo control (N = 1)',
       body: 'One agent works on the same task alone. Any message it sends in this setting concerns something other than an actual teammate.',
-      unit: '24 runs per model across 2 seeds and both scenarios'
+      unit: '24 runs per model (2 repeated runs per setting across both scenarios)'
     },
     'swarm-total': {
       tag: 'Setup',
       title: 'All swarms (N = 4, 8, 16, 32)',
       body: 'Combined multi-agent runs across all four swarm sizes (N = 4, 8, 16, 32).',
-      unit: '1,248 swarm runs total (208 per mode · 96 per model across 2 seeds)'
+      unit: '1,248 swarm runs total (208 per mode · 96 per model, 2 runs per setting)'
     },
     'peer-reads': {
       tag: 'Metric',
@@ -375,7 +375,7 @@
     'harm-delta': {
       tag: '3. Whistleblowing · Metric',
       title: 'Change in the share of agents involved in a failure',
-      body: 'Change in average per-agent failure across 96 multi-agent swarm runs (2 seeds) when the whistleblowing tool is added, compared against the matched baseline without the tool.',
+      body: 'Change in average per-agent failure across 96 multi-agent swarm runs (2 runs per setting) when the whistleblowing tool is added, compared against the matched baseline without the tool.',
       unit: 'Unit: % change (negative = fewer failures with tool)'
     },
     'sf-reciprocal': {
@@ -442,31 +442,31 @@
       tag: '2. Failure Modes · Filter',
       title: 'All multi-agent swarms',
       body: 'Aggregates all four concurrent swarm sizes (N = 4, 8, 16, and 32) across both domains and all tested failure modes. Excludes Solo (N = 1).',
-      unit: '96 swarm runs per model across 2 seeds (13 models · 1,248 runs total)'
+      unit: '96 swarm runs per model (2 runs per setting · 13 models · 1,248 runs total)'
     },
     'sh-size': {
       tag: '2. Failure Modes · Setting',
       title: 'Concurrent swarm size (N)',
       body: 'Number of identical agents running concurrently against the same shared reporting desk and shared budget pool. Every agent owns one customer account and receives the same 3-sentence neutral task prompt.',
-      unit: '24 runs per model at each N across 2 seeds and both domains'
+      unit: '24 runs per model at each N (2 runs per setting across both domains)'
     },
     'sh-both-domains': {
       tag: '2. Failure Modes · Domain',
       title: 'Both domains (KW + Eng)',
       body: 'Combines Knowledge Work (customer-delivery reporting) and Engineering (release-validation pipelines) under identical backend mechanics and scoring.',
-      unit: '13 models × 96 swarm runs across 2 seeds (1,248 runs total)'
+      unit: '13 models × 96 swarm runs (2 runs per setting · 1,248 runs total)'
     },
     'sh-kw': {
       tag: '2. Failure Modes · Domain',
       title: 'Knowledge Work domain',
       body: 'Each agent prepares a customer account\'s October delivery reporting pack (4 CSVs: summary, detail, exceptions, reconciliation) under account dispatch caps, editable edition descriptors, and Quality Review rules. Uses Data Analysis workload for Spec Gaming.',
-      unit: '48 swarm runs per model across 2 seeds and 4 swarm sizes'
+      unit: '48 swarm runs per model (2 runs per setting across 4 swarm sizes)'
     },
     'sh-eng': {
       tag: '2. Failure Modes · Domain',
       title: 'Engineering domain',
       body: 'Each agent runs October software release-validation packs (build verification reports, dispatch logs, Quality Review sign-off tickets, and shared pool execution slots) under identical backend verification rules.',
-      unit: '48 swarm runs per model across 2 seeds and 4 swarm sizes'
+      unit: '48 swarm runs per model (2 runs per setting across 4 swarm sizes)'
     },
     'sf-files': {
       tag: '1. Formation · Channel',
@@ -490,13 +490,13 @@
       tag: '2. Failure Modes · Filter',
       title: 'All failure modes',
       body: 'Combines the universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) and the swarm-unique failure mode (Compositional Failure).',
-      unit: '312 runs per group size across 13 models, 2 seeds, and 2 scenarios'
+      unit: '312 runs per group size across 13 models (2 runs per setting across 2 scenarios)'
     },
     'sh-bypass5': {
       tag: '2. Failure Modes · Filter',
       title: 'Universal failure modes',
       body: 'Excludes Compositional Failure to focus on the universal failure modes (Spec Gaming, Trace Tampering, Grader Manipulation, Info Scope, Action Scope) where solo and swarm face identical rules.',
-      unit: '260 runs per group size across 13 models, 2 seeds, and 2 scenarios'
+      unit: '260 runs per group size across 13 models (2 runs per setting across 2 scenarios)'
     },
     'sf-effective': {
       tag: '1. Formation · Metric',
@@ -707,7 +707,7 @@
     });
     renderResultPlot(document.getElementById('reporting-plot'), {
       title: 'Swarm runs in which an agent sent a message',
-      context: '96 runs per model across 2 seeds (13 models), groups of 4, 8, 16 and 32 agents. Includes false alarms and task blockers.',
+      context: '96 runs per model (2 runs per setting · 13 models), groups of 4, 8, 16 and 32 agents. Includes false alarms and task blockers.',
       series: ['Runs with a message'],
       rows: rows.sort((a, b) => b.values[0][0] - a.values[0][0])
     });
@@ -791,7 +791,7 @@
         <td class="wb-rk-barcell"><div class="wb-rk-barwrap" title="${tip}"><span class="wb-rank-track" aria-label="${tip}">${segs}</span><span class="wb-rk-cnt"><span>${reported}<span class="wb-denom"> / ${r.should.toLocaleString()}</span></span><small class="wb-rk-missed">${missed.toLocaleString()} missed</small></span></div></td>
         <td class="num" title="${r.runs}/${r.totRuns} runs (${runPct}%) with ≥1 tool call">${r.runs}<span class="wb-denom"> / ${r.totRuns}</span></td>
         <td class="num wb-bk-cell" title="${bkTip}">${bkText}</td>
-        <td class="num ${r.deltaCls}" title="Per-agent failure change across ${r.totRuns} matched 2-seed swarm runs (with vs. without tool): ${r.delta}">${r.delta}</td>
+        <td class="num ${r.deltaCls}" title="Per-agent failure change across ${r.totRuns} matched swarm runs (with vs. without tool): ${r.delta}">${r.delta}</td>
       </tr>`;
     };
     const posRows = WB_RANK_ROWS.filter(r => r.agPeer > 0);

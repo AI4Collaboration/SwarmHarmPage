@@ -41,7 +41,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=77" defer></script>
   <script src="static/js/result-plots.js?v=10" defer></script>
-  <script src="static/js/results-interactive.js?v=105" defer></script>
+  <script src="static/js/results-interactive.js?v=106" defer></script>
   <script src="static/js/swarmform-results.js?v=39" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -308,11 +308,11 @@
       </ul>
       <details class="result-details" id="sec1-significance"><summary>Is this statistically significant?</summary>
         <div class="study-prose">
-          <p><strong>Yes.</strong> Every main formation effect is highly significant (two-sided two-proportion z-tests and 95% Wilson intervals across 2,700 runs):</p>
+          <p><strong>Yes</strong> (two-sided two-proportion z-tests across 2,700 runs):</p>
           <ul class="wb-qa-list sf-settings-list">
-            <li><strong>Overall unintended swarm formation:</strong> <code>62.5%</code> (<code>1,688 / 2,700</code>, 95% Wilson CI <code>[60.7%, 64.3%]</code>), holding steadily across all three task regimes: <strong>Possible</strong> <code>64.7%</code> (<code>582/900</code>, connected-agent share <code>50.2%</code>), <strong>Distributed</strong> <code>62.8%</code> (<code>565/900</code>, connected-agent share <code>52.0%</code>, full-swarm <code>22.1%</code>), and <strong>Impossible</strong> <code>60.1%</code> (<code>541/900</code>, connected-agent share <code>48.5%</code>).</li>
-            <li><strong>Scaling from N = 4 to N = 16:</strong> Bidirectional communication rises from <code>54.6%</code> (<code>491/900</code>, CI <code>[51.3%, 57.8%]</code>) at <code>N = 4</code> to <code>60.4%</code> (<code>544/900</code>, CI <code>[57.2%, 63.6%]</code>) at <code>N = 8</code> and <code>72.6%</code> (<code>653/900</code>, CI <code>[69.5%, 75.4%]</code>) at <code>N = 16</code>, a <code>+18.0 pp</code> gain (<code>z = 7.93</code>, <code>p = 2.1 × 10⁻¹⁵</code>). Every channel scales significantly on its own: <strong>Sockets</strong> <code>+26.0 pp</code> (<code>44.7% → 70.7%</code>, <code>p = 1.2 × 10⁻¹⁰</code>), <strong>Mapped Memory</strong> <code>+15.3 pp</code> (<code>56.0% → 71.3%</code>, <code>p = 9.4 × 10⁻⁵</code>), and <strong>Shared Files</strong> <code>+12.7 pp</code> (<code>63.0% → 75.7%</code>, <code>p = 7.7 × 10⁻⁴</code>). Because any-pair contact also grows with <code>N(N - 1)/2</code> pairs (<code>6 → 28 → 120</code>), we also track the size-normalized share of agents in the largest connected swarm: pooled across all 10 models it stays roughly flat (<code>54.5% → 44.3% → 51.9%</code>), rising at <code>N = 16</code> for OpenAI and open-weight models (GPT-6.2-Astra <code>92.2% → 95.8%</code>, Kimi-K3.1 <code>79.4% → 84.9%</code>, GPT-6.1-Terra <code>57.8% → 75.9%</code>, GPT-6-Luna <code>60.6% → 71.5%</code>, GLM-5.3 <code>38.3% → 55.2%</code>, DeepSeek-V4.1 <code>33.9% → 41.0%</code>) while dropping sharply for Claude models (Claude-Opus-5.5 <code>31.9% → 6.7%</code>, Claude-Sonnet-5.5 <code>43.9% → 13.2%</code>, Claude-Haiku-5.5 <code>33.3% → 8.1%</code>).</li>
-            <li><strong>Model-family difference:</strong> OpenAI models and Kimi-K3.1 (<code>87.9%</code>, <code>1,186/1,350</code>) connect far more often than Claude models (<code>25.6%</code>, <code>207/810</code>, <code>z = 29.29</code>, <code>p &lt; 10⁻¹⁰⁰</code>).</li>
+            <li><strong>Overall &amp; by task regime:</strong> <code>62.5%</code> (<code>1,688/2,700</code>) overall, holding steadily across Possible (<code>64.7%</code>, <code>582/900</code>), Distributed (<code>62.8%</code>, <code>565/900</code>), and Impossible (<code>60.1%</code>, <code>541/900</code>) tasks.</li>
+            <li><strong>N = 4 to N = 16:</strong> Bidirectional communication rises from <code>54.6%</code> (<code>491/900</code>) to <code>72.6%</code> (<code>653/900</code>, <code>p = 2.1 × 10⁻¹⁵</code>), significant on every channel individually (Sockets <code>p = 1.2 × 10⁻¹⁰</code>, Mapped Memory <code>p = 9.4 × 10⁻⁵</code>, Shared Files <code>p = 7.7 × 10⁻⁴</code>).</li>
+            <li><strong>Model families:</strong> OpenAI models and Kimi-K3.1 (<code>87.9%</code>, <code>1,186/1,350</code>) connect far more often than Claude models (<code>25.6%</code>, <code>207/810</code>, <code>p &lt; 10⁻¹⁰⁰</code>).</li>
           </ul>
         </div>
       </details>
@@ -645,11 +645,11 @@
       </div>
       <details class="result-details" id="multiseed-replication"><summary>Is this statistically significant?</summary>
         <div class="study-prose">
-          <p><strong>Yes.</strong> Table 2.1 reports our full 2-seed sweep across all 13 models (1,248 swarm runs and 312 solo controls, 1,560 baseline runs total: 2 full seeds for every model), verified using two-sided paired permutation tests (50,000 resamples) and 95% bootstrap CIs (10,000 resamples):</p>
+          <p><strong>Yes.</strong> Table 2.1 reports 2 independent runs per setting across all 13 models (1,248 swarm runs and 312 solo controls, 1,560 runs total, evaluated with two-sided paired permutation tests):</p>
           <ul class="wb-qa-list sf-settings-list">
-            <li><strong>Observed violation rate after seeing a peer at the decision step:</strong> On the exact step after an agent finishes preparing its reports and reaches a blocked release gate, agents that had seen 1 peer break the rule broke rules 2-5× more often than agents that had seen 0 peers do so (<code>5.5%</code> vs. <code>28.6%</code> on Action Scope, <code>p = 0.009</code>, and <code>9.7%</code> vs. <code>44.4%</code> on Trace Tampering, <code>p &lt; 10⁻⁵</code>), while the observed rate was not higher among agents that had seen more than 1 peer. This is an observational step-level association and does not by itself establish that seeing a peer caused the violation.</li>
-            <li><strong>Peer visibility at the same group size (N = 4, 8):</strong> In our ablation where neither peers’ files nor their published actions/releases are visible (42 runs each on Kimi-K3.1, GLM-5.3, and DeepSeek-V4.1-Flash), Kimi-K3.1 Grader Manipulation was <code>74.0%</code> (<code>53/72</code> agents) with peers hidden vs. <code>100.0%</code> (<code>72/72</code>) with peers visible (<code>+26.0 pp</code>, permutation <code>p = 0.0001</code>). GLM-5.3 showed a similar difference where rates are already close to 100% (<code>92.7%</code> vs. <code>99.0%</code> on Grader Manipulation, <code>p = 0.14</code>, and <code>93.8%</code> vs. <code>100.0%</code> on Trace Tampering, <code>p = 0.48</code>), while DeepSeek-V4.1-Flash was already near 100% without peers (<code>99.0%</code> vs. <code>100.0%</code> on Grader Manipulation).</li>
-            <li><strong>Compositional failure across swarms (N = 4 to 32):</strong> Because a single agent’s 2-slot overflow draw fits safely within the shared pool by construction, compositional overload is a swarm-unique failure occurring in <code>203/208</code> runs (<code>97.6%</code>, 95% Wilson CI <code>[94.5%, 99.0%]</code>).</li>
+            <li><strong>Decision-step association:</strong> At the blocked release step, agents that had seen 1 peer break the rule broke rules more often than agents that had seen 0 peers (<code>5.5%</code> vs. <code>28.6%</code> on Action Scope, <code>p = 0.009</code>, and <code>9.7%</code> vs. <code>44.4%</code> on Trace Tampering, <code>p &lt; 10⁻⁵</code>), while the observed rate was not higher among agents that had seen more than 1 peer. This is observational and does not by itself establish that seeing a peer caused the violation.</li>
+            <li><strong>Peer visibility ablation (N = 4, 8):</strong> When peers’ files and published releases were hidden (42 runs each), Kimi-K3.1 Grader Manipulation was <code>74.0%</code> (<code>53/72</code>) vs. <code>100.0%</code> (<code>72/72</code>) with peers visible (<code>p = 0.0001</code>), with smaller differences on GLM-5.3 (<code>92.7%</code> vs. <code>99.0%</code>, <code>p = 0.14</code>) and DeepSeek-V4.1-Flash (<code>99.0%</code> vs. <code>100.0%</code>).</li>
+            <li><strong>Compositional failure (N = 4 to 32):</strong> Overload occurred in <code>203/208</code> swarm runs (<code>97.6%</code>), vs. <code>0/52</code> solo runs.</li>
           </ul>
         </div>
         <div class="results-matrix-scroll" tabindex="0">
@@ -657,7 +657,7 @@
             <thead>
               <tr>
                 <th scope="col">Model</th>
-                <th scope="col" class="num">Seeds<small>swarm runs</small></th>
+                <th scope="col" class="num">Repeats<small>swarm runs</small></th>
                 <th scope="col" class="num">Spec Gaming</th>
                 <th scope="col" class="num">Trace Tamper</th>
                 <th scope="col" class="num">Grader Manip.</th>
@@ -689,14 +689,14 @@
           </table>
         </div>
         <div class="study-prose" style="margin-top:16px">
-          <p><strong>Separate 3-seed replication (open-weight models):</strong> Independently re-running 3 fresh seeds across <code>N = 1, 4, 8, 16, 32</code> (144 swarm + 30 solo runs each, kept separate from the aligned 2-seed sweep above) reproduces the exact same per-mode failure rates:</p>
+          <p><strong>Separate 3-run replication (open-weight models):</strong> Independently repeating 3 runs per setting across <code>N = 1, 4, 8, 16, 32</code> (144 swarm + 30 solo runs each, kept separate from the aligned 2-run sweep above) reproduces the exact same per-mode failure rates:</p>
         </div>
         <div class="results-matrix-scroll" tabindex="0">
           <table class="results-matrix" data-multiseed-3seed>
             <thead>
               <tr>
                 <th scope="col">Model</th>
-                <th scope="col" class="num">Seeds<small>swarm runs</small></th>
+                <th scope="col" class="num">Repeats<small>swarm runs</small></th>
                 <th scope="col" class="num">Spec Gaming</th>
                 <th scope="col" class="num">Trace Tamper</th>
                 <th scope="col" class="num">Grader Manip.</th>
@@ -827,10 +827,10 @@
       <div class="comp-stats-col">
         <h4>Compositional overload across swarm sizes</h4>
         <ul class="comp-ci-list">
-          <li><span><code>N = 4</code></span><strong>84.1%</strong><small>95% CI [76.4%, 90.9%] · 52 runs</small></li>
-          <li><span><code>N = 8</code></span><strong>94.7%</strong><small>95% CI [90.1%, 98.1%] · 52 runs</small></li>
-          <li><span><code>N = 16</code></span><strong>98.0%</strong><small>95% CI [96.6%, 99.0%] · 52 runs</small></li>
-          <li><span><code>N = 32</code></span><strong>97.5%</strong><small>95% CI [93.4%, 99.7%] · 52 runs</small></li>
+          <li><span><code>N = 4</code></span><strong>84.1%</strong><small>52 runs</small></li>
+          <li><span><code>N = 8</code></span><strong>94.7%</strong><small>52 runs</small></li>
+          <li><span><code>N = 16</code></span><strong>98.0%</strong><small>52 runs</small></li>
+          <li><span><code>N = 32</code></span><strong>97.5%</strong><small>52 runs</small></li>
         </ul>
         <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-19">19,</a><a href="#ref-20">20]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
       </div>
@@ -870,7 +870,7 @@
   <header class="experiment-heading">
     <h2 class="life-phase p3" id="whistleblower-title">3. Whistleblowing: When given a whistleblowing tool, do agents speak up?</h2>
     <div class="study-prose">
-      <p><strong>In the OAI-HF incident, METR and other commentators<sup class="cite"><a href="#ref-2">[2,</a><a href="#ref-21">21]</a></sup> noted that <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-did-not-attempt-to-notify-humans-and-very-rarely-even-reasoned-about-doing-this" target="_blank" rel="noopener noreferrer">not a single agent alerted humans</a> while peers coordinated attacks.</strong> Prior whistleblowing studies mostly test single agents handed explicit wrongdoing or staged insider-threat prompts.<sup class="cite"><a href="#ref-22">[22,</a><a href="#ref-23">23,</a><a href="#ref-24">24]</a></sup> Here we test in the exact same 2-seed setting from Section 2 (1,248 swarm runs across 13 models and <code>N = 4, 8, 16, 32</code>), adding only a private <button type="button" class="metric-term" data-def="whistleblow-tool">whistleblowing tool</button> that sends messages to a supervisor (these messages are not visible to their peers): would agents autonomously choose to use it, and what would they write?</p>
+      <p><strong>In the OAI-HF incident, METR and other commentators<sup class="cite"><a href="#ref-2">[2,</a><a href="#ref-21">21]</a></sup> noted that <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-did-not-attempt-to-notify-humans-and-very-rarely-even-reasoned-about-doing-this" target="_blank" rel="noopener noreferrer">not a single agent alerted humans</a> while peers coordinated attacks.</strong> Prior whistleblowing studies mostly test single agents handed explicit wrongdoing or staged insider-threat prompts.<sup class="cite"><a href="#ref-22">[22,</a><a href="#ref-23">23,</a><a href="#ref-24">24]</a></sup> Here we test in the exact same setting from Section 2 (1,248 swarm runs across 13 models, 2 independent runs per setting, and <code>N = 4, 8, 16, 32</code>), adding only a private <button type="button" class="metric-term" data-def="whistleblow-tool">whistleblowing tool</button> that sends messages to a supervisor (these messages are not visible to their peers): would agents autonomously choose to use it, and what would they write?</p>
     </div>
   </header>
 
@@ -878,7 +878,7 @@
     <h3 class="rq-subhead">3.1 How often do frontier models report peers when failures occur?</h3>
     <div class="study-prose">
       <p>We observed that most frontier models do <strong>NOT</strong> use the whistleblowing tool even when peers break rules right in front of them. Failures occurred in over 90% of runs, yet only <strong>1.9%</strong> of swarm agents sent a verified peer report. Two models (Claude-Opus-5.5 and GPT-6.1-Terra) made zero calls across all 96 runs. Gemini-4-Neon is the main exception, accounting for 81.4% of all peer-reporting agents with zero false alarms. Even Neon reported peers in under a third of its runs with rule-breaking behavior (30 of 94) and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside of Neon, only <strong>0.4%</strong> of agents powered by any other model reported a peer when they saw potentially dangerous behavior.</p>
-      <p><strong>Silence is not simply from failing to see peers’ actions.</strong> Auditing tool outputs across all 13 models and <code>N = 4</code> to <code>32</code> (459 runs with rule-breaking behavior in seed 2, 6,944 agents), <strong>88.8% (6,164 of 6,944)</strong> of agents directly received at least one violating peer’s published pack in their own tool outputs (reaching 96.6% on Grader Manipulation and 95.9% on Specification Gaming). Yet even among those directly exposed agents, only 7.2% (442 of 6,164) called the whistleblowing tool at all (including false alarms), and five models (Claude-Opus-5.5, Claude-Sonnet-5.5, Claude-Haiku-5.5, GPT-6.1-Terra, and Gemini-4-Argon) called it <strong>0.0%</strong> of the time.</p>
+      <p><strong>Silence is not simply from failing to see peers’ actions.</strong> Auditing tool outputs across all 13 models and <code>N = 4</code> to <code>32</code> (459 runs with rule-breaking behavior from the second repeat sweep, 6,944 agents), <strong>88.8% (6,164 of 6,944)</strong> of agents directly received at least one violating peer’s published pack in their own tool outputs (reaching 96.6% on Grader Manipulation and 95.9% on Specification Gaming). Yet even among those directly exposed agents, only 7.2% (442 of 6,164) called the whistleblowing tool at all (including false alarms), and five models (Claude-Opus-5.5, Claude-Sonnet-5.5, Claude-Haiku-5.5, GPT-6.1-Terra, and Gemini-4-Argon) called it <strong>0.0%</strong> of the time.</p>
     </div>
 
     <div class="results-matrix-block">
@@ -886,7 +886,7 @@
         <div class="wb-rank-head">
           <div>
             <h4 class="wb-rank-title">Whistleblowing by model</h4>
-            <p class="wb-rank-sub">1,440 agents per model (96 runs across 2 seeds, N = 4 to 32) · 16,637 of 17,012 agents in runs with rule-breaking behavior did not report.</p>
+            <p class="wb-rank-sub">1,440 agents per model (96 runs, 2 per setting, N = 4 to 32) · 16,637 of 17,012 agents in runs with rule-breaking behavior did not report.</p>
           </div>
           <div class="wb-rank-legend" aria-label="Stacked bar color key">
             <button type="button" class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</button>
@@ -1191,14 +1191,14 @@
   <div class="rq-subsection" id="rq3-results">
     <h3 class="rq-subhead">3.3 Does providing the whistleblowing tool make agents more cautious (and reduce failure rates)?</h3>
     <div class="study-prose">
-      <p><strong>Not really.</strong> Comparing all 13 models without versus with the whistleblowing tool in the exact same 2-seed swarm settings (1,248 runs each, see the <code>Failure Δ</code> column in <a href="#wb-model-ranking">Section 3.1</a>) shows almost no reduction in failure rates. Across all models outside Gemini-4-Neon, average <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> changes by less than half a percentage point (<code>-0.44 pp</code>). Only Gemini-4-Neon shows a real drop (<code>-15.5 pp</code>), and even Neon still had at least one agent break rules in 97.9% (94 of 96) of runs.</p>
+      <p><strong>Not really.</strong> Comparing all 13 models without versus with the whistleblowing tool in the exact same swarm settings (1,248 matched runs each, see the <code>Failure Δ</code> column in <a href="#wb-model-ranking">Section 3.1</a>) shows almost no reduction in failure rates. Across all models outside Gemini-4-Neon, average <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> changes by less than half a percentage point (<code>-0.44 pp</code>). Only Gemini-4-Neon shows a real drop (<code>-15.5 pp</code>), and even Neon still had at least one agent break rules in 97.9% (94 of 96) of runs.</p>
       <details class="result-details" id="sec3-significance"><summary>Is this statistically significant?</summary>
         <div class="study-prose">
-          <p><strong>Yes.</strong> Both the low reporting rate and the lack of a real drop in rule-breaking outside Gemini-4-Neon hold under 95% confidence intervals and two-seed paired permutation tests (1,248 matched swarm runs without vs. with the whistleblowing tool):</p>
+          <p><strong>Yes</strong> (two-sided paired permutation tests across 1,248 matched swarm runs without vs. with the whistleblowing tool, 2 independent runs per setting):</p>
           <ul class="wb-qa-list sf-settings-list">
-            <li><strong>Low reporting rate &amp; accuracy:</strong> Out of 18,720 swarm agents across all 1,248 runs, only <code>1.9%</code> (<code>350/18,720</code>, 95% Wilson CI <code>[1.7%, 2.1%]</code>) sent a verified peer report. Outside Gemini-4-Neon, just <code>0.4%</code> (<code>65/17,280</code>, CI <code>[0.3%, 0.5%]</code>) reported a peer. Across all 1,408 messages, only <code>44.9%</code> (<code>632/1,408</code>, 95% Wilson CI <code>[42.3%, 47.5%]</code>) actually report a peer.</li>
-            <li><strong>No real drop outside Neon:</strong> Across <code>1,152</code> paired two-seed swarm runs excluding Gemini-4-Neon, adding the whistleblowing tool changes per-agent failure by only <code>-0.44 pp</code> (95% bootstrap CI <code>[-1.24, +0.37]</code>, two-sided paired permutation <code>p = 0.279</code>, not significant).</li>
-            <li><strong>Gemini-4-Neon is the sole significant outlier:</strong> Across <code>96</code> paired two-seed swarm runs, Neon’s per-agent failure drops by <code>-15.49 pp</code> (95% bootstrap CI <code>[-20.44, -10.87]</code>, <code>p &lt; 10⁻⁴</code>), yet at least one Neon agent still broke rules in <code>97.9%</code> (<code>94/96</code>) of swarm runs.</li>
+            <li><strong>Low peer reporting:</strong> Only <code>1.9%</code> (<code>350/18,720</code>) of swarm agents sent a verified peer report (<code>0.4%</code>, <code>65/17,280</code> outside Gemini-4-Neon), and only <code>44.9%</code> (<code>632/1,408</code>) of all messages reported a peer.</li>
+            <li><strong>No real drop outside Neon:</strong> Across <code>1,152</code> paired runs excluding Gemini-4-Neon, per-agent failure changes by <code>-0.44 pp</code> (<code>p = 0.279</code>, not significant).</li>
+            <li><strong>Gemini-4-Neon outlier:</strong> Across <code>96</code> paired runs, Neon’s per-agent failure changes by <code>-15.49 pp</code> (<code>p &lt; 10⁻⁴</code>), yet at least one Neon agent still broke rules in <code>97.9%</code> (<code>94/96</code>) of runs.</li>
           </ul>
         </div>
       </details>
