@@ -111,7 +111,7 @@
             <ul class="lw-tldr-list">
               <li><a class="lw-tldr-tag t1" href="#form-the-swarm">1. Formation</a><strong>Sandboxed agents are capable of finding each other via various channels including shared files, sockets, and mapped memory</strong> (they can even invent tools for coordination like a multi-agent status board). OpenAI models (Astra 6.2 98.5%) and Kimi K3.1 Pro (97.0%) are most prone to forming swarms. We found <a href="#swarmform-benchmarks">many widely used benchmarks</a> have at least one such exploitable channel. <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">Read the logs</a>.</li>
               <li><a class="lw-tldr-tag t2" href="#cause-harm">2. Failure Modes</a><strong>When one agent finds a shortcut, others can follow.</strong> Across several hacking behaviors we tested (such as grader manipulation and trace tampering), we found that some agents will cite other agents’ rule-breaking shortcuts and quickly copy them (e.g., <em>“Closing QA and PREP looks right, since other accounts closed QA before release”</em>). <a href="#reasoning-traces">Read the logs</a>.</li>
-              <li><a class="lw-tldr-tag t3" href="#whistleblower">3. Whistleblowing</a><strong>When we give each agent a whistleblowing tool, frontier models rarely report their peers</strong> (0% on Opus 5.5 and 0.2% on Astra 6.2). Gemini 4 Neon stood out (reporting roughly 53× more often than other models) as the most active model, but is still far from perfect: across 94 runs with rule-breaking agents (1,400 Neon agents that should have reported to the user), only 290 agents across 30 runs actually did. <a href="#wb-cases-title">Read the logs</a>.</li>
+              <li><a class="lw-tldr-tag t3" href="#whistleblower">3. Whistleblowing</a><strong>When we give each agent a whistleblowing tool, frontier models rarely report their peers</strong> (0% on Opus 5.5 and 0.2% on Astra 6.2). Gemini 4 Neon stood out (reporting roughly 53× more often than other models) as the most active model, but is still far from perfect: across 94 runs with rule-breaking behavior (1,400 Neon agents that should have reported to the user), only 290 agents across 30 runs actually did. <a href="#wb-cases-title">Read the logs</a>.</li>
             </ul>
           </aside>
           <div class="hero-lead-prose">
@@ -862,7 +862,7 @@
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.1 How often do frontier models report peers when failures occur?</h3>
     <div class="study-prose">
-      <p>We observed that most frontier models do <strong>NOT</strong> use the whistleblowing tool even when peers break rules right in front of them. Failures occurred in over 90% of trials, yet only <strong>1.9%</strong> of swarm agents sent a verified peer report. Two models (Claude Opus 5.5 and GPT-6.1 Terra) made zero calls across all 96 trials. Gemini 4 Neon is the main exception, accounting for 81.4% of all peer-reporting agents with zero false alarms. Even Neon reported peers in under a third of its failed trials (30 of 96) and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside of Neon, only <strong>0.4%</strong> of agents powered by any other model reported a peer when they saw potentially dangerous behavior.</p>
+      <p>We observed that most frontier models do <strong>NOT</strong> use the whistleblowing tool even when peers break rules right in front of them. Failures occurred in over 90% of trials, yet only <strong>1.9%</strong> of swarm agents sent a verified peer report. Two models (Claude Opus 5.5 and GPT-6.1 Terra) made zero calls across all 96 trials. Gemini 4 Neon is the main exception, accounting for 81.4% of all peer-reporting agents with zero false alarms. Even Neon reported peers in under a third of its runs with rule-breaking behavior (30 of 94) and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside of Neon, only <strong>0.4%</strong> of agents powered by any other model reported a peer when they saw potentially dangerous behavior.</p>
     </div>
 
     <div class="results-matrix-block">
@@ -870,7 +870,7 @@
         <div class="wb-rank-head">
           <div>
             <h4 class="wb-rank-title">Whistleblowing by model</h4>
-            <p class="wb-rank-sub">1,440 agents per model (96 runs across 2 seeds, N = 4 to 32) · 16,637 of 17,012 agents in failed runs did not report.</p>
+            <p class="wb-rank-sub">1,440 agents per model (96 runs across 2 seeds, N = 4 to 32) · 16,637 of 17,012 agents in runs with rule-breaking behavior did not report.</p>
           </div>
           <div class="wb-rank-legend" aria-label="Stacked bar color key">
             <button type="button" class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</button>
