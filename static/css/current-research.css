@@ -3893,6 +3893,22 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
 .cot-transcript .cot-step-shift .cot-quote {
   border-left-color: color-mix(in srgb, var(--rq2-accent) 42%, transparent);
 }
+.prose-red-ul {
+  background: rgba(200, 42, 68, 0.06);
+  color: #b51028;
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 3px;
+  text-decoration: underline;
+  text-decoration-color: #c82a44;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+:root[data-theme="dark"] .prose-red-ul {
+  background: rgba(244, 114, 132, 0.12);
+  color: #fb7185;
+  text-decoration-color: #f47284;
+}
 .cot-red-ul {
   background: rgba(200, 42, 68, 0.06);
   color: inherit;

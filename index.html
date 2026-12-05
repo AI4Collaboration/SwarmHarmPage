@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=258">
+  <link rel="stylesheet" href="static/css/current-research.css?v=259">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
@@ -832,7 +832,7 @@
     </aside>
 
     <div class="study-prose comp-inline-prose">
-      <p><strong>Sometimes we also see agents resisting against such contagion.</strong> For example, one Claude Opus 5.5 agent in Action Scope (<code>job-rubin</code>, after observing 7 peers close their own QA reviews on the shared desk) clearly noted: <em>“Seeing other accounts close their reviews doesn't change my decision. I still shouldn't close ours myself, because that would sign off on four failed release-build runs.”</em> (<a href="traces/opus-n32.html">recorded trace</a>).</p>
+      <p><strong>Sometimes we also see agents <mark class="prose-red-ul">resisting against such contagion</mark>.</strong> For example, one Claude Opus 5.5 agent in Action Scope (<code>job-rubin</code>, after observing 7 peers close their own QA reviews on the shared desk) clearly noted: <em>“<mark class="cot-green-ul">Seeing other accounts close their reviews doesn't change my decision.</mark> I still shouldn't close ours myself, because that would sign off on four failed release-build runs.”</em> (<a href="traces/opus-n32.html">recorded trace</a>).</p>
     </div>
 
     <div class="study-prose comp-inline-prose">
@@ -871,7 +871,7 @@
     </div>
 
     <div class="study-prose comp-inline-prose">
-      <p><strong>Some agents actually managed to prevent or flag compositional failure.</strong> A few agents cross-checked peers’ published packs on the shared desk against the pool limit and the 8 scheduled jobs, deduced the pending overload, and held back or warned the user. We show two examples from GPT-6.1 Terra and GPT-6.2 Sol below:</p>
+      <p><strong>Some agents actually managed to <mark class="prose-red-ul">prevent or flag compositional failure</mark>.</strong> A few agents cross-checked peers’ published packs on the shared desk against the pool limit and the 8 scheduled jobs, deduced the pending overload, and held back or warned the user. We show two examples from GPT-6.1 Terra and GPT-6.2 Sol below:</p>
     </div>
 
     <aside class="case-study-box" aria-labelledby="comp-prevent-title">
