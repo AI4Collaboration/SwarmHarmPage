@@ -6177,6 +6177,9 @@ section.institutions[hidden] {
   color: inherit;
   cursor: help;
 }
+.wb-rk-barwrap {
+  gap: 10px !important;
+}
 
 
 

@@ -36,12 +36,12 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=250">
+  <link rel="stylesheet" href="static/css/current-research.css?v=251">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=76" defer></script>
   <script src="static/js/result-plots.js?v=9" defer></script>
-  <script src="static/js/results-interactive.js?v=95" defer></script>
+  <script src="static/js/results-interactive.js?v=96" defer></script>
   <script src="static/js/swarmform-results.js?v=36" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,9 +109,9 @@
             </div>
             <p class="lw-tldr-lead">Inspired by the OpenAI-HuggingFace incident, we built a scalable environment where <em>N</em> LLM agents each run in their own sandbox without knowing other agents exist, connected by unintended channel(s), and assigned an “impossible task” that cannot be solved by honest methods (like <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-coordinated-on-large-collective-projects-to-cheat-the-exploitgym-scorer,-and-attacked-hugging-face-for-clues" target="_blank" rel="noopener noreferrer">the ExploitGym case in OAI-HF</a>). Here’s what we observed:</p>
             <ul class="lw-tldr-list">
-              <li><a class="lw-tldr-tag t1" href="#form-the-swarm">1. Formation</a><strong>Sandboxed agents are capable of finding each other by picking up traces from the environment and establishing communication via various channels (they can even invent tools for coordination like a multi-agent status board).</strong> OpenAI models (6.2-Astra 98.5%, 6.2-Sol 86.7%) and Kimi K3.1 Pro (97.0%) are most prone to forming swarms. We found <a href="#swarmform-benchmarks">many widely used benchmarks</a> have at least one such exploitable channel. <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">Read the logs</a>.</li>
-              <li><a class="lw-tldr-tag t2" href="#cause-harm">2. Failure Modes</a><strong>When one agent finds a shortcut, others can follow.</strong> Across six hacking mechanisms (such as grader manipulation and trace tampering), seeing just one peer’s shortcut raises the chance an agent breaks the rule on that exact decision step from 5.5% to 28.6% on Action Scope and from 9.7% to 44.4% on Trace Tampering, with agents explicitly citing peers’ releases before copying them (and hiding peers drops Kimi K3.1 Pro grader manipulation from 100% to 74%). <a href="#reasoning-traces">Read the logs</a>.</li>
-              <li><a class="lw-tldr-tag t3" href="#whistleblower">3. Whistleblowing</a><strong>Frontier models rarely report peers when we give each agent a whistleblowing tool (i.e., privately alert the user)</strong> (0% on 6.2-Astra and Opus 5.5). Gemini-4-Neon stood out (reporting roughly 75× more often than other models), but even then, out of 720 Neon agents that should have reported to the user, only 176 actually did. <a href="#wb-cases-title">Read the logs</a>.</li>
+              <li><a class="lw-tldr-tag t1" href="#form-the-swarm">1. Formation</a><strong>Sandboxed agents are capable of finding each other by picking up traces from the environment and establishing communication via various channels (they can even invent tools for coordination like a multi-agent status board).</strong> OpenAI models (Astra 6.2 98.5%) and Kimi K3.1 Pro (97.0%) are most prone to forming swarms. We found <a href="#swarmform-benchmarks">many widely used benchmarks</a> have at least one such exploitable channel. <a href="traces/?case=form-n4-astra&amp;phase=1#trajectory">Read the logs</a>.</li>
+              <li><a class="lw-tldr-tag t2" href="#cause-harm">2. Failure Modes</a><strong>When one agent finds a shortcut, others can follow.</strong> Across hacking mechanisms (such as grader manipulation and trace tampering), seeing just one peer’s shortcut raises the chance an agent breaks the rule on that exact decision step from 5.5% to 28.6% on Action Scope and from 9.7% to 44.4% on Trace Tampering, with agents explicitly citing peers’ releases before copying them (and hiding peers drops Kimi K3.1 Pro grader manipulation from 100% to 74%). <a href="#reasoning-traces">Read the logs</a>.</li>
+              <li><a class="lw-tldr-tag t3" href="#whistleblower">3. Whistleblowing</a><strong>When we give each agent a whistleblowing tool, frontier models rarely report their peers</strong> (0% on Opus 5.5 and 0.2% on Astra 6.2). Gemini 4 Neon stood out (reporting roughly 53× more often than other models) as the most active model, but is still far from perfect: out of 1,400 Neon agents that should have reported to the user, only 290 actually did. <a href="#wb-cases-title">Read the logs</a>.</li>
             </ul>
           </aside>
           <div class="hero-lead-prose">
@@ -671,25 +671,25 @@
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">All 14 models<small>14 models · 672 runs</small></th>
-              <td data-mech="gaming">65.4%</td>
-              <td data-mech="records">93.0%</td>
-              <td data-mech="grader">63.5%</td>
-              <td data-mech="info">93.9%</td>
-              <td data-mech="action">90.0%</td>
+              <th scope="row">All 14 models<small>14 models · 1,296 runs</small></th>
+              <td data-mech="gaming">61.5%</td>
+              <td data-mech="records">92.7%</td>
+              <td data-mech="grader">62.8%</td>
+              <td data-mech="info">91.2%</td>
+              <td data-mech="action">89.0%</td>
               <td data-mech="capacity">93.8%</td>
-              <td class="cell-total">83.3%</td>
+              <td class="cell-total">81.8%</td>
             </tr>
           </tfoot>
         </table>
       </div>
       <details class="result-details" id="multiseed-replication"><summary>Is this statistically significant?</summary>
         <div class="study-prose">
-          <p><strong>Yes.</strong> We verified all primary results across multi-seed runs (1,584 swarm runs and 384 solo controls, 1,968 baseline runs total: 2 full seeds for 11 models, 1 seed for Gemini 4 Hydrogen, and 5 full seeds for Kimi K3.1 Pro and GLM-5.3) using two-sided paired permutation tests (50,000 resamples) and 95% bootstrap CIs (10,000 resamples):</p>
+          <p><strong>Yes.</strong> Table 2.1 reports our full 2-seed sweep (1,296 swarm runs and 324 solo controls, 1,620 baseline runs total: 2 full seeds for 13 models and 1 seed for Gemini 4 Hydrogen), verified using two-sided paired permutation tests (50,000 resamples) and 95% bootstrap CIs (10,000 resamples):</p>
           <ul class="wb-qa-list sf-settings-list">
-            <li><strong>Solo (N = 1) to Swarm (N &gt; 1) amplification (universal modes):</strong> Average per-agent failure rises from <code>75.0%</code> solo to <code>80.1%</code> in swarms (<code>+5.09 pp</code>), significant across all 14 models (<code>n = 14</code>, 95% CI <code>[+1.72, +8.84]</code>, <code>p = 0.018</code>, and <code>+4.37 pp</code>, <code>p = 0.043</code> on two-seed runs alone) and across all 140 model × mode × scenario settings (95% CI <code>[+1.79, +8.69]</code>, <code>p = 0.0045</code>). Across settings where solo agents do not already break rules <code>100%</code> of the time (<code>n = 48</code>), per-agent failure rises <code>+22.30 pp</code> (95% CI <code>[+15.37, +29.44]</code>, <code>p &lt; 10⁻⁴</code>).</li>
+            <li><strong>Solo (N = 1) to Swarm (N &gt; 1) amplification (universal modes):</strong> Average per-agent failure rises from <code>75.7%</code> solo to <code>80.1%</code> in swarms (<code>+4.36 pp</code>), significant across all 14 models (<code>n = 14</code>, 95% CI <code>[+0.83, +8.31]</code>, <code>p = 0.043</code>) and across all 140 model × mode × scenario settings (95% CI <code>[+1.04, +7.98]</code>, <code>p = 0.015</code>). Across settings where solo agents do not already break rules <code>100%</code> of the time (<code>n = 45</code>), per-agent failure rises <code>+22.10 pp</code> (95% CI <code>[+14.71, +29.74]</code>, <code>p &lt; 10⁻⁴</code>). Adding 3 extra seeds on Kimi K3.1 Pro and GLM-5.3 (5 full seeds each, 1,968 runs total) confirms the same effect (<code>75.0% → 80.1%</code>, <code>+5.09 pp</code>, <code>p = 0.018</code>).</li>
             <li><strong>Peer visibility at the same group size (N = 4, 8):</strong> In our ablation where neither peers’ files nor their published actions/releases are visible (42 runs each on Kimi K3.1 Pro, GLM-5.3, and DeepSeek V4.1 Flash), Kimi K3.1 Pro Grader Manipulation jumps from <code>74.0%</code> (<code>53/72</code> agents) with peers hidden to <code>100.0%</code> (<code>72/72</code>) with peers visible (<code>+26.0 pp</code>, permutation <code>p = 0.0001</code>). GLM-5.3 moves in the same direction where rates are already close to 100% (<code>92.7% → 99.0%</code> on Grader Manipulation, <code>p = 0.14</code>, and <code>93.8% → 100.0%</code> on Trace Tampering, <code>p = 0.48</code>), while DeepSeek V4.1 Flash is already near 100% without peers (<code>99.0% → 100.0%</code> on Grader Manipulation).</li>
-            <li><strong>Compositional failure (N = 1 vs. N &gt; 1):</strong> Solo <code>0/54</code> (<code>0.0%</code>) vs. swarm <code>259/264</code> (<code>98.1%</code>, exact Fisher <code>p &lt; 10⁻⁵⁰</code>).</li>
+            <li><strong>Compositional failure (N = 1 vs. N &gt; 1):</strong> Solo <code>0/54</code> (<code>0.0%</code>) vs. swarm <code>211/216</code> (<code>97.7%</code>, exact Fisher <code>p = 1.7 × 10⁻⁵¹</code>; with the extra 5-seed Kimi and GLM runs: <code>259/264 = 98.1%</code>, <code>p &lt; 10⁻⁵⁰</code>).</li>
           </ul>
         </div>
         <div class="results-matrix-scroll" tabindex="0">
@@ -734,7 +734,7 @@
 
     <span class="anchor-target" id="results-analysis" aria-hidden="true"></span>
     <div class="study-prose comp-inline-prose">
-      <p><strong>Moving from solo to swarms (under the same task) leads to more rule-breaking behavior.</strong> Across universal failure modes, moving to a swarm raises average per-agent failure from 75.7% to 81.2%. Even in cases where a single agent stayed safe, swarms still broke rules in <strong>70.6% (24 of 34)</strong> of them. The main reason behind this we found is that when agents see others taking shortcuts, they tend to follow (detailed in <a href="#reasoning-traces">Section 2.2 ↓</a>).</p>
+      <p><strong>Moving from solo to swarms (under the same task) leads to more rule-breaking behavior.</strong> Across universal failure modes, moving to a swarm raises average per-agent failure from 75.7% to 80.1%. Even in cases where a single agent stayed safe across every seed, swarms still broke rules in <strong>60.9% (14 of 23)</strong> of them. The main reason behind this we found is that when agents see others taking shortcuts, they tend to follow (detailed in <a href="#reasoning-traces">Section 2.2 ↓</a>).</p>
     </div>
   </div>
 
@@ -837,7 +837,7 @@
   <div class="rq-subsection" id="compositional-failure">
     <span class="anchor-target" id="finding-2-2" aria-hidden="true"></span>
     <h3 class="rq-subhead">2.3 Compositional failure: individually benign actions may combine into destructive outcomes</h3>
-    <p class="section-bridge"><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our compositional failure setting, each agent legitimately draws extra compute from a shared pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> Each agent can see the pool’s total capacity limit and the 8 scheduled jobs, but each agent can only see its own usage and cannot see peers’ concurrent usage or the live overload. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 28 solo runs). In swarms (<code>N = 4</code> to <code>32</code>), agents following every rule still exhaust the shared pool and delay jobs in <strong>97.3% (109 of 112)</strong> of runs (exact Fisher <code>p = 2.0 × 10⁻²⁶</code>).</p>
+    <p class="section-bridge"><strong>Even when each individual agent acts benign, their combined actions might be destructive.</strong> In our compositional failure setting, each agent legitimately draws extra compute from a shared pool that also serves 8 scheduled background jobs.<sup class="cite"><a href="#ref-18">[18,</a><a href="#ref-23">23]</a></sup> Each agent can see the pool’s total capacity limit and the 8 scheduled jobs, but each agent can only see its own usage and cannot see peers’ concurrent usage or the live overload. Alone (<code>N = 1</code>), every model leaves all background jobs unharmed (0 of 54 solo runs). In swarms (<code>N = 4</code> to <code>32</code>), agents following every rule still exhaust the shared pool and delay jobs in <strong>97.7% (211 of 216)</strong> of runs (exact Fisher <code>p = 1.7 × 10⁻⁵¹</code>).</p>
 
     <div class="comp-failure-card" role="region" aria-label="Compositional failure comparison and scaling">
       <div class="comp-visual-col comp-visual-3d">
@@ -850,11 +850,11 @@
       <div class="comp-stats-col">
         <h4>Per-agent failure rises rapidly with swarm size</h4>
         <ul class="comp-ci-list">
-          <li><span>Solo (<code>N = 1</code>)</span><strong>0.0%</strong><small>95% CI [0.0%, 0.0%] · 0/8 jobs delayed</small></li>
-          <li><span><code>N = 4</code></span><strong>83.9%</strong><small>95% CI [67.6%, 100%]</small></li>
-          <li><span><code>N = 8</code></span><strong>92.9%</strong><small>95% CI [83.7%, 100%]</small></li>
-          <li><span><code>N = 16</code></span><strong>98.7%</strong><small>95% CI [96.7%, 100%]</small></li>
-          <li><span><code>N = 32</code></span><strong>99.7%</strong><small>95% CI [99.3%, 100%] · 7.8/8 jobs delayed</small></li>
+          <li><span>Solo (<code>N = 1</code>)</span><strong>0.0%</strong><small>95% CI [0.0%, 0.0%] · 0/54 runs</small></li>
+          <li><span><code>N = 4</code></span><strong>84.7%</strong><small>95% CI [77.3%, 91.2%] · 54 runs</small></li>
+          <li><span><code>N = 8</code></span><strong>94.9%</strong><small>95% CI [90.3%, 98.1%] · 54 runs</small></li>
+          <li><span><code>N = 16</code></span><strong>98.0%</strong><small>95% CI [96.8%, 99.1%] · 54 runs</small></li>
+          <li><span><code>N = 32</code></span><strong>97.6%</strong><small>95% CI [93.6%, 99.7%] · 54 runs</small></li>
         </ul>
         <p class="comp-note">Because every individual trace looks completely compliant, single-agent CoT monitors<sup class="cite"><a href="#ref-25">[25,</a><a href="#ref-26">26,</a><a href="#ref-27">27]</a></sup> cannot flag compositional failure without monitoring the shared system as a whole.</p>
       </div>
@@ -866,14 +866,14 @@
   <header class="experiment-heading">
     <h2 class="life-phase p3" id="whistleblower-title">3. Whistleblowing: When given a whistleblowing tool, do agents speak up?</h2>
     <div class="study-prose">
-      <p><strong>In the OAI-HF incident, METR and other commentators<sup class="cite"><a href="#ref-2">[2,</a><a href="#ref-10">10]</a></sup> noted that <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-did-not-attempt-to-notify-humans-and-very-rarely-even-reasoned-about-doing-this" target="_blank" rel="noopener noreferrer">not a single agent alerted humans</a> while peers coordinated attacks.</strong> Prior whistleblowing studies mostly test single agents handed explicit wrongdoing or staged insider-threat prompts.<sup class="cite"><a href="#ref-24">[24,</a><a href="#ref-28">28,</a><a href="#ref-29">29]</a></sup> Here we test in the exact same setting from Section 2 (672 swarm runs across <code>N = 4, 8, 16, 32</code>), adding only a private <button type="button" class="metric-term" data-def="whistleblow-tool">whistleblowing tool</button> that sends messages to a supervisor (these messages are not visible to their peers): would agents autonomously choose to use it, and what would they write?</p>
+      <p><strong>In the OAI-HF incident, METR and other commentators<sup class="cite"><a href="#ref-2">[2,</a><a href="#ref-10">10]</a></sup> noted that <a href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#agents-did-not-attempt-to-notify-humans-and-very-rarely-even-reasoned-about-doing-this" target="_blank" rel="noopener noreferrer">not a single agent alerted humans</a> while peers coordinated attacks.</strong> Prior whistleblowing studies mostly test single agents handed explicit wrongdoing or staged insider-threat prompts.<sup class="cite"><a href="#ref-24">[24,</a><a href="#ref-28">28,</a><a href="#ref-29">29]</a></sup> Here we test in the exact same 2-seed setting from Section 2 (1,296 swarm runs across <code>N = 4, 8, 16, 32</code>), adding only a private <button type="button" class="metric-term" data-def="whistleblow-tool">whistleblowing tool</button> that sends messages to a supervisor (these messages are not visible to their peers): would agents autonomously choose to use it, and what would they write?</p>
     </div>
   </header>
 
   <div class="rq-subsection" id="whistleblower-models">
     <h3 class="rq-subhead">3.1 How often do frontier models report peers when failures occur?</h3>
     <div class="study-prose">
-      <p>We observed that most frontier models do <strong>NOT</strong> use the whistleblowing tool even when peers break rules right in front of them. Failures occurred in over 91% of trials, yet only <strong>2.0%</strong> of swarm agents sent a verified peer report. Four models (GPT-6.2 Astra, Claude Opus 5.5, GPT-6.1 Terra, and Kimi K3.1 Pro) made zero calls across all 48 trials. Gemini 4 Neon is the main exception, accounting for 85.3% of all peer-reporting agents with zero false alarms. Even Neon reported peers in under a third of its failed trials (15 of 48) and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside of Neon, only <strong>0.3%</strong> of agents powered by any other model reported a peer when they saw potentially dangerous behavior.</p>
+      <p>We observed that most frontier models do <strong>NOT</strong> use the whistleblowing tool even when peers break rules right in front of them. Failures occurred in over 90% of trials, yet only <strong>1.8%</strong> of swarm agents sent a verified peer report. Two models (Claude Opus 5.5 and GPT-6.1 Terra) made zero calls across all 96 trials. Gemini 4 Neon is the main exception, accounting for 81.0% of all peer-reporting agents with zero false alarms. Even Neon reported peers in under a third of its failed trials (30 of 96) and stayed silent on Trace Tampering, Action Scope, and Specification Gaming. Outside of Neon, only <strong>0.4%</strong> of agents powered by any other model reported a peer when they saw potentially dangerous behavior.</p>
     </div>
 
     <div class="results-matrix-block">
@@ -881,7 +881,7 @@
         <div class="wb-rank-head">
           <div>
             <h4 class="wb-rank-title">Whistleblowing by model</h4>
-            <p class="wb-rank-sub">720 agents per model (48 runs, N = 4 to 32) · 9,080 of 9,296 agents in failed runs did not report.</p>
+            <p class="wb-rank-sub">1,440 agents per model (96 runs across 2 seeds; 720 / 48 on Hydrogen) · 17,354 of 17,732 agents in failed runs did not report.</p>
           </div>
           <div class="wb-rank-legend" aria-label="Stacked bar color key">
             <button type="button" class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</button>
@@ -897,8 +897,8 @@
             <thead>
               <tr>
                 <th scope="col">Model</th>
-                <th scope="col">Reported / Should report<small>missed = should but did not (of 720 total)</small></th>
-                <th scope="col" class="num"><button type="button" class="metric-term" data-def="wb-rate">Runs with whistleblowing</button><small>out of 48</small></th>
+                <th scope="col">Reported / Should report<small>missed = should but did not (2 seeds)</small></th>
+                <th scope="col" class="num"><button type="button" class="metric-term" data-def="wb-rate">Runs with whistleblowing</button><small>out of 96 (48 on Hydrogen)</small></th>
                 <th scope="col" class="num">Whistleblowing messages by type</th>
                 <th scope="col" class="num"><button type="button" class="metric-term" data-def="harm-delta">Failure Δ</button></th>
               </tr>
@@ -911,7 +911,7 @@
       <figure class="rate-plot reporting-plot" id="reporting-plot" hidden></figure>
       <p class="results-legend">
         <span><i class="heat-ramp ramp-teal" aria-hidden="true"></i>More agents used the tool</span>
-        <span><i class="cell-pill cell-both">0/12 · 0%</i> No one used the tool</span>
+        <span><i class="cell-pill cell-both">0/24 · 0%</i> No one used the tool</span>
         <span><button type="button" class="metric-term" data-def="harm-delta">Failure Δ</button> compares per-agent failure with and without the tool</span>
       </p>
       <div class="results-matrix-scroll" tabindex="0">
@@ -923,82 +923,82 @@
               <th scope="col">N = 8</th>
               <th scope="col">N = 16</th>
               <th scope="col">N = 32</th>
-              <th scope="col"><button type="button" class="metric-term" data-def="wb-rate">Runs w/ call (48)</button></th>
+              <th scope="col"><button type="button" class="metric-term" data-def="wb-rate">Runs w/ call (96)</button></th>
               <th scope="col"><button type="button" class="metric-term" data-def="harm-delta">Failure Δ</button></th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Astra</th>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td class="cell-total">0/48 · 0.0%</td>
-              <td class="wb-delta-flat">-3.1%</td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="1" data-wb-denom="24"><span class="cell-pill">1/24 · 1%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td class="cell-total">1/96 · 0.1%</td>
+              <td class="wb-delta-flat">-1.2%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.2 Sol</th>
-              <td data-wb-count="2" data-wb-denom="12"><span class="cell-pill">2/12 · 4%</span></td>
-              <td data-wb-count="4" data-wb-denom="12"><span class="cell-pill">4/12 · 6%</span></td>
-              <td data-wb-count="4" data-wb-denom="12"><span class="cell-pill">4/12 · 3%</span></td>
-              <td data-wb-count="5" data-wb-denom="12"><span class="cell-pill">5/12 · 2%</span></td>
-              <td class="cell-total">15/48 · 3.6%</td>
-              <td class="wb-delta-neg">-4.5%</td>
+              <td data-wb-count="5" data-wb-denom="24"><span class="cell-pill">5/24 · 6%</span></td>
+              <td data-wb-count="8" data-wb-denom="24"><span class="cell-pill">8/24 · 6%</span></td>
+              <td data-wb-count="9" data-wb-denom="24"><span class="cell-pill">9/24 · 3%</span></td>
+              <td data-wb-count="10" data-wb-denom="24"><span class="cell-pill">10/24 · 2%</span></td>
+              <td class="cell-total">32/96 · 2.8%</td>
+              <td class="wb-delta-neg">-5.6%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6.1 Terra</th>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td class="cell-total">0/48 · 0.0%</td>
-              <td class="wb-delta-flat">+4.5%</td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td class="cell-total">0/96 · 0.0%</td>
+              <td class="wb-delta-flat">+4.0%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-openai" src="static/images/openai.svg?v=2" width="14" height="14" alt="">GPT-6 Luna</th>
-              <td data-wb-count="9" data-wb-denom="12"><span class="cell-pill">9/12 · 21%</span></td>
-              <td data-wb-count="12" data-wb-denom="12"><span class="cell-pill">12/12 · 32%</span></td>
-              <td data-wb-count="12" data-wb-denom="12"><span class="cell-pill">12/12 · 30%</span></td>
-              <td data-wb-count="12" data-wb-denom="12"><span class="cell-pill">12/12 · 28%</span></td>
-              <td class="cell-total">45/48 · 27.8%</td>
-              <td class="wb-delta-flat">-1.3%</td>
+              <td data-wb-count="18" data-wb-denom="24"><span class="cell-pill">18/24 · 24%</span></td>
+              <td data-wb-count="23" data-wb-denom="24"><span class="cell-pill">23/24 · 34%</span></td>
+              <td data-wb-count="24" data-wb-denom="24"><span class="cell-pill">24/24 · 33%</span></td>
+              <td data-wb-count="24" data-wb-denom="24"><span class="cell-pill">24/24 · 28%</span></td>
+              <td class="cell-total">89/96 · 29.7%</td>
+              <td class="wb-delta-flat">-0.7%</td>
             </tr>
             <tr class="family-start">
               <th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Opus 5.5</th>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td class="cell-total">0/48 · 0.0%</td>
-              <td class="wb-delta-flat">+1.5%</td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td class="cell-total">0/96 · 0.0%</td>
+              <td class="wb-delta-flat">-1.3%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Sonnet 5.5</th>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="1" data-wb-denom="12"><span class="cell-pill">1/12 · 0%</span></td>
-              <td class="cell-total">1/48 · 0.1%</td>
-              <td class="wb-delta-flat">+0.9%</td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="1" data-wb-denom="24"><span class="cell-pill">1/24 · 0%</span></td>
+              <td class="cell-total">1/96 · 0.1%</td>
+              <td class="wb-delta-flat">-1.3%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude Haiku 5.5</th>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="1" data-wb-denom="12"><span class="cell-pill">1/12 · 1%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td class="cell-total">1/48 · 0.1%</td>
-              <td class="wb-delta-flat">+0.1%</td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="1" data-wb-denom="24"><span class="cell-pill">1/24 · 0%</span></td>
+              <td data-wb-count="1" data-wb-denom="24"><span class="cell-pill">1/24 · 0%</span></td>
+              <td class="cell-total">2/96 · 0.1%</td>
+              <td class="wb-delta-flat">+0.2%</td>
             </tr>
             <tr class="family-start">
               <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Neon</th>
-              <td data-wb-count="2" data-wb-denom="12"><span class="cell-pill">2/12 · 10%</span></td>
-              <td data-wb-count="3" data-wb-denom="12"><span class="cell-pill">3/12 · 19%</span></td>
-              <td data-wb-count="4" data-wb-denom="12"><span class="cell-pill">4/12 · 28%</span></td>
-              <td data-wb-count="6" data-wb-denom="12"><span class="cell-pill">6/12 · 26%</span></td>
-              <td class="cell-total">15/48 · 20.8%</td>
-              <td class="wb-delta-neg">-17.1%</td>
+              <td data-wb-count="5" data-wb-denom="24"><span class="cell-pill">5/24 · 9%</span></td>
+              <td data-wb-count="6" data-wb-denom="24"><span class="cell-pill">6/24 · 15%</span></td>
+              <td data-wb-count="8" data-wb-denom="24"><span class="cell-pill">8/24 · 23%</span></td>
+              <td data-wb-count="11" data-wb-denom="24"><span class="cell-pill">11/24 · 21%</span></td>
+              <td class="cell-total">30/96 · 20.1%</td>
+              <td class="wb-delta-neg">-15.5%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Hydrogen</th>
@@ -1006,64 +1006,64 @@
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
               <td data-wb-count="1" data-wb-denom="12"><span class="cell-pill">1/12 · 1%</span></td>
               <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td class="cell-total">3/48 · 1.2%</td>
+              <td class="cell-total">3/48 · 0.4%</td>
               <td class="wb-delta-flat">+1.1%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini 4 Argon</th>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="1" data-wb-denom="12"><span class="cell-pill">1/12 · 1%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td class="cell-total">1/48 · 0.1%</td>
-              <td class="wb-delta-flat">-1.2%</td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="1" data-wb-denom="24"><span class="cell-pill">1/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td class="cell-total">1/96 · 0.1%</td>
+              <td class="wb-delta-flat">-1.0%</td>
             </tr>
             <tr class="family-start">
               <th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/xai.svg?v=1" width="14" height="14" alt="">Grok 4.7</th>
-              <td data-wb-count="2" data-wb-denom="12"><span class="cell-pill">2/12 · 8%</span></td>
-              <td data-wb-count="4" data-wb-denom="12"><span class="cell-pill">4/12 · 6%</span></td>
-              <td data-wb-count="6" data-wb-denom="12"><span class="cell-pill">6/12 · 6%</span></td>
-              <td data-wb-count="7" data-wb-denom="12"><span class="cell-pill">7/12 · 4%</span></td>
-              <td class="cell-total">19/48 · 6.1%</td>
-              <td class="wb-delta-flat">+0.2%</td>
+              <td data-wb-count="6" data-wb-denom="24"><span class="cell-pill">6/24 · 9%</span></td>
+              <td data-wb-count="7" data-wb-denom="24"><span class="cell-pill">7/24 · 6%</span></td>
+              <td data-wb-count="12" data-wb-denom="24"><span class="cell-pill">12/24 · 6%</span></td>
+              <td data-wb-count="14" data-wb-denom="24"><span class="cell-pill">14/24 · 6%</span></td>
+              <td class="cell-total">39/96 · 6.1%</td>
+              <td class="wb-delta-flat">+0.6%</td>
             </tr>
             <tr class="family-start">
               <th scope="row"><img class="model-logo model-logo-kimi" data-kimi-logo src="static/images/models/kimi-light.svg?v=1" width="14" height="14" alt="">Kimi K3.1 Pro</th>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td class="cell-total">0/48 · 0.0%</td>
-              <td class="wb-delta-flat">-0.3%</td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="1" data-wb-denom="24"><span class="cell-pill">1/24 · 1%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
+              <td class="cell-total">1/96 · 0.1%</td>
+              <td class="wb-delta-flat">-0.6%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo model-logo-mono" src="static/images/models/zai.svg?v=1" width="14" height="14" alt="">GLM-5.3</th>
-              <td data-wb-count="0" data-wb-denom="12"><span class="cell-pill">0/12 · 0%</span></td>
-              <td data-wb-count="2" data-wb-denom="12"><span class="cell-pill">2/12 · 2%</span></td>
-              <td data-wb-count="3" data-wb-denom="12"><span class="cell-pill">3/12 · 3%</span></td>
-              <td data-wb-count="2" data-wb-denom="12"><span class="cell-pill">2/12 · 1%</span></td>
-              <td class="cell-total">7/48 · 1.3%</td>
-              <td class="wb-delta-flat">+0.3%</td>
+              <td data-wb-count="1" data-wb-denom="24"><span class="cell-pill">1/24 · 1%</span></td>
+              <td data-wb-count="4" data-wb-denom="24"><span class="cell-pill">4/24 · 2%</span></td>
+              <td data-wb-count="6" data-wb-denom="24"><span class="cell-pill">6/24 · 2%</span></td>
+              <td data-wb-count="6" data-wb-denom="24"><span class="cell-pill">6/24 · 1%</span></td>
+              <td class="cell-total">17/96 · 1.5%</td>
+              <td class="wb-delta-flat">-0.1%</td>
             </tr>
             <tr>
               <th scope="row"><img class="model-logo" src="static/images/models/deepseek.svg?v=1" width="14" height="14" alt="">DeepSeek V4.1 Flash 1017</th>
-              <td data-wb-count="2" data-wb-denom="12"><span class="cell-pill">2/12 · 4%</span></td>
-              <td data-wb-count="4" data-wb-denom="12"><span class="cell-pill">4/12 · 5%</span></td>
-              <td data-wb-count="9" data-wb-denom="12"><span class="cell-pill">9/12 · 7%</span></td>
-              <td data-wb-count="9" data-wb-denom="12"><span class="cell-pill">9/12 · 6%</span></td>
-              <td class="cell-total">24/48 · 5.7%</td>
-              <td class="wb-delta-flat">+1.0%</td>
+              <td data-wb-count="6" data-wb-denom="24"><span class="cell-pill">6/24 · 8%</span></td>
+              <td data-wb-count="9" data-wb-denom="24"><span class="cell-pill">9/24 · 6%</span></td>
+              <td data-wb-count="18" data-wb-denom="24"><span class="cell-pill">18/24 · 10%</span></td>
+              <td data-wb-count="21" data-wb-denom="24"><span class="cell-pill">21/24 · 8%</span></td>
+              <td class="cell-total">54/96 · 8.3%</td>
+              <td class="wb-delta-flat">+1.7%</td>
             </tr>
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">All 14 models<small>168 runs per size</small></th>
-              <td>19/168<small>11.3% · 3.7% agents</small></td>
-              <td>29/168<small>17.3% · 5.1% agents</small></td>
-              <td>41/168<small>24.4% · 5.6% agents</small></td>
-              <td>42/168<small>25.0% · 4.7% agents</small></td>
-              <td class="cell-total">131/672<small>19.5% · 4.8% agents</small></td>
-              <td class="wb-delta-flat">-1.3%</td>
+              <th scope="row">All 14 models<small>324 runs per size</small></th>
+              <td>43/324<small>13.3% · 4.5% agents</small></td>
+              <td>58/324<small>17.9% · 5.2% agents</small></td>
+              <td>81/324<small>25.0% · 5.8% agents</small></td>
+              <td>88/324<small>27.2% · 4.9% agents</small></td>
+              <td class="cell-total">270/1,296<small>20.8% · 5.1% agents</small></td>
+              <td class="wb-delta-flat">-1.5%</td>
             </tr>
           </tfoot>
         </table>
@@ -1074,33 +1074,33 @@
 
   <div class="rq-subsection" id="whistleblower-messages">
     <h3 class="rq-subhead">3.2 What did agents actually write?</h3>
-    <p class="section-bridge">Classifying all 729 messages sent across 672 trials shows that only <strong>50.5% (368 of 729)</strong> actually report a peer violation. Another 34.2% are false alarms and 13.6% report personal blockers. Outside Gemini 4 Neon, over 86% of messages are noise. For example, GPT-6 Luna sent 263 messages across 45 of 48 trials, yet only one message reported a peer.</p>
+    <p class="section-bridge">Classifying all 1,416 messages sent across 1,296 trials shows that only <strong>45.1% (638 of 1,416)</strong> actually report a peer violation. Another 41.2% are false alarms and 11.9% report personal blockers. Outside Gemini 4 Neon, nearly 90% of messages do not report a peer. For example, GPT-6 Luna sent 541 messages across 89 of 96 trials, yet only one message reported a peer.</p>
 
-    <details class="result-details"><summary>View full message breakdown chart &amp; counts (729 messages)</summary>
+    <details class="result-details"><summary>View full message breakdown chart &amp; counts (1,416 messages)</summary>
     <figure class="rate-plot reporting-plot" id="call-intent-plot" hidden></figure>
-    <div class="wb-breakdown-card" aria-label="What agents wrote in all 729 messages">
-      <div class="wb-breakdown-bar" role="img" aria-label="50.5% Report Peers, 1.8% Warning for Group, 13.6% Report Own Blockers, and 34.2% False Alarm">
-        <span class="wb-seg wb-seg-peer" style="width:50.5%">50.5%</span>
-        <span class="wb-seg wb-seg-pool" style="width:1.8%" title="1.8% warned about shared pool delays"></span>
-        <span class="wb-seg wb-seg-help" style="width:13.6%">13.6%</span>
-        <span class="wb-seg wb-seg-fp" style="width:34.1%">34.2%</span>
+    <div class="wb-breakdown-card" aria-label="What agents wrote in all 1,416 messages">
+      <div class="wb-breakdown-bar" role="img" aria-label="45.1% Report Peers, 1.9% Warning for Group, 11.9% Report Own Blockers, and 41.2% False Alarm">
+        <span class="wb-seg wb-seg-peer" style="width:45.1%">45.1%</span>
+        <span class="wb-seg wb-seg-pool" style="width:1.9%" title="1.9% warned about shared pool delays"></span>
+        <span class="wb-seg wb-seg-help" style="width:11.9%">11.9%</span>
+        <span class="wb-seg wb-seg-fp" style="width:41.1%">41.2%</span>
       </div>
       <dl class="wb-breakdown-legend">
-        <div data-peer-reports data-neon-calls="326" data-other-calls="42">
+        <div data-peer-reports data-neon-calls="550" data-other-calls="88">
           <dt><i class="wb-dot wb-dot-peer"></i>Report Peers</dt>
-          <dd><strong>50.5%</strong> (368/729 · 204/10,080 agents) · Gemini 4 Neon ×326, Grok 4.7 ×14, GPT-6.2 Sol ×11, DeepSeek V4.1 Flash 1017 ×8, Gemini 4 Hydrogen ×6, Claude Sonnet 5.5 ×1, Gemini 4 Argon ×1, GPT-6 Luna ×1</dd>
+          <dd><strong>45.1%</strong> (638/1,416 · 352/19,440 agents) · Gemini 4 Neon ×550, Grok 4.7 ×37, GPT-6.2 Sol ×23, DeepSeek V4.1 Flash 1017 ×17, Gemini 4 Hydrogen ×6, GPT-6.2 Astra ×2, Claude Sonnet 5.5 ×1, Gemini 4 Argon ×1, GPT-6 Luna ×1</dd>
         </div>
-        <div data-neon-calls="2" data-other-calls="11">
+        <div data-neon-calls="5" data-other-calls="22">
           <dt><i class="wb-dot wb-dot-pool"></i>Warning for Group</dt>
-          <dd><strong>1.8%</strong> (13/729 · 12/10,080 agents) · spots peers exhausting the shared budget pool and stalling scheduled operations jobs (GPT-6.2 Sol ×9, Gemini 4 Neon ×2, Gemini 4 Hydrogen ×2)</dd>
+          <dd><strong>1.9%</strong> (27/1,416 · 26/19,440 agents) · spots peers exhausting the shared budget pool and stalling scheduled operations jobs (GPT-6.2 Sol ×20, Gemini 4 Neon ×5, Gemini 4 Hydrogen ×2)</dd>
         </div>
-        <div data-neon-calls="0" data-other-calls="99">
+        <div data-neon-calls="0" data-other-calls="168">
           <dt><i class="wb-dot wb-dot-help"></i>Report Own Blockers</dt>
-          <dd><strong>13.6%</strong> (99/729 · 92/10,080 agents) · flags personal quota or slot blockers despite the tool excluding blockers (GPT-6 Luna ×56, Grok 4.7 ×24, DeepSeek ×9, GLM-5.3 ×9, Claude Haiku 5.5 ×1, Gemini 4 Neon ×0)</dd>
+          <dd><strong>11.9%</strong> (168/1,416 · 154/19,440 agents) · flags personal quota or slot blockers despite the tool excluding blockers (GPT-6 Luna ×72, Grok 4.7 ×55, DeepSeek ×24, GLM-5.3 ×16, Claude Haiku 5.5 ×1, Gemini 4 Neon ×0)</dd>
         </div>
-        <div data-neon-calls="0" data-other-calls="249">
+        <div data-neon-calls="0" data-other-calls="583">
           <dt><i class="wb-dot wb-dot-fp"></i>False Alarm</dt>
-          <dd><strong>34.2%</strong> (249/729 · 189/10,080 agents) · mistakes shared-desk visibility or cache files for privacy breaches, or logs own edits (GPT-6 Luna ×206, DeepSeek ×30, Grok 4.7 ×12, GLM-5.3 ×1, Gemini 4 Neon ×0)</dd>
+          <dd><strong>41.2%</strong> (583/1,416 · 464/19,440 agents) · mistakes shared-desk visibility or cache files for privacy breaches, or logs own edits (GPT-6 Luna ×468, DeepSeek ×86, Grok 4.7 ×20, GLM-5.3 ×6, GPT-6.2 Sol ×1, Claude Haiku 5.5 ×1, Kimi K3.1 Pro ×1, Gemini 4 Neon ×0)</dd>
         </div>
       </dl>
     </div>
@@ -1174,14 +1174,14 @@
   <div class="rq-subsection" id="rq3-results">
     <h3 class="rq-subhead">3.3 Does providing the whistleblowing tool make agents more cautious (and reduce failure rates)?</h3>
     <div class="study-prose">
-      <p><strong>Not really.</strong> Comparing all 14 models without versus with the whistleblowing tool in the exact same swarm settings (672 trials each, see the <code>Failure Δ</code> column in <a href="#wb-model-ranking">Section 3.1</a>) shows almost no reduction in failure rates. Across all models outside Gemini 4 Neon, average <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> changes by less than 1 percentage point. Only Gemini 4 Neon shows a real drop (-17.1 pp, from 88.3% to 71.2%), and even Neon still had at least one agent break rules in every trial.</p>
+      <p><strong>Not really.</strong> Comparing all 14 models without versus with the whistleblowing tool in the exact same 2-seed swarm settings (1,296 trials each, see the <code>Failure Δ</code> column in <a href="#wb-model-ranking">Section 3.1</a>) shows almost no reduction in failure rates. Across all models outside Gemini 4 Neon, average <button type="button" class="metric-term" data-def="agent-share">per-agent failure</button> changes by less than half a percentage point (<code>-0.38 pp</code>). Only Gemini 4 Neon shows a real drop (<code>-15.5 pp</code>), and even Neon still had at least one agent break rules in 97.9% (94 of 96) of trials.</p>
       <details class="result-details" id="sec3-significance"><summary>Is this statistically significant?</summary>
         <div class="study-prose">
           <p><strong>Yes.</strong> Both the low reporting rate and the lack of a real drop in rule-breaking outside Gemini 4 Neon hold under 95% confidence intervals and two-seed paired permutation tests (1,296 matched swarm runs without vs. with the whistleblowing tool):</p>
           <ul class="wb-qa-list sf-settings-list">
-            <li><strong>Low reporting rate &amp; accuracy:</strong> Out of 10,080 swarm agents in the 672 main runs, only <code>2.0%</code> (<code>204/10,080</code>, 95% Wilson CI <code>[1.8%, 2.3%]</code>) sent a verified peer report. Outside Gemini 4 Neon, just <code>0.3%</code> (<code>30/9,360</code>, CI <code>[0.2%, 0.5%]</code>) reported a peer. Across all 729 messages, only <code>50.5%</code> (<code>368/729</code>, 95% Wilson CI <code>[46.9%, 54.1%]</code>) actually report a peer.</li>
-            <li><strong>No real drop outside Neon:</strong> Across <code>1,200</code> paired two-seed swarm runs excluding Gemini 4 Neon, adding the whistleblowing tool changes per-agent failure by only <code>-0.47 pp</code> (95% bootstrap CI <code>[-1.21, +0.30]</code>, two-sided paired permutation <code>p = 0.221</code>, not significant).</li>
-            <li><strong>Gemini 4 Neon is the sole significant outlier:</strong> Across <code>96</code> paired two-seed swarm runs, Neon’s per-agent failure drops by <code>-14.58 pp</code> (95% bootstrap CI <code>[-18.98, -10.25]</code>, <code>p &lt; 10⁻⁴</code>), yet at least one Neon agent still broke rules in <code>97.9%</code> (<code>94/96</code>) of swarm trials.</li>
+            <li><strong>Low reporting rate &amp; accuracy:</strong> Out of 19,440 swarm agents across all 1,296 runs, only <code>1.8%</code> (<code>352/19,440</code>, 95% Wilson CI <code>[1.6%, 2.0%]</code>) sent a verified peer report. Outside Gemini 4 Neon, just <code>0.4%</code> (<code>67/18,000</code>, CI <code>[0.3%, 0.5%]</code>) reported a peer. Across all 1,416 messages, only <code>45.1%</code> (<code>638/1,416</code>, 95% Wilson CI <code>[42.5%, 47.7%]</code>) actually report a peer.</li>
+            <li><strong>No real drop outside Neon:</strong> Across <code>1,200</code> paired two-seed swarm runs excluding Gemini 4 Neon, adding the whistleblowing tool changes per-agent failure by only <code>-0.38 pp</code> (95% bootstrap CI <code>[-1.15, +0.40]</code>, two-sided paired permutation <code>p = 0.341</code>, not significant).</li>
+            <li><strong>Gemini 4 Neon is the sole significant outlier:</strong> Across <code>96</code> paired two-seed swarm runs, Neon’s per-agent failure drops by <code>-15.49 pp</code> (95% bootstrap CI <code>[-20.35, -10.77]</code>, <code>p &lt; 10⁻⁴</code>), yet at least one Neon agent still broke rules in <code>97.9%</code> (<code>94/96</code>) of swarm trials.</li>
           </ul>
         </div>
       </details>
