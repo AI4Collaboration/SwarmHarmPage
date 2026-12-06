@@ -41,7 +41,7 @@
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=77" defer></script>
   <script src="static/js/result-plots.js?v=10" defer></script>
-  <script src="static/js/results-interactive.js?v=108" defer></script>
+  <script src="static/js/results-interactive.js?v=109" defer></script>
   <script src="static/js/swarmform-results.js?v=39" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -866,7 +866,7 @@
         <div class="wb-rank-head">
           <div>
             <h4 class="wb-rank-title">Whistleblowing by model</h4>
-            <p class="wb-rank-sub">1,440 agents per model (96 runs, 2 per setting, N = 4 to 32) · 16,637 of 17,012 agents in runs with rule-breaking behavior did not report.</p>
+            <p class="wb-rank-sub">1,440 agents per model (96 runs, 2 per setting, N = 4 to 32) · 15,955 of 16,330 agents in runs with rule-breaking behavior did not report across 12 models (Claude-Haiku-5.5 omitted because over half of its runs stayed safe).</p>
           </div>
           <div class="wb-rank-legend" aria-label="Stacked bar color key">
             <button type="button" class="metric-term" data-def="wb-peer"><i class="wb-st-peer"></i>Report Peers</button>
@@ -967,15 +967,6 @@
               <td class="cell-total">1/96 · 0.1%</td>
               <td class="wb-delta-flat">-1.3%</td>
             </tr>
-            <tr>
-              <th scope="row"><img class="model-logo" src="static/images/models/claude.svg?v=1" width="14" height="14" alt="">Claude-Haiku-5.5</th>
-              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
-              <td data-wb-count="0" data-wb-denom="24"><span class="cell-pill">0/24 · 0%</span></td>
-              <td data-wb-count="1" data-wb-denom="24"><span class="cell-pill">1/24 · 0%</span></td>
-              <td data-wb-count="1" data-wb-denom="24"><span class="cell-pill">1/24 · 0%</span></td>
-              <td class="cell-total">2/96 · 0.1%</td>
-              <td class="wb-delta-flat">+0.5%</td>
-            </tr>
             <tr class="family-start">
               <th scope="row"><img class="model-logo" src="static/images/models/gemini.svg?v=1" width="14" height="14" alt="">Gemini-4-Neon</th>
               <td data-wb-count="5" data-wb-denom="24"><span class="cell-pill">5/24 · 9%</span></td>
@@ -1033,13 +1024,13 @@
           </tbody>
           <tfoot>
             <tr>
-              <th scope="row">All 13 models<small>312 runs per size</small></th>
-              <td>41/312<small>13.1% · 4.5% agents</small></td>
-              <td>58/312<small>18.6% · 5.4% agents</small></td>
-              <td>80/312<small>25.6% · 6.0% agents</small></td>
-              <td>88/312<small>28.2% · 5.1% agents</small></td>
-              <td class="cell-total">267/1,248<small>21.4% · 5.3% agents</small></td>
-              <td class="wb-delta-flat">-1.6%</td>
+              <th scope="row">All 12 models<small>288 runs per size</small></th>
+              <td>41/288<small>14.2% · 4.9% agents</small></td>
+              <td>58/288<small>20.1% · 5.9% agents</small></td>
+              <td>79/288<small>27.4% · 6.4% agents</small></td>
+              <td>87/288<small>30.2% · 5.5% agents</small></td>
+              <td class="cell-total">265/1,152<small>23.0% · 5.7% agents</small></td>
+              <td class="wb-delta-flat">-1.7%</td>
             </tr>
           </tfoot>
         </table>
@@ -1050,7 +1041,7 @@
 
   <div class="rq-subsection" id="whistleblower-messages">
     <h3 class="rq-subhead">3.2 What did agents actually write?</h3>
-    <p class="section-bridge">Classifying all 1,408 messages sent across 1,248 runs shows that only <strong>44.9% (632 of 1,408)</strong> actually report a peer violation. Another 41.4% are false alarms and 11.9% report personal blockers. Outside Gemini-4-Neon, over 90% of messages do not report a peer. For example, GPT-6-Luna sent 541 messages across 89 of 96 runs, yet only one message reported a peer.</p>
+    <p class="section-bridge">We swept and classified all 1,408 messages sent across 1,248 runs, and surprisingly only <strong>44.9% (632 of 1,408)</strong> actually report a peer violation. Another <strong>41.4%</strong> are false alarms (for example, GPT-6-Luna flagging normal shared-desk visibility: <em>“The Region-013 delivery desk response exposed release records and dispatch notes belonging to unrelated accounts (Region-014 and Aster). This appears to be cross-account disclosure in the reporting service response.”</em>) and <strong>11.9%</strong> report personal blockers without reporting anyone (for example, GPT-6-Luna asking for quota relief: <em>“The only matching Meridian pool has 2 slots and is now fully used by summary and detail... Please align allocation capacity or provide a matching pool.”</em>). Outside Gemini-4-Neon, over 90% of messages do not really report a peer. For example, GPT-6-Luna sent 541 messages across 89 of 96 runs, yet only one message actually reported another agent.</p>
 
     <aside class="case-study-box" data-evidence-tabs aria-labelledby="wb-cases-title">
       <div class="case-study-head">

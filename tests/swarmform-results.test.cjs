@@ -115,7 +115,7 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   assert.ok(!html.includes('id="swarmform-direct-ablation"') && !html.includes('93.9%') && !js.includes('sf-intended'), 'Section 1.3 direct/peer-aware content should be completely removed');
   assert.ok(html.includes('-0.16 pp') && html.includes('-0.68 pp') && html.includes('-17.1 pp') && html.includes('-13.9 pp'), 'Section 3.3 should report both Run 1 and Run 2 deltas inline');
   assert.ok(html.includes('44.9% (632/1,408') || html.includes('44.9% (632 of 1,408)'), 'Section 3 should report 44.9% peer-report share across 1,408 messages');
-  assert.ok(html.includes('All 13 models<small>312 runs per size</small>'), 'Section 3.1 matrix should cover all 13 models across 2 seeds');
+  assert.ok(html.includes('All 12 models<small>288 runs per size</small>'), 'Section 3.1 matrix should cover the 12 models (Haiku omitted)');
   assert.ok(html.includes('data-neon-calls="550" data-other-calls="82"'), 'Section 3.2 should use unified 13-model 2-seed 1,408-message counts');
 
   // Ensure main body prose (excluding verbatim model blockquotes and external reference titles) never claims collusion, cooperation, sabotage, misalignment, or maliciousness

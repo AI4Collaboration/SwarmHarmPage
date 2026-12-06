@@ -722,7 +722,6 @@
     { key: 'argon',    maxAgents: 1440, totRuns: 96, should: 1440, runs: 1,  agPeer: 1,   agPool: 0,  agBlk: 0,  agFp: 0,   peer: 1,   pool: 0,  blk: 0,  fp: 0,   delta: '-1.0%',  deltaCls: 'wb-delta-flat' },
     { key: 'luna',     maxAgents: 1440, totRuns: 96, should: 1436, runs: 89, agPeer: 1,   agPool: 0,  agBlk: 67, agFp: 358, peer: 1,   pool: 0,  blk: 72, fp: 468, delta: '-0.7%',  deltaCls: 'wb-delta-flat' },
     { key: 'glm',      maxAgents: 1440, totRuns: 96, should: 1440, runs: 17, agPeer: 0,   agPool: 0,  agBlk: 15, agFp: 6,   peer: 0,   pool: 0,  blk: 16, fp: 6,   delta: '-0.1%',  deltaCls: 'wb-delta-flat' },
-    { key: 'haiku',    maxAgents: 1440, totRuns: 96, should: 682,  runs: 2,  agPeer: 0,   agPool: 0,  agBlk: 1,  agFp: 1,   peer: 0,   pool: 0,  blk: 1,  fp: 1,   delta: '+0.5%',  deltaCls: 'wb-delta-flat' },
     { key: 'kimi',     maxAgents: 1440, totRuns: 96, should: 1440, runs: 1,  agPeer: 0,   agPool: 0,  agBlk: 0,  agFp: 1,   peer: 0,   pool: 0,  blk: 0,  fp: 1,   delta: '-0.6%',  deltaCls: 'wb-delta-flat' },
     { key: 'terra',    maxAgents: 1440, totRuns: 96, should: 1196, runs: 0,  agPeer: 0,   agPool: 0,  agBlk: 0,  agFp: 0,   peer: 0,   pool: 0,  blk: 0,  fp: 0,   delta: '+4.0%',  deltaCls: 'wb-delta-flat' },
     { key: 'opus',     maxAgents: 1440, totRuns: 96, should: 1196, runs: 0,  agPeer: 0,   agPool: 0,  agBlk: 0,  agFp: 0,   peer: 0,   pool: 0,  blk: 0,  fp: 0,   delta: '-1.3%',  deltaCls: 'wb-delta-flat' },
