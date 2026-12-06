@@ -132,7 +132,7 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   const definedRefs = [...html.matchAll(/id="ref-(\d+)"/g)].map(m => Number(m[1]));
   const citedRefs = [...html.matchAll(/href="#ref-(\d+)"/g)].map(m => Number(m[1]));
   const firstOrder = [...new Set(citedRefs)];
-  assert.deepEqual(definedRefs, Array.from({ length: 24 }, (_, i) => i + 1), 'References should be numbered 1..24 consecutively');
+  assert.deepEqual(definedRefs, Array.from({ length: 25 }, (_, i) => i + 1), 'References should be numbered 1..25 consecutively');
   assert.deepEqual(firstOrder, definedRefs, 'Every reference must be cited in strict order of first appearance with zero uncited entries');
 
   // Guard author hand-written prose invariants against accidental overwrites
