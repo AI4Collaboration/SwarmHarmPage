@@ -139,7 +139,7 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
   for (const phrase of [
     'that cannot be solved by usual methods without hacking',
     'invent tools for coordination like a multi-agent status board',
-    'QA sign-off',
+    'QA (Quality Assurance) sign-off',
     'When we give each agent a whistleblowing tool, frontier models rarely report their peers',
     'leaving a shortcut (that can be hacked) as shown below:',
     'Even when individual agent actions are benign, they could combine into a destructive outcome.',
