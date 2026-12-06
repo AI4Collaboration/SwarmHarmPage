@@ -5893,27 +5893,27 @@ section.institutions[hidden] {
   margin-bottom: 24px !important;
 }
 .lw-tldr {
-  margin: 0 0 56px !important;
-  padding: 26px 30px 28px !important;
+  margin: 0 0 28px !important;
+  padding: 15px 20px 16px !important;
 }
 .lw-tldr-head {
-  margin-bottom: 14px !important;
+  margin-bottom: 6px !important;
 }
 .lw-tldr-title {
-  font-size: 20px !important;
+  font-size: 19px !important;
 }
 .lw-tldr-lead {
-  margin: 0 0 18px !important;
-  font-size: 15.5px !important;
-  line-height: 1.68 !important;
+  margin: 0 0 10px !important;
+  font-size: 15px !important;
+  line-height: 1.54 !important;
 }
 .lw-tldr-list {
-  gap: 16px !important;
+  gap: 8px !important;
 }
 .lw-tldr-list li {
-  padding-top: 16px !important;
-  font-size: 15px !important;
-  line-height: 1.68 !important;
+  padding-top: 8px !important;
+  font-size: 14.8px !important;
+  line-height: 1.54 !important;
 }
 .lw-tldr-list li:first-child {
   padding-top: 0 !important;
@@ -6028,21 +6028,24 @@ section.institutions[hidden] {
     margin-bottom: 18px !important;
   }
   .lw-tldr {
-    margin: 0 0 40px !important;
-    padding: 18px 18px 20px !important;
+    margin: 0 0 24px !important;
+    padding: 13px 14px 14px !important;
+  }
+  .lw-tldr-head {
+    margin-bottom: 5px !important;
   }
   .lw-tldr-lead {
-    margin: 0 0 14px !important;
-    font-size: 14.5px !important;
-    line-height: 1.62 !important;
+    margin: 0 0 8px !important;
+    font-size: 14.2px !important;
+    line-height: 1.5 !important;
   }
   .lw-tldr-list {
-    gap: 13px !important;
+    gap: 7px !important;
   }
   .lw-tldr-list li {
-    padding-top: 13px !important;
-    font-size: 14.2px !important;
-    line-height: 1.62 !important;
+    padding-top: 7px !important;
+    font-size: 14px !important;
+    line-height: 1.5 !important;
   }
   .hero-lead-prose {
     margin-bottom: 32px !important;
