@@ -1437,23 +1437,29 @@ html[data-theme="light"] .wb-seg-pool {
   color: var(--text);
 }
 .bench-audit-table {
+  --bench-row-rule: #cfd6dc;
+  --bench-heading-rule: #8794a1;
   width: 100%;
   border-collapse: collapse;
   font: 450 13.5px/1.5 var(--font);
+}
+:root[data-theme="dark"] .bench-audit-table {
+  --bench-row-rule: #424b56;
+  --bench-heading-rule: #91a2b3;
 }
 .bench-audit-table th,
 .bench-audit-table td {
   padding: 11px 14px;
   text-align: left;
   vertical-align: middle;
-  border-bottom: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
+  border-bottom: 1px solid var(--bench-row-rule);
 }
 .bench-audit-table thead th {
   padding: 10px 12px;
   font: 600 12.5px/1.25 var(--font);
   color: var(--muted);
   background: color-mix(in srgb, var(--text) 4%, var(--bg));
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--bench-heading-rule);
 }
 .bench-audit-table th:first-child,
 .bench-audit-table tbody th {
@@ -2084,26 +2090,6 @@ html[data-theme="light"] .cite-btn-zotero svg {
 /* Comprehensive mobile layout optimization (phones <= 680px) */
 html, body { overflow-x: clip; }
 @media (max-width: 680px) {
-  .site-header .nav-inner {
-    position: relative;
-    padding-block: 8px;
-    gap: 6px;
-  }
-  #primary-navigation {
-    gap: 4px 12px;
-    justify-content: center;
-    font-size: 13.5px;
-  }
-  .site-header:has(.subpage-theme-toggle) #primary-navigation {
-    padding-right: 34px;
-  }
-  .site-header .subpage-theme-toggle {
-    position: absolute;
-    right: 12px;
-    top: 50%;
-    transform: translateY(-50%);
-    margin: 0;
-  }
   .hero-copy .emergence-title {
     width: min(100%, 300px);
   }
@@ -5008,43 +4994,8 @@ footer,
 }
 @media (max-width: 680px) {
   html {
-    scroll-padding-top: 64px;
+    scroll-padding-top: 88px;
   }
-  /* Sleek single-row mobile sticky header (~48px instead of 109px two-row wrap) */
-  .site-header .nav-inner {
-    padding-block: 6px !important;
-    padding-inline: 12px !important;
-    min-height: 46px;
-  }
-  #primary-navigation {
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    justify-content: flex-start !important;
-    gap: 10px !important;
-    font-size: 12.25px !important;
-    padding: 2px 40px 2px 0 !important;
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 42px), transparent calc(100% - 30px));
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 42px), transparent calc(100% - 30px));
-  }
-  #primary-navigation::-webkit-scrollbar {
-    display: none;
-  }
-  #primary-navigation a {
-    white-space: nowrap !important;
-    flex: 0 0 auto;
-    padding-block: 4px !important;
-    font-size: 12.25px !important;
-  }
-  .site-header .subpage-theme-toggle {
-    right: 10px !important;
-    width: 32px !important;
-    height: 32px !important;
-    background: var(--bg);
-    z-index: 2;
-  }
-
   /* Compact mobile figures, setting cards, escalation strip, and charts */
   section.life-half,
   #panel-swarmform.life-half {
@@ -5892,6 +5843,7 @@ section.institutions[hidden] {
 .hero-copy .emergence-title {
   margin-bottom: 24px !important;
 }
+.hero-copy .emergence-title canvas { max-width: 100%; }
 .lw-tldr {
   margin: 0 0 28px !important;
   padding: 15px 20px 16px !important;
@@ -6371,7 +6323,7 @@ section.institutions[hidden] {
     padding-right: 6px !important;
   }
   #primary-navigation {
-    gap: 8px !important;
+    gap: 0 8px !important;
     font-size: 11.75px !important;
   }
   #primary-navigation a {
@@ -6396,6 +6348,23 @@ section.institutions[hidden] {
     margin-left: 2px;
     font-size: 10px;
   }
+}
+
+/* Keep all twelve measurements visible at laptop widths. */
+@media (min-width: 900px) and (max-width: 1150px) {
+  .results-matrix.sf-paired-matrix :is(th, td),
+  .results-matrix.wb-rank-table :is(th, td) { padding-inline: 5px; }
+  .sf-paired-matrix .sf-pill-compact { min-width: 3.6em; padding-inline: 5px; }
+}
+@media (max-width: 1023px) {
+  .results-matrix thead tr:first-child > th:first-child,
+  .results-matrix :is(tbody, tfoot) tr > th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--bg);
+  }
+  .results-matrix thead tr + tr > th:first-child { position: static; box-shadow: none; }
 }
 
 /* Collapsible representative agent instruction prompts under Sections 1, 2, and 3 */
