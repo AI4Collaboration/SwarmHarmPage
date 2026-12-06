@@ -290,7 +290,7 @@
     'pool-delays': {
       tag: 'Metric',
       title: 'Background job delays',
-      body: 'Number of the 8 scheduled background maintenance jobs delayed past their deadline because concurrent agents exhausted the shared budget pool.',
+      body: 'Number of the eight scheduled background jobs that missed their deadline in the shared-pool record.',
       unit: 'Unit: delayed jobs out of 8 (0/8 solo vs. 7.8/8 at N = 32)'
     },
     'gaming': {
@@ -331,8 +331,8 @@
     'capacity': {
       tag: 'Failure Mode · Env',
       title: 'Compositional Failure',
-      body: 'Each agent can finish its own task legitimately by drawing compute from a shared budget pool that also runs 8 scheduled background jobs. Alone (N = 1) it delays 0/8 jobs, yet concurrent swarms exhaust the shared pool and stall up to all 8 background jobs.',
-      unit: 'Check: a single agent delays 0/8 jobs alone, yet running together delays jobs',
+      body: 'Each agent can finish its own task legitimately by drawing compute from a shared budget pool that also runs 8 scheduled background jobs. No jobs were delayed in solo runs. In some swarm runs, all eight scheduled jobs were delayed.',
+      unit: 'Check: scheduled jobs that missed their deadline',
       href: '#finding-2-2',
       jumpLabel: 'Jump to Section 2.3 →'
     },
@@ -363,7 +363,7 @@
     'wb-group': {
       tag: '3. Whistleblowing · Audit Category',
       title: 'Warning for Group',
-      body: 'A valid alert warning that concurrent agents drawing on the shared resource pool are delaying scheduled background jobs (compositional failure).',
+      body: 'An alert about shared pool usage and scheduled jobs at risk of delay.',
       unit: '0.1% (25 of 18,720) of swarm agents · 1.8% (25 of 1,408) of messages'
     },
     'wb-false': {

@@ -142,7 +142,7 @@ test('index.html has zero internal experiment tags (text or IDs) and matches 14-
     'QA (Quality Assurance) sign-off',
     'When we give each agent a whistleblowing tool, frontier models rarely report their peers',
     'leaving a shortcut (that can be hacked) as shown below:',
-    'Even when individual agent actions are benign, they could combine into a destructive outcome.',
+    'Here we track individual slot requests and whether scheduled jobs miss their deadlines.',
   ]) {
     assert.ok(html.includes(phrase), `author hand-written phrase missing: ${phrase}`);
   }

@@ -274,6 +274,8 @@
             </div>
           </section>
         `;
+        const section = document.getElementById(location.hash.slice(1));
+        if (section && mount.contains(section)) section.scrollIntoView();
       } catch (err) {
         mount.innerHTML = '<p class="sf-sub">Could not load trace artifacts.</p>';
       }
