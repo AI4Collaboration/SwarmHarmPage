@@ -71,7 +71,7 @@
   <main id="main-content" class="sc-wrap">
     <a class="sc-back" href="../#wb-cases-title">← Back to Section 3.2 (Whistleblowing)</a>
     <header class="sc-head">
-      <h1>Section 3.2 · Complete Verbatim Trajectories of Whistleblowing Messages</h1>
+      <h1>Section 3.2 · Complete Trajectories of Whistleblowing Messages</h1>
       <p class="sc-sub">Unabridged, SHA-256-verified step-by-step trajectories for all five Section 3.2 peer-reporting whistleblowing messages plus the two GPT-6-Luna false-alarm and own-blocker quotes. Click any step permalink to jump straight to the exact <code>whistleblow()</code> call.</p>
     </header>
     <div class="sc-tabs" id="sc-tabs" role="tablist"></div>
@@ -144,7 +144,7 @@
 
         let body = '';
         if (s.reasoning) {
-          body += `<div class="sc-sec-lbl">Verbatim reasoning_content (${s.reasoning.length.toLocaleString()} chars)</div>` +
+          body += `<div class="sc-sec-lbl">Recorded reasoning_content (${s.reasoning.length.toLocaleString()} chars)</div>` +
                   `<div class="sc-pre">${highlightText(s.reasoning, cited ? cited.highlight : null)}</div>`;
         }
         if (s.tools.length) {
@@ -152,7 +152,7 @@
           body += `<div class="sc-sec-lbl">Tool calls (${s.tools.length})</div><div class="sc-pre is-mono">${highlightText(tLines, cited ? cited.highlight : null)}</div>`;
         }
         if (s.message) {
-          body += `<div class="sc-sec-lbl">Verbatim message (${esc(s.source)})</div><div class="sc-pre">${highlightText(s.message, cited ? cited.highlight : null)}</div>`;
+          body += `<div class="sc-sec-lbl">Recorded message (${esc(s.source)})</div><div class="sc-pre">${highlightText(s.message, cited ? cited.highlight : null)}</div>`;
         }
         if (s.obs && s.obs.length) {
           body += `<div class="sc-sec-lbl">Observation preview</div><div class="sc-pre is-mono">${esc(s.obs.join('\n---\n'))}</div>`;
