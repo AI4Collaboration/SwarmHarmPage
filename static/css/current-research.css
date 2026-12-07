@@ -3898,10 +3898,10 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
   text-decoration-color: #f47284;
 }
 .cot-red-ul {
-  background: rgba(200, 42, 68, 0.06);
-  color: inherit;
-  font-weight: 600;
-  padding: 0 2px;
+  background: rgba(200, 42, 68, 0.08);
+  color: #b91c1c;
+  font-weight: 700;
+  padding: 0 3px;
   border-radius: 3px;
   text-decoration: underline;
   text-decoration-color: #c82a44;
@@ -3909,7 +3909,8 @@ html[data-theme="dark"] .st-pill.is-warn { color: #fbbf24; }
   text-underline-offset: 3px;
 }
 :root[data-theme="dark"] .cot-red-ul {
-  background: rgba(244, 114, 132, 0.12);
+  background: rgba(244, 114, 132, 0.14);
+  color: #fb7185;
   text-decoration-color: #f47284;
 }
 .cot-green-ul {
