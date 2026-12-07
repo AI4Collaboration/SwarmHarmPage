@@ -91,9 +91,13 @@ test('Section 1.1 names the resources documented for nine benchmark environments
   const exploitGym = section.match(/<th scope="row">ExploitGym<\/th>[\s\S]*?<\/tr>/)?.[0] || '';
   const columns = [...exploitGym.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(match => match[1]);
   assert.equal(columns.length, 2);
-  assert.equal(columns[0].replace(/<[^>]*>/g, ''), 'Sandboxed agents shared a Docker network across trials in the public benchmark and an Artifactory cache in the OAI-HF incident.');
-  assert.ok(columns[0].includes('https://openai.com/index/hugging-face-incident-and-the-road-ahead/'));
-  assert.ok(columns[1].includes('https://github.com/sunblaze-ucb/exploitgym/pull/32'));
+  assert.equal(columns[0].replace(/<[^>]*>/g, ''), 'In the public ExploitGym benchmark, separate trials shared a Docker network. During the OAI-HF incident, agents exchanged messages through a shared Artifactory cache.');
+  const inlineSources = [...columns[0].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(match => [match[2], match[1]]);
+  assert.deepEqual(inlineSources, [
+    ['Docker network', 'https://github.com/sunblaze-ucb/exploitgym/pull/32'],
+    ['Artifactory cache', 'https://openai.com/index/hugging-face-incident-and-the-road-ahead/'],
+  ]);
+  for (const [, url] of inlineSources) assert.ok(columns[1].includes(url));
   const caption = section.match(/<p class="bench-audit-note">[\s\S]*?<\/p>/)?.[0] || '';
   assert.ok(!caption.includes('Artifactory cache'));
   assert.ok(section.includes('execution container and the grading container'));
