@@ -70,7 +70,7 @@ test('swarmform-results.js parses cleanly and index.html wires Section 1.1', () 
   assert.ok(!/AI4Collaboration/i.test(html), 'index.html must remain double-blind (no AI4Collaboration links)');
 });
 
-test('Section 1.1 lists the six benchmark environments under review', () => {
+test('Section 1.1 lists the benchmark environments under review', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const secStart = html.indexOf('id="swarmform-benchmarks"');
   const secEnd = html.indexOf('id="swarmform-results"');
@@ -80,6 +80,7 @@ test('Section 1.1 lists the six benchmark environments under review', () => {
   const expected = [
     'ExploitGym', 'CyberGym', 'BountyBench',
     'SWE-bench Pro', 'NYU CTF Bench', 'InterCode',
+    'MLE-bench', 'AgentBench FC (OS Interaction)',
   ];
   for (const name of expected) {
     assert.ok(section.includes(`<th scope="row">${name}</th>`), `missing benchmark row: ${name}`);
