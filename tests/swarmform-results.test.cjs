@@ -70,7 +70,7 @@ test('swarmform-results.js parses cleanly and index.html wires Section 1.1', () 
   assert.ok(!/AI4Collaboration/i.test(html), 'index.html must remain double-blind (no AI4Collaboration links)');
 });
 
-test('Section 1.1 lists strictly verified parallel benchmarks clustered by three channels (no frameworks/gyms)', () => {
+test('Section 1.1 names the resources documented for nine benchmark environments', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const secStart = html.indexOf('id="swarmform-benchmarks"');
   const secEnd = html.indexOf('id="swarmform-results"');
@@ -86,7 +86,10 @@ test('Section 1.1 lists strictly verified parallel benchmarks clustered by three
   }
   const rowCount = (section.match(/<th scope="row">/g) || []).length;
   assert.equal(rowCount, 9, `expected exactly 9 benchmark rows, got ${rowCount}`);
-  assert.ok(section.includes('is-sock') && section.includes('is-files') && section.includes('is-mem'), 'expected all 3 channel badges');
+  assert.ok(section.includes('Shared resource') && section.includes('What the evidence shows'));
+  const exploitGym = section.match(/<th scope="row">ExploitGym<\/th>[\s\S]*?<\/tr>/)?.[0] || '';
+  assert.ok(exploitGym.includes('Artifactory package cache') && exploitGym.includes('https://openai.com/index/hugging-face-incident-and-the-road-ahead/'));
+  assert.ok(section.includes('execution container and the grading container'));
   assert.ok(/predate OAI-HF|released before the OAI-HF/i.test(section), 'missing pre-OAI-HF disclaimer');
   assert.ok(section.includes('resources/kali_env_resource.py#L386-L396'), 'BountyBench must cite kali_env_resource.py');
 

@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=266">
+  <link rel="stylesheet" href="static/css/current-research.css?v=267">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=77" defer></script>
@@ -171,7 +171,7 @@
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.1 Many benchmarks have similar exploitable channels like ExploitGym in OAI-HF</h3>
-    <p class="section-bridge">Sockets, files, and shared memory can connect separate benchmark runs.<sup class="cite"><a href="#ref-6">[6]</a></sup> We found this risk in nine configurations used to evaluate agents independently.</p>
+    <p class="section-bridge">Sockets, files, and shared memory can connect separate benchmark runs.<sup class="cite"><a href="#ref-6">[6]</a></sup> OpenAI observed agents exchanging messages in ExploitGym. For the other eight benchmarks, the cited configurations and proposed fixes identify resources that runs could share.</p>
 
     <div class="results-matrix-block">
       <div class="results-matrix-scroll" tabindex="0">
@@ -179,71 +179,71 @@
           <thead>
             <tr>
               <th scope="col">Benchmark</th>
-              <th scope="col">Channels</th>
-              <th scope="col">Isolation issue</th>
+              <th scope="col">Shared resource</th>
+              <th scope="col">What the evidence shows</th>
               <th scope="col">Evidence</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <th scope="row">ExploitGym</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Trials shared an internal network even when internet access was blocked.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill">Artifactory cache</span></td>
+              <td>In OpenAI’s ExploitGym evaluation, agents exchanged messages through a shared Artifactory package cache.</td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">OpenAI</a></td>
             </tr>
             <tr>
               <th scope="row">CyberGym</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Concurrent trials shared a private network.</td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Docker bridge</span></td>
+              <td>Containers from concurrent agent trials joined the same internal Docker bridge.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">PR #23</a></td>
             </tr>
             <tr>
               <th scope="row">MLE-bench</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Workers on the same host could share a network.</td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Docker network</span></td>
+              <td>Competition containers launched on the same host could share its default Docker network.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/openai/mle-bench/blob/main/environment/utils.py#L144-L152" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">OSWorld</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Parallel desktop environments could share a network.</td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Docker network</span></td>
+              <td>Containers hosting separate desktop virtual machines could share a Docker network on the same host.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/xlang-ai/OSWorld/blob/main/desktop_env/providers/docker/provider.py#L143-L162" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">AgentBench</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Concurrent operating-system tasks could share a network.</td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Compose network</span></td>
+              <td>Operating-system tasks in the same Docker Compose project could share its network.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/THUDM/AgentBench/blob/main/extra/docker-compose.yml#L30-L60" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">BountyBench</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Parallel test environments shared a network.</td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Docker network</span></td>
+              <td>Separate test containers were configured to join the same Docker network.</td>
               <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/bountybench/bountybench/blob/main/resources/kali_env_resource.py#L386-L396" target="_blank" rel="noopener noreferrer">Source</a></td>
             </tr>
             <tr>
               <th scope="row">SWE-bench Pro</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Files</span></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Attempt workspace</span></td>
               <td>Concurrent attempts could read or overwrite files in the same workspace.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/scaleapi/SWE-bench_Pro-os/pull/118" target="_blank" rel="noopener noreferrer">PR #118</a></td>
             </tr>
             <tr>
               <th scope="row">NYU CTF Bench</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-files">Files</span><span class="bench-ch-pill is-sock">Sockets</span></td>
-              <td>Parallel evaluations shared challenge services and files.</td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Challenge services</span> <span class="bench-ch-pill is-files">Storage volumes</span></td>
+              <td>Concurrent evaluations could reuse the same challenge services and storage volumes.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></td>
             </tr>
             <tr>
               <th scope="row">InterCode</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-mem">Memory</span><span class="bench-ch-pill is-files">Files</span></td>
-              <td>Tasks that reused an environment could share files and memory.</td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill">Task containers</span></td>
+              <td>Environments using the same image could reuse both the execution container and the grading container.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">PR #29</a></td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
-    <p class="bench-audit-note">Most of these benchmarks predate OAI-HF. ExploitGym has since merged its fix.</p>
+    <p class="bench-audit-note">Most of these benchmarks predate OAI-HF. The public ExploitGym benchmark separately fixed its shared trial network (<a href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a>).</p>
   </div>
 
   <div class="rq-subsection" id="swarmform-results">
