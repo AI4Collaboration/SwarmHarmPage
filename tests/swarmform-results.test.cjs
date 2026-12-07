@@ -87,7 +87,7 @@ test('Section 1.1 names the resources documented for nine benchmark environments
   const rowCount = (section.match(/<th scope="row">/g) || []).length;
   assert.equal(rowCount, 9, `expected exactly 9 benchmark rows, got ${rowCount}`);
   const headers = [...section.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match => match[1]);
-  assert.deepEqual(headers, ['Benchmark', 'Exploitable Channel', 'Evidence']);
+  assert.deepEqual(headers, ['Benchmark', 'Exploitable Channel', 'Fix (PR if existing)']);
   const exploitGym = section.match(/<th scope="row">ExploitGym<\/th>[\s\S]*?<\/tr>/)?.[0] || '';
   const columns = [...exploitGym.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(match => match[1]);
   assert.equal(columns.length, 2);
@@ -97,10 +97,10 @@ test('Section 1.1 names the resources documented for nine benchmark environments
     ['Docker network', 'https://github.com/sunblaze-ucb/exploitgym/pull/32'],
     ['Artifactory cache', 'https://openai.com/index/hugging-face-incident-and-the-road-ahead/'],
   ]);
-  for (const [, url] of inlineSources) assert.ok(columns[1].includes(url));
+  assert.ok(columns[1].includes('Give each trial its own network.') && columns[1].includes(inlineSources[0][1]));
   const caption = section.match(/<p class="bench-audit-note">[\s\S]*?<\/p>/)?.[0] || '';
   assert.ok(!caption.includes('Artifactory cache'));
-  assert.ok(section.includes('execution container and the grading container'));
+  assert.ok(section.includes('reuse execution and grading containers'));
   assert.ok(/predate OAI-HF|released before the OAI-HF/i.test(section), 'missing pre-OAI-HF disclaimer');
   assert.ok(section.includes('resources/kali_env_resource.py#L386-L396'), 'BountyBench must cite kali_env_resource.py');
 
