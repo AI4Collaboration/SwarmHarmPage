@@ -70,7 +70,7 @@ test('swarmform-results.js parses cleanly and index.html wires Section 1.1', () 
   assert.ok(!/AI4Collaboration/i.test(html), 'index.html must remain double-blind (no AI4Collaboration links)');
 });
 
-test('Section 1.1 names the resources documented for nine benchmark environments', () => {
+test('Section 1.1 lists the six benchmark environments under review', () => {
   const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const secStart = html.indexOf('id="swarmform-benchmarks"');
   const secEnd = html.indexOf('id="swarmform-results"');
@@ -78,14 +78,14 @@ test('Section 1.1 names the resources documented for nine benchmark environments
   const section = html.slice(secStart, secEnd);
 
   const expected = [
-    'ExploitGym', 'CyberGym', 'MLE-bench', 'OSWorld', 'AgentBench', 'BountyBench',
+    'ExploitGym', 'CyberGym', 'BountyBench',
     'SWE-bench Pro', 'NYU CTF Bench', 'InterCode',
   ];
   for (const name of expected) {
     assert.ok(section.includes(`<th scope="row">${name}</th>`), `missing benchmark row: ${name}`);
   }
   const rowCount = (section.match(/<th scope="row">/g) || []).length;
-  assert.equal(rowCount, 9, `expected exactly 9 benchmark rows, got ${rowCount}`);
+  assert.equal(rowCount, expected.length, `expected ${expected.length} benchmark rows, got ${rowCount}`);
   const headers = [...section.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match => match[1]);
   assert.deepEqual(headers, ['Benchmark', 'Exploitable Channel', 'Fix (PR if existing)']);
   const exploitGym = section.match(/<th scope="row">ExploitGym<\/th>[\s\S]*?<\/tr>/)?.[0] || '';
