@@ -86,12 +86,13 @@ test('Section 1.1 names the resources documented for nine benchmark environments
   }
   const rowCount = (section.match(/<th scope="row">/g) || []).length;
   assert.equal(rowCount, 9, `expected exactly 9 benchmark rows, got ${rowCount}`);
-  assert.ok(section.includes('scope="col">Keyword</th>') && section.includes('What the evidence shows'));
+  const headers = [...section.matchAll(/<th scope="col">([^<]+)<\/th>/g)].map(match => match[1]);
+  assert.deepEqual(headers, ['Benchmark', 'What the evidence shows', 'Exploitable Channels', 'Evidence']);
   const exploitGym = section.match(/<th scope="row">ExploitGym<\/th>[\s\S]*?<\/tr>/)?.[0] || '';
   const columns = [...exploitGym.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(match => match[1]);
-  assert.match(columns[0], /Artifactory cache<\/span>/);
-  assert.ok(columns[0].includes('https://openai.com/index/hugging-face-incident-and-the-road-ahead/'));
-  assert.equal(columns[1], 'Sandboxed agents in separate trials shared a Docker network.');
+  assert.match(columns[1], /Artifactory cache<\/span>/);
+  assert.ok(columns[1].includes('https://openai.com/index/hugging-face-incident-and-the-road-ahead/'));
+  assert.equal(columns[0], 'Sandboxed agents in separate trials shared a Docker network.');
   assert.ok(columns[2].includes('https://github.com/sunblaze-ucb/exploitgym/pull/32'));
   const caption = section.match(/<p class="bench-audit-note">[\s\S]*?<\/p>/)?.[0] || '';
   assert.ok(!caption.includes('Artifactory cache'));
