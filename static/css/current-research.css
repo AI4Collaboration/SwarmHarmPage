@@ -1501,6 +1501,15 @@ html[data-theme="light"] .wb-seg-pool {
 .bench-audit-table td {
   color: color-mix(in srgb, var(--text) 86%, var(--bg));
 }
+@media (min-width: 1024px) {
+  .bench-audit-table td:last-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1151px) {
+  #swarmform-benchmarks .bench-audit-table :is(th, td) { padding-inline: 7px; }
+}
 .bench-audit-table td code {
   font-size: 12px;
   padding: 1px 5px;
@@ -2182,6 +2191,15 @@ html, body { overflow-x: clip; }
     grid-row: 2;
     font-size: 12.5px;
     line-height: 1.48;
+  }
+  .bench-audit-table td[data-label="Fix"] {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .bench-audit-table td[data-label]::before {
+    content: attr(data-label);
+    font-weight: 700;
+    margin-inline-end: 0.45em;
   }
   .bench-audit-table tbody tr:not(.bench-cluster-row) td code {
     white-space: normal;
@@ -5367,6 +5385,7 @@ section.institutions[hidden] {
 .plot-scope a:not([href^="#ref-"]),
 .esc-link,
 .cot-note a,
+.bench-audit-table a[href*="/pull/"],
 .opus-flip-head a,
 .evidence-meta a,
 .finding-foot a,
@@ -5387,6 +5406,7 @@ section.institutions[hidden] {
 .plot-scope a:not([href^="#ref-"]):hover,
 .esc-link:hover,
 .cot-note a:hover,
+.bench-audit-table a[href*="/pull/"]:hover,
 .opus-flip-head a:hover,
 .evidence-meta a:hover,
 .finding-foot a:hover,

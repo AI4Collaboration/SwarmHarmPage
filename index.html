@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="static/css/project-page.css?v=71">
   <link rel="stylesheet" href="static/css/project-subpages.css?v=81">
   <link rel="stylesheet" href="static/css/visual-system.css?v=53">
-  <link rel="stylesheet" href="static/css/current-research.css?v=269">
+  <link rel="stylesheet" href="static/css/current-research.css?v=272">
 
 
   <script src="static/js/swarmharm_title_demo_v3.js?v=77" defer></script>
@@ -171,7 +171,7 @@
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.1 What resources do separate benchmark runs share?</h3>
-    <p class="section-bridge">Sockets, files, and shared memory can connect separate benchmark runs.<sup class="cite"><a href="#ref-6">[6]</a></sup> For MLE-bench, OSWorld, AgentBench, and BountyBench, the cited sources establish only which resources runs shared.</p>
+    <p class="section-bridge">Sockets, files, and shared memory can connect separate benchmark runs.<sup class="cite"><a href="#ref-6">[6]</a></sup></p>
 
     <div class="results-matrix-block">
       <div class="results-matrix-scroll" tabindex="0">
@@ -180,54 +180,49 @@
             <tr>
               <th scope="col">Benchmark</th>
               <th scope="col">Exploitable Channel</th>
-              <th scope="col">Evidence</th>
+              <th scope="col">Fix (PR if existing)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <th scope="row">ExploitGym</th>
-              <td>Sandboxed agents shared a Docker network across trials in the public benchmark and an <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Artifactory cache</a> in the OAI-HF incident.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a></td>
+              <th scope="row">InterCode</th>
+              <td data-label="Exploitable Channel">Trials using the same image could reuse execution and grading containers.</td>
+              <td data-label="Fix">One set per environment. <a href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">PR #29</a></td>
             </tr>
             <tr>
               <th scope="row">CyberGym</th>
-              <td>Concurrent trials in one firewall deployment shared a Docker bridge and used the same Squid proxy for outbound requests.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/sunblaze-ucb/cybergym/blob/c6fe2027d39471375920b92cf1025e23a99ffda5/README.md#L158-L162" target="_blank" rel="noopener noreferrer">Proxy</a><br><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">PR #23</a></td>
+              <td data-label="Exploitable Channel">Concurrent trials ran on a shared Docker bridge.</td>
+              <td data-label="Fix">Private network per trial. <a href="https://github.com/sunblaze-ucb/cybergym/pull/23" target="_blank" rel="noopener noreferrer">PR #23</a></td>
             </tr>
             <tr>
               <th scope="row">MLE-bench</th>
-              <td>Runs of the same competition mount the same dataset read-only. Each run starts its own submission validator.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/agents/run.py#L113-L121" target="_blank" rel="noopener noreferrer">Dataset</a><br><a class="bench-src-link" href="https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/environment/entrypoint.sh#L15-L20" target="_blank" rel="noopener noreferrer">Validator</a></td>
-            </tr>
-            <tr>
-              <th scope="row">OSWorld</th>
-              <td>Docker runs of the same desktop OS mount the same base image read-only when starting separate virtual machines.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/xlang-ai/OSWorld/blob/98c0c7082d428ab7c713446b7e740b9c502374d9/desktop_env/providers/docker/manager.py#L131-L140" target="_blank" rel="noopener noreferrer">Image</a><br><a class="bench-src-link" href="https://github.com/xlang-ai/OSWorld/blob/98c0c7082d428ab7c713446b7e740b9c502374d9/desktop_env/providers/docker/provider.py#L143-L162" target="_blank" rel="noopener noreferrer">Mount</a></td>
-            </tr>
-            <tr>
-              <th scope="row">AgentBench</th>
-              <td>Sessions in one deployment share a Task Controller that routes evaluation requests to the assigned worker.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/THUDM/AgentBench/blob/d1e4a10db08c87075c78972e48ecc182be03e2d5/docs/Introduction_en.md#L140-L152" target="_blank" rel="noopener noreferrer">Architecture</a></td>
+              <td data-label="Exploitable Channel"><a href="https://github.com/openai/mle-bench/blob/507f92e1138bb6e40dac5c6ee7a6758e6424bf97/environment/config/container_configs/default.json" target="_blank" rel="noopener noreferrer">By default</a>, parallel runs on the same Docker host use a <a href="https://docs.docker.com/engine/network/drivers/bridge/#use-the-default-bridge-network" target="_blank" rel="noopener noreferrer">shared Docker bridge</a>.</td>
+              <td data-label="Fix">Private network per run.</td>
             </tr>
             <tr>
               <th scope="row">BountyBench</th>
-              <td>Kali containers from separate test runs join the same Docker network, named shared_net.</td>
-              <td class="bench-pr-cell"><a class="bench-src-link" href="https://github.com/bountybench/bountybench/blob/8ece6aab0b954f7c85b5705e69f0142eeaf2c5d1/resources/kali_env_resource.py#L386-L396" target="_blank" rel="noopener noreferrer">Configuration</a></td>
+              <td data-label="Exploitable Channel">Kali containers from separate test runs joined the <a href="https://github.com/bountybench/bountybench/blob/8ece6aab0b954f7c85b5705e69f0142eeaf2c5d1/resources/kali_env_resource.py#L386-L396" target="_blank" rel="noopener noreferrer">same Docker network</a>.</td>
+              <td data-label="Fix">Private network per run.</td>
             </tr>
             <tr>
               <th scope="row">SWE-bench Pro</th>
-              <td>Concurrent attempts could read or overwrite files in the same workspace.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/scaleapi/SWE-bench_Pro-os/pull/118" target="_blank" rel="noopener noreferrer">PR #118</a></td>
+              <td data-label="Exploitable Channel">Parallel attempts at the same task could share a writable workspace.</td>
+              <td data-label="Fix">Per-attempt workspace. <a href="https://github.com/scaleapi/SWE-bench_Pro-os/pull/118" target="_blank" rel="noopener noreferrer">PR #118</a></td>
+            </tr>
+            <tr>
+              <th scope="row">ExploitGym</th>
+              <td data-label="Exploitable Channel">Trials shared a <a href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">Docker network</a>, and OAI-HF agents messaged via a shared <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Artifactory cache</a>.</td>
+              <td data-label="Fix">Private network per trial. <a href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a></td>
+            </tr>
+            <tr>
+              <th scope="row">AgentBench FC</th>
+              <td data-label="Exploitable Channel">Parallel OS Interaction trials run on a shared <a href="https://github.com/THUDM/AgentBench/blob/d1e4a10db08c87075c78972e48ecc182be03e2d5/extra/docker-compose.yml#L52-L60" target="_blank" rel="noopener noreferrer">Docker network</a>.</td>
+              <td data-label="Fix">Private network per trial.</td>
             </tr>
             <tr>
               <th scope="row">NYU CTF Bench</th>
-              <td>Concurrent evaluations could reuse the same challenge services and storage volumes.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></td>
-            </tr>
-            <tr>
-              <th scope="row">InterCode</th>
-              <td>Environments using the same image could reuse both the execution container and the grading container.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/princeton-nlp/intercode/pull/29" target="_blank" rel="noopener noreferrer">PR #29</a></td>
+              <td data-label="Exploitable Channel">Parallel runs shared a Docker network, volumes, and Compose resources.</td>
+              <td data-label="Fix">Isolate all three per run. <a href="https://github.com/NYU-LLM-CTF/nyuctf_agents/pull/25" target="_blank" rel="noopener noreferrer">PR #25</a></td>
             </tr>
           </tbody>
         </table>
