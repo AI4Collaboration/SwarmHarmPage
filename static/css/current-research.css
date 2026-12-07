@@ -1501,6 +1501,15 @@ html[data-theme="light"] .wb-seg-pool {
 .bench-audit-table td {
   color: color-mix(in srgb, var(--text) 86%, var(--bg));
 }
+@media (min-width: 1024px) {
+  .bench-audit-table td:last-child {
+    width: 1%;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1024px) and (max-width: 1151px) {
+  #swarmform-benchmarks .bench-audit-table :is(th, td) { padding-inline: 7px; }
+}
 .bench-audit-table td code {
   font-size: 12px;
   padding: 1px 5px;

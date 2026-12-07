@@ -80,7 +80,7 @@ test('Section 1.1 lists the benchmark environments under review', () => {
   const expected = [
     'ExploitGym', 'CyberGym', 'BountyBench',
     'SWE-bench Pro', 'NYU CTF Bench', 'InterCode',
-    'MLE-bench', 'AgentBench FC (OS Interaction)',
+    'MLE-bench', 'AgentBench FC',
   ];
   for (const name of expected) {
     assert.ok(section.includes(`<th scope="row">${name}</th>`), `missing benchmark row: ${name}`);
@@ -92,16 +92,18 @@ test('Section 1.1 lists the benchmark environments under review', () => {
   const exploitGym = section.match(/<th scope="row">ExploitGym<\/th>[\s\S]*?<\/tr>/)?.[0] || '';
   const columns = [...exploitGym.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(match => match[1]);
   assert.equal(columns.length, 2);
-  assert.equal(columns[0].replace(/<[^>]*>/g, ''), 'Parallel trials in the public benchmark shared a Docker network, and agents in the OAI-HF incident exchanged messages through a shared Artifactory cache.');
+  assert.equal(columns[0].replace(/<[^>]*>/g, ''), 'Trials shared a Docker network, and OAI-HF agents messaged via a shared Artifactory cache.');
   const inlineSources = [...columns[0].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(match => [match[2], match[1]]);
   assert.deepEqual(inlineSources, [
     ['Docker network', 'https://github.com/sunblaze-ucb/exploitgym/pull/32'],
     ['Artifactory cache', 'https://openai.com/index/hugging-face-incident-and-the-road-ahead/'],
   ]);
-  assert.ok(columns[1].includes('Give each trial its own network.') && columns[1].includes(inlineSources[0][1]));
+  assert.ok(columns[1].includes('Private network per trial.') && columns[1].includes(inlineSources[0][1]));
   const caption = section.match(/<p class="bench-audit-note">[\s\S]*?<\/p>/)?.[0] || '';
   assert.ok(!caption.includes('Artifactory cache'));
   assert.ok(section.includes('reuse execution and grading containers'));
+  const agentBench = section.match(/<th scope="row">AgentBench FC<\/th>[\s\S]*?<\/tr>/)?.[0] || '';
+  assert.ok(agentBench.includes('Parallel OS Interaction trials'), 'AgentBench must name the reviewed task');
   assert.ok(/predate OAI-HF|released before the OAI-HF/i.test(section), 'missing pre-OAI-HF disclaimer');
   assert.ok(section.includes('resources/kali_env_resource.py#L386-L396'), 'BountyBench must cite kali_env_resource.py');
 
