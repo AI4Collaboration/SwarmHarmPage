@@ -171,7 +171,7 @@
 
   <div class="rq-subsection" id="swarmform-benchmarks">
     <h3 class="rq-subhead">1.1 What resources do separate benchmark runs share?</h3>
-    <p class="section-bridge">Sockets, files, and shared memory can connect separate benchmark runs.<sup class="cite"><a href="#ref-6">[6]</a></sup> OpenAI observed agents exchanging messages in ExploitGym. The other eight entries document shared resources, including read-only inputs and services that manage evaluations.</p>
+    <p class="section-bridge">Sockets, files, and shared memory can connect separate benchmark runs.<sup class="cite"><a href="#ref-6">[6]</a></sup> The table lists the resources that benchmark code and documentation identify as shared across runs.</p>
 
     <div class="results-matrix-block">
       <div class="results-matrix-scroll" tabindex="0">
@@ -187,9 +187,9 @@
           <tbody>
             <tr>
               <th scope="row">ExploitGym</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill">Artifactory cache</span></td>
-              <td>Separate agent sandboxes in OpenAI’s evaluation shared the same package cache.</td>
-              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">OpenAI</a></td>
+              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Trial network</span></td>
+              <td>Firewalled trials once shared a Docker network. Each trial now gets its own network and Squid proxy.</td>
+              <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a></td>
             </tr>
             <tr>
               <th scope="row">CyberGym</th>
@@ -243,7 +243,7 @@
         </table>
       </div>
     </div>
-    <p class="bench-audit-note">Most of these benchmarks predate OAI-HF. The public ExploitGym benchmark separately fixed its shared trial network (<a href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a>).</p>
+    <p class="bench-audit-note">Most of these benchmarks predate OAI-HF. In that incident, agents exchanged messages through a shared <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Artifactory cache</a>.</p>
   </div>
 
   <div class="rq-subsection" id="swarmform-results">
