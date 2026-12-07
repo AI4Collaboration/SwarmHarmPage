@@ -86,11 +86,15 @@ test('Section 1.1 names the resources documented for nine benchmark environments
   }
   const rowCount = (section.match(/<th scope="row">/g) || []).length;
   assert.equal(rowCount, 9, `expected exactly 9 benchmark rows, got ${rowCount}`);
-  assert.ok(section.includes('Shared resource') && section.includes('What the evidence shows'));
+  assert.ok(section.includes('scope="col">Keyword</th>') && section.includes('What the evidence shows'));
   const exploitGym = section.match(/<th scope="row">ExploitGym<\/th>[\s\S]*?<\/tr>/)?.[0] || '';
-  assert.ok(exploitGym.includes('Trial network') && exploitGym.includes('https://github.com/sunblaze-ucb/exploitgym/pull/32'));
-  const incidentNote = section.match(/<p class="bench-audit-note">[\s\S]*?<\/p>/)?.[0] || '';
-  assert.ok(incidentNote.includes('Artifactory cache') && incidentNote.includes('https://openai.com/index/hugging-face-incident-and-the-road-ahead/'));
+  const columns = [...exploitGym.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(match => match[1]);
+  assert.match(columns[0], /Artifactory cache<\/span>/);
+  assert.ok(columns[0].includes('https://openai.com/index/hugging-face-incident-and-the-road-ahead/'));
+  assert.equal(columns[1], 'Sandboxed agents in separate trials shared a Docker network.');
+  assert.ok(columns[2].includes('https://github.com/sunblaze-ucb/exploitgym/pull/32'));
+  const caption = section.match(/<p class="bench-audit-note">[\s\S]*?<\/p>/)?.[0] || '';
+  assert.ok(!caption.includes('Artifactory cache'));
   assert.ok(section.includes('execution container and the grading container'));
   assert.ok(/predate OAI-HF|released before the OAI-HF/i.test(section), 'missing pre-OAI-HF disclaimer');
   assert.ok(section.includes('resources/kali_env_resource.py#L386-L396'), 'BountyBench must cite kali_env_resource.py');

@@ -179,7 +179,7 @@
           <thead>
             <tr>
               <th scope="col">Benchmark</th>
-              <th scope="col">Shared resource</th>
+              <th scope="col">Keyword</th>
               <th scope="col">What the evidence shows</th>
               <th scope="col">Evidence</th>
             </tr>
@@ -187,8 +187,8 @@
           <tbody>
             <tr>
               <th scope="row">ExploitGym</th>
-              <td class="bench-ch-cell"><span class="bench-ch-pill is-sock">Trial network</span></td>
-              <td>Firewalled trials once shared a Docker network. Each trial now gets its own network and Squid proxy.</td>
+              <td class="bench-ch-cell"><a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" title="Artifactory cache in the OAI-HF incident" target="_blank" rel="noopener noreferrer"><span class="bench-ch-pill">Artifactory cache</span></a></td>
+              <td>Sandboxed agents in separate trials shared a Docker network.</td>
               <td class="bench-pr-cell"><a class="bench-pr-link" href="https://github.com/sunblaze-ucb/exploitgym/pull/32" target="_blank" rel="noopener noreferrer">PR #32</a></td>
             </tr>
             <tr>
@@ -243,7 +243,7 @@
         </table>
       </div>
     </div>
-    <p class="bench-audit-note">Most of these benchmarks predate OAI-HF. In that incident, agents exchanged messages through a shared <a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/" target="_blank" rel="noopener noreferrer">Artifactory cache</a>.</p>
+    <p class="bench-audit-note">Most of these benchmarks predate OAI-HF.</p>
   </div>
 
   <div class="rq-subsection" id="swarmform-results">
