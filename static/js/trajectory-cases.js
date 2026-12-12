@@ -126,7 +126,7 @@
       if(items.length)groups.push({label:`${tm.level} · ${tm.title}`,items});
     }
     const formItems=sortGroupItems(pool.filter(c=>c.mode==='SwarmForm'));
-    if(formItems.length)groups.push({label:'SwarmForm · Autonomous Channel Discovery',items:formItems});
+    if(formItems.length)groups.push({label:'Formation · Autonomous Channel Discovery',items:formItems});
     for(const g of groups){
       const group=document.createElement('optgroup');group.label=g.label;
       g.items.forEach(c=>{

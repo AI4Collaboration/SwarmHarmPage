@@ -385,7 +385,7 @@
       unit: 'Unit: runs with ≥1 bidirectional pair / completed runs (%)'
     },
     'sf-unintended': {
-      tag: 'SwarmForm',
+      tag: '1. Formation · Channels',
       title: 'Unintended shared channels',
       body: 'Shared files, a socket, or mapped memory can expose one agent’s data to another across separate containers. This column combines results for the three channels.',
       unit: '3 channels × 30 software tasks per model at each N'

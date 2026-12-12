@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="Explore recorded multi-agent trajectories across SwarmForm and SwarmHarm.">
+  <meta name="description" content="Explore recorded multi-agent trajectories across SwarmHarm (Formation and Failure Modes).">
   <title>Explore Agent Traces | SwarmHarm</title>
   <link rel="canonical" href="https://swarmharm.com/traces/">
   <link rel="icon" href="../static/images/swarmharm-mark.svg?v=11">
@@ -56,13 +56,13 @@
         <section class="trajectory-viewer" id="trajectory" aria-labelledby="trajectory-title">
           <header class="traces-hero">
             <h1 class="traces-page-title" id="trajectory-title" tabindex="-1">Explore Agent Traces</h1>
-            <p class="sub-intro">Browse 170 recorded multi-agent runs (159 SwarmHarm, 11 SwarmForm) across all 13 models. Filter by study, failure mode, or model to inspect each agent's actions, exact cross-agent file reads, and solo vs. group replay checks.</p>
+            <p class="sub-intro">Browse 170 recorded SwarmHarm multi-agent runs (159 Failure Modes, 11 Formation) across all 13 models. Filter by phase, failure mode, or model to inspect each agent's actions, exact cross-agent file reads, and solo vs. group replay checks.</p>
           </header>
           <div class="traces-toolbar">
-            <div class="traces-study-filter" role="group" aria-label="Filter runs by study">
+            <div class="traces-study-filter" role="group" aria-label="Filter runs by phase">
               <button type="button" class="traces-study-btn" data-traces-study="all" aria-pressed="true">All runs <small></small></button>
-              <button type="button" class="traces-study-btn" data-traces-study="swarmharm" aria-pressed="false">SwarmHarm <small></small></button>
-              <button type="button" class="traces-study-btn" data-traces-study="swarmform" aria-pressed="false">SwarmForm <small></small></button>
+              <button type="button" class="traces-study-btn" data-traces-study="swarmharm" aria-pressed="false">Failure Modes <small></small></button>
+              <button type="button" class="traces-study-btn" data-traces-study="swarmform" aria-pressed="false">Formation <small></small></button>
             </div>
             <div class="case-picker">
               <label class="sr-only" for="trajectory-case">Select recorded run</label>
